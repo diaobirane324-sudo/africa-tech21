@@ -13,7 +13,7 @@
         --cyber-teal:#00ffe1; --cyber-purple:#a855f7; --cyber-pink:#ff2ec4;
         --cyber-emerald:#00ff88; --cyber-red:#ff2e4c;
         --deep-space:#030308; --mid-space:#0a0a18; --dark-space:#12121e;
-        --panel:rgba(20,20,35,.6); --panel-border:rgba(255,215,0,.25);
+        --panel:rgba(20,20,35,.6);
         --text-primary:#fff; --text-secondary:#b0b8d0; --text-muted:#6b7390;
     }
     body{
@@ -136,12 +136,24 @@
         border-radius:12px; transition:all .3s ease;
     }
     .participant:hover{background:rgba(255,215,0,.06); border-color:rgba(255,215,0,.3);}
+    .participant.speaking{
+        border-color:var(--cyber-emerald);
+        box-shadow:0 0 20px rgba(0,255,136,.4);
+        background:rgba(0,255,136,.05);
+    }
     .participant .avatar{
         width:42px; height:42px; border-radius:50%;
         background:linear-gradient(135deg,var(--gold),var(--cyber-purple));
         display:flex; align-items:center; justify-content:center;
         font-weight:900; color:#0a0505; font-size:.9rem;
-        flex-shrink:0;
+        flex-shrink:0; position:relative;
+    }
+    .participant .avatar .speak-indicator{
+        position:absolute; bottom:-2px; right:-2px;
+        width:14px; height:14px; border-radius:50%;
+        background:var(--cyber-emerald);
+        border:2px solid #0a0a18;
+        animation:pulse 1s infinite;
     }
     .participant .info{flex:1; min-width:0;}
     .participant .name{
@@ -302,6 +314,10 @@
     }
     .voice-status.show{display:block; animation:voiceAppear .3s ease;}
     @keyframes voiceAppear{from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:translateY(0);}}
+    .audio-remote{
+        position:fixed; bottom:0; left:0; width:1px; height:1px;
+        overflow:hidden; opacity:0.01;
+    }
     @media (max-width:768px){
         body{padding:.8rem;}
         .page-header{padding:1.5rem;}
@@ -325,7 +341,6 @@
         <p class="subtitle">Réunion AFRICA.TECH21</p>
     </header>
 
-    <!-- ÉCRAN 1 : ACCÈS -->
     <div class="screen active" id="screenAccess">
         <div class="access-card">
             <i class="fas fa-users icon"></i>
@@ -335,7 +350,6 @@
         </div>
     </div>
 
-    <!-- ÉCRAN 2 : SALLE -->
     <div class="screen" id="screenRoom">
         <div class="panel" style="margin-bottom:1.5rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
@@ -355,7 +369,6 @@
         </div>
 
         <div class="room-layout">
-            <!-- GAUCHE : Participants -->
             <div class="panel">
                 <h3 class="panel-title"><i class="fas fa-users"></i> PARTICIPANTS (<span id="countParticipants">0</span>)</h3>
                 <div class="participants-list" id="participantsList">
@@ -363,7 +376,6 @@
                 </div>
             </div>
 
-            <!-- CENTRE : Chrono + Actions -->
             <div class="center-panel">
                 <div class="chrono-box" id="chronoBox">
                     <div class="chrono-phase" id="chronoPhase">—</div>
@@ -396,7 +408,6 @@
                 </div>
             </div>
 
-            <!-- DROITE : Mains levées -->
             <div class="panel">
                 <h3 class="panel-title"><i class="fas fa-hand-paper"></i> MAINS LEVÉES</h3>
                 <div id="speakingTimerBox"></div>
@@ -430,7 +441,9 @@
     </div>
 </div>
 
-<!-- MODAL CONFIG -->
+<!-- ZONE AUDIO POUR LES FLUX DISTANTS -->
+<div id="remoteAudioContainer" class="audio-remote"></div>
+
 <div class="modal-overlay" id="configModal">
     <div class="modal-content">
         <h2><i class="fas fa-cog"></i> Configuration de la réunion</h2>
@@ -440,7 +453,7 @@
         </div>
         <div class="form-row">
             <div class="form-group">
-                <label>HEURE DE DÉBUT (officiel)</label>
+                <label>HEURE DE DÉBUT</label>
                 <input type="time" id="cfgDebut">
             </div>
             <div class="form-group">
@@ -488,7 +501,7 @@ const supabaseClient = (window.supabase && window.supabase.createClient)
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
     : null;
 
-// ============ LISTE DES MEMBRES ============
+// ============ MEMBRES ============
 const MEMBRES = {
     "AT21-001": { id:"AT21-001", nom:"DIAKHATE", prenom:"ABDOU", fonction:"PRESIDENT" },
     "AT21_ZAM68": { id:"AT21_ZAM68", nom:"MOUHAMED", prenom:"DIALLO", fonction:"RESPONSABLE DES PROJETS/VICE PRÉSIDENT" },
@@ -512,7 +525,7 @@ const MEMBRES = {
 
 const PRESIDENTS_AUTORISES = ['Birane186@00', 'AT21_0016', 'AT21-001', 'AT21_ZAM68'];
 
-// ============ ÉTAT ============
+// ============ ÉTAT GLOBAL ============
 let membreActuel = null;
 let reunionActive = null;
 let participantActuel = null;
@@ -530,9 +543,26 @@ let mediaStream = null;
 let noiseDetectionTimer = null;
 let initialise = false;
 
-// ============ VOIX ============
+// ============ WEBRTC ============
+let peerConnections = {};      // { membreId: RTCPeerConnection }
+let localStream = null;        // notre micro
+let signalingPollingTimer = null;
+let remoteAudioElements = {};  // { membreId: HTMLAudioElement }
+let audioUnlocked = false;     // nécessite interaction utilisateur
+
+const ICE_SERVERS = {
+    iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:global.stun.twilio.com:3478' }
+    ]
+};
+
+// ============ VOIX (file séquentielle) ============
 const synth = window.speechSynthesis || null;
 let chosenVoice = null;
+const speechQueue = [];
+let speechBusy = false;
 
 function pickVoice(){
     if (!synth) return;
@@ -557,20 +587,75 @@ if (synth){
     pickVoice();
 }
 
-function speak(text, interrupt=true){
+// File vocale séquentielle — joue les phrases une par une sans coupure
+function speak(text, options = {}){
     if (!text || !synth) return;
+    const { priority = false, interrupt = false } = options;
+
+    if (interrupt){
+        // Vider la file et arrêter la phrase en cours
+        speechQueue.length = 0;
+        speechBusy = false;
+        try { synth.cancel(); } catch(e){}
+    }
+
+    const item = { text, retries: 0 };
+    if (priority) speechQueue.unshift(item);
+    else speechQueue.push(item);
+
+    processSpeechQueue();
+}
+
+function processSpeechQueue(){
+    if (speechBusy || !synth) return;
+    if (speechQueue.length === 0) return;
+
+    const item = speechQueue.shift();
+    speechBusy = true;
+
     try {
-        if (interrupt) synth.cancel();
-        const u = new SpeechSynthesisUtterance(text);
+        const u = new SpeechSynthesisUtterance(item.text);
         if (chosenVoice){ u.voice = chosenVoice; u.lang = chosenVoice.lang; }
         else u.lang = 'fr-FR';
-        u.rate = 1; u.pitch = 1; u.volume = 1;
+        u.rate = 0.95;
+        u.pitch = 1;
+        u.volume = 1;
+
+        let done = false;
+        const finish = () => {
+            if (done) return;
+            done = true;
+            speechBusy = false;
+            // Petit délai entre phrases pour respiration naturelle
+            setTimeout(processSpeechQueue, 250);
+        };
+
+        u.onend = finish;
+        u.onerror = (e) => {
+            // Retry une fois si erreur transitoire
+            if (item.retries < 1){
+                item.retries++;
+                speechQueue.unshift(item);
+            }
+            finish();
+        };
+
+        // Timeout de sécurité (au cas où onend ne se déclenche pas)
+        const estimatedMs = Math.max(2000, item.text.length * 90);
+        setTimeout(() => {
+            if (!done){
+                finish();
+            }
+        }, estimatedMs + 2000);
+
         synth.speak(u);
-        showVoiceStatus(text);
-    } catch (e) {
+        showVoiceStatus(item.text);
+    } catch (e){
+        speechBusy = false;
         console.warn('speak error', e);
     }
 }
+
 function showVoiceStatus(text){
     const el = document.getElementById('voiceStatus');
     if (!el) return;
@@ -604,8 +689,21 @@ async function init(){
         fonction: localStorage.getItem('memberFonction') || ''
     };
 
+    // Débloquer l'audio au premier clic (règle navigateur)
+    document.body.addEventListener('click', unlockAudio, { once: true });
+
     await chercherReunionActive();
     initialise = true;
+}
+
+function unlockAudio(){
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    // Créer un AudioContext silencieux pour débloquer
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        ctx.resume().then(() => ctx.close());
+    } catch(e){}
 }
 
 async function chercherReunionActive(){
@@ -649,9 +747,6 @@ function afficherAucuneReunion(){
         btn.innerHTML = '<i class="fas fa-plus-circle"></i> CRÉER UNE RÉUNION';
         btn.onclick = ouvrirConfig;
         actions.appendChild(btn);
-        speak('Aucune réunion active. Vous pouvez en créer une.');
-    } else {
-        speak('Aucune réunion active pour le moment.');
     }
 }
 
@@ -722,7 +817,6 @@ function afficherRefus(msg){
     document.getElementById('accessTitle').textContent = 'Accès refusé';
     document.getElementById('accessMessage').textContent = msg;
     document.getElementById('accessActions').innerHTML = '';
-    speak(msg);
 }
 
 // ============ ENTRÉE DANS LA SALLE ============
@@ -800,6 +894,7 @@ async function entrerDansSalle(existingParticipant){
 
     annoncerArrivee();
     demarrerBoucle();
+    demarrerSignaling();
 }
 
 function annoncerArrivee(){
@@ -808,9 +903,12 @@ function annoncerArrivee(){
     const diffMin = Math.round((now - debut) / 60000);
 
     if (now < debut){
-        const minutesAvant = Math.round((debut - now) / 60000);
+        const minutesAvant = Math.max(0, Math.round((debut - now) / 60000));
         if (minutesAvant <= 10){
-            speak(`Bienvenue ${membreActuel.prenom}. La réunion commence dans ${minutesAvant} minutes. Voici l'ordre du jour : ${reunionActive.ordre_du_jour || 'non spécifié'}.`);
+            speak(`Bienvenue ${membreActuel.prenom}. La réunion commence dans ${minutesAvant} minutes.`);
+            setTimeout(() => {
+                speak(`Voici l'ordre du jour : ${reunionActive.ordre_du_jour || 'non spécifié'}.`);
+            }, 100);
         } else {
             speak(`Bienvenue ${membreActuel.prenom}. La réunion commencera à ${formatHeure(reunionActive.heure_debut)}.`);
         }
@@ -840,6 +938,7 @@ function majChrono(){
     const now = new Date();
     const debut = new Date(reunionActive.heure_debut);
     const fin = new Date(reunionActive.heure_fin);
+    // Phase d'attente = EXACTEMENT 10 min avant le début
     const debutAttente = new Date(debut.getTime() - 10 * 60000);
 
     const chronoBox = document.getElementById('chronoBox');
@@ -855,14 +954,14 @@ function majChrono(){
         phase.textContent = 'AVANT LA RÉUNION';
         const diff = debut - now;
         time.textContent = formatDuration(diff);
-        label.textContent = `Début dans ${formatDuration(diff)} (préparation à ${formatHeure(debutAttente.toISOString())})`;
+        label.textContent = `Début dans ${formatDuration(diff)}`;
     } else if (now < debut){
         nouvellePhase = 'attente';
         chronoBox.className = 'chrono-box phase-attente';
-        phase.textContent = '⚠ PHASE D\'ATTENTE (10 MIN)';
+        phase.textContent = '⚠ PHASE D\'ATTENTE';
         const diff = debut - now;
         time.textContent = formatDuration(diff);
-        label.textContent = 'La réunion commence bientôt — préparez-vous';
+        label.textContent = `La réunion commence dans ${formatDuration(diff)}`;
     } else if (now < fin){
         nouvellePhase = 'live';
         chronoBox.className = 'chrono-box phase-live';
@@ -879,10 +978,11 @@ function majChrono(){
     }
 
     if (phaseActuelle !== nouvellePhase){
+        // Une seule annonce par transition, sans doublon
         if (nouvellePhase === 'attente'){
-            speak(`Phase d'attente. La réunion commence dans 10 minutes. Préparez-vous. Ordre du jour : ${reunionActive.ordre_du_jour || 'non spécifié'}.`);
+            speak(`Phase d'attente. La réunion commence dans 10 minutes.`, { priority: true });
         } else if (nouvellePhase === 'live' && phaseActuelle !== 'live'){
-            speak('Début de la réunion. Veuillez vous concentrer.');
+            speak(`Début de la réunion.`);
         }
         phaseActuelle = nouvellePhase;
     }
@@ -933,6 +1033,7 @@ async function chargerParticipants(){
             const retardMin = Math.max(0, Math.round((arrivee - debut) / 60000));
             const initials = ((p.prenom || '?')[0] + (p.nom || '?')[0]).toUpperCase();
             const isPresident = p.membre_id === reunionActive.president_id;
+            const isSpeaking = (p.membre_id === currentSpeaker?.membre_id);
 
             let badges = '';
             if (isPresident) badges += '<span class="badge-mini badge-pres">PRÉSIDENT</span>';
@@ -942,9 +1043,12 @@ async function chargerParticipants(){
             if (p.main_levee) badges += '<span class="badge-mini badge-hand">MAIN LEVÉE</span>';
 
             const div = document.createElement('div');
-            div.className = 'participant';
+            div.className = 'participant' + (isSpeaking ? ' speaking' : '');
             div.innerHTML = `
-                <div class="avatar">${initials}</div>
+                <div class="avatar">
+                    ${initials}
+                    ${isSpeaking ? '<div class="speak-indicator"></div>' : ''}
+                </div>
                 <div class="info">
                     <div class="name">${escapeHtml(p.prenom)} ${escapeHtml(p.nom)}</div>
                     <div class="meta">${escapeHtml(p.fonction || '')}</div>
@@ -952,6 +1056,13 @@ async function chargerParticipants(){
                 </div>
             `;
             list.appendChild(div);
+        });
+
+        // Démarrer les connexions WebRTC avec les nouveaux participants
+        arr.forEach(p => {
+            if (p.membre_id !== membreActuel.id && p.est_present){
+                connecterPair(p.membre_id);
+            }
         });
     } catch (e){
         console.error('Erreur chargement participants:', e);
@@ -998,29 +1109,38 @@ async function chargerMains(){
     }
 }
 
-// ============ MICRO ============
+// ============ MICRO + WEBRTC ============
 async function toggleMic(){
     if (micActif){
         stopperMicro();
         return;
     }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        alert('Le micro nécessite HTTPS ou localhost.');
+        return;
+    }
     if (currentSpeaker && currentSpeaker.membre_id !== membreActuel.id &&
         reunionActive.president_id !== membreActuel.id){
         alert('Impossible : une autre personne a la parole. Attendez votre tour.');
-        speak('Une autre personne a la parole. Attendez votre tour.');
         return;
     }
     await activerMicro();
 }
 
 async function activerMicro(){
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-        alert('Le micro nécessite HTTPS ou localhost.');
-        return;
-    }
     try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                echoCancellation: true,
+                noiseSuppression: true,
+                autoGainControl: true
+            }
+        });
+        localStream = mediaStream;
+
+        // Connexion au contexte audio pour analyse de bruit
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioContext.state === 'suspended') await audioContext.resume();
         const source = audioContext.createMediaStreamSource(mediaStream);
         analyser = audioContext.createAnalyser();
         analyser.fftSize = 512;
@@ -1036,6 +1156,20 @@ async function activerMicro(){
         btn.innerHTML = '<i class="fas fa-microphone"></i> COUPER MON MICRO';
         btn.className = 'btn btn-danger full';
 
+        // Ajouter notre piste audio à tous les peer connections existants
+        Object.values(peerConnections).forEach(pc => {
+            if (pc && pc.addTrack){
+                localStream.getTracks().forEach(track => {
+                    try { pc.addTrack(track, localStream); } catch(e){}
+                });
+            }
+        });
+
+        // Reconnecter les pairs si besoin (renégociation)
+        for (const mid of Object.keys(peerConnections)){
+            if (peerConnections[mid]) connecterPair(mid, true);
+        }
+
         if (reunionActive.president_id !== membreActuel.id && currentSpeaker?.membre_id !== membreActuel.id){
             demarrerDetectionBruit();
         }
@@ -1045,8 +1179,16 @@ async function activerMicro(){
 }
 
 function stopperMicro(){
+    if (localStream){
+        localStream.getTracks().forEach(t => {
+            try { t.stop(); } catch(e){}
+        });
+        localStream = null;
+    }
     if (mediaStream){
-        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream.getTracks().forEach(t => {
+            try { t.stop(); } catch(e){}
+        });
         mediaStream = null;
     }
     if (audioContext){
@@ -1071,6 +1213,18 @@ function stopperMicro(){
         btn.innerHTML = '<i class="fas fa-microphone-slash"></i> ACTIVER MON MICRO';
         btn.className = 'btn btn-success full';
     }
+
+    // Retirer la piste audio des peer connections
+    Object.values(peerConnections).forEach(pc => {
+        if (!pc) return;
+        try {
+            pc.getSenders().forEach(sender => {
+                if (sender.track && sender.track.kind === 'audio'){
+                    try { pc.removeTrack(sender); } catch(e){}
+                }
+            });
+        } catch(e){}
+    });
 }
 
 function demarrerDetectionBruit(){
@@ -1084,9 +1238,9 @@ function demarrerDetectionBruit(){
         let sum = 0;
         for (let i = 0; i < buffer.length; i++) sum += buffer[i];
         const avg = sum / buffer.length;
-        if (avg > 110){
+        if (avg > 130){
             compteurBruit++;
-            if (compteurBruit >= 2){
+            if (compteurBruit >= 3){
                 stopperMicro();
                 speak(`Micro de ${membreActuel.prenom} coupé pour perturbation.`);
                 compteurBruit = 0;
@@ -1097,11 +1251,208 @@ function demarrerDetectionBruit(){
     }, 2000);
 }
 
+// ============ WEBRTC SIGNALING ============
+function demarrerSignaling(){
+    if (signalingPollingTimer) clearInterval(signalingPollingTimer);
+    signalingPollingTimer = setInterval(pollSignaling, 2000);
+    pollSignaling();
+}
+
+async function connecterPair(membreId, forceRenegotiate = false){
+    if (!membreId || membreId === membreActuel.id) return;
+
+    let pc = peerConnections[membreId];
+    if (pc && !forceRenegotiate) return;
+
+    if (!pc){
+        pc = new RTCPeerConnection(ICE_SERVERS);
+        peerConnections[membreId] = pc;
+
+        // Écoute des pistes distantes
+        pc.ontrack = (event) => {
+            attachRemoteAudio(membreId, event.streams[0]);
+        };
+
+        // ICE candidates
+        pc.onicecandidate = (event) => {
+            if (event.candidate){
+                envoyerSignal(membreId, 'ice', event.candidate);
+            }
+        };
+
+        pc.onconnectionstatechange = () => {
+            if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected'){
+                // Nettoyer
+                delete peerConnections[membreId];
+                removeRemoteAudio(membreId);
+            }
+        };
+
+        // Ajouter notre piste audio si dispo
+        if (localStream){
+            localStream.getTracks().forEach(track => {
+                try { pc.addTrack(track, localStream); } catch(e){}
+            });
+        }
+
+        // On est l'initiateur (par ordre alphabétique pour éviter double offre)
+        if (membreActuel.id < membreId){
+            try {
+                const offer = await pc.createOffer();
+                await pc.setLocalDescription(offer);
+                await envoyerSignal(membreId, 'offer', offer);
+            } catch (e){
+                console.warn('Offer error', e);
+            }
+        }
+    } else if (forceRenegotiate && localStream){
+        // Renégociation si on active le micro après coup
+        try {
+            localStream.getTracks().forEach(track => {
+                try { pc.addTrack(track, localStream); } catch(e){}
+            });
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            await envoyerSignal(membreId, 'offer', offer);
+        } catch (e){
+            console.warn('Renegotiate error', e);
+        }
+    }
+}
+
+async function envoyerSignal(toMembreId, type, payload){
+    try {
+        await supabaseClient.from('reunion_signaling').insert({
+            reunion_id: reunionActive.id,
+            from_membre_id: membreActuel.id,
+            to_membre_id: toMembreId,
+            type: type,
+            payload: payload
+        });
+    } catch (e){
+        console.warn('Signal send error', e);
+    }
+}
+
+async function pollSignaling(){
+    if (!reunionActive || !membreActuel) return;
+    try {
+        const { data, error } = await supabaseClient
+            .from('reunion_signaling')
+            .select('*')
+            .eq('reunion_id', reunionActive.id)
+            .eq('to_membre_id', membreActuel.id)
+            .order('created_at', { ascending: true })
+            .limit(50);
+
+        if (error) return;
+        if (!data || data.length === 0) return;
+
+        for (const msg of data){
+            await traiterSignal(msg);
+            // Supprimer après traitement
+            await supabaseClient
+                .from('reunion_signaling')
+                .delete()
+                .eq('id', msg.id);
+        }
+    } catch (e){
+        console.warn('Poll signaling error', e);
+    }
+}
+
+async function traiterSignal(msg){
+    const from = msg.from_membre_id;
+    let pc = peerConnections[from];
+
+    if (msg.type === 'offer'){
+        if (!pc){
+            pc = new RTCPeerConnection(ICE_SERVERS);
+            peerConnections[from] = pc;
+
+            pc.ontrack = (event) => {
+                attachRemoteAudio(from, event.streams[0]);
+            };
+
+            pc.onicecandidate = (event) => {
+                if (event.candidate){
+                    envoyerSignal(from, 'ice', event.candidate);
+                }
+            };
+
+            pc.onconnectionstatechange = () => {
+                if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected'){
+                    delete peerConnections[from];
+                    removeRemoteAudio(from);
+                }
+            };
+
+            if (localStream){
+                localStream.getTracks().forEach(track => {
+                    try { pc.addTrack(track, localStream); } catch(e){}
+                });
+            }
+        }
+
+        try {
+            await pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
+            const answer = await pc.createAnswer();
+            await pc.setLocalDescription(answer);
+            await envoyerSignal(from, 'answer', answer);
+        } catch (e){
+            console.warn('Answer error', e);
+        }
+    } else if (msg.type === 'answer'){
+        if (pc){
+            try {
+                await pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
+            } catch (e){
+                console.warn('Set remote answer error', e);
+            }
+        }
+    } else if (msg.type === 'ice'){
+        if (pc){
+            try {
+                await pc.addIceCandidate(new RTCIceCandidate(msg.payload));
+            } catch (e){
+                console.warn('ICE add error', e);
+            }
+        }
+    }
+}
+
+function attachRemoteAudio(membreId, stream){
+    if (!stream) return;
+    let audio = remoteAudioElements[membreId];
+    if (!audio){
+        audio = document.createElement('audio');
+        audio.autoplay = true;
+        audio.playsInline = true;
+        audio.dataset.membreId = membreId;
+        document.getElementById('remoteAudioContainer').appendChild(audio);
+        remoteAudioElements[membreId] = audio;
+    }
+    if (audio.srcObject !== stream){
+        audio.srcObject = stream;
+        audio.play().catch(err => {
+            console.warn('Autoplay remote audio bloqué', err);
+        });
+    }
+}
+
+function removeRemoteAudio(membreId){
+    const audio = remoteAudioElements[membreId];
+    if (audio){
+        try { audio.srcObject = null; } catch(e){}
+        audio.remove();
+        delete remoteAudioElements[membreId];
+    }
+}
+
 // ============ MAIN LEVÉE ============
 async function toggleHand(){
     if (!participantActuel) return;
     if (!mainLevee){
-        // Recalculer la vraie position en DB pour éviter les races
         const { count } = await supabaseClient
             .from('reunion_participants')
             .select('*', { count: 'exact', head: true })
@@ -1122,7 +1473,6 @@ async function toggleHand(){
         const btn = document.getElementById('btnHand');
         btn.innerHTML = '<i class="fas fa-hand-paper"></i> BAISSER LA MAIN';
         btn.className = 'btn btn-danger';
-        speak(`${membreActuel.prenom} ${membreActuel.nom} a levé la main. Position ${position} dans la file.`);
         chargerMains();
     } else {
         await supabaseClient
@@ -1144,7 +1494,7 @@ async function donnerParole(){
         return;
     }
     if (currentSpeaker){
-        alert('Quelqu\'un est déjà en train de parler. Attendez la fin de son temps.');
+        alert('Quelqu\'un est déjà en train de parler.');
         return;
     }
     const next = handsQueue[0];
@@ -1188,12 +1538,19 @@ function demarrerChronosParole(speaker, minutes){
 }
 
 // ============ QUITTER ============
-function nettoyerIntervals(){
+function nettoyerTout(){
     if (chronoTimer){ clearInterval(chronoTimer); chronoTimer = null; }
     if (pollingTimer){ clearInterval(pollingTimer); pollingTimer = null; }
     if (speakingTimer){ clearInterval(speakingTimer); speakingTimer = null; }
     if (noiseDetectionTimer){ clearInterval(noiseDetectionTimer); noiseDetectionTimer = null; }
+    if (signalingPollingTimer){ clearInterval(signalingPollingTimer); signalingPollingTimer = null; }
     stopperMicro();
+    Object.values(peerConnections).forEach(pc => {
+        try { pc.close(); } catch(e){}
+    });
+    peerConnections = {};
+    Object.keys(remoteAudioElements).forEach(removeRemoteAudio);
+    if (synth) try { synth.cancel(); } catch(e){}
 }
 
 async function quitterTemporaire(){
@@ -1204,8 +1561,10 @@ async function quitterTemporaire(){
         .update({ heure_depart: now, est_present: false, statut_presence: 'parti' })
         .eq('id', participantActuel.id);
     speak('Vous quittez temporairement. Revenez dans les 15 minutes.');
-    nettoyerIntervals();
-    setTimeout(() => { window.location.href = 'dashboard.html'; }, 2000);
+    setTimeout(() => {
+        nettoyerTout();
+        window.location.href = 'dashboard.html';
+    }, 2000);
 }
 
 async function quitterDefinitif(){
@@ -1216,8 +1575,10 @@ async function quitterDefinitif(){
         .update({ heure_depart: new Date().toISOString(), est_present: false, statut_presence: 'exclu' })
         .eq('id', participantActuel.id);
     speak('Vous quittez la réunion définitivement.');
-    nettoyerIntervals();
-    setTimeout(() => window.location.href = 'dashboard.html', 1500);
+    setTimeout(() => {
+        nettoyerTout();
+        window.location.href = 'dashboard.html';
+    }, 1500);
 }
 
 // ============ CONFIGURATION ============
@@ -1252,15 +1613,10 @@ async function creerReunion(){
     const today = new Date();
     const dateStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
 
-    let debutISO = new Date(`${dateStr}T${debutT}:00`).toISOString();
-    let finISO = new Date(`${dateStr}T${finT}:00`).toISOString();
-
-    let debutDate = new Date(debutISO);
-    let finDate = new Date(finISO);
-    // Si fin < début, c'est que la réunion passe minuit
+    let debutDate = new Date(`${dateStr}T${debutT}:00`);
+    let finDate = new Date(`${dateStr}T${finT}:00`);
     if (finDate <= debutDate){
         finDate = new Date(finDate.getTime() + 24 * 3600 * 1000);
-        finISO = finDate.toISOString();
     }
 
     const duree = Math.round((finDate - debutDate) / 60000);
@@ -1275,8 +1631,8 @@ async function creerReunion(){
             .insert({
                 titre,
                 date_reunion: dateStr,
-                heure_debut: debutISO,
-                heure_fin: finISO,
+                heure_debut: debutDate.toISOString(),
+                heure_fin: finDate.toISOString(),
                 duree_minutes: duree,
                 president_id: membreActuel.id,
                 president_nom: `${membreActuel.prenom} ${membreActuel.nom}`,
@@ -1290,7 +1646,7 @@ async function creerReunion(){
         if (error) throw error;
         reunionActive = data;
         fermerConfig();
-        speak('Réunion créée avec succès. Les membres peuvent maintenant rejoindre.');
+        speak('Réunion créée avec succès.');
         setTimeout(() => window.location.reload(), 2000);
     } catch (e){
         alert('Erreur création : ' + e.message);
@@ -1351,8 +1707,10 @@ async function terminerReunion(){
             .eq('id', reunionActive.id);
 
         speak('La réunion est terminée. L\'historique a été sauvegardé.');
-        nettoyerIntervals();
-        setTimeout(() => window.location.href = 'dashboard.html', 2500);
+        setTimeout(() => {
+            nettoyerTout();
+            window.location.href = 'dashboard.html';
+        }, 2500);
 
     } catch (e){
         alert('Erreur terminaison : ' + e.message);
@@ -1370,8 +1728,7 @@ window.addEventListener('load', () => {
 });
 
 window.addEventListener('beforeunload', () => {
-    nettoyerIntervals();
-    if (synth) try { synth.cancel(); } catch(e){}
+    nettoyerTout();
 });
 </script>
 </body>
