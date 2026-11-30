@@ -4,1732 +4,522 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Espace Réunion | AFRICA.TECH21</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Exo 2','Segoe UI',sans-serif; }
-    :root{
-        --gold:#ffd700; --gold-bright:#ffed4e; --gold-glow:0 0 30px rgba(255,215,0,.5);
-        --cyber-teal:#00ffe1; --cyber-purple:#a855f7; --cyber-pink:#ff2ec4;
-        --cyber-emerald:#00ff88; --cyber-red:#ff2e4c;
-        --deep-space:#030308; --mid-space:#0a0a18; --dark-space:#12121e;
-        --panel:rgba(20,20,35,.6);
-        --text-primary:#fff; --text-secondary:#b0b8d0; --text-muted:#6b7390;
-    }
-    body{
-        background:
-            radial-gradient(ellipse at 15% 10%, rgba(168,85,247,.12) 0%, transparent 45%),
-            radial-gradient(ellipse at 85% 20%, rgba(0,255,225,.08) 0%, transparent 45%),
-            radial-gradient(ellipse at 50% 90%, rgba(255,215,0,.09) 0%, transparent 50%),
-            linear-gradient(180deg, var(--deep-space) 0%, var(--mid-space) 40%, var(--dark-space) 100%);
-        background-attachment: fixed;
-        color: var(--text-primary);
-        min-height:100vh; padding:1.5rem;
-        overflow-x:hidden;
-    }
-    .hologram-grid{
-        position:fixed; top:0; left:0; width:100%; height:100%;
-        background:
-            linear-gradient(90deg, rgba(255,215,0,.025) 1px, transparent 1px),
-            linear-gradient(180deg, rgba(0,255,225,.02) 1px, transparent 1px);
-        background-size:70px 70px; animation:gridScan 30s linear infinite;
-        pointer-events:none; z-index:-2;
-    }
-    @keyframes gridScan{0%{transform:translate(0,0);}100%{transform:translate(70px,70px);}}
-    .page-container{max-width:1500px; margin:0 auto;}
-    .back-btn{
-        display:inline-flex; align-items:center; gap:.6rem;
-        padding:.7rem 1.4rem; margin-bottom:1.5rem;
-        background:rgba(255,215,0,.08); border:1px solid rgba(255,215,0,.35);
-        border-radius:10px; color:var(--gold); text-decoration:none;
-        font-weight:600; font-size:.85rem; transition:all .3s ease;
-    }
-    .back-btn:hover{background:rgba(255,215,0,.18); box-shadow:var(--gold-glow);}
-    .page-header{
-        background:linear-gradient(135deg, rgba(255,215,0,.08), rgba(168,85,247,.06), rgba(0,255,225,.05));
-        backdrop-filter:blur(20px); border:1px solid rgba(255,215,0,.3);
-        border-radius:24px; padding:2rem; margin-bottom:2rem;
-        text-align:center; box-shadow:0 0 60px rgba(255,215,0,.12);
-        position:relative; overflow:hidden;
-    }
-    .page-header h1{
-        font-family:'Orbitron',sans-serif; font-size:2.2rem;
-        background:linear-gradient(135deg,var(--gold),#fff,var(--gold));
-        background-size:200% 200%; -webkit-background-clip:text;
-        -webkit-text-fill-color:transparent; background-clip:text;
-        letter-spacing:3px; font-weight:900;
-        animation:gradientShift 6s ease-in-out infinite;
-    }
-    @keyframes gradientShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
-    .page-header .subtitle{
-        color:var(--text-secondary); margin-top:.5rem;
-        font-size:.9rem; letter-spacing:2px; text-transform:uppercase;
-    }
-    .screen{display:none;}
-    .screen.active{display:block;}
-    .access-card{
-        max-width:600px; margin:4rem auto; text-align:center;
-        background:linear-gradient(135deg, rgba(255,215,0,.05), rgba(168,85,247,.04));
-        backdrop-filter:blur(20px); border:1px solid rgba(255,215,0,.3);
-        border-radius:24px; padding:3rem 2.5rem;
-        box-shadow:0 0 60px rgba(255,215,0,.15);
-    }
-    .access-card .icon{
-        font-size:4rem; color:var(--gold); margin-bottom:1rem;
-        text-shadow:0 0 30px var(--gold);
-    }
-    .access-card h2{
-        font-family:'Orbitron',sans-serif; color:var(--gold);
-        font-size:1.6rem; margin-bottom:1rem; letter-spacing:2px;
-    }
-    .access-card p{
-        color:var(--text-secondary); margin-bottom:2rem; line-height:1.6;
-    }
-    .access-card .btn-row{
-        display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
-    }
-    .btn{
-        display:inline-flex; align-items:center; gap:.6rem;
-        padding:.9rem 1.6rem; border-radius:12px;
-        font-weight:700; cursor:pointer; transition:all .3s ease;
-        font-family:'Orbitron',sans-serif; letter-spacing:1px;
-        font-size:.85rem; text-transform:uppercase; border:none;
-    }
-    .btn-main{background:linear-gradient(135deg,var(--gold),#ff8c00); color:#0a0505;}
-    .btn-main:hover{transform:translateY(-3px); box-shadow:0 10px 30px rgba(255,215,0,.5);}
-    .btn-ghost{background:rgba(255,215,0,.08); color:var(--gold); border:1px solid rgba(255,215,0,.4);}
-    .btn-ghost:hover{background:rgba(255,215,0,.18);}
-    .btn-danger{background:rgba(255,46,76,.12); color:var(--cyber-red); border:1px solid var(--cyber-red);}
-    .btn-danger:hover{background:rgba(255,46,76,.25);}
-    .btn-success{background:rgba(0,255,136,.12); color:var(--cyber-emerald); border:1px solid var(--cyber-emerald);}
-    .btn-success:hover{background:rgba(0,255,136,.25);}
-    .btn:disabled{opacity:.4; cursor:not-allowed; transform:none !important;}
-    .room-layout{
-        display:grid;
-        grid-template-columns: 320px 1fr 340px;
-        gap:1.5rem;
-        min-height:70vh;
-    }
-    @media (max-width:1100px){
-        .room-layout{grid-template-columns:1fr;}
-    }
-    .panel{
-        background:linear-gradient(135deg, rgba(255,215,0,.03), rgba(168,85,247,.03));
-        backdrop-filter:blur(20px);
-        border:1px solid rgba(255,215,0,.2);
-        border-radius:20px; padding:1.5rem;
-        box-shadow:0 0 40px rgba(255,215,0,.08);
-    }
-    .panel-title{
-        font-family:'Orbitron',sans-serif; color:var(--gold);
-        font-size:1rem; margin-bottom:1rem; letter-spacing:1.5px;
-        padding-bottom:.7rem; border-bottom:1px solid rgba(255,215,0,.2);
-        display:flex; align-items:center; gap:.5rem;
-    }
-    .panel-title i{color:var(--cyber-emerald);}
-    .participants-list{max-height:500px; overflow-y:auto;}
-    .participant{
-        display:flex; align-items:center; gap:.8rem;
-        padding:.8rem; margin-bottom:.5rem;
-        background:rgba(255,255,255,.03);
-        border:1px solid rgba(255,255,255,.05);
-        border-radius:12px; transition:all .3s ease;
-    }
-    .participant:hover{background:rgba(255,215,0,.06); border-color:rgba(255,215,0,.3);}
-    .participant.speaking{
-        border-color:var(--cyber-emerald);
-        box-shadow:0 0 20px rgba(0,255,136,.4);
-        background:rgba(0,255,136,.05);
-    }
-    .participant .avatar{
-        width:42px; height:42px; border-radius:50%;
-        background:linear-gradient(135deg,var(--gold),var(--cyber-purple));
-        display:flex; align-items:center; justify-content:center;
-        font-weight:900; color:#0a0505; font-size:.9rem;
-        flex-shrink:0; position:relative;
-    }
-    .participant .avatar .speak-indicator{
-        position:absolute; bottom:-2px; right:-2px;
-        width:14px; height:14px; border-radius:50%;
-        background:var(--cyber-emerald);
-        border:2px solid #0a0a18;
-        animation:pulse 1s infinite;
-    }
-    .participant .info{flex:1; min-width:0;}
-    .participant .name{
-        font-weight:600; font-size:.85rem;
-        white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-    }
-    .participant .meta{
-        font-size:.7rem; color:var(--text-muted); margin-top:.15rem;
-    }
-    .participant .badges{
-        display:flex; gap:.3rem; flex-wrap:wrap; margin-top:.3rem;
-    }
-    .badge-mini{
-        font-size:.6rem; padding:.15rem .4rem; border-radius:6px;
-        font-family:'Orbitron',sans-serif; letter-spacing:.5px;
-    }
-    .badge-ontime{background:rgba(0,255,136,.15); color:var(--cyber-emerald); border:1px solid rgba(0,255,136,.4);}
-    .badge-late{background:rgba(255,215,0,.15); color:var(--gold); border:1px solid rgba(255,215,0,.4);}
-    .badge-left{background:rgba(255,46,76,.15); color:var(--cyber-red); border:1px solid rgba(255,46,76,.4);}
-    .badge-hand{background:rgba(168,85,247,.15); color:var(--cyber-purple); border:1px solid rgba(168,85,247,.4);}
-    .badge-pres{background:rgba(255,215,0,.25); color:var(--gold); border:1px solid var(--gold);}
-    .center-panel{display:flex; flex-direction:column; gap:1.5rem;}
-    .chrono-box{
-        text-align:center; padding:2rem 1rem;
-        background:linear-gradient(135deg, rgba(255,215,0,.08), rgba(168,85,247,.06));
-        border:2px solid rgba(255,215,0,.4);
-        border-radius:20px; position:relative; overflow:hidden;
-    }
-    .chrono-box.phase-attente{border-color:var(--cyber-teal); box-shadow:0 0 40px rgba(0,255,225,.3);}
-    .chrono-box.phase-live{border-color:var(--cyber-emerald); box-shadow:0 0 40px rgba(0,255,136,.3);}
-    .chrono-phase{
-        font-family:'Orbitron',sans-serif; font-size:.85rem;
-        letter-spacing:2px; color:var(--text-secondary);
-        margin-bottom:.5rem;
-    }
-    .chrono-time{
-        font-family:'Orbitron',sans-serif; font-size:3.5rem;
-        font-weight:900; color:var(--gold);
-        text-shadow:0 0 30px var(--gold);
-        letter-spacing:2px;
-    }
-    .chrono-label{
-        color:var(--text-secondary); font-size:.85rem;
-        margin-top:.5rem; letter-spacing:1px;
-    }
-    .chrono-info{
-        display:flex; justify-content:center; gap:2rem;
-        margin-top:1rem; font-size:.8rem; color:var(--text-secondary);
-        flex-wrap:wrap;
-    }
-    .chrono-info span strong{color:var(--gold);}
-    .room-actions{
-        display:grid; grid-template-columns:1fr 1fr;
-        gap:1rem;
-    }
-    .room-actions .btn{width:100%; justify-content:center;}
-    .room-actions .full{grid-column:1 / -1;}
-    .mic-indicator{
-        display:flex; align-items:center; justify-content:center;
-        gap:.8rem; padding:1rem;
-        background:rgba(255,255,255,.03); border-radius:12px;
-        border:1px solid rgba(255,255,255,.08);
-        margin-top:.5rem;
-    }
-    .mic-status{font-size:.85rem; font-weight:600;}
-    .mic-on{color:var(--cyber-emerald);}
-    .mic-off{color:var(--cyber-red);}
-    .mic-pulse{
-        width:12px; height:12px; border-radius:50%;
-        background:var(--cyber-emerald); box-shadow:0 0 15px var(--cyber-emerald);
-        animation:pulse 1.5s infinite;
-    }
-    .mic-pulse.off{background:var(--cyber-red); box-shadow:0 0 15px var(--cyber-red); animation:none;}
-    @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
-    .hands-queue{max-height:300px; overflow-y:auto; margin-bottom:1rem;}
-    .hand-item{
-        display:flex; align-items:center; gap:.8rem;
-        padding:.8rem; margin-bottom:.5rem;
-        background:rgba(168,85,247,.1);
-        border:1px solid rgba(168,85,247,.3);
-        border-radius:12px;
-        animation:handAppear .4s ease;
-    }
-    @keyframes handAppear{from{opacity:0; transform:translateX(-20px);}to{opacity:1; transform:translateX(0);}}
-    .hand-item .position{
-        width:32px; height:32px; border-radius:50%;
-        background:linear-gradient(135deg,var(--cyber-purple),var(--cyber-pink));
-        display:flex; align-items:center; justify-content:center;
-        font-weight:900; color:#fff; font-family:'Orbitron',sans-serif;
-        font-size:.85rem; flex-shrink:0;
-    }
-    .hand-item .hand-name{flex:1; font-size:.85rem; font-weight:600;}
-    .hand-item .hand-time{font-size:.7rem; color:var(--text-muted);}
-    .speaking-timer{
-        text-align:center; padding:1.2rem;
-        background:linear-gradient(135deg, rgba(0,255,136,.1), rgba(0,255,225,.06));
-        border:2px solid var(--cyber-emerald); border-radius:15px;
-        margin-bottom:1rem;
-        animation:speakingPulse 2s infinite;
-    }
-    @keyframes speakingPulse{0%,100%{box-shadow:0 0 20px rgba(0,255,136,.3);}50%{box-shadow:0 0 40px rgba(0,255,136,.6);}}
-    .speaking-timer .who{
-        font-family:'Orbitron',sans-serif; color:var(--cyber-emerald);
-        font-size:.85rem; letter-spacing:1.5px; margin-bottom:.5rem;
-    }
-    .speaking-timer .timer{
-        font-family:'Orbitron',sans-serif; font-size:2rem;
-        color:#fff; font-weight:900;
-    }
-    .speaking-timer .timer strong{color:var(--cyber-emerald);}
-    .modal-overlay{
-        display:none; position:fixed; top:0; left:0;
-        width:100%; height:100%; background:rgba(3,3,8,.95);
-        backdrop-filter:blur(20px); z-index:9999;
-        align-items:center; justify-content:center; padding:2rem;
-    }
-    .modal-overlay.show{display:flex;}
-    .modal-content{
-        background:linear-gradient(135deg, #0a0a18, #050510);
-        border:2px solid var(--gold); border-radius:24px;
-        max-width:600px; width:100%; max-height:90vh; overflow-y:auto;
-        padding:2rem; box-shadow:0 0 80px rgba(255,215,0,.3);
-    }
-    .modal-content h2{
-        font-family:'Orbitron',sans-serif; color:var(--gold);
-        font-size:1.4rem; margin-bottom:1.5rem; letter-spacing:2px;
-    }
-    .form-group{margin-bottom:1rem;}
-    .form-group label{
-        display:block; color:var(--gold); font-weight:600;
-        font-size:.8rem; margin-bottom:.4rem;
-        font-family:'Orbitron',sans-serif; letter-spacing:1px;
-    }
-    .form-group input, .form-group textarea, .form-group select{
-        width:100%; padding:.8rem 1rem;
-        background:rgba(255,255,255,.05);
-        border:1px solid rgba(255,215,0,.25);
-        border-radius:10px; color:var(--text-primary);
-        font-family:'Exo 2',sans-serif; font-size:.9rem;
-        outline:none; transition:all .3s ease;
-    }
-    .form-group textarea{min-height:100px; resize:vertical; line-height:1.5;}
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus{
-        border-color:var(--gold);
-        box-shadow:0 0 20px rgba(255,215,0,.3);
-    }
-    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
-    @media (max-width:600px){.form-row{grid-template-columns:1fr;}}
-    .voice-status{
-        position:fixed; bottom:1.5rem; right:1.5rem;
-        background:linear-gradient(135deg, #0a0a12, #050510);
-        border:2px solid var(--cyber-emerald);
-        border-radius:15px; padding:1rem 1.4rem;
-        color:var(--cyber-emerald); font-weight:600;
-        font-size:.85rem; max-width:340px;
-        box-shadow:0 0 40px rgba(0,255,136,.4);
-        z-index:9998; display:none;
-    }
-    .voice-status.show{display:block; animation:voiceAppear .3s ease;}
-    @keyframes voiceAppear{from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:translateY(0);}}
-    .audio-remote{
-        position:fixed; bottom:0; left:0; width:1px; height:1px;
-        overflow:hidden; opacity:0.01;
-    }
-    @media (max-width:768px){
-        body{padding:.8rem;}
-        .page-header{padding:1.5rem;}
-        .page-header h1{font-size:1.5rem;}
-        .room-layout{gap:1rem;}
-        .chrono-time{font-size:2.5rem;}
-        .panel{padding:1rem;}
-    }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Sora','Segoe UI',sans-serif}
+:root{--ink:#0c0e13;--panel:#151821;--line:#262b38;--gold:#e8b93c;--live:#3ddc97;--wait:#5cc8ff;--bad:#ff5d6c;--hand:#b48cff;--tx:#eef0f6;--mut:#8d94a8}
+body{background:var(--ink);color:var(--tx);min-height:100vh;padding:1rem 1rem 6.5rem;font-variant-numeric:tabular-nums}
+.wrap{max-width:1400px;margin:0 auto}
+a{color:var(--gold);text-decoration:none}
+.screen{display:none}.screen.active{display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.bar h1{font-size:1.15rem;font-weight:800}.bar p{color:var(--mut);font-size:.8rem;margin-top:.2rem;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font-weight:600;font-size:.85rem;cursor:pointer;transition:background .2s,transform .1s}
+.btn:hover{background:#1d2130}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.btn.ok{background:var(--live);color:#04210f;border-color:var(--live)}
+.btn.bad{background:var(--bad);color:#2a0409;border-color:var(--bad)}
+.btn.hand{background:var(--hand);color:#1b0b3a;border-color:var(--hand)}
+.btn.w{width:100%}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.2rem;max-width:520px;margin:12vh auto;text-align:center}
+.card h2{margin-bottom:.6rem}.card p{color:var(--mut);margin-bottom:1.2rem;line-height:1.5}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:1.4rem;text-align:center;margin-bottom:1rem;position:relative;overflow:hidden}
+.pill{display:inline-block;padding:.3rem .9rem;border-radius:999px;font-size:.78rem;font-weight:600;background:#222737;color:var(--mut)}
+.hero.wait .pill{background:rgba(92,200,255,.15);color:var(--wait)}
+.hero.live .pill{background:rgba(61,220,151,.15);color:var(--live)}
+.time{font-size:clamp(2.8rem,9vw,5rem);font-weight:800;letter-spacing:.02em;margin:.4rem 0;line-height:1}
+.hero.wait .time{color:var(--wait)}.hero.live .time{color:var(--live)}
+.sub{color:var(--mut);font-size:.85rem}
+.prog{height:5px;background:#222737;border-radius:9px;margin:1rem auto .6rem;max-width:520px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width 1s linear}
+.hero.wait .prog i{background:var(--wait)}.hero.live .prog i{background:var(--live)}
+.range{display:flex;justify-content:center;gap:1.5rem;font-size:.8rem;color:var(--mut)}.range b{color:var(--tx)}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:1rem}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.1rem;margin-bottom:1rem}
+.panel h3{font-size:.9rem;margin-bottom:.8rem;display:flex;justify-content:space-between}
+.panel h3 span{color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
+.tile{--l:0;background:#101320;border:1px solid var(--line);border-radius:16px;padding:1rem .7rem;text-align:center;transition:border-color .15s,box-shadow .15s}
+.tile.talk{border-color:var(--live);box-shadow:0 0 0 calc(var(--l)*14px) rgba(61,220,151,.22)}
+.tile.floor{border-color:var(--gold)}
+.tile.gone{opacity:.45}
+.av{width:62px;height:62px;border-radius:50%;margin:0 auto .6rem;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#1a1405;background:linear-gradient(135deg,var(--gold),#f6d98a)}
+.tile .n{font-weight:600;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .f{color:var(--mut);font-size:.68rem;margin-top:.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:center;margin-top:.5rem}
+.b{font-size:.62rem;padding:.12rem .45rem;border-radius:6px;font-weight:600}
+.b.ok{background:rgba(61,220,151,.15);color:var(--live)}.b.late{background:rgba(232,185,60,.15);color:var(--gold)}
+.b.off{background:rgba(255,93,108,.15);color:var(--bad)}.b.h{background:rgba(180,140,255,.18);color:var(--hand)}.b.p{background:var(--gold);color:#1a1405}
+.hnd{display:flex;align-items:center;gap:.7rem;padding:.6rem;border-radius:12px;background:rgba(180,140,255,.1);margin-bottom:.4rem;font-size:.82rem}
+.hnd i{width:26px;height:26px;border-radius:50%;background:var(--hand);color:#1b0b3a;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.empty{color:var(--mut);font-size:.8rem;text-align:center;padding:.6rem}
+.floorbox{background:rgba(232,185,60,.1);border:1px solid var(--gold);border-radius:14px;padding:.9rem;text-align:center;margin-bottom:.8rem}
+.floorbox b{display:block;font-size:.85rem}.floorbox em{font-style:normal;font-size:1.7rem;font-weight:800;color:var(--gold)}
+.agenda{white-space:pre-line;font-size:.82rem;color:var(--mut);line-height:1.6}
+select,input,textarea{width:100%;padding:.7rem .9rem;background:#101320;border:1px solid var(--line);border-radius:10px;color:var(--tx);font-size:.88rem}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:.75rem;color:var(--mut);margin:.8rem 0 .3rem}
+.dock{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);display:flex;gap:.6rem;padding:.6rem;background:rgba(21,24,33,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;z-index:50;max-width:96vw}
+.dock .btn{padding:.8rem 1.2rem}
+.modal{display:none;position:fixed;inset:0;background:rgba(5,6,10,.85);z-index:100;align-items:center;justify-content:center;padding:1rem}
+.modal.show{display:flex}
+.modal>div{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.5rem;width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.toast{position:fixed;top:1rem;right:1rem;background:var(--panel);border:1px solid var(--live);border-radius:12px;padding:.7rem 1rem;font-size:.82rem;max-width:300px;display:none;z-index:200}
+.toast.show{display:block}
+.rem{position:fixed;width:1px;height:1px;overflow:hidden;opacity:.01;bottom:0;left:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.dock .btn span{display:none}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="hologram-grid"></div>
-
-<div class="page-container">
-    <a href="dashboard.html" class="back-btn">
-        <i class="fas fa-arrow-left"></i> RETOUR DASHBOARD
-    </a>
-
-    <header class="page-header">
-        <h1>ESPACE RÉUNION</h1>
-        <p class="subtitle">Réunion AFRICA.TECH21</p>
-    </header>
-
-    <div class="screen active" id="screenAccess">
-        <div class="access-card">
-            <i class="fas fa-users icon"></i>
-            <h2 id="accessTitle">Vérification...</h2>
-            <p id="accessMessage">Recherche d'une réunion active en cours...</p>
-            <div class="btn-row" id="accessActions"></div>
-        </div>
-    </div>
-
-    <div class="screen" id="screenRoom">
-        <div class="panel" style="margin-bottom:1.5rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-                <div>
-                    <h2 style="font-family:'Orbitron',sans-serif; color:var(--gold); font-size:1.3rem; letter-spacing:1.5px;" id="roomTitle">—</h2>
-                    <p style="color:var(--text-secondary); font-size:.8rem; margin-top:.3rem;" id="roomInfo">—</p>
-                </div>
-                <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-                    <button class="btn btn-ghost" id="btnConfig" onclick="ouvrirConfig()" style="display:none;">
-                        <i class="fas fa-cog"></i> Configuration
-                    </button>
-                    <button class="btn btn-ghost" onclick="quitterDefinitif()">
-                        <i class="fas fa-sign-out-alt"></i> Quitter
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="room-layout">
-            <div class="panel">
-                <h3 class="panel-title"><i class="fas fa-users"></i> PARTICIPANTS (<span id="countParticipants">0</span>)</h3>
-                <div class="participants-list" id="participantsList">
-                    <p style="color:var(--text-muted); text-align:center; padding:1rem;">Chargement...</p>
-                </div>
-            </div>
-
-            <div class="center-panel">
-                <div class="chrono-box" id="chronoBox">
-                    <div class="chrono-phase" id="chronoPhase">—</div>
-                    <div class="chrono-time" id="chronoTime">00:00</div>
-                    <div class="chrono-label" id="chronoLabel">—</div>
-                    <div class="chrono-info">
-                        <span>Début : <strong id="infoDebut">—</strong></span>
-                        <span>Fin : <strong id="infoFin">—</strong></span>
-                    </div>
-                </div>
-
-                <div class="panel">
-                    <h3 class="panel-title"><i class="fas fa-microphone"></i> MON MICRO</h3>
-                    <div class="mic-indicator">
-                        <div class="mic-pulse off" id="micPulse"></div>
-                        <span class="mic-status mic-off" id="micStatus">Micro coupé</span>
-                    </div>
-                    <button class="btn btn-success full" id="btnMic" onclick="toggleMic()" style="margin-top:1rem; width:100%; justify-content:center;">
-                        <i class="fas fa-microphone-slash"></i> ACTIVER MON MICRO
-                    </button>
-                </div>
-
-                <div class="room-actions">
-                    <button class="btn btn-main" id="btnHand" onclick="toggleHand()">
-                        <i class="fas fa-hand-paper"></i> LEVER LA MAIN
-                    </button>
-                    <button class="btn btn-ghost" onclick="quitterTemporaire()">
-                        <i class="fas fa-pause-circle"></i> QUITTER 15 MIN
-                    </button>
-                </div>
-            </div>
-
-            <div class="panel">
-                <h3 class="panel-title"><i class="fas fa-hand-paper"></i> MAINS LEVÉES</h3>
-                <div id="speakingTimerBox"></div>
-                <div class="hands-queue" id="handsQueue">
-                    <p style="color:var(--text-muted); text-align:center; padding:1rem; font-size:.8rem;">Aucune main levée</p>
-                </div>
-                <div id="presidentControls" style="display:none;">
-                    <label style="display:block; color:var(--gold); font-size:.75rem; margin-bottom:.4rem; font-family:'Orbitron',sans-serif; letter-spacing:1px;">
-                        TEMPS DE PAROLE
-                    </label>
-                    <select id="tempsParoleSelect" style="width:100%; padding:.6rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,215,0,.25); border-radius:8px; color:var(--text-primary); font-family:'Exo 2',sans-serif; margin-bottom:.8rem;">
-                        <option value="2">2 minutes</option>
-                        <option value="3" selected>3 minutes</option>
-                        <option value="4">4 minutes</option>
-                        <option value="5">5 minutes</option>
-                        <option value="6">6 minutes</option>
-                        <option value="7">7 minutes</option>
-                        <option value="8">8 minutes</option>
-                        <option value="9">9 minutes</option>
-                        <option value="10">10 minutes</option>
-                    </select>
-                    <button class="btn btn-success" onclick="donnerParole()" style="width:100%; justify-content:center; margin-bottom:.5rem;">
-                        <i class="fas fa-play"></i> DONNER LA PAROLE
-                    </button>
-                    <button class="btn btn-danger" onclick="terminerReunion()" style="width:100%; justify-content:center;">
-                        <i class="fas fa-stop-circle"></i> TERMINER LA RÉUNION
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="wrap">
+<div class="screen active" id="sAccess">
+  <div class="card"><h2 id="aT">Vérification…</h2><p id="aM">Recherche d'une réunion active.</p><div id="aA" style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"></div><p style="margin-top:1rem"><a href="dashboard.html">Retour au tableau de bord</a></p></div>
 </div>
 
-<!-- ZONE AUDIO POUR LES FLUX DISTANTS -->
-<div id="remoteAudioContainer" class="audio-remote"></div>
-
-<div class="modal-overlay" id="configModal">
-    <div class="modal-content">
-        <h2><i class="fas fa-cog"></i> Configuration de la réunion</h2>
-        <div class="form-group">
-            <label>TITRE DE LA RÉUNION</label>
-            <input type="text" id="cfgTitre" placeholder="Ex : Réunion hebdomadaire de coordination">
-        </div>
-        <div class="form-row">
-            <div class="form-group">
-                <label>HEURE DE DÉBUT</label>
-                <input type="time" id="cfgDebut">
-            </div>
-            <div class="form-group">
-                <label>HEURE DE FIN</label>
-                <input type="time" id="cfgFin">
-            </div>
-        </div>
-        <div class="form-group">
-            <label>TEMPS DE PAROLE PAR DÉFAUT</label>
-            <select id="cfgTempsParole">
-                <option value="2">2 minutes</option>
-                <option value="3" selected>3 minutes</option>
-                <option value="4">4 minutes</option>
-                <option value="5">5 minutes</option>
-                <option value="6">6 minutes</option>
-                <option value="7">7 minutes</option>
-                <option value="8">8 minutes</option>
-                <option value="9">9 minutes</option>
-                <option value="10">10 minutes</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>ORDRE DU JOUR (un point par ligne)</label>
-            <textarea id="cfgOrdre" placeholder="1. Ouverture&#10;2. Bilan des projets&#10;3. Points divers"></textarea>
-        </div>
-        <div style="display:flex; gap:.8rem; margin-top:1.5rem;">
-            <button class="btn btn-main" onclick="creerReunion()" style="flex:1; justify-content:center;">
-                <i class="fas fa-check"></i> CRÉER LA RÉUNION
-            </button>
-            <button class="btn btn-ghost" onclick="fermerConfig()">
-                <i class="fas fa-times"></i> ANNULER
-            </button>
-        </div>
+<div class="screen" id="sRoom">
+  <div class="bar">
+    <div><h1 id="rT">—</h1><p id="rI">—</p></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="btn" id="bCfg" style="display:none" onclick="ouvrirConfig()">Nouvelle réunion</button>
+      <button class="btn bad" onclick="quitterDefinitif()">Quitter définitivement</button>
     </div>
+  </div>
+
+  <div class="hero" id="hero">
+    <span class="pill" id="hPhase">—</span>
+    <div class="time" id="hTime">00:00</div>
+    <div class="sub" id="hLabel">—</div>
+    <div class="prog"><i id="hProg"></i></div>
+    <div class="range"><span>Début <b id="iD">—</b></span><span>Fin <b id="iF">—</b></span></div>
+  </div>
+
+  <div class="layout">
+    <div class="panel"><h3>Participants <span id="cnt">0</span></h3><div class="grid" id="grid"><p class="empty">Chargement…</p></div></div>
+    <div>
+      <div class="panel"><h3>Parole</h3><div id="floorBox"></div>
+        <div id="hands"><p class="empty">Aucune main levée</p></div>
+        <div id="pres" style="display:none">
+          <label for="tp">Temps de parole</label>
+          <select id="tp"></select>
+          <div style="display:grid;gap:.5rem;margin-top:.8rem">
+            <button class="btn ok w" onclick="donnerParole()">Donner la parole</button>
+            <button class="btn w" onclick="retirerParole()">Retirer la parole</button>
+            <button class="btn bad w" onclick="terminerReunion()">Terminer la réunion</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel"><h3>Ordre du jour</h3><div class="agenda" id="agenda">—</div></div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <button class="btn ok" id="bMic" onclick="toggleMic()">🎙️ <span>Activer le micro</span></button>
+    <button class="btn hand" id="bHand" onclick="toggleHand()">✋ <span>Lever la main</span></button>
+    <button class="btn" onclick="quitterTemporaire()">⏸ <span>Quitter 15 min</span></button>
+  </div>
+</div>
 </div>
 
-<div class="voice-status" id="voiceStatus"></div>
+<div id="rem" class="rem"></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="cfg"><div>
+  <h2 style="margin-bottom:.5rem">Nouvelle réunion</h2>
+  <p class="sub">Chaque réunion démarre par une phase d'attente de 10 minutes, toujours identique.</p>
+  <label for="cT">Titre</label><input id="cT" placeholder="Ex : Réunion hebdomadaire">
+  <div class="row"><div><label for="cD">Heure de début</label><input type="time" id="cD"></div><div><label for="cF">Heure de fin</label><input type="time" id="cF"></div></div>
+  <label for="cP">Temps de parole par défaut</label><select id="cP"></select>
+  <label for="cO">Ordre du jour (un point par ligne)</label><textarea id="cO" placeholder="1. Ouverture&#10;2. Bilan des projets"></textarea>
+  <div style="display:flex;gap:.6rem;margin-top:1.2rem"><button class="btn main" style="flex:1" onclick="creerReunion()">Créer la réunion</button><button class="btn" onclick="fermerConfig()">Annuler</button></div>
+</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // ============ SUPABASE ============
-const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
-const supabaseClient = (window.supabase && window.supabase.createClient)
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-    : null;
+const SUPABASE_URL='https://olgrpycxudzuxtzjxoma.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 
-// ============ MEMBRES ============
-const MEMBRES = {
-    "AT21-001": { id:"AT21-001", nom:"DIAKHATE", prenom:"ABDOU", fonction:"PRESIDENT" },
-    "AT21_ZAM68": { id:"AT21_ZAM68", nom:"MOUHAMED", prenom:"DIALLO", fonction:"RESPONSABLE DES PROJETS/VICE PRÉSIDENT" },
-    "AT21_0041": { id:"AT21_0041", nom:"Seydina Mouhamed", prenom:"Fall", fonction:"FFAM" },
-    "AT21_0016": { id:"AT21_0016", nom:"DRAMÉ", prenom:"AICHA", fonction:"SECRÉTAIRE GÉNÉRAL" },
-    "AT21_0021": { id:"AT21_0021", nom:"DIOP", prenom:"SALAMATA", fonction:"CSIV" },
-    "AT21_0026": { id:"AT21_0026", nom:"TOURÉ", prenom:"SOKHNA BINTOU", fonction:"ADJOINTE FINANCE/GESTIONNAIRE" },
-    "AT21_0031": { id:"AT21_0031", nom:"WADE", prenom:"ADJA FAMA", fonction:"RESPONSABLE FINANCE" },
-    "AT21_0036": { id:"AT21_0036", nom:"NDIAYE", prenom:"MARIE ANGÉLIQUE DABA", fonction:"CHEFFE CSIV" },
-    "AT21_Delta": { id:"AT21_Delta", nom:"DIA", prenom:"DJIBRIL BAGDAD", fonction:"CO-FONDATEUR" },
-    "Birane186@00": { id:"Birane186@00", nom:"BIRANE", prenom:"DIAO", fonction:"PRÉSIDENT DE LA COMMUNAUTÉ" },
-    "AT21_0062": { id:"AT21_0062", nom:"Gaye", prenom:"Ibrahima", fonction:"CSIV" },
-    "AT21_0052": { id:"AT21_0052", nom:"SALL", prenom:"ABDOURAKHMANE", fonction:"CRÉATEUR DE CONTENU OFFICIEL" },
-    "AT21_0071": { id:"AT21_0071", nom:"SY", prenom:"OUMOU SALAMATA", fonction:"TITULAIRE" },
-    "AT21_0092": { id:"AT21_0092", nom:"HANNE", prenom:"NDEYE ARAME", fonction:"FFAM" },
-    "AT21_0072": { id:"AT21_0072", nom:"SOW", prenom:"HALIMA AS SADIYA", fonction:"TITULAIRE" },
-    "AT21_0087": { id:"AT21_0087", nom:"NDIAYE", prenom:"SAHID", fonction:"TITULAIRE" },
-    "AT21_DP01": { id:"AT21_DP01", nom:"CISSE", prenom:"AICHA RASSOUL", fonction:"TITULAIRE" },
-    "AT21_0057": { id:"AT21_0057", nom:"SY", prenom:"MOUHAMED", fonction:"TITULAIRE" }
-};
+// ============ CONSTANTES ============
+const WAIT_MS=10*60000;          // phase d'attente : TOUJOURS 10 minutes, quelle que soit la durée de la réunion
+const ABSENCE_MAX_MIN=15;
+const MEMBRES={
+"AT21-001":{id:"AT21-001",nom:"DIAKHATE",prenom:"ABDOU",fonction:"PRESIDENT"},
+"AT21_ZAM68":{id:"AT21_ZAM68",nom:"MOUHAMED",prenom:"DIALLO",fonction:"RESPONSABLE DES PROJETS/VICE PRÉSIDENT"},
+"AT21_0041":{id:"AT21_0041",nom:"Seydina Mouhamed",prenom:"Fall",fonction:"FFAM"},
+"AT21_0016":{id:"AT21_0016",nom:"DRAMÉ",prenom:"AICHA",fonction:"SECRÉTAIRE GÉNÉRAL"},
+"AT21_0021":{id:"AT21_0021",nom:"DIOP",prenom:"SALAMATA",fonction:"CSIV"},
+"AT21_0026":{id:"AT21_0026",nom:"TOURÉ",prenom:"SOKHNA BINTOU",fonction:"ADJOINTE FINANCE/GESTIONNAIRE"},
+"AT21_0031":{id:"AT21_0031",nom:"WADE",prenom:"ADJA FAMA",fonction:"RESPONSABLE FINANCE"},
+"AT21_0036":{id:"AT21_0036",nom:"NDIAYE",prenom:"MARIE ANGÉLIQUE DABA",fonction:"CHEFFE CSIV"},
+"AT21_Delta":{id:"AT21_Delta",nom:"DIA",prenom:"DJIBRIL BAGDAD",fonction:"CO-FONDATEUR"},
+"Birane186@00":{id:"Birane186@00",nom:"BIRANE",prenom:"DIAO",fonction:"PRÉSIDENT DE LA COMMUNAUTÉ"},
+"AT21_0062":{id:"AT21_0062",nom:"Gaye",prenom:"Ibrahima",fonction:"CSIV"},
+"AT21_0052":{id:"AT21_0052",nom:"SALL",prenom:"ABDOURAKHMANE",fonction:"CRÉATEUR DE CONTENU OFFICIEL"},
+"AT21_0071":{id:"AT21_0071",nom:"SY",prenom:"OUMOU SALAMATA",fonction:"TITULAIRE"},
+"AT21_0092":{id:"AT21_0092",nom:"HANNE",prenom:"NDEYE ARAME",fonction:"FFAM"},
+"AT21_0072":{id:"AT21_0072",nom:"SOW",prenom:"HALIMA AS SADIYA",fonction:"TITULAIRE"},
+"AT21_0087":{id:"AT21_0087",nom:"NDIAYE",prenom:"SAHID",fonction:"TITULAIRE"},
+"AT21_DP01":{id:"AT21_DP01",nom:"CISSE",prenom:"AICHA RASSOUL",fonction:"TITULAIRE"},
+"AT21_0057":{id:"AT21_0057",nom:"SY",prenom:"MOUHAMED",fonction:"TITULAIRE"}};
+const ORGANISATEURS=['Birane186@00','AT21_0016','AT21-001','AT21_ZAM68'];
 
-const PRESIDENTS_AUTORISES = ['Birane186@00', 'AT21_0016', 'AT21-001', 'AT21_ZAM68'];
+// ============ ÉTAT ============
+let me=null,R=null,P=null,ch=null,hands=[],floor=null,floorTimer=null,phase=null,micOn=false,micTrack=null,handUp=false;
+let tChrono=null,tPoll=null,actx=null,started=false;
+const pcs={},auds={},lv={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isPres=()=>R&&me&&R.president_id===me.id;
 
-// ============ ÉTAT GLOBAL ============
-let membreActuel = null;
-let reunionActive = null;
-let participantActuel = null;
-let handsQueue = [];
-let chronoTimer = null;
-let speakingTimer = null;
-let currentSpeaker = null;
-let pollingTimer = null;
-let phaseActuelle = null;
-let micActif = false;
-let mainLevee = false;
-let audioContext = null;
-let analyser = null;
-let mediaStream = null;
-let noiseDetectionTimer = null;
-let initialise = false;
-
-// ============ WEBRTC ============
-let peerConnections = {};      // { membreId: RTCPeerConnection }
-let localStream = null;        // notre micro
-let signalingPollingTimer = null;
-let remoteAudioElements = {};  // { membreId: HTMLAudioElement }
-let audioUnlocked = false;     // nécessite interaction utilisateur
-
-const ICE_SERVERS = {
-    iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' },
-        { urls: 'stun:global.stun.twilio.com:3478' }
-    ]
-};
-
-// ============ VOIX (file séquentielle) ============
-const synth = window.speechSynthesis || null;
-let chosenVoice = null;
-const speechQueue = [];
-let speechBusy = false;
-
-function pickVoice(){
-    if (!synth) return;
-    const voices = synth.getVoices();
-    if (!voices || !voices.length) return;
-    const fr = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
-    if (!fr.length) return;
-    const priority = ['natural','neural','google','microsoft','amelie','amélie','thomas','audrey','marie','julie'];
-    let best = fr[0], bestScore = -1;
-    for (const v of fr){
-        const n = (v.name||'').toLowerCase();
-        let s = 0;
-        priority.forEach((k,i)=>{ if(n.includes(k)) s += (priority.length-i)*10; });
-        if ((v.lang||'').toLowerCase()==='fr-fr') s += 5;
-        if (n.includes('compact')||n.includes('espeak')) s -= 20;
-        if (s > bestScore){ bestScore = s; best = v; }
-    }
-    chosenVoice = best;
-}
-if (synth){
-    if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = pickVoice;
-    pickVoice();
-}
-
-// File vocale séquentielle — joue les phrases une par une sans coupure
-function speak(text, options = {}){
-    if (!text || !synth) return;
-    const { priority = false, interrupt = false } = options;
-
-    if (interrupt){
-        // Vider la file et arrêter la phrase en cours
-        speechQueue.length = 0;
-        speechBusy = false;
-        try { synth.cancel(); } catch(e){}
-    }
-
-    const item = { text, retries: 0 };
-    if (priority) speechQueue.unshift(item);
-    else speechQueue.push(item);
-
-    processSpeechQueue();
-}
-
-function processSpeechQueue(){
-    if (speechBusy || !synth) return;
-    if (speechQueue.length === 0) return;
-
-    const item = speechQueue.shift();
-    speechBusy = true;
-
-    try {
-        const u = new SpeechSynthesisUtterance(item.text);
-        if (chosenVoice){ u.voice = chosenVoice; u.lang = chosenVoice.lang; }
-        else u.lang = 'fr-FR';
-        u.rate = 0.95;
-        u.pitch = 1;
-        u.volume = 1;
-
-        let done = false;
-        const finish = () => {
-            if (done) return;
-            done = true;
-            speechBusy = false;
-            // Petit délai entre phrases pour respiration naturelle
-            setTimeout(processSpeechQueue, 250);
-        };
-
-        u.onend = finish;
-        u.onerror = (e) => {
-            // Retry une fois si erreur transitoire
-            if (item.retries < 1){
-                item.retries++;
-                speechQueue.unshift(item);
-            }
-            finish();
-        };
-
-        // Timeout de sécurité (au cas où onend ne se déclenche pas)
-        const estimatedMs = Math.max(2000, item.text.length * 90);
-        setTimeout(() => {
-            if (!done){
-                finish();
-            }
-        }, estimatedMs + 2000);
-
-        synth.speak(u);
-        showVoiceStatus(item.text);
-    } catch (e){
-        speechBusy = false;
-        console.warn('speak error', e);
-    }
-}
-
-function showVoiceStatus(text){
-    const el = document.getElementById('voiceStatus');
-    if (!el) return;
-    el.textContent = text;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(()=>el.classList.remove('show'), 5000);
-}
+// ============ VOIX ============
+const synth=window.speechSynthesis||null;let voice=null;
+function pickVoice(){if(!synth)return;const f=synth.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith('fr'));if(!f.length)return;
+ const k=['natural','neural','google','microsoft','amelie','thomas','audrey'];let best=f[0],bs=-1;
+ f.forEach(v=>{const n=v.name.toLowerCase();let s=0;k.forEach((w,i)=>{if(n.includes(w))s+=(k.length-i)*10});if(s>bs){bs=s;best=v}});voice=best}
+if(synth){synth.onvoiceschanged=pickVoice;pickVoice()}
+function speak(t,interrupt){if(!t)return;toast(t);if(!synth)return;try{if(interrupt)synth.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='fr-FR';u.rate=1;synth.speak(u)}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),4500)}
 
 // ============ INIT ============
 async function init(){
-    if (!supabaseClient){
-        document.getElementById('accessTitle').textContent = 'Erreur';
-        document.getElementById('accessMessage').textContent = 'Impossible de charger Supabase. Vérifiez votre connexion.';
-        return;
-    }
-    if (localStorage.getItem('memberLoggedIn') !== 'true'){
-        window.location.href = 'index.html';
-        return;
-    }
-    const id = localStorage.getItem('memberId');
-    if (!id){
-        document.getElementById('accessTitle').textContent = 'Erreur';
-        document.getElementById('accessMessage').textContent = 'Identifiant membre introuvable. Reconnectez-vous.';
-        return;
-    }
-    membreActuel = MEMBRES[id] || {
-        id: id,
-        nom: localStorage.getItem('memberNom') || '',
-        prenom: localStorage.getItem('memberPrenom') || '',
-        fonction: localStorage.getItem('memberFonction') || ''
-    };
+ if(!sb)return msg('Erreur','Impossible de charger Supabase. Vérifiez votre connexion.');
+ if(localStorage.getItem('memberLoggedIn')!=='true'){location.href='index.html';return}
+ const id=localStorage.getItem('memberId');
+ if(!id)return msg('Erreur','Identifiant membre introuvable. Reconnectez-vous.');
+ me=MEMBRES[id]||{id,nom:localStorage.getItem('memberNom')||'',prenom:localStorage.getItem('memberPrenom')||'',fonction:localStorage.getItem('memberFonction')||''};
+ for(let i=2;i<=10;i++){const o=`<option value="${i}"${i==3?' selected':''}>${i} minutes</option>`;$('tp').insertAdjacentHTML('beforeend',o);$('cP').insertAdjacentHTML('beforeend',o)}
+ document.addEventListener('click',()=>{if(actx&&actx.state==='suspended')actx.resume();Object.values(auds).forEach(a=>a.play().catch(()=>{}))});
+ await chercherReunion();started=true;
+}
+function msg(t,m,actions){$('aT').textContent=t;$('aM').textContent=m;$('aA').innerHTML='';(actions||[]).forEach(a=>{const b=document.createElement('button');b.className='btn main';b.textContent=a.l;b.onclick=a.f;$('aA').appendChild(b)})}
 
-    // Débloquer l'audio au premier clic (règle navigateur)
-    document.body.addEventListener('click', unlockAudio, { once: true });
-
-    await chercherReunionActive();
-    initialise = true;
+async function chercherReunion(){
+ try{
+  const{data,error}=await sb.from('reunions').select('*').in('statut',['attente','en_cours']).order('created_at',{ascending:false}).limit(1);
+  if(error)throw error;
+  if(!data||!data.length)return msg('Aucune réunion active',"Il n'y a pas de réunion en cours pour le moment.",ORGANISATEURS.includes(me.id)?[{l:'Créer une réunion',f:ouvrirConfig}]:[]);
+  R=data[0];
+  if(!R.heure_debut||!R.heure_fin)return msg('Erreur','La réunion active est mal configurée (heures manquantes).');
+  await verifierAcces();
+ }catch(e){console.error(e);msg('Erreur','Connexion impossible : '+e.message)}
 }
 
-function unlockAudio(){
-    if (audioUnlocked) return;
-    audioUnlocked = true;
-    // Créer un AudioContext silencieux pour débloquer
-    try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        ctx.resume().then(() => ctx.close());
-    } catch(e){}
-}
-
-async function chercherReunionActive(){
-    try {
-        const { data, error } = await supabaseClient
-            .from('reunions')
-            .select('*')
-            .in('statut', ['attente', 'en_cours'])
-            .order('created_at', { ascending: false })
-            .limit(1);
-
-        if (error) throw error;
-
-        if (!data || data.length === 0){
-            afficherAucuneReunion();
-            return;
-        }
-
-        reunionActive = data[0];
-        if (!reunionActive.heure_debut || !reunionActive.heure_fin){
-            afficherErreur('La réunion active est mal configurée (heures manquantes).');
-            return;
-        }
-        await verifierAcces();
-    } catch (e){
-        console.error(e);
-        afficherErreur('Erreur de connexion à Supabase : ' + e.message);
-    }
-}
-
-function afficherAucuneReunion(){
-    document.getElementById('accessTitle').textContent = 'Aucune réunion active';
-    document.getElementById('accessMessage').textContent = 'Il n\'y a pas de réunion en cours pour le moment.';
-
-    const actions = document.getElementById('accessActions');
-    actions.innerHTML = '';
-
-    if (membreActuel && PRESIDENTS_AUTORISES.includes(membreActuel.id)){
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-main';
-        btn.innerHTML = '<i class="fas fa-plus-circle"></i> CRÉER UNE RÉUNION';
-        btn.onclick = ouvrirConfig;
-        actions.appendChild(btn);
-    }
-}
-
-function afficherErreur(msg){
-    document.getElementById('accessTitle').textContent = 'Erreur';
-    document.getElementById('accessMessage').textContent = msg;
-}
-
-// ============ VÉRIFICATION ACCÈS ============
 async function verifierAcces(){
-    const now = new Date();
-    const debut = new Date(reunionActive.heure_debut);
-    const fin = new Date(reunionActive.heure_fin);
-    const estPresident = (reunionActive.president_id === membreActuel.id);
-    const estOrganisateur = PRESIDENTS_AUTORISES.includes(membreActuel.id);
-
-    const { data: existing, error } = await supabaseClient
-        .from('reunion_participants')
-        .select('*')
-        .eq('reunion_id', reunionActive.id)
-        .eq('membre_id', membreActuel.id)
-        .limit(1);
-
-    if (error){
-        afficherErreur('Erreur vérification participant : ' + error.message);
-        return;
-    }
-
-    const dejaParticipant = existing && existing.length > 0 ? existing[0] : null;
-
-    if (dejaParticipant && dejaParticipant.statut_presence === 'exclu'){
-        afficherRefus('Vous avez quitté cette réunion définitivement.');
-        return;
-    }
-
-    if (estPresident || estOrganisateur){
-        await entrerDansSalle(dejaParticipant);
-        return;
-    }
-
-    if (now > fin){
-        afficherRefus('La réunion est terminée.');
-        return;
-    }
-
-    if (now > debut && !dejaParticipant){
-        afficherRefus('La réunion a déjà commencé. Vous ne pouvez plus rejoindre.');
-        return;
-    }
-
-    if (dejaParticipant && !dejaParticipant.est_present && dejaParticipant.heure_depart){
-        const depart = new Date(dejaParticipant.heure_depart);
-        const minutesParti = (now - depart) / 60000;
-        if (minutesParti > 15){
-            await supabaseClient
-                .from('reunion_participants')
-                .update({ statut_presence: 'exclu' })
-                .eq('id', dejaParticipant.id);
-            afficherRefus('Vous avez été absent plus de 15 minutes. Vous ne pouvez plus rejoindre cette session.');
-            return;
-        }
-    }
-
-    await entrerDansSalle(dejaParticipant);
+ const now=new Date(),debut=new Date(R.heure_debut),fin=new Date(R.heure_fin);
+ const{data,error}=await sb.from('reunion_participants').select('*').eq('reunion_id',R.id).eq('membre_id',me.id).limit(1);
+ if(error)return msg('Erreur','Vérification impossible : '+error.message);
+ const ex=data&&data[0]||null;
+ if(ex&&ex.statut_presence==='exclu')return msg('Accès refusé','Vous avez quitté cette réunion définitivement.');
+ if(isPres()||ORGANISATEURS.includes(me.id))return entrer(ex);
+ if(now>fin)return msg('Accès refusé','La réunion est terminée.');
+ if(now>debut&&!ex)return msg('Accès refusé','La réunion a déjà commencé. Vous ne pouvez plus la rejoindre.');
+ if(ex&&!ex.est_present&&ex.heure_depart&&(now-new Date(ex.heure_depart))/60000>ABSENCE_MAX_MIN){
+  await sb.from('reunion_participants').update({statut_presence:'exclu'}).eq('id',ex.id);
+  return msg('Accès refusé',`Vous avez été absent plus de ${ABSENCE_MAX_MIN} minutes.`);
+ }
+ await entrer(ex);
 }
 
-function afficherRefus(msg){
-    document.getElementById('accessTitle').textContent = 'Accès refusé';
-    document.getElementById('accessMessage').textContent = msg;
-    document.getElementById('accessActions').innerHTML = '';
+async function entrer(ex){
+ $('sAccess').classList.remove('active');$('sRoom').classList.add('active');
+ $('rT').textContent=R.titre||'Réunion';
+ $('iD').textContent=hh(R.heure_debut);$('iF').textContent=hh(R.heure_fin);
+ const ordre=(R.ordre_du_jour||'').trim();
+ $('rI').textContent=R.president_nom?'Présidée par '+R.president_nom:'';
+ $('agenda').textContent=ordre||'Aucun ordre du jour.';
+ if(isPres()){$('pres').style.display='block';$('bCfg').style.display='inline-flex';$('tp').value=R.temps_parole_minutes||3}
+ if(ex){
+  let abs=ex.temps_total_absent_secondes||0;
+  if(ex.heure_depart)abs+=Math.floor((Date.now()-new Date(ex.heure_depart))/1000);
+  const{data,error}=await sb.from('reunion_participants').update({heure_depart:null,est_present:true,temps_total_absent_secondes:abs,statut_presence:'present'}).eq('id',ex.id).select().single();
+  if(error)return alert('Erreur : '+error.message);
+  P=data;
+ }else{
+  const{data,error}=await sb.from('reunion_participants').insert({reunion_id:R.id,membre_id:me.id,nom:me.nom,prenom:me.prenom,fonction:me.fonction,heure_arrivee:new Date().toISOString(),est_present:true,statut_presence:'present',main_levee:false}).select().single();
+  if(error)return alert('Erreur : '+error.message);
+  P=data;
+ }
+ handUp=!!P.main_levee;majHandBtn();
+ annoncer();connecter();
+ clearInterval(tChrono);clearInterval(tPoll);
+ tChrono=setInterval(chrono,1000);chrono();
+ tPoll=setInterval(chargerTout,5000);chargerTout();
+ requestAnimationFrame(boucleNiveaux);
 }
 
-// ============ ENTRÉE DANS LA SALLE ============
-async function entrerDansSalle(existingParticipant){
-    document.getElementById('screenAccess').classList.remove('active');
-    document.getElementById('screenRoom').classList.add('active');
-
-    document.getElementById('roomTitle').textContent = reunionActive.titre || 'Réunion';
-    document.getElementById('infoDebut').textContent = formatHeure(reunionActive.heure_debut);
-    document.getElementById('infoFin').textContent = formatHeure(reunionActive.heure_fin);
-
-    const info = document.getElementById('roomInfo');
-    const ordre = (reunionActive.ordre_du_jour || '').split('\n').filter(Boolean).join(' — ');
-    info.textContent = ordre || 'Aucun ordre du jour spécifié';
-
-    if (reunionActive.president_id === membreActuel.id){
-        document.getElementById('presidentControls').style.display = 'block';
-        document.getElementById('btnConfig').style.display = 'inline-flex';
-        const sel = document.getElementById('tempsParoleSelect');
-        if (sel) sel.value = reunionActive.temps_parole_minutes || 3;
-    }
-
-    if (existingParticipant){
-        participantActuel = existingParticipant;
-        const now = new Date();
-        const heureDepart = existingParticipant.heure_depart ? new Date(existingParticipant.heure_depart) : null;
-
-        let absentSec = existingParticipant.temps_total_absent_secondes || 0;
-        if (heureDepart){
-            absentSec += Math.floor((now - heureDepart) / 1000);
-        }
-
-        const { data, error } = await supabaseClient
-            .from('reunion_participants')
-            .update({
-                heure_depart: null,
-                est_present: true,
-                temps_total_absent_secondes: absentSec,
-                statut_presence: 'present'
-            })
-            .eq('id', existingParticipant.id)
-            .select()
-            .single();
-
-        if (error){
-            console.error(error);
-            alert('Erreur mise à jour participant : ' + error.message);
-            return;
-        }
-        participantActuel = data;
-    } else {
-        const { data, error } = await supabaseClient
-            .from('reunion_participants')
-            .insert({
-                reunion_id: reunionActive.id,
-                membre_id: membreActuel.id,
-                nom: membreActuel.nom,
-                prenom: membreActuel.prenom,
-                fonction: membreActuel.fonction,
-                heure_arrivee: new Date().toISOString(),
-                est_present: true,
-                statut_presence: 'present',
-                main_levee: false
-            })
-            .select()
-            .single();
-
-        if (error){
-            console.error(error);
-            alert('Erreur entrée réunion : ' + error.message);
-            return;
-        }
-        participantActuel = data;
-    }
-
-    annoncerArrivee();
-    demarrerBoucle();
-    demarrerSignaling();
+function annoncer(){
+ const now=Date.now(),d=new Date(R.heure_debut).getTime(),diff=Math.round((now-d)/60000);
+ if(now<d-WAIT_MS)speak(`Bienvenue ${me.prenom}. La réunion commencera à ${hh(R.heure_debut)}.`);
+ else if(now<d)speak(`Bienvenue ${me.prenom}. La réunion commence dans ${Math.max(1,Math.round((d-now)/60000))} minutes.`);
+ else if(diff<=1)speak(`Bienvenue ${me.prenom}. Vous êtes à l'heure.`);
+ else speak(`Bienvenue ${me.prenom}. Vous êtes en retard de ${diff} minutes.`);
 }
 
-function annoncerArrivee(){
-    const now = new Date();
-    const debut = new Date(reunionActive.heure_debut);
-    const diffMin = Math.round((now - debut) / 60000);
-
-    if (now < debut){
-        const minutesAvant = Math.max(0, Math.round((debut - now) / 60000));
-        if (minutesAvant <= 10){
-            speak(`Bienvenue ${membreActuel.prenom}. La réunion commence dans ${minutesAvant} minutes.`);
-            setTimeout(() => {
-                speak(`Voici l'ordre du jour : ${reunionActive.ordre_du_jour || 'non spécifié'}.`);
-            }, 100);
-        } else {
-            speak(`Bienvenue ${membreActuel.prenom}. La réunion commencera à ${formatHeure(reunionActive.heure_debut)}.`);
-        }
-    } else if (diffMin <= 1){
-        speak(`Bienvenue ${membreActuel.prenom}. Vous êtes à l'heure.`);
-    } else {
-        speak(`Bienvenue ${membreActuel.prenom}. Vous êtes en retard de ${diffMin} minutes.`);
-    }
+// ============ CHRONO (attente fixe de 10 min) ============
+function chrono(){
+ if(!R)return;
+ const now=Date.now(),d=new Date(R.heure_debut).getTime(),f=new Date(R.heure_fin).getTime(),w=d-WAIT_MS;
+ const hero=$('hero');let p,pct=0;
+ if(now<w){p='avant';hero.className='hero';$('hPhase').textContent='Avant la réunion';$('hTime').textContent=dur(d-now);$('hLabel').textContent=`La phase d'attente de 10 minutes commence à ${hh(new Date(w))}`;pct=0}
+ else if(now<d){p='attente';hero.className='hero wait';$('hPhase').textContent="Phase d'attente (10 min)";$('hTime').textContent=dur(d-now);$('hLabel').textContent='Début de la réunion dans';pct=(now-w)/WAIT_MS*100}
+ else if(now<f){p='live';hero.className='hero live';$('hPhase').textContent='Réunion en cours';$('hTime').textContent=dur(f-now);$('hLabel').textContent='Temps restant';pct=(now-d)/(f-d)*100}
+ else{p='fin';hero.className='hero';$('hPhase').textContent='Terminée';$('hTime').textContent='00:00';$('hLabel').textContent='La réunion est terminée';pct=100}
+ $('hProg').style.width=Math.min(100,Math.max(0,pct))+'%';
+ if(phase!==p){
+  if(p==='attente')speak("Phase d'attente. La réunion commence dans 10 minutes.",true);
+  if(p==='live'){speak('Début de la réunion.',true);if(isPres()&&R.statut!=='en_cours'){R.statut='en_cours';sb.from('reunions').update({statut:'en_cours'}).eq('id',R.id).then(()=>{})}}
+  phase=p;
+ }
 }
+function dur(ms){if(ms<0)ms=0;const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60,z=n=>String(n).padStart(2,'0');return h?`${z(h)}:${z(m)}:${z(s)}`:`${z(m)}:${z(s)}`}
+function hh(i){const d=new Date(i);return isNaN(d)?'—':d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
 
-// ============ BOUCLE ============
-function demarrerBoucle(){
-    if (chronoTimer) clearInterval(chronoTimer);
-    if (pollingTimer) clearInterval(pollingTimer);
-    chronoTimer = setInterval(majChrono, 1000);
-    majChrono();
-    pollingTimer = setInterval(() => {
-        chargerParticipants();
-        chargerMains();
-    }, 3000);
-    chargerParticipants();
-    chargerMains();
-}
-
-function majChrono(){
-    if (!reunionActive) return;
-    const now = new Date();
-    const debut = new Date(reunionActive.heure_debut);
-    const fin = new Date(reunionActive.heure_fin);
-    // Phase d'attente = EXACTEMENT 10 min avant le début
-    const debutAttente = new Date(debut.getTime() - 10 * 60000);
-
-    const chronoBox = document.getElementById('chronoBox');
-    const phase = document.getElementById('chronoPhase');
-    const time = document.getElementById('chronoTime');
-    const label = document.getElementById('chronoLabel');
-
-    let nouvellePhase;
-
-    if (now < debutAttente){
-        nouvellePhase = 'avant';
-        chronoBox.className = 'chrono-box';
-        phase.textContent = 'AVANT LA RÉUNION';
-        const diff = debut - now;
-        time.textContent = formatDuration(diff);
-        label.textContent = `Début dans ${formatDuration(diff)}`;
-    } else if (now < debut){
-        nouvellePhase = 'attente';
-        chronoBox.className = 'chrono-box phase-attente';
-        phase.textContent = '⚠ PHASE D\'ATTENTE';
-        const diff = debut - now;
-        time.textContent = formatDuration(diff);
-        label.textContent = `La réunion commence dans ${formatDuration(diff)}`;
-    } else if (now < fin){
-        nouvellePhase = 'live';
-        chronoBox.className = 'chrono-box phase-live';
-        phase.textContent = '🟢 RÉUNION EN COURS';
-        const diff = fin - now;
-        time.textContent = formatDuration(diff);
-        label.textContent = 'Temps restant de la réunion';
-    } else {
-        nouvellePhase = 'terminee';
-        chronoBox.className = 'chrono-box';
-        phase.textContent = 'RÉUNION TERMINÉE';
-        time.textContent = '00:00';
-        label.textContent = 'La réunion est terminée';
-    }
-
-    if (phaseActuelle !== nouvellePhase){
-        // Une seule annonce par transition, sans doublon
-        if (nouvellePhase === 'attente'){
-            speak(`Phase d'attente. La réunion commence dans 10 minutes.`, { priority: true });
-        } else if (nouvellePhase === 'live' && phaseActuelle !== 'live'){
-            speak(`Début de la réunion.`);
-        }
-        phaseActuelle = nouvellePhase;
-    }
-}
-
-function formatDuration(ms){
-    if (ms < 0) ms = 0;
-    const total = Math.floor(ms / 1000);
-    const h = Math.floor(total / 3600);
-    const m = Math.floor((total % 3600) / 60);
-    const s = total % 60;
-    if (h > 0) return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-}
-
-function formatHeure(iso){
-    if (!iso) return '—';
-    const d = new Date(iso);
-    if (isNaN(d.getTime())) return '—';
-    return d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
-}
-
-// ============ CHARGEMENT PARTICIPANTS ============
+// ============ DONNÉES ============
+function chargerTout(){chargerParticipants();chargerMains()}
 async function chargerParticipants(){
-    if (!reunionActive) return;
-    try {
-        const { data, error } = await supabaseClient
-            .from('reunion_participants')
-            .select('*')
-            .eq('reunion_id', reunionActive.id)
-            .order('heure_arrivee', { ascending: true });
-
-        if (error) throw error;
-
-        const list = document.getElementById('participantsList');
-        const arr = Array.isArray(data) ? data : [];
-        document.getElementById('countParticipants').textContent = arr.length;
-
-        if (arr.length === 0){
-            list.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:1rem;">Aucun participant</p>';
-            return;
-        }
-
-        const debut = new Date(reunionActive.heure_debut);
-        list.innerHTML = '';
-        arr.forEach(p => {
-            const arrivee = new Date(p.heure_arrivee);
-            const retardMin = Math.max(0, Math.round((arrivee - debut) / 60000));
-            const initials = ((p.prenom || '?')[0] + (p.nom || '?')[0]).toUpperCase();
-            const isPresident = p.membre_id === reunionActive.president_id;
-            const isSpeaking = (p.membre_id === currentSpeaker?.membre_id);
-
-            let badges = '';
-            if (isPresident) badges += '<span class="badge-mini badge-pres">PRÉSIDENT</span>';
-            if (arrivee <= debut) badges += '<span class="badge-mini badge-ontime">À L\'HEURE</span>';
-            else if (retardMin > 0) badges += `<span class="badge-mini badge-late">RETARD ${retardMin} MIN</span>`;
-            if (!p.est_present) badges += '<span class="badge-mini badge-left">PARTI</span>';
-            if (p.main_levee) badges += '<span class="badge-mini badge-hand">MAIN LEVÉE</span>';
-
-            const div = document.createElement('div');
-            div.className = 'participant' + (isSpeaking ? ' speaking' : '');
-            div.innerHTML = `
-                <div class="avatar">
-                    ${initials}
-                    ${isSpeaking ? '<div class="speak-indicator"></div>' : ''}
-                </div>
-                <div class="info">
-                    <div class="name">${escapeHtml(p.prenom)} ${escapeHtml(p.nom)}</div>
-                    <div class="meta">${escapeHtml(p.fonction || '')}</div>
-                    <div class="badges">${badges}</div>
-                </div>
-            `;
-            list.appendChild(div);
-        });
-
-        // Démarrer les connexions WebRTC avec les nouveaux participants
-        arr.forEach(p => {
-            if (p.membre_id !== membreActuel.id && p.est_present){
-                connecterPair(p.membre_id);
-            }
-        });
-    } catch (e){
-        console.error('Erreur chargement participants:', e);
-    }
+ if(!R)return;
+ try{
+  const{data,error}=await sb.from('reunion_participants').select('*').eq('reunion_id',R.id).order('heure_arrivee',{ascending:true});
+  if(error)throw error;
+  const arr=data||[],debut=new Date(R.heure_debut);
+  $('cnt').textContent=arr.filter(p=>p.est_present).length+' / '+arr.length;
+  if(!arr.length){$('grid').innerHTML='<p class="empty">Aucun participant</p>';return}
+  $('grid').innerHTML=arr.map(p=>{
+   const ar=new Date(p.heure_arrivee),r=Math.max(0,Math.round((ar-debut)/60000));
+   let b='';
+   if(p.membre_id===R.president_id)b+='<span class="b p">Président</span>';
+   b+=ar<=debut?'<span class="b ok">À l\'heure</span>':(r>0?`<span class="b late">Retard ${r} min</span>`:'');
+   if(!p.est_present)b+='<span class="b off">Parti</span>';
+   if(p.main_levee)b+='<span class="b h">Main levée</span>';
+   const fl=floor&&floor.speaker&&floor.speaker.membre_id===p.membre_id;
+   return `<div class="tile${p.est_present?'':' gone'}${fl?' floor':''}" id="t-${esc(p.membre_id)}"><div class="av">${esc(((p.prenom||'?')[0]+(p.nom||'?')[0]).toUpperCase())}</div><div class="n">${esc(p.prenom)} ${esc(p.nom)}</div><div class="f">${esc(p.fonction)}</div><div class="bd">${b}</div></div>`}).join('');
+ }catch(e){console.error(e)}
 }
-
-// ============ CHARGEMENT MAINS LEVÉES ============
 async function chargerMains(){
-    if (!reunionActive) return;
-    try {
-        const { data, error } = await supabaseClient
-            .from('reunion_participants')
-            .select('*')
-            .eq('reunion_id', reunionActive.id)
-            .eq('main_levee', true)
-            .eq('est_present', true)
-            .order('position_main', { ascending: true });
+ if(!R)return;
+ try{
+  const{data,error}=await sb.from('reunion_participants').select('*').eq('reunion_id',R.id).eq('main_levee',true).eq('est_present',true).order('position_main',{ascending:true});
+  if(error)throw error;
+  hands=data||[];
+  $('hands').innerHTML=hands.length?hands.map((h,i)=>`<div class="hnd"><i>${i+1}</i><div><b>${esc(h.prenom)} ${esc(h.nom)}</b><div class="sub">${esc(h.fonction)}</div></div></div>`).join(''):'<p class="empty">Aucune main levée</p>';
+ }catch(e){console.error(e)}
+}
+const refresh=()=>{if(ch)ch.send({type:'broadcast',event:'refresh',payload:{}});};
 
-        if (error) throw error;
+// ============ TEMPS RÉEL (signalisation instantanée) ============
+function connecter(){
+ ch=sb.channel('reunion-'+R.id,{config:{broadcast:{self:true,ack:false},presence:{key:me.id}}});
+ ch.on('broadcast',{event:'sig'},({payload})=>onSig(payload))
+   .on('broadcast',{event:'floor'},({payload})=>onFloor(payload))
+   .on('broadcast',{event:'refresh'},()=>chargerTout())
+   .on('broadcast',{event:'end'},()=>{if(!isPres()){speak('La réunion est terminée.');setTimeout(sortir,2500)}})
+   .on('presence',{event:'sync'},syncPairs)
+   .subscribe(s=>{if(s==='SUBSCRIBED'){ch.track({id:me.id});refresh()}});
+}
+function syncPairs(){
+ const ids=Object.keys(ch.presenceState()).filter(k=>k!==me.id);
+ ids.forEach(mkPeer);
+ Object.keys(pcs).forEach(k=>{if(!ids.includes(k))fermerPair(k)});
+}
+const sig=(to,o)=>ch&&ch.send({type:'broadcast',event:'sig',payload:{from:me.id,to,...o}});
 
-        const queue = document.getElementById('handsQueue');
-        const arr = Array.isArray(data) ? data : [];
+// Opus faible latence : trames de 10 ms, FEC activé, pas de silence différé (DTX coupé)
+function tune(sdp){return sdp.replace(/a=fmtp:111 /,'a=fmtp:111 minptime=10;maxaveragebitrate=40000;usedtx=0;stereo=0;')}
 
-        if (arr.length === 0){
-            queue.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:1rem; font-size:.8rem;">Aucune main levée</p>';
-            handsQueue = [];
-            return;
-        }
-
-        handsQueue = arr;
-        queue.innerHTML = '';
-        arr.forEach((h, idx) => {
-            const div = document.createElement('div');
-            div.className = 'hand-item';
-            div.innerHTML = `
-                <div class="position">${idx + 1}</div>
-                <div class="hand-name">${escapeHtml(h.prenom)} ${escapeHtml(h.nom)}</div>
-                <div class="hand-time">${escapeHtml(h.fonction || '')}</div>
-            `;
-            queue.appendChild(div);
-        });
-    } catch (e){
-        console.error('Erreur chargement mains:', e);
-    }
+function mkPeer(id){
+ if(pcs[id])return pcs[id];
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}],bundlePolicy:'max-bundle'});
+ const st={pc,polite:me.id<id,making:false,ignore:false,tx:null};pcs[id]=st;
+ // Le canal audio existe dès le départ : activer/couper le micro ne renégocie plus rien (instantané)
+ st.tx=pc.addTransceiver('audio',{direction:'sendrecv'});
+ if(micTrack)st.tx.sender.replaceTrack(micTrack);
+ pc.ontrack=e=>{try{e.receiver.playoutDelayHint=0;e.receiver.jitterBufferTarget=0}catch(x){}attacher(id,e.streams[0]||new MediaStream([e.track]))};
+ pc.onicecandidate=e=>{if(e.candidate)sig(id,{c:e.candidate})};
+ pc.oniceconnectionstatechange=()=>{if(pc.iceConnectionState==='failed')pc.restartIce()};
+ pc.onnegotiationneeded=async()=>{
+  try{st.making=true;const o=await pc.createOffer();o.sdp=tune(o.sdp);await pc.setLocalDescription(o);sig(id,{d:pc.localDescription})}
+  catch(e){console.warn(e)}finally{st.making=false}
+ };
+ return st;
+}
+async function onSig(m){
+ if(!m||m.to!==me.id)return;
+ const st=mkPeer(m.from),pc=st.pc;
+ try{
+  if(m.d){
+   const clash=m.d.type==='offer'&&(st.making||pc.signalingState!=='stable');
+   st.ignore=!st.polite&&clash;if(st.ignore)return;
+   await pc.setRemoteDescription(m.d);
+   if(m.d.type==='offer'){const a=await pc.createAnswer();a.sdp=tune(a.sdp);await pc.setLocalDescription(a);sig(m.from,{d:pc.localDescription})}
+  }else if(m.c){try{await pc.addIceCandidate(m.c)}catch(e){if(!st.ignore)console.warn(e)}}
+ }catch(e){console.warn('sig',e)}
+}
+function fermerPair(id){const st=pcs[id];if(st){try{st.pc.close()}catch(e){}delete pcs[id]}const a=auds[id];if(a){a.srcObject=null;a.remove();delete auds[id]}delete lv[id]}
+function attacher(id,stream){
+ let a=auds[id];
+ if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;$('rem').appendChild(a);auds[id]=a}
+ if(a.srcObject!==stream){a.srcObject=stream;a.play().catch(()=>{});watch(id,stream)}
 }
 
-// ============ MICRO + WEBRTC ============
+// ============ MICRO (instantané, comme un appel) ============
 async function toggleMic(){
-    if (micActif){
-        stopperMicro();
-        return;
-    }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-        alert('Le micro nécessite HTTPS ou localhost.');
-        return;
-    }
-    if (currentSpeaker && currentSpeaker.membre_id !== membreActuel.id &&
-        reunionActive.president_id !== membreActuel.id){
-        alert('Impossible : une autre personne a la parole. Attendez votre tour.');
-        return;
-    }
-    await activerMicro();
+ if(micOn)return setMic(false);
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return alert('Le micro nécessite HTTPS ou localhost.');
+ if(floor&&floor.speaker&&floor.speaker.membre_id!==me.id&&!isPres())return alert('Une autre personne a la parole. Attendez votre tour.');
+ if(!micTrack){
+  try{
+   const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000,latency:0}});
+   micTrack=s.getAudioTracks()[0];
+   Object.values(pcs).forEach(st=>st.tx.sender.replaceTrack(micTrack));
+   watch('__me',s);
+  }catch(e){return alert("Impossible d'accéder au micro : "+e.message)}
+ }
+ setMic(true);
+}
+// La piste reste connectée : on ne fait qu'activer/désactiver, aucun délai de négociation
+function setMic(on){
+ micOn=on;if(micTrack)micTrack.enabled=on;
+ const b=$('bMic');b.className='btn '+(on?'bad':'ok');b.innerHTML=on?'🔇 <span>Couper le micro</span>':'🎙️ <span>Activer le micro</span>';
+ noise=0;
 }
 
-async function activerMicro(){
-    try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-                echoCancellation: true,
-                noiseSuppression: true,
-                autoGainControl: true
-            }
-        });
-        localStream = mediaStream;
-
-        // Connexion au contexte audio pour analyse de bruit
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioContext.state === 'suspended') await audioContext.resume();
-        const source = audioContext.createMediaStreamSource(mediaStream);
-        analyser = audioContext.createAnalyser();
-        analyser.fftSize = 512;
-        source.connect(analyser);
-
-        micActif = true;
-        const pulse = document.getElementById('micPulse');
-        const status = document.getElementById('micStatus');
-        const btn = document.getElementById('btnMic');
-        pulse.classList.remove('off');
-        status.textContent = 'Micro actif';
-        status.className = 'mic-status mic-on';
-        btn.innerHTML = '<i class="fas fa-microphone"></i> COUPER MON MICRO';
-        btn.className = 'btn btn-danger full';
-
-        // Ajouter notre piste audio à tous les peer connections existants
-        Object.values(peerConnections).forEach(pc => {
-            if (pc && pc.addTrack){
-                localStream.getTracks().forEach(track => {
-                    try { pc.addTrack(track, localStream); } catch(e){}
-                });
-            }
-        });
-
-        // Reconnecter les pairs si besoin (renégociation)
-        for (const mid of Object.keys(peerConnections)){
-            if (peerConnections[mid]) connecterPair(mid, true);
-        }
-
-        if (reunionActive.president_id !== membreActuel.id && currentSpeaker?.membre_id !== membreActuel.id){
-            demarrerDetectionBruit();
-        }
-    } catch (e){
-        alert('Impossible d\'accéder au micro : ' + e.message);
-    }
+// ============ NIVEAUX AUDIO (anneau de parole) + anti-perturbation ============
+let noise=0;
+function watch(id,stream){
+ try{actx=actx||new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  const an=actx.createAnalyser();an.fftSize=256;actx.createMediaStreamSource(stream).connect(an);
+  lv[id]={an,buf:new Uint8Array(256),v:0}}catch(e){}
 }
-
-function stopperMicro(){
-    if (localStream){
-        localStream.getTracks().forEach(t => {
-            try { t.stop(); } catch(e){}
-        });
-        localStream = null;
-    }
-    if (mediaStream){
-        mediaStream.getTracks().forEach(t => {
-            try { t.stop(); } catch(e){}
-        });
-        mediaStream = null;
-    }
-    if (audioContext){
-        try { audioContext.close(); } catch(e){}
-        audioContext = null;
-    }
-    if (noiseDetectionTimer){
-        clearInterval(noiseDetectionTimer);
-        noiseDetectionTimer = null;
-    }
-    analyser = null;
-    micActif = false;
-    const pulse = document.getElementById('micPulse');
-    const status = document.getElementById('micStatus');
-    const btn = document.getElementById('btnMic');
-    if (pulse) pulse.classList.add('off');
-    if (status){
-        status.textContent = 'Micro coupé';
-        status.className = 'mic-status mic-off';
-    }
-    if (btn){
-        btn.innerHTML = '<i class="fas fa-microphone-slash"></i> ACTIVER MON MICRO';
-        btn.className = 'btn btn-success full';
-    }
-
-    // Retirer la piste audio des peer connections
-    Object.values(peerConnections).forEach(pc => {
-        if (!pc) return;
-        try {
-            pc.getSenders().forEach(sender => {
-                if (sender.track && sender.track.kind === 'audio'){
-                    try { pc.removeTrack(sender); } catch(e){}
-                }
-            });
-        } catch(e){}
-    });
-}
-
-function demarrerDetectionBruit(){
-    if (!analyser) return;
-    if (noiseDetectionTimer) clearInterval(noiseDetectionTimer);
-    const buffer = new Uint8Array(analyser.frequencyBinCount);
-    let compteurBruit = 0;
-    noiseDetectionTimer = setInterval(() => {
-        if (!analyser || !micActif) return;
-        analyser.getByteFrequencyData(buffer);
-        let sum = 0;
-        for (let i = 0; i < buffer.length; i++) sum += buffer[i];
-        const avg = sum / buffer.length;
-        if (avg > 130){
-            compteurBruit++;
-            if (compteurBruit >= 3){
-                stopperMicro();
-                speak(`Micro de ${membreActuel.prenom} coupé pour perturbation.`);
-                compteurBruit = 0;
-            }
-        } else {
-            compteurBruit = 0;
-        }
-    }, 2000);
-}
-
-// ============ WEBRTC SIGNALING ============
-function demarrerSignaling(){
-    if (signalingPollingTimer) clearInterval(signalingPollingTimer);
-    signalingPollingTimer = setInterval(pollSignaling, 2000);
-    pollSignaling();
-}
-
-async function connecterPair(membreId, forceRenegotiate = false){
-    if (!membreId || membreId === membreActuel.id) return;
-
-    let pc = peerConnections[membreId];
-    if (pc && !forceRenegotiate) return;
-
-    if (!pc){
-        pc = new RTCPeerConnection(ICE_SERVERS);
-        peerConnections[membreId] = pc;
-
-        // Écoute des pistes distantes
-        pc.ontrack = (event) => {
-            attachRemoteAudio(membreId, event.streams[0]);
-        };
-
-        // ICE candidates
-        pc.onicecandidate = (event) => {
-            if (event.candidate){
-                envoyerSignal(membreId, 'ice', event.candidate);
-            }
-        };
-
-        pc.onconnectionstatechange = () => {
-            if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected'){
-                // Nettoyer
-                delete peerConnections[membreId];
-                removeRemoteAudio(membreId);
-            }
-        };
-
-        // Ajouter notre piste audio si dispo
-        if (localStream){
-            localStream.getTracks().forEach(track => {
-                try { pc.addTrack(track, localStream); } catch(e){}
-            });
-        }
-
-        // On est l'initiateur (par ordre alphabétique pour éviter double offre)
-        if (membreActuel.id < membreId){
-            try {
-                const offer = await pc.createOffer();
-                await pc.setLocalDescription(offer);
-                await envoyerSignal(membreId, 'offer', offer);
-            } catch (e){
-                console.warn('Offer error', e);
-            }
-        }
-    } else if (forceRenegotiate && localStream){
-        // Renégociation si on active le micro après coup
-        try {
-            localStream.getTracks().forEach(track => {
-                try { pc.addTrack(track, localStream); } catch(e){}
-            });
-            const offer = await pc.createOffer();
-            await pc.setLocalDescription(offer);
-            await envoyerSignal(membreId, 'offer', offer);
-        } catch (e){
-            console.warn('Renegotiate error', e);
-        }
-    }
-}
-
-async function envoyerSignal(toMembreId, type, payload){
-    try {
-        await supabaseClient.from('reunion_signaling').insert({
-            reunion_id: reunionActive.id,
-            from_membre_id: membreActuel.id,
-            to_membre_id: toMembreId,
-            type: type,
-            payload: payload
-        });
-    } catch (e){
-        console.warn('Signal send error', e);
-    }
-}
-
-async function pollSignaling(){
-    if (!reunionActive || !membreActuel) return;
-    try {
-        const { data, error } = await supabaseClient
-            .from('reunion_signaling')
-            .select('*')
-            .eq('reunion_id', reunionActive.id)
-            .eq('to_membre_id', membreActuel.id)
-            .order('created_at', { ascending: true })
-            .limit(50);
-
-        if (error) return;
-        if (!data || data.length === 0) return;
-
-        for (const msg of data){
-            await traiterSignal(msg);
-            // Supprimer après traitement
-            await supabaseClient
-                .from('reunion_signaling')
-                .delete()
-                .eq('id', msg.id);
-        }
-    } catch (e){
-        console.warn('Poll signaling error', e);
-    }
-}
-
-async function traiterSignal(msg){
-    const from = msg.from_membre_id;
-    let pc = peerConnections[from];
-
-    if (msg.type === 'offer'){
-        if (!pc){
-            pc = new RTCPeerConnection(ICE_SERVERS);
-            peerConnections[from] = pc;
-
-            pc.ontrack = (event) => {
-                attachRemoteAudio(from, event.streams[0]);
-            };
-
-            pc.onicecandidate = (event) => {
-                if (event.candidate){
-                    envoyerSignal(from, 'ice', event.candidate);
-                }
-            };
-
-            pc.onconnectionstatechange = () => {
-                if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected'){
-                    delete peerConnections[from];
-                    removeRemoteAudio(from);
-                }
-            };
-
-            if (localStream){
-                localStream.getTracks().forEach(track => {
-                    try { pc.addTrack(track, localStream); } catch(e){}
-                });
-            }
-        }
-
-        try {
-            await pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
-            const answer = await pc.createAnswer();
-            await pc.setLocalDescription(answer);
-            await envoyerSignal(from, 'answer', answer);
-        } catch (e){
-            console.warn('Answer error', e);
-        }
-    } else if (msg.type === 'answer'){
-        if (pc){
-            try {
-                await pc.setRemoteDescription(new RTCSessionDescription(msg.payload));
-            } catch (e){
-                console.warn('Set remote answer error', e);
-            }
-        }
-    } else if (msg.type === 'ice'){
-        if (pc){
-            try {
-                await pc.addIceCandidate(new RTCIceCandidate(msg.payload));
-            } catch (e){
-                console.warn('ICE add error', e);
-            }
-        }
-    }
-}
-
-function attachRemoteAudio(membreId, stream){
-    if (!stream) return;
-    let audio = remoteAudioElements[membreId];
-    if (!audio){
-        audio = document.createElement('audio');
-        audio.autoplay = true;
-        audio.playsInline = true;
-        audio.dataset.membreId = membreId;
-        document.getElementById('remoteAudioContainer').appendChild(audio);
-        remoteAudioElements[membreId] = audio;
-    }
-    if (audio.srcObject !== stream){
-        audio.srcObject = stream;
-        audio.play().catch(err => {
-            console.warn('Autoplay remote audio bloqué', err);
-        });
-    }
-}
-
-function removeRemoteAudio(membreId){
-    const audio = remoteAudioElements[membreId];
-    if (audio){
-        try { audio.srcObject = null; } catch(e){}
-        audio.remove();
-        delete remoteAudioElements[membreId];
-    }
+function boucleNiveaux(){
+ for(const id in lv){
+  const o=lv[id];o.an.getByteTimeDomainData(o.buf);
+  let s=0;for(let i=0;i<o.buf.length;i++){const x=(o.buf[i]-128)/128;s+=x*x}
+  o.v=o.v*.7+Math.min(1,Math.sqrt(s/o.buf.length)*4)*.3;
+  const key=id==='__me'?me.id:id,t=document.getElementById('t-'+key);
+  if(t){t.style.setProperty('--l',o.v.toFixed(2));t.classList.toggle('talk',o.v>.08&&(id!=='__me'||micOn))}
+  if(id==='__me'&&micOn&&!isPres()&&!(floor&&floor.speaker&&floor.speaker.membre_id===me.id)){
+   noise=o.v>.85?noise+1:0;
+   if(noise>180){setMic(false);speak(`Micro de ${me.prenom} coupé pour perturbation.`)}
+  }
+ }
+ if(R)requestAnimationFrame(boucleNiveaux);
 }
 
 // ============ MAIN LEVÉE ============
+function majHandBtn(){const b=$('bHand');b.className='btn '+(handUp?'bad':'hand');b.innerHTML=handUp?'✋ <span>Baisser la main</span>':'✋ <span>Lever la main</span>'}
 async function toggleHand(){
-    if (!participantActuel) return;
-    if (!mainLevee){
-        const { count } = await supabaseClient
-            .from('reunion_participants')
-            .select('*', { count: 'exact', head: true })
-            .eq('reunion_id', reunionActive.id)
-            .eq('main_levee', true)
-            .eq('est_present', true);
-        const position = (count || 0) + 1;
-
-        const { error } = await supabaseClient
-            .from('reunion_participants')
-            .update({ main_levee: true, position_main: position })
-            .eq('id', participantActuel.id);
-        if (error){
-            alert('Erreur : ' + error.message);
-            return;
-        }
-        mainLevee = true;
-        const btn = document.getElementById('btnHand');
-        btn.innerHTML = '<i class="fas fa-hand-paper"></i> BAISSER LA MAIN';
-        btn.className = 'btn btn-danger';
-        chargerMains();
-    } else {
-        await supabaseClient
-            .from('reunion_participants')
-            .update({ main_levee: false, position_main: null })
-            .eq('id', participantActuel.id);
-        mainLevee = false;
-        const btn = document.getElementById('btnHand');
-        btn.innerHTML = '<i class="fas fa-hand-paper"></i> LEVER LA MAIN';
-        btn.className = 'btn btn-main';
-        chargerMains();
-    }
+ if(!P)return;
+ if(!handUp){
+  const{count}=await sb.from('reunion_participants').select('*',{count:'exact',head:true}).eq('reunion_id',R.id).eq('main_levee',true).eq('est_present',true);
+  const{error}=await sb.from('reunion_participants').update({main_levee:true,position_main:(count||0)+1}).eq('id',P.id);
+  if(error)return alert('Erreur : '+error.message);
+  handUp=true;
+ }else{
+  await sb.from('reunion_participants').update({main_levee:false,position_main:null}).eq('id',P.id);
+  handUp=false;
+ }
+ majHandBtn();chargerTout();refresh();
 }
 
-// ============ DONNER LA PAROLE ============
+// ============ PAROLE (synchronisée pour tous) ============
 async function donnerParole(){
-    if (handsQueue.length === 0){
-        alert('Aucune main levée.');
-        return;
-    }
-    if (currentSpeaker){
-        alert('Quelqu\'un est déjà en train de parler.');
-        return;
-    }
-    const next = handsQueue[0];
-    const dureeMin = parseInt(document.getElementById('tempsParoleSelect').value) || 3;
-    await supabaseClient
-        .from('reunion_participants')
-        .update({ main_levee: false, position_main: null })
-        .eq('id', next.id);
-    currentSpeaker = next;
-    speak(`${next.prenom} ${next.nom}, vous avez la parole pour ${dureeMin} minutes.`);
-    demarrerChronosParole(next, dureeMin);
-    chargerMains();
+ if(!hands.length)return alert('Aucune main levée.');
+ if(floor&&floor.speaker)return alert("Quelqu'un a déjà la parole.");
+ const n=hands[0],min=parseInt($('tp').value)||3;
+ await sb.from('reunion_participants').update({main_levee:false,position_main:null}).eq('id',n.id);
+ ch.send({type:'broadcast',event:'floor',payload:{speaker:{membre_id:n.membre_id,prenom:n.prenom,nom:n.nom},ms:min*60000}});
+ chargerTout();
 }
-
-function demarrerChronosParole(speaker, minutes){
-    if (speakingTimer) clearInterval(speakingTimer);
-    const box = document.getElementById('speakingTimerBox');
-    box.innerHTML = `
-        <div class="speaking-timer">
-            <div class="who"><i class="fas fa-microphone"></i> ${escapeHtml(speaker.prenom)} ${escapeHtml(speaker.nom)} A LA PAROLE</div>
-            <div class="timer"><strong id="speakTimer">${minutes}:00</strong></div>
-        </div>
-    `;
-    let totalSec = minutes * 60;
-    const el = document.getElementById('speakTimer');
-    speakingTimer = setInterval(() => {
-        totalSec--;
-        if (totalSec <= 0){
-            clearInterval(speakingTimer);
-            speakingTimer = null;
-            if (el) el.textContent = '0:00';
-            speak('Temps de parole terminé.');
-            box.innerHTML = '';
-            currentSpeaker = null;
-        } else {
-            const m = Math.floor(totalSec / 60);
-            const s = totalSec % 60;
-            if (el) el.textContent = `${m}:${String(s).padStart(2,'0')}`;
-        }
-    }, 1000);
+function retirerParole(){if(ch)ch.send({type:'broadcast',event:'floor',payload:{speaker:null,ms:0}})}
+function onFloor(p){
+ clearInterval(floorTimer);floor=p&&p.speaker?{speaker:p.speaker,fin:Date.now()+p.ms}:null;
+ const box=$('floorBox');
+ if(!floor){box.innerHTML='';chargerParticipants();return}
+ const sp=floor.speaker;
+ if(sp.membre_id===me.id)speak(`${sp.prenom}, vous avez la parole. Activez votre micro.`,true);
+ else{speak(`${sp.prenom} ${sp.nom} a la parole.`,true);if(micOn&&!isPres())setMic(false)}
+ const tick=()=>{
+  const left=Math.max(0,Math.ceil((floor.fin-Date.now())/1000));
+  box.innerHTML=`<div class="floorbox"><b>${esc(sp.prenom)} ${esc(sp.nom)} a la parole</b><em>${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</em></div>`;
+  if(left<=0){clearInterval(floorTimer);floor=null;box.innerHTML='';speak('Temps de parole terminé.');if(sp.membre_id===me.id&&micOn&&!isPres())setMic(false);chargerParticipants()}
+ };
+ tick();floorTimer=setInterval(tick,500);chargerParticipants();
 }
 
 // ============ QUITTER ============
-function nettoyerTout(){
-    if (chronoTimer){ clearInterval(chronoTimer); chronoTimer = null; }
-    if (pollingTimer){ clearInterval(pollingTimer); pollingTimer = null; }
-    if (speakingTimer){ clearInterval(speakingTimer); speakingTimer = null; }
-    if (noiseDetectionTimer){ clearInterval(noiseDetectionTimer); noiseDetectionTimer = null; }
-    if (signalingPollingTimer){ clearInterval(signalingPollingTimer); signalingPollingTimer = null; }
-    stopperMicro();
-    Object.values(peerConnections).forEach(pc => {
-        try { pc.close(); } catch(e){}
-    });
-    peerConnections = {};
-    Object.keys(remoteAudioElements).forEach(removeRemoteAudio);
-    if (synth) try { synth.cancel(); } catch(e){}
+function nettoyer(){
+ clearInterval(tChrono);clearInterval(tPoll);clearInterval(floorTimer);
+ if(micTrack){try{micTrack.stop()}catch(e){}micTrack=null}
+ Object.keys(pcs).forEach(fermerPair);
+ if(ch){try{ch.untrack();sb.removeChannel(ch)}catch(e){}ch=null}
+ if(synth)try{synth.cancel()}catch(e){}
+ R=R;
 }
-
+function sortir(){nettoyer();location.href='dashboard.html'}
 async function quitterTemporaire(){
-    if (!participantActuel) return;
-    const now = new Date().toISOString();
-    await supabaseClient
-        .from('reunion_participants')
-        .update({ heure_depart: now, est_present: false, statut_presence: 'parti' })
-        .eq('id', participantActuel.id);
-    speak('Vous quittez temporairement. Revenez dans les 15 minutes.');
-    setTimeout(() => {
-        nettoyerTout();
-        window.location.href = 'dashboard.html';
-    }, 2000);
+ if(!P)return;
+ await sb.from('reunion_participants').update({heure_depart:new Date().toISOString(),est_present:false,statut_presence:'parti',main_levee:false,position_main:null}).eq('id',P.id);
+ refresh();speak(`Vous quittez temporairement. Revenez dans les ${ABSENCE_MAX_MIN} minutes.`);
+ setTimeout(sortir,1800);
 }
-
 async function quitterDefinitif(){
-    if (!participantActuel) return;
-    if (!confirm('Voulez-vous vraiment quitter définitivement la réunion ? Vous ne pourrez plus y revenir.')) return;
-    await supabaseClient
-        .from('reunion_participants')
-        .update({ heure_depart: new Date().toISOString(), est_present: false, statut_presence: 'exclu' })
-        .eq('id', participantActuel.id);
-    speak('Vous quittez la réunion définitivement.');
-    setTimeout(() => {
-        nettoyerTout();
-        window.location.href = 'dashboard.html';
-    }, 1500);
+ if(!P||!confirm('Quitter définitivement la réunion ? Vous ne pourrez plus y revenir.'))return;
+ await sb.from('reunion_participants').update({heure_depart:new Date().toISOString(),est_present:false,statut_presence:'exclu',main_levee:false,position_main:null}).eq('id',P.id);
+ refresh();speak('Vous quittez la réunion définitivement.');
+ setTimeout(sortir,1500);
 }
 
-// ============ CONFIGURATION ============
+// ============ CRÉATION ============
 function ouvrirConfig(){
-    document.getElementById('configModal').classList.add('show');
-    const now = new Date();
-    const debut = new Date(now.getTime() + 5 * 60000);
-    const fin = new Date(now.getTime() + 65 * 60000);
-    document.getElementById('cfgDebut').value = `${String(debut.getHours()).padStart(2,'0')}:${String(debut.getMinutes()).padStart(2,'0')}`;
-    document.getElementById('cfgFin').value = `${String(fin.getHours()).padStart(2,'0')}:${String(fin.getMinutes()).padStart(2,'0')}`;
+ $('cfg').classList.add('show');
+ const z=n=>String(n).padStart(2,'0'),d=new Date(Date.now()+12*60000),f=new Date(d.getTime()+60*60000);
+ $('cD').value=`${z(d.getHours())}:${z(d.getMinutes())}`;$('cF').value=`${z(f.getHours())}:${z(f.getMinutes())}`;
 }
-function fermerConfig(){
-    document.getElementById('configModal').classList.remove('show');
-}
-
+function fermerConfig(){$('cfg').classList.remove('show')}
 async function creerReunion(){
-    if (!membreActuel || !PRESIDENTS_AUTORISES.includes(membreActuel.id)){
-        alert('Vous n\'êtes pas autorisé à créer une réunion.');
-        return;
-    }
-    const titre = document.getElementById('cfgTitre').value.trim();
-    const debutT = document.getElementById('cfgDebut').value;
-    const finT = document.getElementById('cfgFin').value;
-    const tempsParole = parseInt(document.getElementById('cfgTempsParole').value) || 3;
-    const ordre = document.getElementById('cfgOrdre').value.trim();
-
-    if (!titre || !debutT || !finT){
-        alert('Titre, heure de début et heure de fin obligatoires.');
-        return;
-    }
-
-    const today = new Date();
-    const dateStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-
-    let debutDate = new Date(`${dateStr}T${debutT}:00`);
-    let finDate = new Date(`${dateStr}T${finT}:00`);
-    if (finDate <= debutDate){
-        finDate = new Date(finDate.getTime() + 24 * 3600 * 1000);
-    }
-
-    const duree = Math.round((finDate - debutDate) / 60000);
-    if (duree <= 0){
-        alert('L\'heure de fin doit être après l\'heure de début.');
-        return;
-    }
-
-    try {
-        const { data, error } = await supabaseClient
-            .from('reunions')
-            .insert({
-                titre,
-                date_reunion: dateStr,
-                heure_debut: debutDate.toISOString(),
-                heure_fin: finDate.toISOString(),
-                duree_minutes: duree,
-                president_id: membreActuel.id,
-                president_nom: `${membreActuel.prenom} ${membreActuel.nom}`,
-                temps_parole_minutes: tempsParole,
-                ordre_du_jour: ordre,
-                statut: 'attente'
-            })
-            .select()
-            .single();
-
-        if (error) throw error;
-        reunionActive = data;
-        fermerConfig();
-        speak('Réunion créée avec succès.');
-        setTimeout(() => window.location.reload(), 2000);
-    } catch (e){
-        alert('Erreur création : ' + e.message);
-    }
+ if(!me||!ORGANISATEURS.includes(me.id))return alert("Vous n'êtes pas autorisé à créer une réunion.");
+ const titre=$('cT').value.trim(),dT=$('cD').value,fT=$('cF').value,tp=parseInt($('cP').value)||3,ordre=$('cO').value.trim();
+ if(!titre||!dT||!fT)return alert('Titre, heure de début et heure de fin obligatoires.');
+ const t=new Date(),ds=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+ const d=new Date(`${ds}T${dT}:00`);let f=new Date(`${ds}T${fT}:00`);
+ if(f<=d)f=new Date(f.getTime()+86400000);
+ if(d-Date.now()<WAIT_MS)return alert("Le début doit être dans au moins 10 minutes, pour que la phase d'attente de 10 minutes soit complète.");
+ try{
+  const{data,error}=await sb.from('reunions').insert({titre,date_reunion:ds,heure_debut:d.toISOString(),heure_fin:f.toISOString(),duree_minutes:Math.round((f-d)/60000),president_id:me.id,president_nom:`${me.prenom} ${me.nom}`,temps_parole_minutes:tp,ordre_du_jour:ordre,statut:'attente'}).select().single();
+  if(error)throw error;
+  R=data;fermerConfig();speak('Réunion créée avec succès.');
+  setTimeout(()=>location.reload(),1500);
+ }catch(e){alert('Erreur création : '+e.message)}
 }
 
 // ============ TERMINER ============
 async function terminerReunion(){
-    if (!reunionActive || !participantActuel) return;
-    if (!confirm('Voulez-vous vraiment terminer la réunion ? Cette action est irréversible.')) return;
-
-    try {
-        const { data: participants } = await supabaseClient
-            .from('reunion_participants')
-            .select('*')
-            .eq('reunion_id', reunionActive.id);
-
-        const debut = new Date(reunionActive.heure_debut);
-        const list = Array.isArray(participants) ? participants : [];
-
-        for (const p of list){
-            const arrivee = new Date(p.heure_arrivee);
-            const retardMin = Math.max(0, Math.round((arrivee - debut) / 60000));
-
-            let statutFinal = 'présent';
-            if (!p.est_present && p.statut_presence === 'exclu') statutFinal = 'parti_15min';
-            else if (retardMin > 1) statutFinal = 'en_retard';
-
-            await supabaseClient.from('reunion_historique').insert({
-                reunion_id: reunionActive.id,
-                membre_id: p.membre_id,
-                nom_complet: `${p.prenom} ${p.nom}`,
-                fonction: p.fonction,
-                statut_final: statutFinal,
-                minutes_retard: retardMin,
-                secondes_absence_cumulees: p.temps_total_absent_secondes || 0
-            });
-        }
-
-        const venus = new Set(list.map(p => p.membre_id));
-        for (const [id, m] of Object.entries(MEMBRES)){
-            if (!venus.has(id)){
-                await supabaseClient.from('reunion_historique').insert({
-                    reunion_id: reunionActive.id,
-                    membre_id: id,
-                    nom_complet: `${m.prenom} ${m.nom}`,
-                    fonction: m.fonction,
-                    statut_final: 'absent',
-                    minutes_retard: 0,
-                    secondes_absence_cumulees: 0
-                });
-            }
-        }
-
-        await supabaseClient
-            .from('reunions')
-            .update({ statut: 'terminee' })
-            .eq('id', reunionActive.id);
-
-        speak('La réunion est terminée. L\'historique a été sauvegardé.');
-        setTimeout(() => {
-            nettoyerTout();
-            window.location.href = 'dashboard.html';
-        }, 2500);
-
-    } catch (e){
-        alert('Erreur terminaison : ' + e.message);
-    }
+ if(!R||!P||!confirm('Terminer la réunion ? Cette action est irréversible.'))return;
+ try{
+  const{data}=await sb.from('reunion_participants').select('*').eq('reunion_id',R.id);
+  const list=data||[],debut=new Date(R.heure_debut),rows=[];
+  list.forEach(p=>{
+   const r=Math.max(0,Math.round((new Date(p.heure_arrivee)-debut)/60000));
+   let s='présent';if(!p.est_present&&p.statut_presence==='exclu')s='parti_15min';else if(r>1)s='en_retard';
+   rows.push({reunion_id:R.id,membre_id:p.membre_id,nom_complet:`${p.prenom} ${p.nom}`,fonction:p.fonction,statut_final:s,minutes_retard:r,secondes_absence_cumulees:p.temps_total_absent_secondes||0});
+  });
+  const venus=new Set(list.map(p=>p.membre_id));
+  Object.entries(MEMBRES).forEach(([id,m])=>{if(!venus.has(id))rows.push({reunion_id:R.id,membre_id:id,nom_complet:`${m.prenom} ${m.nom}`,fonction:m.fonction,statut_final:'absent',minutes_retard:0,secondes_absence_cumulees:0})});
+  if(rows.length){const{error}=await sb.from('reunion_historique').insert(rows);if(error)throw error}
+  await sb.from('reunions').update({statut:'terminee'}).eq('id',R.id);
+  ch.send({type:'broadcast',event:'end',payload:{}});
+  speak("La réunion est terminée. L'historique a été sauvegardé.");
+  setTimeout(sortir,2500);
+ }catch(e){alert('Erreur : '+e.message)}
 }
 
-// ============ UTIL ============
-function escapeHtml(s){
-    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-// ============ INIT ============
-window.addEventListener('load', () => {
-    if (!initialise) init();
-});
-
-window.addEventListener('beforeunload', () => {
-    nettoyerTout();
-});
+window.addEventListener('load',()=>{if(!started)init()});
+window.addEventListener('beforeunload',nettoyer);
 </script>
 </body>
 </html>
