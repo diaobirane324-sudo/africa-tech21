@@ -70,6 +70,10 @@ label{display:block;font-size:.75rem;color:var(--mut);margin:.8rem 0 .3rem}
 .toast{position:fixed;top:1rem;right:1rem;background:var(--panel);border:1px solid var(--live);border-radius:12px;padding:.7rem 1rem;font-size:.82rem;max-width:300px;display:none;z-index:200}
 .toast.show{display:block}
 .rem{position:fixed;width:1px;height:1px;overflow:hidden;opacity:.01;bottom:0;left:0}
+.stage{display:none;background:#000;border-radius:18px;margin-bottom:1rem;overflow:hidden;position:relative}
+.stage.show{display:block}.stage video{width:100%;max-height:68vh;background:#000;display:block}
+.stage span{position:absolute;left:12px;top:10px;background:rgba(0,0,0,.65);padding:.3rem .8rem;border-radius:999px;font-size:.78rem}
+.hist{border-top:1px solid var(--line);padding:.8rem 0}.hist table{width:100%;font-size:.76rem;border-collapse:collapse;margin-top:.5rem}.hist td,.hist th{padding:.35rem .4rem;text-align:left;border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){.dock .btn span{display:none}.row{grid-template-columns:1fr}}
 </style>
@@ -84,6 +88,7 @@ label{display:block;font-size:.75rem;color:var(--mut);margin:.8rem 0 .3rem}
   <div class="bar">
     <div><h1 id="rT">—</h1><p id="rI">—</p></div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="btn" id="bHist" style="display:none" onclick="ouvrirHistorique()">Historique</button>
       <button class="btn" id="bCfg" style="display:none" onclick="ouvrirConfig()">Nouvelle réunion</button>
       <button class="btn bad" onclick="quitterDefinitif()">Quitter définitivement</button>
     </div>
@@ -97,6 +102,7 @@ label{display:block;font-size:.75rem;color:var(--mut);margin:.8rem 0 .3rem}
     <div class="range"><span>Début <b id="iD">—</b></span><span>Fin <b id="iF">—</b></span></div>
   </div>
 
+  <div class="stage" id="stage"><video id="vid" autoplay playsinline></video><span id="stageWho"></span></div>
   <div class="layout">
     <div class="panel"><h3>Participants <span id="cnt">0</span></h3><div class="grid" id="grid"><p class="empty">Chargement…</p></div></div>
     <div>
@@ -118,6 +124,7 @@ label{display:block;font-size:.75rem;color:var(--mut);margin:.8rem 0 .3rem}
 
   <div class="dock">
     <button class="btn ok" id="bMic" onclick="toggleMic()">🎙️ <span>Activer le micro</span></button>
+    <button class="btn" id="bShare" onclick="toggleShare()">🖥 <span>Partager l'écran</span></button>
     <button class="btn hand" id="bHand" onclick="toggleHand()">✋ <span>Lever la main</span></button>
     <button class="btn" onclick="quitterTemporaire()">⏸ <span>Quitter 15 min</span></button>
   </div>
@@ -136,6 +143,8 @@ label{display:block;font-size:.75rem;color:var(--mut);margin:.8rem 0 .3rem}
   <label for="cO">Ordre du jour (un point par ligne)</label><textarea id="cO" placeholder="1. Ouverture&#10;2. Bilan des projets"></textarea>
   <div style="display:flex;gap:.6rem;margin-top:1.2rem"><button class="btn main" style="flex:1" onclick="creerReunion()">Créer la réunion</button><button class="btn" onclick="fermerConfig()">Annuler</button></div>
 </div></div>
+
+<div class="modal" id="histM"><div style="max-width:780px"><div class="bar"><h2>Historique des réunions</h2><button class="btn" onclick="$('histM').classList.remove('show')">Fermer</button></div><div id="histB"></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -167,22 +176,27 @@ const MEMBRES={
 "AT21_DP01":{id:"AT21_DP01",nom:"CISSE",prenom:"AICHA RASSOUL",fonction:"TITULAIRE"},
 "AT21_0057":{id:"AT21_0057",nom:"SY",prenom:"MOUHAMED",fonction:"TITULAIRE"}};
 const ORGANISATEURS=['Birane186@00','AT21_0016','AT21-001','AT21_ZAM68'];
+const PRESIDING=['AT21-001','AT21_0016','AT21_ZAM68','Birane186@00'];   // peuvent présider : président, secrétaire, resp. projets
+const HIST_VIEW=['AT21_0016','AT21_ZAM68','AT21-001'];                  // voient l'historique : secrétaire, resp. projets, président
+const CODE_SUP='AT21_SUP2026';
 
 // ============ ÉTAT ============
 let me=null,R=null,P=null,ch=null,hands=[],floor=null,floorTimer=null,phase=null,micOn=false,micTrack=null,handUp=false;
 let tChrono=null,tPoll=null,actx=null,started=false;
-const pcs={},auds={},lv={};
+const pcs={},auds={},lv={},videos={};let shareStream=null,sharer=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const isPres=()=>R&&me&&R.president_id===me.id;
+const isPres=()=>!!(R&&me&&(R.president_id===me.id||PRESIDING.includes(me.id)));
 
 // ============ VOIX ============
 const synth=window.speechSynthesis||null;let voice=null;
 function pickVoice(){if(!synth)return;const f=synth.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith('fr'));if(!f.length)return;
- const k=['natural','neural','google','microsoft','amelie','thomas','audrey'];let best=f[0],bs=-1;
- f.forEach(v=>{const n=v.name.toLowerCase();let s=0;k.forEach((w,i)=>{if(n.includes(w))s+=(k.length-i)*10});if(s>bs){bs=s;best=v}});voice=best}
+ const k=[['natural',60],['neural',60],['online',40],['denise',30],['eloise',30],['henri',30],['vivienne',30],['remy',30],['google',20],['amelie',15],['audrey',15],['thomas',10]];let best=f[0],bs=-99;
+ f.forEach(v=>{const n=v.name.toLowerCase();let s=0;k.forEach(([w,p])=>{if(n.includes(w))s+=p});if(/fr-fr/i.test(v.lang))s+=8;if(/compact|espeak|\bfred\b/.test(n))s-=40;if(s>bs){bs=s;best=v}});voice=best}
 if(synth){synth.onvoiceschanged=pickVoice;pickVoice()}
-function speak(t,interrupt){if(!t)return;toast(t);if(!synth)return;try{if(interrupt)synth.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='fr-FR';u.rate=1;synth.speak(u)}catch(e){}}
+// Phrase par phrase, avec légères variations de rythme et de ton pour éviter l'effet robot
+function speak(t,interrupt){if(!t)return;toast(t);if(!synth)return;try{if(interrupt)synth.cancel();
+ (t.match(/[^.!?]+[.!?]?/g)||[t]).forEach(x=>{x=x.trim();if(!x)return;const u=new SpeechSynthesisUtterance(x);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='fr-FR';u.rate=.94+Math.random()*.05;u.pitch=1+(Math.random()*.06-.03);u.volume=1;synth.speak(u)})}catch(e){}}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),4500)}
 
 // ============ INIT ============
@@ -232,6 +246,7 @@ async function entrer(ex){
  const ordre=(R.ordre_du_jour||'').trim();
  $('rI').textContent=R.president_nom?'Présidée par '+R.president_nom:'';
  $('agenda').textContent=ordre||'Aucun ordre du jour.';
+ if(HIST_VIEW.includes(me.id))$('bHist').style.display='inline-flex';
  if(isPres()){$('pres').style.display='block';$('bCfg').style.display='inline-flex';$('tp').value=R.temps_parole_minutes||3}
  if(ex){
   let abs=ex.temps_total_absent_secondes||0;
@@ -294,6 +309,7 @@ async function chargerParticipants(){
    let b='';
    if(p.membre_id===R.president_id)b+='<span class="b p">Président</span>';
    b+=ar<=debut?'<span class="b ok">À l\'heure</span>':(r>0?`<span class="b late">Retard ${r} min</span>`:'');
+   if(isPres()&&p.nombre_departs>0)b+=`<span class="b late">${p.nombre_departs} sortie${p.nombre_departs>1?'s':''}</span>`;
    if(!p.est_present)b+='<span class="b off">Parti</span>';
    if(p.main_levee)b+='<span class="b h">Main levée</span>';
    const fl=floor&&floor.speaker&&floor.speaker.membre_id===p.membre_id;
@@ -316,6 +332,7 @@ function connecter(){
  ch=sb.channel('reunion-'+R.id,{config:{broadcast:{self:true,ack:false},presence:{key:me.id}}});
  ch.on('broadcast',{event:'sig'},({payload})=>onSig(payload))
    .on('broadcast',{event:'floor'},({payload})=>onFloor(payload))
+   .on('broadcast',{event:'share'},({payload})=>onShare(payload))
    .on('broadcast',{event:'refresh'},()=>chargerTout())
    .on('broadcast',{event:'end'},()=>{if(!isPres()){speak('La réunion est terminée.');setTimeout(sortir,2500)}})
    .on('presence',{event:'sync'},syncPairs)
@@ -324,6 +341,7 @@ function connecter(){
 function syncPairs(){
  const ids=Object.keys(ch.presenceState()).filter(k=>k!==me.id);
  ids.forEach(mkPeer);
+ if(shareStream)ch.send({type:'broadcast',event:'share',payload:{from:me.id,on:true}});
  Object.keys(pcs).forEach(k=>{if(!ids.includes(k))fermerPair(k)});
 }
 const sig=(to,o)=>ch&&ch.send({type:'broadcast',event:'sig',payload:{from:me.id,to,...o}});
@@ -337,8 +355,14 @@ function mkPeer(id){
  const st={pc,polite:me.id<id,making:false,ignore:false,tx:null};pcs[id]=st;
  // Le canal audio existe dès le départ : activer/couper le micro ne renégocie plus rien (instantané)
  st.tx=pc.addTransceiver('audio',{direction:'sendrecv'});
+ st.vt=pc.addTransceiver('video',{direction:'sendrecv'});
+ st.sa=pc.addTransceiver('audio',{direction:'sendrecv'});
+ if(shareStream){st.vt.sender.replaceTrack(shareStream.getVideoTracks()[0]);const a=shareStream.getAudioTracks()[0];if(a)st.sa.sender.replaceTrack(a)}
  if(micTrack)st.tx.sender.replaceTrack(micTrack);
- pc.ontrack=e=>{try{e.receiver.playoutDelayHint=0;e.receiver.jitterBufferTarget=0}catch(x){}attacher(id,e.streams[0]||new MediaStream([e.track]))};
+ pc.ontrack=e=>{const i=pc.getTransceivers().indexOf(e.transceiver);
+  if(i===1){videos[id]=new MediaStream([e.track]);if(sharer===id)montrer();return}
+  if(i===2){attacher(id+'#s',new MediaStream([e.track]));return}
+  try{e.receiver.playoutDelayHint=0;e.receiver.jitterBufferTarget=0}catch(x){}attacher(id,e.streams[0]||new MediaStream([e.track]))};
  pc.onicecandidate=e=>{if(e.candidate)sig(id,{c:e.candidate})};
  pc.oniceconnectionstatechange=()=>{if(pc.iceConnectionState==='failed')pc.restartIce()};
  pc.onnegotiationneeded=async()=>{
@@ -359,7 +383,7 @@ async function onSig(m){
   }else if(m.c){try{await pc.addIceCandidate(m.c)}catch(e){if(!st.ignore)console.warn(e)}}
  }catch(e){console.warn('sig',e)}
 }
-function fermerPair(id){const st=pcs[id];if(st){try{st.pc.close()}catch(e){}delete pcs[id]}const a=auds[id];if(a){a.srcObject=null;a.remove();delete auds[id]}delete lv[id]}
+function fermerPair(id){const st=pcs[id];if(st){try{st.pc.close()}catch(e){}delete pcs[id]}const a=auds[id];if(a){a.srcObject=null;a.remove();delete auds[id]}delete lv[id];delete videos[id];const sa=auds[id+'#s'];if(sa){sa.srcObject=null;sa.remove();delete auds[id+'#s']}if(sharer===id){sharer=null;montrer()}}
 function attacher(id,stream){
  let a=auds[id];
  if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;$('rem').appendChild(a);auds[id]=a}
@@ -370,7 +394,7 @@ function attacher(id,stream){
 async function toggleMic(){
  if(micOn)return setMic(false);
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return alert('Le micro nécessite HTTPS ou localhost.');
- if(floor&&floor.speaker&&floor.speaker.membre_id!==me.id&&!isPres())return alert('Une autre personne a la parole. Attendez votre tour.');
+ if(floor&&floor.speaker&&floor.speaker.membre_id!==me.id&&!isPres())return speak(`${floor.speaker.prenom} a la parole. Veuillez garder votre micro fermé jusqu'à votre tour.`,true);
  if(!micTrack){
   try{
    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000,latency:0}});
@@ -405,9 +429,74 @@ function boucleNiveaux(){
   if(id==='__me'&&micOn&&!isPres()&&!(floor&&floor.speaker&&floor.speaker.membre_id===me.id)){
    noise=o.v>.85?noise+1:0;
    if(noise>180){setMic(false);speak(`Micro de ${me.prenom} coupé pour perturbation.`)}
+  }else if(isPres()&&floor&&floor.speaker&&id!==floor.speaker.membre_id&&id!=='__me'&&!id.includes('#')&&!PRESIDING.includes(id)){
+   o.out=o.v>.2?(o.out||0)+1:0;
+   if(o.out>75&&Date.now()>(o.cool||0)){o.cool=Date.now()+15000;o.out=0;const m=MEMBRES[id];speak(`${m?m.prenom:'Un membre'}, ${floor.speaker.prenom} a la parole. Veuillez fermer votre micro.`)}
   }
  }
  if(R)requestAnimationFrame(boucleNiveaux);
+}
+
+// ============ PARTAGE D'ÉCRAN (avec micro séparé) ============
+async function toggleShare(){
+ if(shareStream)return stopShare();
+ if(sharer&&sharer!==me.id)return alert('Quelqu\'un partage déjà son écran.');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)return alert("Le partage d'écran n'est pas disponible sur cet appareil.");
+ try{
+  const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:true});
+  shareStream=s;const v=s.getVideoTracks()[0],a=s.getAudioTracks()[0];
+  try{v.contentHint='detail'}catch(e){}
+  Object.values(pcs).forEach(st=>{st.vt.sender.replaceTrack(v);if(a)st.sa.sender.replaceTrack(a)});
+  v.onended=stopShare;sharer=me.id;
+  ch.send({type:'broadcast',event:'share',payload:{from:me.id,nom:me.prenom,on:true}});
+  majShareBtn();montrer();
+ }catch(e){if(e.name!=='NotAllowedError')alert('Partage impossible : '+e.message)}
+}
+function stopShare(){
+ if(!shareStream)return;
+ shareStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});shareStream=null;
+ Object.values(pcs).forEach(st=>{st.vt.sender.replaceTrack(null);st.sa.sender.replaceTrack(null)});
+ sharer=null;if(ch)ch.send({type:'broadcast',event:'share',payload:{from:me.id,on:false}});
+ majShareBtn();montrer();
+}
+function majShareBtn(){const b=$('bShare'),on=!!shareStream;if(!b)return;b.className='btn'+(on?' bad':'');b.innerHTML=on?'🖥 <span>Arrêter le partage</span>':'🖥 <span>Partager l\'écran</span>'}
+function onShare(p){
+ if(!p)return;
+ if(p.on){sharer=p.from;if(p.from!==me.id)speak(`${p.nom||'Un participant'} partage son écran.`)}
+ else if(sharer===p.from)sharer=null;
+ montrer();
+}
+function montrer(){
+ const st=$('stage'),v=$('vid');if(!st)return;
+ if(!sharer){st.classList.remove('show');v.srcObject=null;return}
+ const s=sharer===me.id?shareStream:videos[sharer];
+ if(!s){st.classList.remove('show');return}
+ v.srcObject=s;v.muted=true;v.play().catch(()=>{});st.classList.add('show');
+ $('stageWho').textContent=sharer===me.id?'Vous partagez votre écran':'Écran de '+(MEMBRES[sharer]?MEMBRES[sharer].prenom:'un participant');
+}
+
+// ============ HISTORIQUE (secrétaire, responsable des projets, président) ============
+async function ouvrirHistorique(){
+ if(!HIST_VIEW.includes(me.id))return;
+ $('histM').classList.add('show');const B=$('histB');B.innerHTML='<p class="empty">Chargement…</p>';
+ const{data,error}=await sb.from('reunion_historique').select('*').limit(800);
+ if(error)return B.innerHTML='<p class="empty">Erreur : '+esc(error.message)+'</p>';
+ if(!data||!data.length)return B.innerHTML='<p class="empty">Aucun historique enregistré.</p>';
+ const g={};data.forEach(r=>(g[r.reunion_id]=g[r.reunion_id]||[]).push(r));
+ const ids=Object.keys(g);
+ const{data:rs}=await sb.from('reunions').select('id,titre,date_reunion').in('id',ids);
+ const info={};(rs||[]).forEach(r=>info[r.id]=r);
+ ids.sort((a,b)=>String((info[b]||{}).date_reunion||'').localeCompare(String((info[a]||{}).date_reunion||'')));
+ B.innerHTML=ids.map(id=>{const i=info[id]||{};
+  return `<div class="hist"><b>${esc(i.titre||'Réunion')}</b> <span class="sub">${esc(i.date_reunion||'')}</span> <button class="btn bad" style="float:right;padding:.3rem .8rem" onclick="supprimerHistorique('${esc(id)}')">Supprimer</button><table><tr><th>Membre</th><th>Statut</th><th>Retard</th><th>Sorties</th><th>Absence</th></tr>${g[id].map(r=>`<tr><td>${esc(r.nom_complet)}</td><td>${esc(r.statut_final)}</td><td>${r.minutes_retard||0} min</td><td>${r.nombre_departs||0}</td><td>${Math.round((r.secondes_absence_cumulees||0)/60)} min</td></tr>`).join('')}</table></div>`}).join('');
+}
+async function supprimerHistorique(id){
+ if(!HIST_VIEW.includes(me.id))return;
+ const c=prompt('Code de suppression :');if(c===null)return;
+ if(c.trim()!==CODE_SUP)return alert('Code incorrect.');
+ const{error}=await sb.from('reunion_historique').delete().eq('reunion_id',id);
+ if(error)return alert('Erreur : '+error.message);
+ ouvrirHistorique();
 }
 
 // ============ MAIN LEVÉE ============
@@ -442,7 +531,7 @@ function onFloor(p){
  if(!floor){box.innerHTML='';chargerParticipants();return}
  const sp=floor.speaker;
  if(sp.membre_id===me.id)speak(`${sp.prenom}, vous avez la parole. Activez votre micro.`,true);
- else{speak(`${sp.prenom} ${sp.nom} a la parole.`,true);if(micOn&&!isPres())setMic(false)}
+ else{speak(`${sp.prenom} ${sp.nom} a la parole.`,true);if(micOn&&!isPres()){setMic(false);speak('Veuillez fermer votre micro, '+sp.prenom+' a la parole.')}}
  const tick=()=>{
   const left=Math.max(0,Math.ceil((floor.fin-Date.now())/1000));
   box.innerHTML=`<div class="floorbox"><b>${esc(sp.prenom)} ${esc(sp.nom)} a la parole</b><em>${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</em></div>`;
@@ -453,7 +542,7 @@ function onFloor(p){
 
 // ============ QUITTER ============
 function nettoyer(){
- clearInterval(tChrono);clearInterval(tPoll);clearInterval(floorTimer);
+ stopShare();clearInterval(tChrono);clearInterval(tPoll);clearInterval(floorTimer);
  if(micTrack){try{micTrack.stop()}catch(e){}micTrack=null}
  Object.keys(pcs).forEach(fermerPair);
  if(ch){try{ch.untrack();sb.removeChannel(ch)}catch(e){}ch=null}
@@ -463,7 +552,7 @@ function nettoyer(){
 function sortir(){nettoyer();location.href='dashboard.html'}
 async function quitterTemporaire(){
  if(!P)return;
- await sb.from('reunion_participants').update({heure_depart:new Date().toISOString(),est_present:false,statut_presence:'parti',main_levee:false,position_main:null}).eq('id',P.id);
+ await sb.from('reunion_participants').update({heure_depart:new Date().toISOString(),est_present:false,statut_presence:'parti',nombre_departs:(P.nombre_departs||0)+1,main_levee:false,position_main:null}).eq('id',P.id);
  refresh();speak(`Vous quittez temporairement. Revenez dans les ${ABSENCE_MAX_MIN} minutes.`);
  setTimeout(sortir,1800);
 }
@@ -506,7 +595,7 @@ async function terminerReunion(){
   list.forEach(p=>{
    const r=Math.max(0,Math.round((new Date(p.heure_arrivee)-debut)/60000));
    let s='présent';if(!p.est_present&&p.statut_presence==='exclu')s='parti_15min';else if(r>1)s='en_retard';
-   rows.push({reunion_id:R.id,membre_id:p.membre_id,nom_complet:`${p.prenom} ${p.nom}`,fonction:p.fonction,statut_final:s,minutes_retard:r,secondes_absence_cumulees:p.temps_total_absent_secondes||0});
+   rows.push({reunion_id:R.id,membre_id:p.membre_id,nom_complet:`${p.prenom} ${p.nom}`,fonction:p.fonction,statut_final:s,minutes_retard:r,secondes_absence_cumulees:p.temps_total_absent_secondes||0,nombre_departs:p.nombre_departs||0});
   });
   const venus=new Set(list.map(p=>p.membre_id));
   Object.entries(MEMBRES).forEach(([id,m])=>{if(!venus.has(id))rows.push({reunion_id:R.id,membre_id:id,nom_complet:`${m.prenom} ${m.nom}`,fonction:m.fonction,statut_final:'absent',minutes_retard:0,secondes_absence_cumulees:0})});
