@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace CPR | AFRICA.TECH21</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Exo 2','Segoe UI',sans-serif; }
+    :root {
+        --cyan: #00e5ff;
+        --cyan-deep: #0099b3;
+        --indigo: #4b0082;
+        --indigo-light: #7b1fa2;
+        --indigo-deep: #2a004d;
+        --gold: #e6c068;
+        --gold-deep: #b8902e;
+        --green: #00ff88;
+        --red: #ff3355;
+        --orange: #ffa500;
+        --deep: #050818;
+        --dark: #0a1024;
+        --panel: rgba(15, 25, 55, 0.72);
+        --panel-strong: rgba(15, 25, 55, 0.9);
+        --border: rgba(0, 229, 255, 0.22);
+        --border-gold: rgba(230, 192, 104, 0.35);
+        --text: #ffffff;
+        --text-sec: #a8c0d8;
+        --text-muted: #6b7f9a;
+        --shadow: 0 12px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 229, 255, 0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+        background:
+            radial-gradient(circle at 15% 10%, rgba(75, 0, 130, 0.35) 0%, transparent 45%),
+            radial-gradient(circle at 85% 90%, rgba(0, 229, 255, 0.10) 0%, transparent 45%),
+            radial-gradient(circle at 50% 50%, rgba(75, 0, 130, 0.15) 0%, transparent 60%),
+            linear-gradient(135deg, var(--deep) 0%, var(--dark) 50%, #0f0030 100%);
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 1.2rem;
+        overflow-x: hidden;
+    }
+    .hologram-grid {
+        position: fixed; inset: 0; z-index: -3; pointer-events: none;
+        background:
+            linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(180deg, rgba(230, 192, 104, 0.02) 1px, transparent 1px);
+        background-size: 60px 60px; animation: gridScan 28s linear infinite;
+    }
+    @keyframes gridScan { 0% { transform: translate(0,0); } 100% { transform: translate(60px,60px); } }
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: -2; }
+    .particle { position: absolute; width: 3px; height: 3px; border-radius: 50%; animation: floatUp 18s infinite linear; }
+    @keyframes floatUp {
+        0% { transform: translateY(100vh); opacity: 0; }
+        10% { opacity: 0.9; } 90% { opacity: 0.9; }
+        100% { transform: translateY(-100px); opacity: 0; }
+    }
+    @keyframes borderFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.35); } }
+    @keyframes crownPulse { 0%,100% { filter: drop-shadow(0 0 20px var(--cyan)); } 50% { filter: drop-shadow(0 0 45px var(--cyan)); } }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* ============ LAYOUT ============ */
+    .shell { display: grid; grid-template-columns: 285px minmax(0, 1fr); gap: 1.4rem; max-width: 1720px; margin: 0 auto; align-items: start; }
+
+    /* ============ SIDEBAR ============ */
+    .sidebar {
+        position: sticky; top: 1.2rem; max-height: calc(100vh - 2.4rem); overflow-y: auto;
+        display: flex; flex-direction: column; gap: 1rem; padding: 1.3rem 1rem;
+        background: linear-gradient(180deg, rgba(15, 25, 60, 0.95), rgba(8, 10, 30, 0.95));
+        backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow);
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.4); border-radius: 5px; }
+    .brand { display: flex; align-items: center; gap: 0.9rem; padding: 0.2rem 0.5rem 1rem; border-bottom: 1px solid var(--border); }
+    .brand-logo {
+        width: 52px; height: 52px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+        font-size: 1.5rem; color: var(--indigo-deep);
+        background: linear-gradient(135deg, var(--cyan), var(--gold));
+        animation: crownPulse 2.8s ease-in-out infinite;
+        box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+    }
+    .brand-name {
+        font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.35rem; letter-spacing: 3px;
+        background: linear-gradient(45deg, var(--cyan), #fff, var(--gold));
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { font-size: 0.68rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); }
+    .me { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.8rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+    .avatar {
+        width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+        font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--indigo-deep);
+        background: linear-gradient(135deg, var(--cyan), var(--gold));
+    }
+    .me strong { display: block; font-size: 0.9rem; line-height: 1.25; }
+    .me small { color: var(--text-muted); font-size: 0.72rem; }
+    .nav { display: flex; flex-direction: column; gap: 0.3rem; }
+    .nav-item {
+        display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.62rem 0.8rem; border-radius: 13px;
+        background: transparent; border: 1px solid transparent; color: var(--text-sec); cursor: pointer;
+        font-weight: 600; font-size: 0.9rem; text-align: left; transition: all 0.25s ease;
+    }
+    .nav-item:hover { background: var(--panel-strong); color: #fff; }
+    .nav-item .n-ico { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); transition: 0.25s; }
+    .nav-item.active { color: #fff; background: linear-gradient(135deg, rgba(75, 0, 130, 0.6), rgba(0, 229, 255, 0.15)); border-color: var(--border-gold); box-shadow: 0 0 24px rgba(0, 229, 255, 0.22); }
+    .nav-item.active .n-ico { color: var(--indigo-deep); background: linear-gradient(135deg, var(--cyan), var(--gold)); }
+    .nav-count { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.12rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--text-sec); }
+    .nav-count.alert { background: var(--orange); color: var(--indigo-deep); font-weight: 700; animation: pulseDot 1.8s infinite; }
+    .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+    .side-link {
+        display: flex; align-items: center; gap: 0.7rem; padding: 0.65rem 0.8rem; border-radius: 11px; background: transparent; border: none;
+        color: var(--text-sec); cursor: pointer; text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: 0.2s; width: 100%; text-align: left;
+    }
+    .side-link:hover { background: var(--panel-strong); color: var(--cyan); }
+    .kbd { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; padding: 0.12rem 0.45rem; border-radius: 5px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text-muted); }
+    .scrim { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 900; }
+
+    /* ============ MAIN ============ */
+    .main { min-width: 0; }
+    .topbar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
+    .topbar h1 { font-family: 'Orbitron', sans-serif; font-size: 1.55rem; letter-spacing: 2px; background: linear-gradient(45deg, var(--cyan), #fff 60%, var(--gold)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .topbar p { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.15rem; }
+    .top-tools { margin-left: auto; display: flex; gap: 0.6rem; }
+    .menu-btn { display: none; }
+    .icon-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--cyan); cursor: pointer; font-size: 1.05rem; }
+    .view { display: none; }
+    .view.active { display: block; animation: riseIn 0.35s ease; }
+
+    /* ============ LOGO CPR GRAND FORMAT ============ */
+    .cpr-logo-hero {
+        position: relative;
+        padding: 3.5rem 2rem 3rem;
+        margin-bottom: 1.6rem;
+        text-align: center;
+        border-radius: 30px;
+        background: linear-gradient(135deg, rgba(75, 0, 130, 0.35), rgba(0, 229, 255, 0.08));
+        border: 1px solid var(--border-gold);
+        box-shadow: 0 0 80px rgba(0, 229, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+        overflow: hidden;
+    }
+    .cpr-logo-hero::before {
+        content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+        background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 229, 255, 0.08) 90deg, transparent 180deg, transparent 270deg, rgba(75, 0, 130, 0.1) 360deg);
+        animation: rotateGlow 30s linear infinite; pointer-events: none;
+    }
+    @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .cpr-logo-big {
+        position: relative; z-index: 2;
+        width: 180px; height: 180px; margin: 0 auto 1.2rem;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: radial-gradient(circle, rgba(75, 0, 130, 0.85), rgba(10, 16, 40, 0.95));
+        border: 3px solid var(--cyan);
+        box-shadow:
+            0 0 40px rgba(0, 229, 255, 0.6),
+            0 0 80px rgba(75, 0, 130, 0.5),
+            inset 0 0 40px rgba(0, 229, 255, 0.15);
+        animation: crownPulse 3s ease-in-out infinite;
+    }
+    .cpr-logo-big::before {
+        content: ''; position: absolute; inset: -14px; border-radius: 50%;
+        border: 2px dashed rgba(230, 192, 104, 0.5);
+        animation: rotateGlow 25s linear infinite reverse;
+    }
+    .cpr-logo-big::after {
+        content: ''; position: absolute; inset: -26px; border-radius: 50%;
+        border: 2px solid transparent; border-top-color: var(--gold); border-right-color: var(--cyan);
+        animation: rotateGlow 15s linear infinite;
+    }
+    .cpr-logo-big .logo-inner {
+        font-size: 4.5rem; color: var(--cyan);
+        filter: drop-shadow(0 0 25px var(--cyan));
+        position: relative; z-index: 2;
+    }
+    .cpr-logo-big .logo-crown {
+        position: absolute; top: -22px; right: -18px;
+        width: 55px; height: 55px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+        color: var(--indigo-deep);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 0 25px rgba(230, 192, 104, 0.7);
+        animation: crownPulse 2s ease-in-out infinite;
+        z-index: 3;
+    }
+    .cpr-logo-big .logo-book {
+        position: absolute; bottom: -15px; left: -15px;
+        width: 50px; height: 50px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+        color: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.3rem;
+        border: 2px solid var(--gold);
+        box-shadow: 0 0 25px rgba(75, 0, 130, 0.7);
+        z-index: 3;
+    }
+    .cpr-logo-title {
+        position: relative; z-index: 2;
+        font-family: 'Orbitron', sans-serif; font-size: 2.6rem; font-weight: 900;
+        letter-spacing: 6px;
+        background: linear-gradient(135deg, var(--cyan), #fff 40%, var(--gold) 80%, var(--cyan));
+        background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        animation: borderFlow 6s linear infinite;
+        margin-bottom: 0.4rem;
+        text-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
+    }
+    .cpr-logo-fullname {
+        position: relative; z-index: 2;
+        font-family: 'Orbitron', sans-serif; font-size: 0.82rem;
+        letter-spacing: 3.5px; text-transform: uppercase;
+        color: var(--text-sec);
+    }
+    .cpr-logo-tagline {
+        position: relative; z-index: 2;
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        margin-top: 1rem; padding: 0.45rem 1.3rem;
+        background: rgba(0, 229, 255, 0.1); border: 1px solid var(--cyan);
+        border-radius: 999px; color: var(--cyan);
+        font-size: 0.76rem; font-weight: 700; letter-spacing: 1.5px;
+    }
+
+    /* ============ PANELS ============ */
+    .panel {
+        background: linear-gradient(135deg, rgba(15, 25, 55, 0.78), rgba(8, 10, 30, 0.78)); backdrop-filter: blur(14px);
+        border: 1px solid var(--border); border-radius: 22px; padding: 1.6rem; margin-bottom: 1.4rem; box-shadow: 0 0 40px rgba(0, 229, 255, 0.06);
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.3rem; }
+    .panel-head h2 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; letter-spacing: 1px; color: var(--cyan); display: flex; align-items: center; gap: 0.75rem; text-shadow: 0 0 14px rgba(0, 229, 255, 0.35); }
+    .panel-tools { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+
+    /* ============ KPI ============ */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+    .kpi {
+        position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; text-align: left; cursor: pointer;
+        background: var(--panel); border: 1px solid var(--border); border-radius: 18px; color: #fff; transition: all 0.3s ease;
+    }
+    .kpi::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent, var(--cyan)); }
+    .kpi:hover { transform: translateY(-4px); border-color: var(--accent, var(--cyan)); box-shadow: 0 14px 36px rgba(0,0,0,0.4); }
+    .kpi .k-ico { width: 50px; height: 50px; flex-shrink: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent); }
+    .kpi .k-num { font-family: 'Orbitron', sans-serif; font-size: 1.7rem; font-weight: 900; line-height: 1.1; }
+    .kpi .k-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-sec); margin-top: 0.3rem; }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.8rem 1.5rem; border: none; border-radius: 12px;
+        font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+    .btn-cyan { background: linear-gradient(135deg, var(--cyan-deep), var(--cyan)); color: var(--indigo-deep); box-shadow: 0 6px 22px rgba(0, 229, 255, 0.25); }
+    .btn-cyan:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.45); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-deep), var(--gold)); color: var(--indigo-deep); box-shadow: 0 6px 22px rgba(230, 192, 104, 0.25); }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(230, 192, 104, 0.45); }
+    .btn-indigo { background: linear-gradient(135deg, var(--indigo), var(--indigo-light)); color: #fff; box-shadow: 0 6px 22px rgba(75, 0, 130, 0.3); }
+    .btn-indigo:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(75, 0, 130, 0.5); }
+    .btn-green { background: linear-gradient(135deg, #00b894, var(--green)); color: #031a0a; box-shadow: 0 6px 22px rgba(0, 255, 136, 0.22); }
+    .btn-green:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-danger { background: linear-gradient(135deg, #8b0000, var(--red)); color: #fff; box-shadow: 0 6px 22px rgba(255, 51, 85, 0.28); }
+    .btn-danger:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-ghost { background: var(--panel); border: 1px solid var(--border); color: var(--text-sec); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+    .btn-sm { padding: 0.55rem 1rem; font-size: 0.76rem; border-radius: 10px; }
+
+    /* ============ FORMS ============ */
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; align-items: end; }
+    .field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+    .form-row .field { margin-bottom: 0; }
+    .field label { color: var(--text-sec); font-weight: 600; font-size: 0.76rem; margin-bottom: 0.4rem; letter-spacing: 0.9px; text-transform: uppercase; }
+    .field label .req { color: var(--red); }
+    .field input, .field select, .field textarea, .ctl {
+        width: 100%; padding: 0.8rem 1rem; background: rgba(0,0,0,0.45); border: 1px solid var(--border); border-radius: 11px;
+        color: var(--text); font-size: 0.97rem; outline: none; transition: 0.25s;
+    }
+    .field textarea { resize: vertical; line-height: 1.65; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14); }
+    .field select option { background: var(--dark); }
+    input[type="date"] { color-scheme: dark; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; align-items: center; }
+    .actions .spacer { flex: 1; }
+
+    /* ============ EDITOR ============ */
+    .editor-toolbar {
+        position: sticky; top: 0.6rem; z-index: 40; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; padding: 0.55rem; margin-bottom: 0.9rem;
+        background: rgba(5, 8, 24, 0.94); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .tb-group { display: flex; gap: 0.25rem; align-items: center; padding-right: 0.45rem; margin-right: 0.2rem; border-right: 1px solid rgba(0, 229, 255, 0.15); }
+    .tb-group:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .tb { min-width: 36px; height: 36px; padding: 0 0.6rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; background: rgba(255,255,255,0.04); border: 1px solid transparent; border-radius: 9px; color: #fff; cursor: pointer; transition: 0.2s; font-size: 0.85rem; }
+    .tb:hover { background: rgba(0, 229, 255, 0.14); border-color: rgba(0, 229, 255, 0.5); }
+    .tb.active { background: rgba(0, 229, 255, 0.2); border-color: var(--cyan); color: var(--cyan); }
+    .tb-select { height: 36px; padding: 0 1.8rem 0 0.7rem; background-color: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 9px; color: #fff; font-size: 0.82rem; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23a8c0d8' stroke-width='3'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat: no-repeat; background-position: right 0.6rem center; }
+    .tb-select option { background: var(--dark); }
+    .paper { background: linear-gradient(180deg, #f8f5fa 0%, #eee8f2 100%); color: #1a0033; line-height: 1.8; font-size: 1rem; overflow-wrap: anywhere; }
+    .paper h1 { font-size: 1.85rem; color: #4a0a80; margin: 1.1rem 0 0.6rem; }
+    .paper h2 { font-size: 1.4rem; color: #6a0dad; margin: 1.1rem 0 0.5rem; }
+    .paper h3 { font-size: 1.15rem; color: #6a0dad; margin: 1rem 0 0.4rem; }
+    .paper p { margin-bottom: 0.8rem; }
+    .paper ul, .paper ol { padding-left: 1.8rem; margin: 0.4rem 0 0.9rem; }
+    .paper li { margin-bottom: 0.25rem; }
+    .paper a { color: #5a1ea8; text-decoration: underline; }
+    .paper blockquote { margin: 1rem 0; padding: 0.7rem 1.2rem; border-left: 4px solid #6a0dad; background: rgba(106, 13, 173, 0.08); border-radius: 0 10px 10px 0; font-style: italic; }
+    .paper table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .paper table td, .paper table th { border: 1px solid rgba(106, 13, 173, 0.45); padding: 0.5rem 0.7rem; }
+    .paper table th { background: #e4d8ee; }
+    .editor { position: relative; min-height: 440px; padding: 2rem 2.2rem; border-radius: 14px; outline: none; border: 1px solid var(--border); caret-color: #6a0dad; }
+    .editor:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2); }
+    .editor.is-empty::before { content: attr(data-placeholder); position: absolute; color: #7a6890; font-style: italic; pointer-events: none; }
+    .statusbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 0.8rem; padding: 0.55rem 1rem; border-radius: 10px; background: rgba(0,0,0,0.3); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-sec); }
+    .statusbar .counters { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .statusbar i { color: var(--cyan); margin-right: 0.35rem; }
+
+    /* ============ LISTS ============ */
+    .list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 16px; transition: all 0.25s ease; }
+    .item:hover { border-color: var(--cyan); background: rgba(0, 229, 255, 0.05); transform: translateX(3px); }
+    .i-icon { width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: var(--cyan); background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.4); }
+    .i-icon.gold { color: var(--gold); background: rgba(230, 192, 104, 0.1); border-color: var(--border-gold); }
+    .i-icon.red { color: var(--red); background: rgba(255, 51, 85, 0.1); border-color: rgba(255, 51, 85, 0.4); }
+    .i-icon.green { color: var(--green); background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.4); }
+    .i-body { flex: 1; min-width: 0; cursor: pointer; }
+    .i-title { font-weight: 700; font-size: 1.02rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .i-excerpt { color: var(--text-muted); font-size: 0.84rem; margin-top: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .i-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.45rem; font-size: 0.78rem; color: var(--text-sec); align-items: center; }
+    .i-meta i { color: var(--cyan); margin-right: 0.35rem; }
+    .i-actions { display: inline-flex; gap: 0.35rem; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .act { min-width: 36px; height: 36px; padding: 0 0.7rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 10px; border: 1px solid transparent; background: rgba(255,255,255,0.05); color: var(--text-sec); cursor: pointer; transition: 0.25s; font-size: 0.9rem; }
+    .act:hover { color: var(--cyan); border-color: rgba(0, 229, 255, 0.5); background: rgba(0, 229, 255, 0.1); }
+    .act.green:hover { color: var(--green); border-color: rgba(0, 255, 136, 0.5); }
+    .act.danger:hover { color: var(--red); border-color: rgba(255, 51, 85, 0.5); }
+
+    .chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.18rem 0.65rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; white-space: nowrap; }
+    .chip.ok { color: var(--green); background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.4); }
+    .chip.warn { color: var(--orange); background: rgba(255, 165, 0, 0.1); border: 1px solid rgba(255, 165, 0, 0.45); }
+    .chip.bad { color: var(--red); background: rgba(255, 51, 85, 0.1); border: 1px solid rgba(255, 51, 85, 0.45); }
+    .chip.type { color: var(--cyan); background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.4); text-transform: uppercase; }
+    .chip.gold { color: var(--gold); background: rgba(230, 192, 104, 0.1); border: 1px solid var(--border-gold); }
+
+    /* ============ VOICE ============ */
+    .voice-orb {
+        position: fixed; bottom: 2rem; right: 2rem;
+        width: 76px; height: 76px; border-radius: 50%;
+        background: linear-gradient(135deg, var(--indigo), var(--indigo-light));
+        border: 3px solid var(--cyan); cursor: pointer; z-index: 9990;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.7rem; color: var(--cyan);
+        box-shadow: 0 0 30px rgba(0, 229, 255, 0.6), 0 0 60px rgba(75, 0, 130, 0.4);
+        transition: all 0.3s ease;
+        animation: voiceFloat 4s ease-in-out infinite;
+    }
+    @keyframes voiceFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .voice-orb:hover { transform: scale(1.1); box-shadow: 0 0 45px rgba(0, 229, 255, 0.9), 0 0 80px rgba(75, 0, 130, 0.6); }
+    .voice-orb.listening {
+        background: linear-gradient(135deg, #8b0000, var(--red));
+        border-color: #fff; color: #fff;
+        animation: voicePulse 1.2s infinite;
+    }
+    @keyframes voicePulse { 0%,100% { box-shadow: 0 0 40px rgba(255, 51, 85, 0.8); } 50% { box-shadow: 0 0 70px rgba(255, 51, 85, 1); } }
+    .voice-transcript {
+        position: fixed; bottom: 110px; right: 2rem;
+        max-width: 380px; padding: 1rem 1.3rem;
+        background: linear-gradient(135deg, rgba(5, 8, 24, 0.98), rgba(15, 25, 55, 0.98));
+        border: 2px solid var(--cyan); border-radius: 16px;
+        color: #fff; font-size: 0.9rem; line-height: 1.5;
+        box-shadow: 0 0 40px rgba(0, 229, 255, 0.5);
+        z-index: 9991; display: none;
+    }
+    .voice-transcript.show { display: block; animation: riseIn 0.3s ease; }
+    .voice-transcript::before {
+        content: '🎤 '; font-size: 1.1rem;
+        display: inline-block; margin-right: 0.4rem;
+    }
+    .voice-transcript strong { color: var(--cyan); }
+
+    /* ============ MODAL ============ */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86); backdrop-filter: blur(10px); z-index: 9000; align-items: center; justify-content: center; padding: 1.2rem; }
+    .modal-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
+    .modal-content {
+        position: relative; overflow: hidden; overflow-y: auto; width: 100%; max-width: 700px; max-height: 94vh; padding: 2rem; border-radius: 22px;
+        background: linear-gradient(135deg, #050818 0%, #0a1024 100%);
+        border: 1px solid var(--border-gold); animation: popIn 0.3s ease;
+        box-shadow: 0 0 70px rgba(0, 229, 255, 0.35);
+    }
+    .modal-content::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--gold), var(--indigo), var(--cyan)); background-size: 200% 100%; animation: borderFlow 4s linear infinite; }
+    .modal-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.4rem; }
+    .modal-head .m-icon { width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--cyan); background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.4); }
+    .modal-head h2 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: var(--cyan); letter-spacing: 1px; }
+    .modal-close { margin-left: auto; width: 36px; height: 36px; border: none; border-radius: 10px; background: var(--panel); color: var(--text-sec); cursor: pointer; flex-shrink: 0; }
+    .modal-close:hover { background: rgba(255, 51, 85, 0.15); color: var(--red); }
+    .modal-actions { display: flex; gap: 0.8rem; margin-top: 1.5rem; justify-content: flex-end; flex-wrap: wrap; }
+    .modal-actions .btn { min-width: 130px; }
+
+    /* ============ TOASTS ============ */
+    .toast-stack { position: fixed; bottom: 1.6rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 0.6rem; z-index: 10000; pointer-events: none; }
+    .toast { display: flex; align-items: center; gap: 0.7rem; padding: 0.9rem 1.4rem; border-radius: 13px; background: rgba(5, 8, 24, 0.97); border: 1px solid var(--cyan); color: #fff; font-weight: 600; font-size: 0.95rem; box-shadow: 0 10px 35px rgba(0,0,0,0.55); animation: riseIn 0.3s ease; }
+    .toast.success { border-color: var(--green); } .toast.success i { color: var(--green); }
+    .toast.error { border-color: var(--red); } .toast.error i { color: var(--red); }
+    .toast.warn { border-color: var(--orange); } .toast.warn i { color: var(--orange); }
+
+    /* ============ DENIED ============ */
+    .denied { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; padding: 2rem; }
+    .denied i { font-size: 4.2rem; color: var(--cyan); text-shadow: 0 0 35px rgba(0, 229, 255, 0.7); }
+    .denied h1 { font-family: 'Orbitron', sans-serif; color: var(--cyan); letter-spacing: 3px; }
+    .denied p { color: var(--text-sec); max-width: 440px; line-height: 1.6; }
+    .denied a { color: var(--gold); font-weight: 600; text-decoration: none; }
+
+    /* ============ EMPTY / ERROR ============ */
+    .empty, .errorbox { text-align: center; color: var(--text-sec); padding: 2.6rem 1rem; }
+    .empty i, .errorbox i { font-size: 2.6rem; margin-bottom: 0.9rem; display: block; color: rgba(0, 229, 255, 0.35); }
+    .errorbox i { color: var(--red); }
+    .empty h3, .errorbox h3 { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: #fff; margin-bottom: 0.4rem; }
+
+    /* ============ ANALYSE SCORE ============ */
+    .analyse { margin-top: 1rem; padding: 1.1rem 1.3rem; border-radius: 16px; background: linear-gradient(135deg, rgba(15, 25, 55, 0.95), rgba(5, 8, 24, 0.95)); border: 1px solid var(--border); }
+    .analyse-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+    .analyse-title { display: flex; align-items: center; gap: 0.6rem; font-family: 'Orbitron', sans-serif; font-size: 0.82rem; letter-spacing: 1px; color: var(--cyan); }
+    .analyse-title .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulseDot 1.6s infinite; }
+    .score { display: flex; align-items: baseline; gap: 0.5rem; font-family: 'Orbitron', sans-serif; }
+    .score .score-num { font-size: 1.5rem; font-weight: 900; color: var(--cyan); }
+    .score .score-lbl { font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-sec); }
+    .score-track { height: 6px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 0.8rem; }
+    .score-fill { height: 100%; width: 0; border-radius: 6px; background: var(--cyan); transition: width 0.5s ease, background 0.4s; }
+    .analyse-list { list-style: none; max-height: 190px; overflow-y: auto; }
+    .analyse-list li { padding: 0.5rem 0.8rem; margin-bottom: 0.35rem; border-radius: 8px; font-size: 0.88rem; background: rgba(0, 229, 255, 0.05); border-left: 3px solid var(--cyan); color: #e6dcee; }
+    .analyse-list li.warn { border-left-color: var(--orange); background: rgba(255, 165, 0, 0.08); }
+    .analyse-list li.ok { border-left-color: var(--green); background: rgba(0, 255, 136, 0.08); }
+    .analyse-list li.info { border-left-color: var(--cyan); background: rgba(0, 229, 255, 0.08); }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) {
+        body { padding: 0.8rem; }
+        .shell { grid-template-columns: 1fr; }
+        .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-height: none; border-radius: 0 24px 24px 0; z-index: 950; transform: translateX(-110%); transition: transform 0.3s ease; }
+        .sidebar.open { transform: translateX(0); }
+        .scrim.active { display: block; }
+        .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+        .cpr-logo-big { width: 130px; height: 130px; }
+        .cpr-logo-big .logo-inner { font-size: 3.2rem; }
+        .cpr-logo-title { font-size: 1.9rem; letter-spacing: 3px; }
+    }
+    @media (max-width: 700px) {
+        .cpr-logo-hero { padding: 2rem 1rem; }
+        .cpr-logo-title { font-size: 1.5rem; }
+        .cpr-logo-fullname { font-size: 0.65rem; letter-spacing: 2px; }
+        .editor-toolbar { position: static; }
+        .voice-orb { width: 64px; height: 64px; font-size: 1.4rem; bottom: 1.2rem; right: 1.2rem; }
+        .voice-transcript { right: 1.2rem; bottom: 90px; max-width: 280px; font-size: 0.8rem; }
+    }
+</style>
+</head>
+<body>
+<div class="hologram-grid"></div>
+<div class="particles" id="particles"></div>
+
+<!-- ============ SIDEBAR ============ -->
+<div class="shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo"><i class="fas fa-graduation-cap"></i></div>
+            <div>
+                <div class="brand-name">CPR</div>
+                <div class="brand-sub">Pédagogie & Recherche</div>
+            </div>
+        </div>
+        <div class="me">
+            <div class="avatar" id="meAvatar">?</div>
+            <div><strong id="meName">Chargement…</strong><small id="meRole"></small></div>
+        </div>
+        <nav class="nav" id="nav">
+            <button class="nav-item active" data-tab="overview"><span class="n-ico"><i class="fas fa-chart-line"></i></span> Vue d'ensemble</button>
+            <button class="nav-item" data-tab="cours"><span class="n-ico"><i class="fas fa-book-open"></i></span> Cours <span class="nav-count" id="cntCours">0</span></button>
+            <button class="nav-item" data-tab="recherches"><span class="n-ico"><i class="fas fa-flask"></i></span> Recherches <span class="nav-count" id="cntRech">0</span></button>
+            <button class="nav-item" data-tab="analyse"><span class="n-ico"><i class="fas fa-microscope"></i></span> Analyse CSIV <span class="nav-count alert" id="cntAnalyse" style="display:none;">0</span></button>
+            <button class="nav-item" data-tab="cahiers"><span class="n-ico"><i class="fas fa-file-contract"></i></span> Cahiers des charges <span class="nav-count" id="cntCahiers">0</span></button>
+            <button class="nav-item" data-tab="communications"><span class="n-ico"><i class="fas fa-bullhorn"></i></span> Communications</button>
+            <button class="nav-item" data-tab="rapports"><span class="n-ico"><i class="fas fa-file-lines"></i></span> Rapports <span class="nav-count" id="cntRapports">0</span></button>
+            <button class="nav-item" data-tab="equipe"><span class="n-ico"><i class="fas fa-users"></i></span> Équipe CPR <span class="nav-count" id="cntEquipe">0</span></button>
+            <button class="nav-item" data-tab="candidatures"><span class="n-ico"><i class="fas fa-user-plus"></i></span> Candidatures <span class="nav-count alert" id="cntCand" style="display:none;">0</span></button>
+        </nav>
+        <div class="side-foot">
+            <a class="side-link" href="espace-direction.html"><i class="fas fa-arrow-left"></i> Espace Direction</a>
+        </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+        <header class="topbar">
+            <button class="icon-btn menu-btn" id="btnMenu"><i class="fas fa-bars"></i></button>
+            <div><h1 id="pageTitle">Vue d'ensemble</h1><p id="pageSub">Pilotez la pédagogie, la recherche et le contrôle CSIV</p></div>
+        </header>
+
+        <!-- ============ VUE D'ENSEMBLE ============ -->
+        <section class="view active" id="view-overview">
+            <!-- LOGO CPR GRAND FORMAT -->
+            <div class="cpr-logo-hero">
+                <div class="cpr-logo-big">
+                    <div class="logo-crown"><i class="fas fa-crown"></i></div>
+                    <div class="logo-book"><i class="fas fa-book"></i></div>
+                    <i class="fas fa-graduation-cap logo-inner"></i>
+                </div>
+                <div class="cpr-logo-title">CPR</div>
+                <div class="cpr-logo-fullname">Cellule Pédagogique &amp; de Recherche</div>
+                <div class="cpr-logo-tagline"><i class="fas fa-bolt"></i> AFRICA.TECH21 — Excellence &amp; Innovation</div>
+            </div>
+
+            <div class="kpi-grid" id="kpiGrid"></div>
+
+            <div class="grid-2">
+                <div class="panel">
+                    <div class="panel-head"><h2><i class="fas fa-hourglass-half"></i> Prochaines échéances</h2></div>
+                    <div id="ovDeadlines"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h2><i class="fas fa-clock-rotate-left"></i> Activité récente</h2></div>
+                    <div id="ovFeed"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ COURS ============ -->
+        <section class="view" id="view-cours">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-book-open"></i> <span id="coursFormTitle">Nouveau cours</span></h2></div>
+                <div class="form-row">
+                    <div class="field"><label>Titre <span class="req">*</span></label><input type="text" id="coursTitre" placeholder="Ex : Introduction à l'électronique"></div>
+                    <div class="field"><label>Matière</label>
+                        <select id="coursMatiere">
+                            <option value="Informatique">💻 Informatique</option>
+                            <option value="Robotique">🤖 Robotique</option>
+                            <option value="Physique">⚛️ Physique</option>
+                            <option value="Autre">📌 Autre</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>Niveau</label>
+                        <select id="coursNiveau">
+                            <option value="Débutant">Débutant</option>
+                            <option value="Intermédiaire">Intermédiaire</option>
+                            <option value="Avancé">Avancé</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field"><label>Description / Contenu</label><textarea id="coursDesc" rows="6" placeholder="Décrivez le cours, ses objectifs, son contenu…"></textarea></div>
+                <div class="actions">
+                    <button class="btn btn-cyan" id="btnCoursSave"><i class="fas fa-save"></i> <span>Enregistrer le cours</span></button>
+                    <button class="btn btn-ghost" id="btnCoursCancel" style="display:none;"><i class="fas fa-times"></i> Annuler</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-list"></i> Cours créés</h2></div>
+                <div class="list" id="coursList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+
+        <!-- ============ RECHERCHES ============ -->
+        <section class="view" id="view-recherches">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-flask"></i> <span id="rechFormTitle">Nouvelle recherche</span></h2></div>
+                <div class="field"><label>Titre <span class="req">*</span></label><input type="text" id="rechTitre" placeholder="Ex : Optimisation des cultures par capteurs IoT"></div>
+                <div class="field"><label>Problématique</label><textarea id="rechProbleme" rows="3" placeholder="Quel problème cherchez-vous à résoudre ?"></textarea></div>
+                <div class="field"><label>Méthodologie</label><textarea id="rechMethode" rows="3" placeholder="Comment allez-vous procéder ?"></textarea></div>
+                <div class="field"><label>Résultats préliminaires</label><textarea id="rechResultats" rows="3" placeholder="Résultats déjà observés…"></textarea></div>
+                <div class="form-row">
+                    <div class="field"><label>Statut</label>
+                        <select id="rechStatut">
+                            <option value="en_cours">🔬 En cours</option>
+                            <option value="terminee">✅ Terminée</option>
+                            <option value="publiee">📢 Publiée</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-cyan" id="btnRechSave"><i class="fas fa-save"></i> <span>Enregistrer</span></button>
+                    <button class="btn btn-ghost" id="btnRechCancel" style="display:none;"><i class="fas fa-times"></i> Annuler</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-list"></i> Recherches menées</h2></div>
+                <div class="list" id="rechList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+
+        <!-- ============ ANALYSE CSIV ============ -->
+        <section class="view" id="view-analyse">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-microscope"></i> Propositions reçues de la CSIV</h2></div>
+                <div class="list" id="analyseList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+
+        <!-- ============ CAHIERS ============ -->
+        <section class="view" id="view-cahiers">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-file-contract"></i> <span id="cahierFormTitle">Nouveau cahier des charges</span></h2></div>
+                <div class="field"><label>Titre <span class="req">*</span></label><input type="text" id="cahierTitre" placeholder="Titre du cahier des charges"></div>
+                <div class="field"><label>Contenu / Spécifications</label><textarea id="cahierContenu" rows="7" placeholder="Détaillez les spécifications techniques…"></textarea></div>
+                <div class="actions">
+                    <button class="btn btn-cyan" id="btnCahierSave"><i class="fas fa-save"></i> <span>Enregistrer</span></button>
+                    <button class="btn btn-ghost" id="btnCahierCancel" style="display:none;"><i class="fas fa-times"></i> Annuler</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-paper-plane"></i> Cahiers créés</h2></div>
+                <div class="list" id="cahierList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+
+        <!-- ============ COMMUNICATIONS ============ -->
+        <section class="view" id="view-communications">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-bullhorn"></i> Nouvelle communication CPR</h2></div>
+                <div class="field"><label>Titre <span class="req">*</span></label><input type="text" id="commTitre" placeholder="Titre de la communication"></div>
+                <div id="commToolbar"></div>
+                <div class="paper editor is-empty" id="commEditor" contenteditable="true" data-placeholder="Rédigez votre communication…"></div>
+                <div class="statusbar">
+                    <div class="counters"><span><i class="fas fa-font"></i><span id="commWords">0</span> mots</span><span><i class="fas fa-text-width"></i><span id="commChars">0</span> caractères</span></div>
+                    <span id="commState">Prêt</span>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-cyan" id="btnCommSave"><i class="fas fa-paper-plane"></i> <span>Publier</span></button>
+                    <button class="btn btn-ghost" id="btnCommClear"><i class="fas fa-eraser"></i> Effacer</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-box-archive"></i> Communications publiées</h2></div>
+                <div class="list" id="commList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+
+        <!-- ============ RAPPORTS ============ -->
+        <section class="view" id="view-rapports">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-file-lines"></i> Nouveau rapport CPR</h2></div>
+                <div class="form-row">
+                    <div class="field"><label>Titre <span class="req">*</span></label><input type="text" id="rapTitre" placeholder="Ex : Rapport CPR — Décembre 2026"></div>
+                    <div class="field"><label>Type</label>
+                        <select id="rapType">
+                            <option value="mensuel">📅 Mensuel</option>
+                            <option value="recherche">🔬 Recherche</option>
+                            <option value="incident">⚠️ Incident</option>
+                            <option value="autre">📌 Autre</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="rapToolbar"></div>
+                <div class="paper editor" id="rapEditor" contenteditable="true" data-placeholder="Contenu du rapport…"></div>
+                <div class="statusbar">
+                    <div class="counters"><span><i class="fas fa-font"></i><span id="rapWords">0</span> mots</span><span><i class="fas fa-text-width"></i><span id="rapChars">0</span> caractères</span></div>
+                    <span id="rapState">Prêt</span>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-cyan" id="btnRapSave"><i class="fas fa-save"></i> <span>Brouillon</span></button>
+                    <button class="btn btn-green" id="btnRapSend"><i class="fas fa-paper-plane"></i> <span>Transmettre</span></button>
+                    <button class="btn btn-gold" id="btnRapPdf"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn btn-ghost" id="btnRapClear"><i class="fas fa-eraser"></i> Effacer</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-clock-rotate-left"></i> Rapports</h2></div>
+                <div class="list" id="rapList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+
+        <!-- ============ ÉQUIPE ============ -->
+        <section class="view" id="view-equipe">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-user-plus"></i> Ajouter un membre à l'équipe CPR</h2></div>
+                <div class="form-row">
+                    <div class="field"><label>ID du membre <span class="req">*</span></label><input type="text" id="eqId" placeholder="Ex : AT21_000"></div>
+                    <div class="field"><label>Nom complet <span class="req">*</span></label><input type="text" id="eqNom" placeholder="Ex : INCONITO"></div>
+                    <div class="field"><label>Rôle dans la CPR</label><input type="text" id="eqRole" placeholder="Ex : Enseignant robotique"></div>
+                </div>
+                <div class="actions"><button class="btn btn-cyan" id="btnEqAdd"><i class="fas fa-plus"></i> Ajouter</button></div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-users"></i> Équipe CPR</h2></div>
+                <div class="list" id="equipeList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+
+        <!-- ============ CANDIDATURES ============ -->
+        <section class="view" id="view-candidatures">
+            <div class="panel">
+                <div class="panel-head"><h2><i class="fas fa-user-plus"></i> Candidatures reçues</h2></div>
+                <div class="list" id="candList"><div class="empty"><i class="fas fa-spinner fa-spin"></i><p>Chargement…</p></div></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ============ ASSISTANT VOCAL AVANCÉ ============ -->
+<button class="voice-orb" id="voiceOrb" title="Assistant vocal CPR"><i class="fas fa-microphone"></i></button>
+<div class="voice-transcript" id="voiceTranscript"></div>
+
+<!-- ============ MODAL ANALYSE ============ -->
+<div class="modal-overlay" id="analyseModal">
+    <div class="modal-content">
+        <div class="modal-head">
+            <div class="m-icon"><i class="fas fa-microscope"></i></div>
+            <div><h2 id="analyseTitle">Analyser le projet</h2><p id="analyseMeta" style="color:var(--text-muted);font-size:0.82rem;"></p></div>
+            <button class="modal-close" id="analyseClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="field"><label>Note (0-10)</label><input type="number" id="analyseNote" min="0" max="10" step="1" value="5"></div>
+        <div class="field"><label>Commentaire</label><textarea id="analyseComment" rows="4" placeholder="Votre analyse…"></textarea></div>
+        <div class="modal-actions">
+            <button class="btn btn-danger" id="btnReject"><i class="fas fa-times"></i> Rejeter</button>
+            <button class="btn btn-green" id="btnAccept"><i class="fas fa-check"></i> Accepter</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function() {
+    'use strict';
+
+    const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+
+    const ALLOWED_IDS = ['AT21_DH001', 'Birane186@00', 'AT21_006'];
+    const CPR_RESPONSABLE = 'AT21_DH001';
+
+    if (localStorage.getItem('memberLoggedIn') !== 'true') {
+        window.location.href = 'espace-membres.html';
+        return;
+    }
+
+    const memberId = localStorage.getItem('memberId') || '';
+    if (!ALLOWED_IDS.includes(memberId)) {
+        document.body.innerHTML = '<div class="denied"><i class="fas fa-lock"></i><h1>ACCÈS REFUSÉ</h1><p>Cet espace est réservé à la Cellule Pédagogique et de Recherche.</p><a href="dashboard.html"><i class="fas fa-arrow-left"></i> Retour Dashboard</a></div>';
+        return;
+    }
+
+    if (!window.supabase) {
+        document.body.innerHTML = '<div class="denied"><i class="fas fa-wifi"></i><h1>CONNEXION IMPOSSIBLE</h1><p>Supabase n\'a pas pu être chargé.</p></div>';
+        return;
+    }
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const memberNom = localStorage.getItem('memberNom') || '';
+    const memberPrenom = localStorage.getItem('memberPrenom') || '';
+    const memberFonction = localStorage.getItem('memberFonction') || '';
+    const fullName = (memberPrenom + ' ' + memberNom).trim();
+
+    const $ = id => document.getElementById(id);
+    const esc = v => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const now = () => new Date().toISOString();
+
+    function showToast(msg, type='info') {
+        const icons = { success:'fa-circle-check', error:'fa-circle-xmark', warn:'fa-triangle-exclamation', info:'fa-circle-info' };
+        const t = document.createElement('div');
+        t.className = 'toast ' + type;
+        t.innerHTML = `<i class="fas ${icons[type]||icons.info}"></i><span>${esc(msg)}</span>`;
+        $('toastStack').appendChild(t);
+        setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.5s'; setTimeout(() => t.remove(), 500); }, 3500);
+    }
+
+    // ============ VOIX ============
+    const synth = window.speechSynthesis;
+    let chosenVoice = null;
+    function pickVoice() {
+        const vs = synth.getVoices();
+        if (!vs || !vs.length) return;
+        const fr = vs.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+        if (!fr.length) return;
+        chosenVoice = fr.find(v => /natural|neural|google|microsoft/i.test(v.name)) || fr[0];
+    }
+    if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = pickVoice;
+    pickVoice();
+
+    function speak(text, interrupt=true) {
+        if (!text) return;
+        if (interrupt) synth.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        if (chosenVoice) { u.voice = chosenVoice; u.lang = chosenVoice.lang; }
+        else u.lang = 'fr-FR';
+        u.rate = 1; u.pitch = 1; u.volume = 1;
+        synth.speak(u);
+        showTranscript(text);
+    }
+
+    function showTranscript(text) {
+        const t = $('voiceTranscript');
+        t.innerHTML = '<strong>CPR :</strong> ' + esc(text);
+        t.classList.add('show');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('show'), 5000);
+    }
+
+    // ============ RECONNAISSANCE VOCALE ============
+    let recognition = null;
+    let listening = false;
+
+    function initRecognition() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return false;
+        recognition = new SR();
+        recognition.lang = 'fr-FR';
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.onresult = e => {
+            const cmd = e.results[0][0].transcript.toLowerCase().trim();
+            showTranscript('🎤 « ' + cmd + ' »');
+            traiterCommande(cmd);
+        };
+        recognition.onend = () => {
+            listening = false;
+            $('voiceOrb').classList.remove('listening');
+        };
+        recognition.onerror = e => {
+            listening = false;
+            $('voiceOrb').classList.remove('listening');
+            if (e.error !== 'no-speech') showToast('Erreur micro : ' + e.error, 'error');
+        };
+        return true;
+    }
+
+    function toggleVoice() {
+        if (!recognition && !initRecognition()) { showToast('Reconnaissance vocale non supportée', 'warn'); return; }
+        if (listening) {
+            recognition.stop();
+        } else {
+            try {
+                recognition.start();
+                listening = true;
+                $('voiceOrb').classList.add('listening');
+                speak('Assistant CPR activé.');
+            } catch (e) { console.warn(e); }
+        }
+    }
+
+    function traiterCommande(cmd) {
+        if (cmd.includes('vue d\'ensemble') || cmd.includes('accueil') || cmd.includes('tableau de bord')) { switchTab('overview'); speak('Vue d\'ensemble.'); return; }
+        if (cmd.includes('cours')) { switchTab('cours'); speak('Section cours.'); return; }
+        if (cmd.includes('recherche')) { switchTab('recherches'); speak('Section recherches.'); return; }
+        if (cmd.includes('analyse') || cmd.includes('csiv')) { switchTab('analyse'); speak('Section analyse CSIV.'); return; }
+        if (cmd.includes('cahier')) { switchTab('cahiers'); speak('Section cahiers des charges.'); return; }
+        if (cmd.includes('communication')) { switchTab('communications'); speak('Section communications.'); return; }
+        if (cmd.includes('rapport')) { switchTab('rapports'); speak('Section rapports.'); return; }
+        if (cmd.includes('équipe') || cmd.includes('equipe')) { switchTab('equipe'); speak('Section équipe.'); return; }
+        if (cmd.includes('candidature')) { switchTab('candidatures'); speak('Section candidatures.'); return; }
+        if (cmd.includes('lis le dernier rapport') || cmd.includes('lire le dernier rapport')) { lireDernierRapport(); return; }
+        if (cmd.includes('combien') || cmd.includes('statistiques') || cmd.includes('kpi')) { lireKPIs(); return; }
+        speak('Commande non reconnue. Essayez : « cours », « recherches », « analyse CSIV », « rapports », « candidatures ».');
+    }
+
+    async function lireKPIs() {
+        const kpis = [
+            'Cours : ' + ($('cntCours')?.textContent || 0),
+            'Recherches : ' + ($('cntRech')?.textContent || 0),
+            'Analyses CSIV en attente : ' + ($('cntAnalyse')?.textContent || 0),
+            'Rapports : ' + ($('cntRapports')?.textContent || 0),
+            'Candidatures : ' + ($('cntCand')?.textContent || 0)
+        ];
+        speak('Voici l\'état de la CPR. ' + kpis.join('. ') + '.');
+    }
+
+    async function lireDernierRapport() {
+        try {
+            const { data } = await supabaseClient.from('cpr_rapports').select('*').order('created_at', { ascending: false }).limit(1);
+            if (!data || !data.length) { speak('Aucun rapport disponible.'); return; }
+            const r = data[0];
+            speak('Dernier rapport : ' + r.titre + '. Contenu : ' + String(r.contenu || '').replace(/<[^>]+>/g, ' ').slice(0, 500));
+        } catch (e) { speak('Erreur de lecture.'); }
+    }
+
+    $('voiceOrb').addEventListener('click', toggleVoice);
+
+    // ============ NAVIGATION ============
+    const pageTitles = {
+        overview: ['Vue d\'ensemble', 'Pilotez la pédagogie, la recherche et le contrôle CSIV'],
+        cours: ['Cours', 'Créez et gérez les cours de la CPR'],
+        recherches: ['Recherches', 'Laboratoire de recherche CPR'],
+        analyse: ['Analyse CSIV', 'Évaluez et décidez des propositions CSIV'],
+        cahiers: ['Cahiers des charges', 'Rédigez les cahiers des charges techniques'],
+        communications: ['Communications', 'Annonces et publications de la CPR'],
+        rapports: ['Rapports', 'Rédigez et transmettez les rapports CPR'],
+        equipe: ['Équipe CPR', 'Gérez les membres de la cellule'],
+        candidatures: ['Candidatures', 'Traitez les demandes d\'adhésion à la CPR']
+    };
+
+    function switchTab(tab) {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.querySelector(`.nav-item[data-tab="${tab}"]`)?.classList.add('active');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        $('view-' + tab)?.classList.add('active');
+        const [t, s] = pageTitles[tab] || ['', ''];
+        $('pageTitle').textContent = t;
+        $('pageSub').textContent = s;
+        $('sidebar').classList.remove('open');
+        $('scrim').classList.remove('active');
+        // Charger les données
+        const loaders = { cours: loadCours, recherches: loadRech, analyse: loadAnalyse, cahiers: loadCahiers, communications: loadComm, rapports: loadRapports, equipe: loadEquipe, candidatures: loadCand };
+        if (loaders[tab]) loaders[tab]();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => switchTab(n.dataset.tab)));
+    $('btnMenu').addEventListener('click', () => { $('sidebar').classList.toggle('open'); $('scrim').classList.toggle('active'); });
+    $('scrim').addEventListener('click', () => { $('sidebar').classList.remove('open'); $('scrim').classList.remove('active'); });
+
+    // ============ INIT UTILISATEUR ============
+    $('meName').textContent = fullName || 'Responsable CPR';
+    $('meRole').textContent = memberFonction || 'Cellule Pédagogique & Recherche';
+    $('meAvatar').textContent = (memberPrenom[0] || '?') + (memberNom[0] || '');
+
+    // ============ PARTICULES ============
+    (function particles() {
+        const c = $('particles');
+        const colors = ['#00e5ff', '#e6c068', '#7b1fa2', '#00ff88'];
+        for (let i = 0; i < 50; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDelay = Math.random() * 18 + 's';
+            p.style.animationDuration = (12 + Math.random() * 12) + 's';
+            const c1 = colors[Math.floor(Math.random() * colors.length)];
+            p.style.background = c1;
+            p.style.boxShadow = `0 0 10px ${c1}`;
+            c.appendChild(p);
+        }
+    })();
+
+    // ============ KPIs ============
+    async function loadKPIs() {
+        try {
+            const [cours, rech, analyse, rapports, equipe, cand] = await Promise.all([
+                supabaseClient.from('cpr_cours').select('id', { count: 'exact', head: true }),
+                supabaseClient.from('cpr_recherches').select('id', { count: 'exact', head: true }).eq('statut', 'en_cours'),
+                supabaseClient.from('cpr_projets_analyses').select('id', { count: 'exact', head: true }).eq('decision', 'en_attente'),
+                supabaseClient.from('cpr_rapports').select('id', { count: 'exact', head: true }),
+                supabaseClient.from('cpr_equipe').select('id', { count: 'exact', head: true }),
+                supabaseClient.from('cpr_candidatures').select('id', { count: 'exact', head: true }).eq('statut', 'en_attente')
+            ]);
+
+            const kpis = [
+                { icon: 'fa-book-open', num: cours.count || 0, label: 'Cours', color: 'var(--cyan)', tab: 'cours' },
+                { icon: 'fa-flask', num: rech.count || 0, label: 'Recherches en cours', color: 'var(--gold)', tab: 'recherches' },
+                { icon: 'fa-microscope', num: analyse.count || 0, label: 'Analyses CSIV en attente', color: 'var(--orange)', tab: 'analyse' },
+                { icon: 'fa-file-lines', num: rapports.count || 0, label: 'Rapports', color: 'var(--green)', tab: 'rapports' },
+                { icon: 'fa-users', num: equipe.count || 0, label: 'Membres équipe', color: 'var(--cyan)', tab: 'equipe' },
+                { icon: 'fa-user-plus', num: cand.count || 0, label: 'Candidatures en attente', color: 'var(--red)', tab: 'candidatures' }
+            ];
+
+            $('kpiGrid').innerHTML = kpis.map(k => `
+                <div class="kpi" style="--accent:${k.color};" onclick="document.querySelector('.nav-item[data-tab=${k.tab}]').click()">
+                    <div class="k-ico"><i class="fas ${k.icon}"></i></div>
+                    <div><div class="k-num">${k.num}</div><div class="k-label">${k.label}</div></div>
+                </div>`).join('');
+
+            $('cntCours').textContent = cours.count || 0;
+            $('cntRech').textContent = rech.count || 0;
+            $('cntRapports').textContent = rapports.count || 0;
+            $('cntEquipe').textContent = equipe.count || 0;
+
+            if (analyse.count > 0) { $('cntAnalyse').textContent = analyse.count; $('cntAnalyse').style.display = 'inline-block'; }
+            else $('cntAnalyse').style.display = 'none';
+
+            if (cand.count > 0) { $('cntCand').textContent = cand.count; $('cntCand').style.display = 'inline-block'; }
+            else $('cntCand').style.display = 'none';
+        } catch (e) { console.error('KPI:', e); }
+    }
+
+    // ============ COURS ============
+    let editingCoursId = null;
+    async function loadCours() {
+        const { data } = await supabaseClient.from('cpr_cours').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('coursList').innerHTML = '<div class="empty"><i class="fas fa-book-open"></i><h3>Aucun cours</h3><p>Créez votre premier cours ci-dessus.</p></div>';
+            return;
+        }
+        $('coursList').innerHTML = data.map(c => `
+            <div class="item">
+                <div class="i-icon"><i class="fas fa-book-open"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(c.titre)}</div>
+                    <div class="i-excerpt">${esc((c.description || '').slice(0, 120))}</div>
+                    <div class="i-meta">
+                        <span><i class="fas fa-tag"></i>${esc(c.matiere || '—')}</span>
+                        <span><i class="fas fa-layer-group"></i>${esc(c.niveau || '—')}</span>
+                        <span><i class="fas fa-clock"></i>${new Date(c.created_at).toLocaleDateString('fr-FR')}</span>
+                    </div>
+                </div>
+                <div class="i-actions">
+                    <button class="act" onclick="window._editCours('${c.id}')" title="Modifier"><i class="fas fa-pen"></i></button>
+                    <button class="act danger" onclick="window._delCours('${c.id}')" title="Supprimer"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>`).join('');
+    }
+
+    $('btnCoursSave').addEventListener('click', async () => {
+        const titre = $('coursTitre').value.trim();
+        if (!titre) { showToast('Titre obligatoire', 'warn'); return; }
+        const payload = {
+            titre,
+            matiere: $('coursMatiere').value,
+            niveau: $('coursNiveau').value,
+            description: $('coursDesc').value.trim(),
+            created_by: memberId
+        };
+        const { error } = editingCoursId
+            ? await supabaseClient.from('cpr_cours').update(payload).eq('id', editingCoursId)
+            : await supabaseClient.from('cpr_cours').insert(payload);
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast(editingCoursId ? 'Cours modifié' : 'Cours créé', 'success');
+        speak(editingCoursId ? 'Cours modifié avec succès.' : 'Nouveau cours créé avec succès.');
+        resetCoursForm();
+        loadCours();
+        loadKPIs();
+    });
+
+    function resetCoursForm() {
+        editingCoursId = null;
+        $('coursTitre').value = '';
+        $('coursDesc').value = '';
+        $('coursFormTitle').textContent = 'Nouveau cours';
+        $('btnCoursSave').innerHTML = '<i class="fas fa-save"></i> Enregistrer le cours';
+        $('btnCoursCancel').style.display = 'none';
+    }
+
+    window._editCours = async (id) => {
+        const { data } = await supabaseClient.from('cpr_cours').select('*').eq('id', id).single();
+        if (!data) return;
+        editingCoursId = id;
+        $('coursTitre').value = data.titre;
+        $('coursMatiere').value = data.matiere || 'Autre';
+        $('coursNiveau').value = data.niveau || 'Débutant';
+        $('coursDesc').value = data.description || '';
+        $('coursFormTitle').textContent = 'Modifier le cours';
+        $('btnCoursSave').innerHTML = '<i class="fas fa-save"></i> Modifier';
+        $('btnCoursCancel').style.display = 'inline-flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window._delCours = async (id) => {
+        if (!confirm('Supprimer ce cours ?')) return;
+        await supabaseClient.from('cpr_cours').delete().eq('id', id);
+        showToast('Cours supprimé', 'success');
+        loadCours();
+        loadKPIs();
+    };
+
+    $('btnCoursCancel').addEventListener('click', resetCoursForm);
+
+    // ============ RECHERCHES ============
+    let editingRechId = null;
+    async function loadRech() {
+        const { data } = await supabaseClient.from('cpr_recherches').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('rechList').innerHTML = '<div class="empty"><i class="fas fa-flask"></i><h3>Aucune recherche</h3><p>Lancez votre première recherche.</p></div>';
+            return;
+        }
+        $('rechList').innerHTML = data.map(r => {
+            const statut = r.statut === 'en_cours' ? '<span class="chip warn">En cours</span>' : r.statut === 'terminee' ? '<span class="chip ok">Terminée</span>' : '<span class="chip gold">Publiée</span>';
+            return `
+            <div class="item">
+                <div class="i-icon gold"><i class="fas fa-flask"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(r.titre)} ${statut}</div>
+                    <div class="i-excerpt">${esc((r.problematique || '').slice(0, 120))}</div>
+                    <div class="i-meta"><span><i class="fas fa-clock"></i>${new Date(r.created_at).toLocaleDateString('fr-FR')}</span></div>
+                </div>
+                <div class="i-actions">
+                    <button class="act" onclick="window._editRech('${r.id}')"><i class="fas fa-pen"></i></button>
+                    <button class="act danger" onclick="window._delRech('${r.id}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    $('btnRechSave').addEventListener('click', async () => {
+        const titre = $('rechTitre').value.trim();
+        if (!titre) { showToast('Titre obligatoire', 'warn'); return; }
+        const payload = {
+            titre,
+            problematique: $('rechProbleme').value.trim(),
+            methodologie: $('rechMethode').value.trim(),
+            resultats: $('rechResultats').value.trim(),
+            statut: $('rechStatut').value,
+            created_by: memberId
+        };
+        const { error } = editingRechId
+            ? await supabaseClient.from('cpr_recherches').update(payload).eq('id', editingRechId)
+            : await supabaseClient.from('cpr_recherches').insert(payload);
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast(editingRechId ? 'Recherche modifiée' : 'Recherche créée', 'success');
+        speak(editingRechId ? 'Recherche modifiée.' : 'Nouvelle recherche enregistrée.');
+        resetRechForm();
+        loadRech();
+        loadKPIs();
+    });
+
+    function resetRechForm() {
+        editingRechId = null;
+        $('rechTitre').value = '';
+        $('rechProbleme').value = '';
+        $('rechMethode').value = '';
+        $('rechResultats').value = '';
+        $('rechStatut').value = 'en_cours';
+        $('rechFormTitle').textContent = 'Nouvelle recherche';
+        $('btnRechSave').innerHTML = '<i class="fas fa-save"></i> Enregistrer';
+        $('btnRechCancel').style.display = 'none';
+    }
+
+    window._editRech = async (id) => {
+        const { data } = await supabaseClient.from('cpr_recherches').select('*').eq('id', id).single();
+        if (!data) return;
+        editingRechId = id;
+        $('rechTitre').value = data.titre;
+        $('rechProbleme').value = data.problematique || '';
+        $('rechMethode').value = data.methodologie || '';
+        $('rechResultats').value = data.resultats || '';
+        $('rechStatut').value = data.statut || 'en_cours';
+        $('rechFormTitle').textContent = 'Modifier la recherche';
+        $('btnRechSave').innerHTML = '<i class="fas fa-save"></i> Modifier';
+        $('btnRechCancel').style.display = 'inline-flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window._delRech = async (id) => {
+        if (!confirm('Supprimer cette recherche ?')) return;
+        await supabaseClient.from('cpr_recherches').delete().eq('id', id);
+        showToast('Recherche supprimée', 'success');
+        loadRech();
+        loadKPIs();
+    };
+
+    $('btnRechCancel').addEventListener('click', resetRechForm);
+
+    // ============ ANALYSE CSIV ============
+    let currentAnalyse = null;
+    async function loadAnalyse() {
+        const { data } = await supabaseClient.from('cpr_projets_analyses').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('analyseList').innerHTML = '<div class="empty"><i class="fas fa-microscope"></i><h3>Aucune proposition</h3><p>Les propositions CSIV apparaîtront ici.</p></div>';
+            return;
+        }
+        $('analyseList').innerHTML = data.map(a => {
+            const chip = a.decision === 'accepte' ? '<span class="chip ok">Accepté (' + (a.note || 0) + '/10)</span>'
+                       : a.decision === 'rejete' ? '<span class="chip bad">Rejeté</span>'
+                       : '<span class="chip warn">En attente</span>';
+            return `
+            <div class="item">
+                <div class="i-icon"><i class="fas fa-microscope"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(a.projet_titre)} ${chip}</div>
+                    <div class="i-excerpt">${esc((a.contenu || '').slice(0, 140))}</div>
+                    <div class="i-meta">
+                        <span><i class="fas fa-tag"></i>${esc(a.projet_source || 'CSIV')}</span>
+                        <span><i class="fas fa-clock"></i>${new Date(a.created_at).toLocaleDateString('fr-FR')}</span>
+                    </div>
+                </div>
+                <div class="i-actions">
+                    <button class="act" onclick="window._openAnalyse('${a.id}')"><i class="fas fa-eye"></i> Analyser</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    window._openAnalyse = async (id) => {
+        const { data } = await supabaseClient.from('cpr_projets_analyses').select('*').eq('id', id).single();
+        if (!data) return;
+        currentAnalyse = data;
+        $('analyseTitle').textContent = data.projet_titre;
+        $('analyseMeta').textContent = 'Source : ' + (data.projet_source || 'CSIV');
+        $('analyseNote').value = data.note || 5;
+        $('analyseComment').value = data.commentaire || '';
+        $('analyseModal').classList.add('active');
+        speak('Analyse du projet ' + data.projet_titre + '. Note actuelle : ' + (data.note || 0) + ' sur 10.');
+    };
+
+    $('analyseClose').addEventListener('click', () => $('analyseModal').classList.remove('active'));
+
+    async function deciderAnalyse(decision) {
+        if (!currentAnalyse) return;
+        const note = parseInt($('analyseNote').value) || 0;
+        const commentaire = $('analyseComment').value.trim();
+        const { error } = await supabaseClient.from('cpr_projets_analyses').update({
+            note, decision, commentaire, analyse_par: memberId
+        }).eq('id', currentAnalyse.id);
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast(decision === 'accepte' ? 'Projet accepté' : 'Projet rejeté', 'success');
+        speak('Projet ' + currentAnalyse.projet_titre + ' ' + (decision === 'accepte' ? 'accepté avec note ' + note + ' sur 10.' : 'rejeté.'));
+        $('analyseModal').classList.remove('active');
+        loadAnalyse();
+        loadKPIs();
+    }
+
+    $('btnAccept').addEventListener('click', () => deciderAnalyse('accepte'));
+    $('btnReject').addEventListener('click', () => deciderAnalyse('rejete'));
+
+    // ============ CAHIERS ============
+    let editingCahierId = null;
+    async function loadCahiers() {
+        const { data } = await supabaseClient.from('cpr_cahiers').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('cahierList').innerHTML = '<div class="empty"><i class="fas fa-file-contract"></i><h3>Aucun cahier</h3><p>Rédigez votre premier cahier des charges.</p></div>';
+            return;
+        }
+        $('cahierList').innerHTML = data.map(c => `
+            <div class="item">
+                <div class="i-icon"><i class="fas fa-file-contract"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(c.titre)}</div>
+                    <div class="i-excerpt">${esc((c.contenu || '').slice(0, 120))}</div>
+                    <div class="i-meta"><span><i class="fas fa-clock"></i>${new Date(c.created_at).toLocaleDateString('fr-FR')}</span></div>
+                </div>
+                <div class="i-actions">
+                    <button class="act danger" onclick="window._delCahier('${c.id}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>`).join('');
+    }
+
+    $('btnCahierSave').addEventListener('click', async () => {
+        const titre = $('cahierTitre').value.trim();
+        if (!titre) { showToast('Titre obligatoire', 'warn'); return; }
+        const { error } = await supabaseClient.from('cpr_cahiers').insert({
+            titre, contenu: $('cahierContenu').value.trim(), created_by: memberId
+        });
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast('Cahier créé', 'success');
+        speak('Cahier des charges créé.');
+        $('cahierTitre').value = ''; $('cahierContenu').value = '';
+        loadCahiers();
+    });
+
+    window._delCahier = async (id) => {
+        if (!confirm('Supprimer ce cahier ?')) return;
+        await supabaseClient.from('cpr_cahiers').delete().eq('id', id);
+        showToast('Cahier supprimé', 'success');
+        loadCahiers();
+    };
+
+    // ============ COMMUNICATIONS ============
+    async function loadComm() {
+        const { data } = await supabaseClient.from('cpr_communications').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('commList').innerHTML = '<div class="empty"><i class="fas fa-bullhorn"></i><h3>Aucune communication</h3><p>Publiez votre première annonce.</p></div>';
+            return;
+        }
+        $('commList').innerHTML = data.map(c => `
+            <div class="item">
+                <div class="i-icon"><i class="fas fa-bullhorn"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(c.titre)}</div>
+                    <div class="i-excerpt">${String(c.contenu || '').replace(/<[^>]+>/g, ' ').slice(0, 140)}</div>
+                    <div class="i-meta"><span><i class="fas fa-clock"></i>${new Date(c.created_at).toLocaleDateString('fr-FR')}</span></div>
+                </div>
+                <div class="i-actions">
+                    <button class="act danger" onclick="window._delComm('${c.id}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>`).join('');
+    }
+
+    $('btnCommSave').addEventListener('click', async () => {
+        const titre = $('commTitre').value.trim();
+        const contenu = $('commEditor').innerHTML.trim();
+        if (!titre || !contenu) { showToast('Titre et contenu obligatoires', 'warn'); return; }
+        const { error } = await supabaseClient.from('cpr_communications').insert({
+            titre, contenu, statut: 'publie', created_by: memberId
+        });
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast('Communication publiée', 'success');
+        speak('Communication publiée.');
+        $('commTitre').value = '';
+        $('commEditor').innerHTML = '';
+        loadComm();
+    });
+
+    $('btnCommClear').addEventListener('click', () => {
+        $('commTitre').value = '';
+        $('commEditor').innerHTML = '';
+    });
+
+    window._delComm = async (id) => {
+        if (!confirm('Supprimer cette communication ?')) return;
+        await supabaseClient.from('cpr_communications').delete().eq('id', id);
+        showToast('Communication supprimée', 'success');
+        loadComm();
+    };
+
+    // ============ RAPPORTS ============
+    async function loadRapports() {
+        const { data } = await supabaseClient.from('cpr_rapports').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('rapList').innerHTML = '<div class="empty"><i class="fas fa-file-lines"></i><h3>Aucun rapport</h3><p>Rédigez votre premier rapport.</p></div>';
+            return;
+        }
+        $('rapList').innerHTML = data.map(r => {
+            const chip = r.statut === 'transmis' ? '<span class="chip gold">Transmis</span>' : r.statut === 'valide' ? '<span class="chip ok">Validé</span>' : r.statut === 'rejete' ? '<span class="chip bad">Rejeté</span>' : '<span class="chip">Brouillon</span>';
+            return `
+            <div class="item">
+                <div class="i-icon green"><i class="fas fa-file-lines"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(r.titre)} ${chip}</div>
+                    <div class="i-excerpt">${String(r.contenu || '').replace(/<[^>]+>/g, ' ').slice(0, 120)}</div>
+                    <div class="i-meta"><span><i class="fas fa-tag"></i>${esc(r.type)}</span><span><i class="fas fa-clock"></i>${new Date(r.created_at).toLocaleDateString('fr-FR')}</span></div>
+                </div>
+                <div class="i-actions">
+                    <button class="act danger" onclick="window._delRapport('${r.id}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    $('btnRapSave').addEventListener('click', async () => {
+        const titre = $('rapTitre').value.trim();
+        const contenu = $('rapEditor').innerHTML.trim();
+        if (!titre || !contenu) { showToast('Titre et contenu obligatoires', 'warn'); return; }
+        const { error } = await supabaseClient.from('cpr_rapports').insert({
+            titre, type: $('rapType').value, contenu, statut: 'brouillon', created_by: memberId
+        });
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast('Rapport sauvegardé', 'success');
+        speak('Rapport sauvegardé en brouillon.');
+        loadRapports();
+        loadKPIs();
+    });
+
+    $('btnRapSend').addEventListener('click', async () => {
+        const titre = $('rapTitre').value.trim();
+        const contenu = $('rapEditor').innerHTML.trim();
+        if (!titre || !contenu) { showToast('Titre et contenu obligatoires', 'warn'); return; }
+        const { error } = await supabaseClient.from('cpr_rapports').insert({
+            titre, type: $('rapType').value, contenu, statut: 'transmis', transmis_a: 'Direction', transmis_at: now(), created_by: memberId
+        });
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast('Rapport transmis à la Direction', 'success');
+        speak('Rapport transmis à la direction.');
+        $('rapTitre').value = '';
+        $('rapEditor').innerHTML = '';
+        loadRapports();
+        loadKPIs();
+    });
+
+    $('btnRapClear').addEventListener('click', () => {
+        $('rapTitre').value = '';
+        $('rapEditor').innerHTML = '';
+    });
+
+    $('btnRapPdf').addEventListener('click', () => {
+        const titre = $('rapTitre').value || 'Rapport CPR';
+        const contenu = $('rapEditor').innerHTML;
+        const w = window.open('', '_blank');
+        w.document.write(`<html><head><title>${titre}</title><style>body{font-family:Arial,sans-serif;padding:2cm;color:#1a0033}h1{color:#4b0082}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}</style></head><body><h1>${titre}</h1><p><em>AFRICA.TECH21 — Cellule Pédagogique & Recherche</em></p>${contenu}<hr><p>Rédigé par ${fullName} — ${new Date().toLocaleDateString('fr-FR')}</p></body></html>`);
+        w.document.close();
+        setTimeout(() => w.print(), 500);
+    });
+
+    window._delRapport = async (id) => {
+        if (!confirm('Supprimer ce rapport ?')) return;
+        await supabaseClient.from('cpr_rapports').delete().eq('id', id);
+        showToast('Rapport supprimé', 'success');
+        loadRapports();
+        loadKPIs();
+    };
+
+    // ============ ÉQUIPE ============
+    async function loadEquipe() {
+        const { data } = await supabaseClient.from('cpr_equipe').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('equipeList').innerHTML = '<div class="empty"><i class="fas fa-users"></i><h3>Aucun membre</h3><p>Ajoutez le premier membre de l\'équipe.</p></div>';
+            return;
+        }
+        $('equipeList').innerHTML = data.map(m => `
+            <div class="item">
+                <div class="i-icon"><i class="fas fa-user"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(m.nom)}</div>
+                    <div class="i-meta">
+                        <span><i class="fas fa-id-badge"></i>${esc(m.membre_id)}</span>
+                        <span><i class="fas fa-tag"></i>${esc(m.role || '—')}</span>
+                    </div>
+                </div>
+                <div class="i-actions">
+                    <button class="act danger" onclick="window._delEq('${m.id}')"><i class="fas fa-user-minus"></i></button>
+                </div>
+            </div>`).join('');
+    }
+
+    $('btnEqAdd').addEventListener('click', async () => {
+        const id = $('eqId').value.trim();
+        const nom = $('eqNom').value.trim();
+        const role = $('eqRole').value.trim();
+        if (!id || !nom) { showToast('ID et nom obligatoires', 'warn'); return; }
+        const { error } = await supabaseClient.from('cpr_equipe').insert({ membre_id: id, nom, role, added_by: memberId });
+        if (error) { showToast('Erreur : ' + error.message, 'error'); return; }
+        showToast('Membre ajouté', 'success');
+        speak(nom + ' ajouté à l\'équipe CPR.');
+        $('eqId').value = ''; $('eqNom').value = ''; $('eqRole').value = '';
+        loadEquipe();
+        loadKPIs();
+    });
+
+    window._delEq = async (id) => {
+        if (!confirm('Retirer ce membre ?')) return;
+        await supabaseClient.from('cpr_equipe').delete().eq('id', id);
+        showToast('Membre retiré', 'success');
+        loadEquipe();
+        loadKPIs();
+    };
+
+    // ============ CANDIDATURES ============
+    async function loadCand() {
+        const { data } = await supabaseClient.from('cpr_candidatures').select('*').order('created_at', { ascending: false });
+        if (!data || !data.length) {
+            $('candList').innerHTML = '<div class="empty"><i class="fas fa-user-plus"></i><h3>Aucune candidature</h3><p>Les candidatures apparaîtront ici.</p></div>';
+            return;
+        }
+        $('candList').innerHTML = data.map(c => {
+            const chip = c.statut === 'acceptee' ? '<span class="chip ok">Acceptée</span>' : c.statut === 'refusee' ? '<span class="chip bad">Refusée</span>' : '<span class="chip warn">En attente</span>';
+            return `
+            <div class="item">
+                <div class="i-icon"><i class="fas fa-user-plus"></i></div>
+                <div class="i-body">
+                    <div class="i-title">${esc(c.nom_complet)} ${chip}</div>
+                    <div class="i-excerpt">${esc((c.motivation || '').slice(0, 140))}</div>
+                    <div class="i-meta">
+                        <span><i class="fas fa-id-badge"></i>${esc(c.membre_id)}</span>
+                        <span><i class="fas fa-tag"></i>${esc(c.domaine || '—')}</span>
+                    </div>
+                </div>
+                <div class="i-actions">
+                    ${c.statut === 'en_attente' ? `
+                    <button class="act green" onclick="window._acceptCand('${c.id}')" title="Accepter"><i class="fas fa-check"></i></button>
+                    <button class="act danger" onclick="window._rejectCand('${c.id}')" title="Refuser"><i class="fas fa-times"></i></button>` : ''}
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    window._acceptCand = async (id) => {
+        await supabaseClient.from('cpr_candidatures').update({ statut: 'acceptee', traite_par: memberId }).eq('id', id);
+        showToast('Candidature acceptée', 'success');
+        speak('Candidature acceptée.');
+        loadCand();
+        loadKPIs();
+    };
+
+    window._rejectCand = async (id) => {
+        await supabaseClient.from('cpr_candidatures').update({ statut: 'refusee', traite_par: memberId }).eq('id', id);
+        showToast('Candidature refusée', 'success');
+        speak('Candidature refusée.');
+        loadCand();
+        loadKPIs();
+    };
+
+    // ============ INIT ============
+    loadKPIs();
+    loadCours();
+    loadRech();
+
+    // Message vocal d'accueil
+    setTimeout(() => speak('Bienvenue dans l\'espace de la Cellule Pédagogique et de Recherche.'), 1200);
+
+})();
+</script>
+</body>
+</html>
