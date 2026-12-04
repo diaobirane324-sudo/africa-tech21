@@ -738,7 +738,7 @@ const MEMBRES_DIRECTION = {
     'AT21_006': {
         id: 'AT21_006', nom: 'DIAO', prenom: 'BIRANE',
         fonction: 'PRÉSIDENT DE LA COMMUNAUTÉ',
-        postes: ['espace-major', 'admin-examens', 'espace-projets', 'csiv', 'secretariat', 'inventaire', 'finance', 'communication', 'vice-president', 'centre-diagnostic', 'redaction-projet']
+        postes: ['espace-major', 'admin-examens', 'espace-projets', 'csiv', 'secretariat', 'inventaire', 'finance', 'communication', 'vice-president', 'centre-diagnostic', 'redaction-projet', 'cpr']
     },
     'AT21_0016': {
         id: 'AT21_0016', nom: 'DRAMÉ', prenom: 'AICHA',
@@ -769,6 +769,11 @@ const MEMBRES_DIRECTION = {
         id: 'AT21_0026', nom: 'TOURÉ', prenom: 'SOKHNA BINTOU',
         fonction: 'GESTIONNAIRE',
         postes: ['inventaire']
+    },
+    'AT21_DH001': {
+        id: 'AT21_DH001', nom: 'LY', prenom: 'IDRISSA DAHA',
+        fonction: 'RESPONSABLE CPR',
+        postes: ['cpr']
     }
 };
 
@@ -779,6 +784,7 @@ const CARTES = {
     'espace-projets': { icon: 'fa-project-diagram', title: 'RESPONSABLE PROJETS', description: 'Rédaction des projets et évaluation des travaux des membres.', status: 'RÉSERVÉ PROJETS + PRÉSIDENT', link: 'espace-projets.html' },
     'redaction-projet': { icon: 'fa-file-signature', title: 'RÉDACTION PROJET', description: 'Rédiger et structurer les documents de projet destinés aux financeurs. Export PDF professionnel.', status: 'RÉSERVÉ PROJETS + PRÉSIDENT', link: 'redaction-projet.html' },
     'csiv': { icon: 'fa-crown', title: 'ESPACE CSIV', description: 'Cellule Stratégique d\'Innovation et de Veille.', status: 'RÉSERVÉ PRÉSIDENTE CSIV', link: 'espace-csiv.html' },
+    'cpr': { icon: 'fa-graduation-cap', title: 'ESPACE CPR', description: 'Cellule Pédagogique et de Recherche. Cours, recherches, analyse des propositions CSIV et contrôle qualité.', status: 'RÉSERVÉ RESPONSABLE CPR', link: 'espace-cpr.html' },
     'secretariat': { icon: 'fa-pen-fancy', title: 'SECRÉTARIAT', description: 'Rédaction et archivage des comptes rendus de réunions et rapports.', status: 'ACCÈS RESTREINT', link: 'secretariat.html' },
     'inventaire': { icon: 'fa-boxes', title: 'GESTION DES STOCKS', description: 'Inventaire complet des composants électroniques.', status: 'ACCÈS RESTREINT', link: 'inventaire.html' },
     'vice-president': { icon: 'fa-user-tie', title: 'POSTE VICE-PRÉSIDENT', description: 'Outils de gestion et supervision de la communauté.', status: 'EN DÉVELOPPEMENT', link: '#' },
@@ -790,7 +796,6 @@ const CARTES = {
 let membreActuel = null;
 let scanning = false, stream = null, canvas, ctx;
 
-// ==================== PARTICULES ====================
 function createParticles() {
     const container = document.getElementById('particles');
     if (!container) return;
