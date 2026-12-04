@@ -543,7 +543,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ============ ACCÈS ============
-const ACCES_AUTORISES = ['AT21_006', 'AT21_ZAM68'];
+const ACCES_AUTORISES = ['AT21_006', 'AT21_ZAM68','AT21_0036'];
 const memberId = localStorage.getItem('directionMemberId');
 if (!memberId || !ACCES_AUTORISES.includes(memberId)) {
     alert('⛔ Accès refusé.');
