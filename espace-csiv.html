@@ -1616,10 +1616,10 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
             await withBusy($('btnCahierSave'), 'Enregistrement…', async () => {
                 try {
                     if (edit.cahier) {
-                        const { error } = await supabaseClient.from('cahiers_charges').update({ titre: titre, contenu: contenu }).eq('id', edit.cahier);
+                        const { error } = await supabaseClient.from('csiv_cahiers').update({ titre: titre, contenu: contenu }).eq('id', edit.cahier);
                         if (error) throw error;
                     } else {
-                        const { error } = await supabaseClient.from('cahiers_charges').insert([{ titre: titre, contenu: contenu, emetteur: fullName, emetteur_id: memberId, statut: 'en_attente', date_envoi: nowFr(), timestamp: Date.now() }]);
+                        const { error } = await supabaseClient.from('csiv_cahiers').insert([{ titre: titre, contenu: contenu, emetteur: fullName, emetteur_id: memberId, statut: 'en_attente', date_envoi: nowFr(), timestamp: Date.now() }]);
                         if (error) throw error;
                     }
                     showToast(edit.cahier ? 'Cahier mis à jour' : 'Cahier créé', 'success');
