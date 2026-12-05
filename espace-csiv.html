@@ -1275,7 +1275,7 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
             { id: 'candidatures', label: 'Candidatures', icon: 'fa-user-plus', sub: 'Demandes d\'intégration reçues' }
         ];
         const TAB_IDS = TABS.map((t) => t.id);
-        const TABLES = { csiv: 'csiv_data', cahiers: 'cahiers_charges', rapports: 'csiv_rapports', equipe: 'csiv_equipe', candidatures: 'candidatures_csiv' };
+        const TABLES = { csiv: 'csiv_data', cahiers: 'csiv_cahiers', rapports: 'csiv_rapports', equipe: 'csiv_equipe', candidatures: 'candidatures_csiv' };
         const store = { csiv: [], cahiers: [], rapports: [], equipe: [], candidatures: [] };
         const loading = { csiv: true, cahiers: true, rapports: true, equipe: true, candidatures: true };
         const errors = { csiv: '', cahiers: '', rapports: '', equipe: '', candidatures: '' };
