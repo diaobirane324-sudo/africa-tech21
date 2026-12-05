@@ -162,6 +162,7 @@
             0 0 80px rgba(75, 0, 130, 0.5),
             inset 0 0 40px rgba(0, 229, 255, 0.15);
         animation: crownPulse 3s ease-in-out infinite;
+        overflow: visible;
     }
     .cpr-logo-big::before {
         content: ''; position: absolute; inset: -14px; border-radius: 50%;
@@ -173,10 +174,9 @@
         border: 2px solid transparent; border-top-color: var(--gold); border-right-color: var(--cyan);
         animation: rotateGlow 15s linear infinite;
     }
-    .cpr-logo-big .logo-inner {
-        font-size: 4.5rem; color: var(--cyan);
-        filter: drop-shadow(0 0 25px var(--cyan));
-        position: relative; z-index: 2;
+    .cpr-logo-big img {
+        width: 100%; height: 100%; object-fit: contain; border-radius: 50%;
+        position: relative; z-index: 2; padding: 6px;
     }
     .cpr-logo-big .logo-crown {
         position: absolute; top: -22px; right: -18px;
@@ -442,7 +442,6 @@
         .scrim.active { display: block; }
         .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
         .cpr-logo-big { width: 130px; height: 130px; }
-        .cpr-logo-big .logo-inner { font-size: 3.2rem; }
         .cpr-logo-title { font-size: 1.9rem; letter-spacing: 3px; }
     }
     @media (max-width: 700px) {
@@ -504,10 +503,14 @@
                 <div class="cpr-logo-big">
                     <div class="logo-crown"><i class="fas fa-crown"></i></div>
                     <div class="logo-book"><i class="fas fa-book"></i></div>
-                    <i class="fas fa-graduation-cap logo-inner"></i>
-            <div class="cpr-logo-big">
-    <img src="logo-cpr.png" alt="Logo CPR" style="width:100%; height:100%; object-fit:contain; border-radius:50%;">
-</div>
+                    <img src="logo-cpr.png" alt="Logo CPR" onerror="this.style.display='none'; this.parentElement.querySelector('.logo-inner-fallback').style.display='flex';">
+                    <i class="fas fa-graduation-cap logo-inner-fallback" style="display:none; position:absolute; font-size:4.5rem; color:var(--cyan); filter:drop-shadow(0 0 25px var(--cyan)); z-index:2;"></i>
+                </div>
+                <div class="cpr-logo-title">CPR</div>
+                <div class="cpr-logo-fullname">Cellule Pédagogique &amp; de Recherche</div>
+                <div class="cpr-logo-tagline"><i class="fas fa-bolt"></i> AFRICA.TECH21 — Excellence &amp; Innovation</div>
+            </div>
+
             <div class="kpi-grid" id="kpiGrid"></div>
 
             <div class="grid-2">
@@ -724,7 +727,6 @@
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
 
     const ALLOWED_IDS = ['AT21_DH001', 'Birane186@00', 'AT21_006'];
-    const CPR_RESPONSABLE = 'AT21_DH001';
 
     if (localStorage.getItem('memberLoggedIn') !== 'true') {
         window.location.href = 'espace-membres.html';
@@ -896,7 +898,6 @@
         $('pageSub').textContent = s;
         $('sidebar').classList.remove('open');
         $('scrim').classList.remove('active');
-        // Charger les données
         const loaders = { cours: loadCours, recherches: loadRech, analyse: loadAnalyse, cahiers: loadCahiers, communications: loadComm, rapports: loadRapports, equipe: loadEquipe, candidatures: loadCand };
         if (loaders[tab]) loaders[tab]();
     }
@@ -1456,7 +1457,6 @@
     loadCours();
     loadRech();
 
-    // Message vocal d'accueil
     setTimeout(() => speak('Bienvenue dans l\'espace de la Cellule Pédagogique et de Recherche.'), 1200);
 
 })();
