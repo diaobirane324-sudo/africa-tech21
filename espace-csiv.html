@@ -1608,8 +1608,8 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
             } catch (e) { showToast('Erreur : ' + (e.message || 'suppression impossible'), 'error'); }
         }
 
-        // ==================== CAHIERS ====================
-        const CAHIER_LABELS = { en_attente: 'En attente', en_cours: 'En cours', termine: 'Terminé' };
+               // ==================== CAHIERS ====================
+        const CAHIER_LABELS = { en_attente: 'En attente', en_cours: 'En cours', termine: 'Terminé', transmis_cpr: 'En analyse CPR' };
         async function saveCahier() {
             const titre = $('cahierTitre').value.trim(); const contenu = $('cahierContenu').value.trim();
             if (!titre || !contenu) { if (!titre) $('cahierTitre').classList.add('invalid'); showToast('Le titre et le contenu sont obligatoires.', 'warn'); return; }
@@ -1644,7 +1644,36 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
                     meta: '<span class="statut-badge statut-' + st + '">' + CAHIER_LABELS[st] + '</span>' + metaSpan('fa-calendar', fmtDate(k.date_envoi)) + metaSpan('fa-user-pen', k.emetteur || '—'),
                     extra: k.retour ? '<div class="retour-box"><strong>↩️ Retour :</strong> ' + nl2br(k.retour) + '</div>' : '', actions: acts });
             }).join('');
+            // Attacher data-cahier-id puis afficher les décisions CPR
+            c.querySelectorAll('.item').forEach((el, i) => { if (list[i]) el.dataset.cahierId = list[i].id; });
+            afficherDecisionsCPR();
         }
+
+        async function afficherDecisionsCPR() {
+            try {
+                const { data: decisions } = await supabaseClient
+                    .from('cpr_projets_analyses')
+                    .select('cahier_id, decision, note, commentaire')
+                    .not('cahier_id', 'is', null)
+                    .in('decision', ['accepte', 'rejete']);
+                if (!decisions || !decisions.length) return;
+                const map = {};
+                decisions.forEach(d => { map[d.cahier_id] = d; });
+                document.querySelectorAll('#cahierList .item[data-cahier-id]').forEach(el => {
+                    const id = el.dataset.cahierId;
+                    const dec = map[id];
+                    if (!dec || el.querySelector('.retour-box.cpr')) return;
+                    const box = document.createElement('div');
+                    box.className = 'retour-box cpr ' + (dec.decision === 'accepte' ? 'valide' : 'rejete');
+                    box.innerHTML = '<strong>' + (dec.decision === 'accepte' ? '✅ Accepté par la CPR' : '❌ Rejeté par la CPR')
+                        + '</strong> — Note : ' + (dec.note || '—') + '/10'
+                        + (dec.commentaire ? '<br><em>' + esc(dec.commentaire) + '</em>' : '');
+                    const body = el.querySelector('.i-body');
+                    if (body) body.appendChild(box);
+                });
+            } catch (e) { console.warn('Décisions CPR:', e); }
+        }
+
         function editCahier(id) {
             const k = store.cahiers.find((x) => String(x.id) === String(id)); if (!k) return;
             if (k.statut !== 'en_attente') { showToast('Un cahier déjà transmis ne peut plus être modifié.', 'warn'); return; }
@@ -1685,31 +1714,19 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
                 showToast('Cahier supprimé', 'info'); loadTable('cahiers');
             } catch (e) { showToast('Erreur : ' + (e.message || 'suppression impossible'), 'error'); }
         }
-                async function transmettreCahierCPR() {
+        async function transmettreCahierCPR() {
             const titre = $('cahierTitre').value.trim();
             const contenu = $('cahierContenu').value.trim();
             if (!titre || !contenu) { showToast('Titre et contenu obligatoires', 'warn'); return; }
-
             const { data: cahier, error: errCahier } = await supabaseClient
                 .from('cahiers_des_charges')
                 .insert({ titre, contenu, statut: 'transmis_cpr', created_by: memberId })
                 .select().single();
-
             if (errCahier) { showToast('Erreur création cahier : ' + errCahier.message, 'error'); return; }
-
             const { error: errCpr } = await supabaseClient
                 .from('cpr_projets_analyses')
-                .insert({
-                    projet_titre: titre,
-                    projet_source: 'CSIV',
-                    contenu: contenu,
-                    cahier_id: cahier.id,
-                    csiv_user_id: CSIV_USER_ID,
-                    decision: 'en_attente'
-                });
-
+                .insert({ projet_titre: titre, projet_source: 'CSIV', contenu: contenu, cahier_id: cahier.id, csiv_user_id: CSIV_USER_ID, decision: 'en_attente' });
             if (errCpr) { showToast('Erreur transmission CPR : ' + errCpr.message, 'error'); return; }
-
             showToast('Cahier transmis à la CPR pour analyse', 'success');
             if (window.speechSynthesis) {
                 const u = new SpeechSynthesisUtterance('Cahier ' + titre + ' transmis à la CPR pour analyse.');
@@ -1739,7 +1756,6 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
         $('cahierTitre').addEventListener('input', () => $('cahierTitre').classList.remove('invalid'));
         $('cahierSearch').addEventListener('input', debounce(renderCahiers, 150));
         $('cahierFilter').addEventListener('change', renderCahiers);
-
         // ==================== RAPPORTS ====================
         const rapEditor = createEditor({ el: $('rapEditor'), toolbarHost: $('rapToolbar'), onChange: onRapChange });
         const RAP_KEY = 'csiv_draft_rapport_' + memberId;
