@@ -1685,6 +1685,56 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
                 showToast('Cahier supprimé', 'info'); loadTable('cahiers');
             } catch (e) { showToast('Erreur : ' + (e.message || 'suppression impossible'), 'error'); }
         }
+                async function transmettreCahierCPR() {
+            const titre = $('cahierTitre').value.trim();
+            const contenu = $('cahierContenu').value.trim();
+            if (!titre || !contenu) { showToast('Titre et contenu obligatoires', 'warn'); return; }
+
+            const { data: cahier, error: errCahier } = await supabaseClient
+                .from('cahiers_des_charges')
+                .insert({ titre, contenu, statut: 'transmis_cpr', created_by: memberId })
+                .select().single();
+
+            if (errCahier) { showToast('Erreur création cahier : ' + errCahier.message, 'error'); return; }
+
+            const { error: errCpr } = await supabaseClient
+                .from('cpr_projets_analyses')
+                .insert({
+                    projet_titre: titre,
+                    projet_source: 'CSIV',
+                    contenu: contenu,
+                    cahier_id: cahier.id,
+                    csiv_user_id: CSIV_USER_ID,
+                    decision: 'en_attente'
+                });
+
+            if (errCpr) { showToast('Erreur transmission CPR : ' + errCpr.message, 'error'); return; }
+
+            showToast('Cahier transmis à la CPR pour analyse', 'success');
+            if (window.speechSynthesis) {
+                const u = new SpeechSynthesisUtterance('Cahier ' + titre + ' transmis à la CPR pour analyse.');
+                u.lang = 'fr-FR';
+                window.speechSynthesis.speak(u);
+            }
+            $('cahierTitre').value = '';
+            $('cahierContenu').value = '';
+            loadCahiers();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('btnCahierSendCpr');
+            if (btn) {
+                btn.addEventListener('click', async () => {
+                    if (btn.disabled) return;
+                    const prev = btn.innerHTML;
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Transmission…';
+                    try { await transmettreCahierCPR(); }
+                    finally { btn.disabled = false; btn.innerHTML = prev; }
+                });
+            }
+        });
+
         $('btnCahierSave').addEventListener('click', saveCahier);
         $('cahierTitre').addEventListener('input', () => $('cahierTitre').classList.remove('invalid'));
         $('cahierSearch').addEventListener('input', debounce(renderCahiers, 150));
