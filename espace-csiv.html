@@ -1695,7 +1695,7 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
                 }]).select('id');
                 if (err1) throw err1;
                 travauxId = tr && tr[0] ? tr[0].id : null;
-                const { error: err2 } = await supabaseClient.from('cahiers_charges').update({ statut: 'en_cours', date_retour: nowFr() }).eq('id', id);
+                const { error: err2 } = await supabaseClient.from('csiv_cahiers').update({ statut: 'en_cours', date_retour: nowFr() }).eq('id', id);
                 if (err2) {
                     if (travauxId != null) await supabaseClient.from('travaux_membres').delete().eq('id', travauxId);
                     throw err2;
@@ -1709,7 +1709,7 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
             const ok = await confirmDialog({ title: 'Supprimer ce cahier ?', danger: true, icon: 'fa-trash-can', messageHtml: 'Vous allez supprimer définitivement <strong>' + esc(k.titre) + '</strong>.', okHtml: '<i class="fas fa-trash"></i> Supprimer' });
             if (!ok) return;
             try {
-                const { error } = await supabaseClient.from('cahiers_charges').delete().eq('id', id);
+                const { error } = await supabaseClient.from('csiv_cahiers').delete().eq('id', id);
                 if (error) throw error;
                 showToast('Cahier supprimé', 'info'); loadTable('cahiers');
             } catch (e) { showToast('Erreur : ' + (e.message || 'suppression impossible'), 'error'); }
