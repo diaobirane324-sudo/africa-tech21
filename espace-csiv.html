@@ -848,19 +848,20 @@
     (function () {
         'use strict';
 
-        // ==================== CONFIGURATION ====================
-        const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+       // ==================== CONFIGURATION ====================
+const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
 
-        const ALLOWED_IDS = ['AT21_0036', 'AT21_006', 'Birane186@00'];
-        const PRESIDENT_ID = 'AT21_006';
-        const RESP_PROJETS = { id: 'AT21_0011', nom: 'DIALLO MOUHAMED' };
+const ALLOWED_IDS = ['AT21_0036', 'AT21_006', 'Birane186@00'];
+const PRESIDENT_ID = 'AT21_006';
+const RESP_PROJETS = { id: 'AT21_0011', nom: 'DIALLO MOUHAMED' };
+const CSIV_USER_ID = 'AT21_0036';
+const CSIV_USER_NOM = 'NDIAYE MARIE ANGÉLIQUE DABA';
 
-        if (localStorage.getItem('memberLoggedIn') !== 'true') {
-            window.location.href = 'espace-membres.html';
-            return;
-        }
-
+if (localStorage.getItem('memberLoggedIn') !== 'true') {
+    window.location.href = 'espace-membres.html';
+    return;
+}
         const memberId = localStorage.getItem('memberId') || '';
         if (!ALLOWED_IDS.includes(memberId)) {
             document.body.innerHTML = '<div class="denied"><i class="fas fa-lock"></i><h1>ACCÈS REFUSÉ</h1><p>Cet espace est réservé à la Cellule Stratégique d\'Innovation et de Veille.</p><a href="dashboard.html"><i class="fas fa-arrow-left"></i> Retour au Dashboard</a></div>';
