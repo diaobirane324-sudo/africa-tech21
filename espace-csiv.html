@@ -1719,7 +1719,7 @@ if (localStorage.getItem('memberLoggedIn') !== 'true') {
             const contenu = $('cahierContenu').value.trim();
             if (!titre || !contenu) { showToast('Titre et contenu obligatoires', 'warn'); return; }
             const { data: cahier, error: errCahier } = await supabaseClient
-                .from('cahiers_des_charges')
+               .from('csiv_cahiers')
                 .insert({ titre, contenu, statut: 'transmis_cpr', created_by: memberId })
                 .select().single();
             if (errCahier) { showToast('Erreur création cahier : ' + errCahier.message, 'error'); return; }
