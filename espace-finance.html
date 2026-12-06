@@ -4,1388 +4,306 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Espace Finance | AFRICA.TECH21</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family:'Exo 2',sans-serif; }
-:root {
-  --gold:#ffd700; --gold-dark:#b8860b; --gold-glow:0 0 30px rgba(255,215,0,0.5);
-  --green:#00ff88; --red:#ff0033; --blue:#00f0ff; --purple:#7b2cbf;
-  --dark:#0a0a14; --deeper:#050510;
-  --border:rgba(255,215,0,0.3); --text:#fff; --text2:#c0a080;
-}
-body {
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255,215,0,0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(255,140,0,0.06) 0%, transparent 50%),
-    linear-gradient(135deg,#050510,#0a0a14 50%,#1a1000);
-  color:var(--text); min-height:100vh; padding:1.5rem;
-}
-.hologram-grid {
-  position:fixed; top:0; left:0; width:100%; height:100%;
-  background:
-    linear-gradient(90deg, rgba(255,215,0,0.02) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255,215,0,0.02) 1px, transparent 1px);
-  background-size:50px 50px; animation:gridScan 25s linear infinite;
-  pointer-events:none; z-index:-1;
-}
-@keyframes gridScan { 0%{transform:translate(0,0);} 100%{transform:translate(50px,50px);} }
-.back-btn {
-  display:inline-block; padding:0.7rem 1.6rem; margin-bottom:1.5rem;
-  background:rgba(255,215,0,0.1); border:1px solid var(--gold);
-  border-radius:10px; color:var(--gold); text-decoration:none;
-  font-weight:600; font-size:0.85rem; transition:all 0.3s;
-}
-.back-btn:hover { background:rgba(255,215,0,0.2); box-shadow:var(--gold-glow); }
-.page-container { max-width:1400px; margin:0 auto; }
-.page-header {
-  background:linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,140,0,0.05));
-  backdrop-filter:blur(15px); border:1px solid var(--border);
-  border-radius:22px; padding:2.5rem; margin-bottom:1.5rem; text-align:center;
-  box-shadow:var(--gold-glow);
-}
-.page-header h1 {
-  font-family:'Orbitron',sans-serif; font-size:2.2rem;
-  background:linear-gradient(45deg,var(--gold),#fff,var(--gold));
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  background-clip:text; letter-spacing:2px;
-}
-.page-header .subtitle { color:var(--text2); margin-top:0.4rem; font-size:0.9rem; letter-spacing:1.5px; text-transform:uppercase; }
-.user-info { margin-top:1rem; display:inline-block; background:rgba(0,255,136,0.1); border:1px solid var(--green); padding:0.5rem 1.5rem; border-radius:15px; color:var(--green); font-size:0.85rem; font-weight:600; }
-.tabs { display:flex; gap:0.6rem; margin-bottom:1.5rem; flex-wrap:wrap; }
-.tab {
-  padding:0.75rem 1.4rem; background:rgba(255,215,0,0.05);
-  border:1px solid var(--border); border-radius:10px;
-  color:var(--text2); cursor:pointer; font-weight:700;
-  text-transform:uppercase; letter-spacing:1px; font-size:0.72rem;
-  font-family:'Orbitron',sans-serif; transition:all 0.3s;
-}
-.tab:hover { background:rgba(255,215,0,0.12); color:var(--gold); }
-.tab.active {
-  background:linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,140,0,0.2));
-  border-color:var(--gold); color:#fff; box-shadow:var(--gold-glow);
-}
-.section { display:none; }
-.section.active { display:block; }
-.card-box {
-  background:linear-gradient(135deg, rgba(20,15,0,0.85), rgba(10,10,20,0.85));
-  backdrop-filter:blur(15px); border:1px solid var(--border);
-  border-radius:18px; padding:1.5rem; margin-bottom:1.5rem;
-  box-shadow:0 0 30px rgba(255,215,0,0.08);
-}
-.card-box h2 {
-  font-family:'Orbitron',sans-serif; font-size:1.15rem;
-  color:var(--gold); margin-bottom:1.2rem;
-  display:flex; align-items:center; gap:0.7rem;
-  text-shadow:0 0 12px rgba(255,215,0,0.4);
-}
-.btn {
-  padding:0.7rem 1.5rem; border:none; border-radius:9px;
-  font-weight:700; cursor:pointer; transition:all 0.3s;
-  text-transform:uppercase; letter-spacing:1px; font-size:0.78rem;
-}
-.btn-gold { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); color:#1a1000; }
-.btn-gold:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,215,0,0.5); }
-.btn-green { background:linear-gradient(135deg,#008844,var(--green)); color:#050510; }
-.btn-green:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,255,136,0.5); }
-.btn-red { background:linear-gradient(135deg,#8b0000,var(--red)); color:#fff; }
-.btn-red:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,0,51,0.5); }
-.btn-blue { background:linear-gradient(135deg,#0044aa,var(--blue)); color:#050510; }
-.btn-blue:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,240,255,0.5); }
-.btn-dark { background:rgba(255,255,255,0.05); color:var(--text2); border:1px solid var(--border); }
-.btn-dark:hover { background:rgba(255,255,255,0.1); color:#fff; }
-.input-full {
-  width:100%; padding:0.8rem 1.1rem;
-  background:rgba(0,0,0,0.5); border:1px solid var(--border);
-  border-radius:10px; color:#fff; font-size:0.95rem;
-  outline:none; transition:0.3s; margin-bottom:0.8rem;
-}
-.input-full:focus { border-color:var(--gold); box-shadow:0 0 15px rgba(255,215,0,0.2); }
-.form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.8rem; margin-bottom:0.8rem; }
-.form-group label { display:block; color:var(--text2); font-weight:600; margin-bottom:0.3rem; font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; }
-.form-group input, .form-group select, .form-group textarea {
-  width:100%; padding:0.7rem 1rem; background:rgba(0,0,0,0.5);
-  border:1px solid var(--border); border-radius:9px;
-  color:#fff; font-size:0.9rem; outline:none; transition:0.3s;
-}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); box-shadow:0 0 15px rgba(255,215,0,0.2); }
-.form-group select option { background:var(--dark); }
-.form-group textarea { resize:vertical; min-height:80px; font-family:'Exo 2',sans-serif; }
-
-/* STAT CARDS */
-.stats-grid {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:1rem; margin-bottom:1.5rem;
-}
-.stat-card {
-  background:linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,140,0,0.05));
-  border:1px solid var(--border); border-radius:15px;
-  padding:1.2rem; text-align:center;
-}
-.stat-card .num {
-  font-family:'Orbitron',sans-serif; font-size:1.8rem;
-  color:var(--gold); text-shadow:0 0 20px rgba(255,215,0,0.5);
-}
-.stat-card .label {
-  color:var(--text2); font-size:0.75rem;
-  text-transform:uppercase; letter-spacing:1px; margin-top:0.3rem;
-}
-.stat-card.green .num { color:var(--green); text-shadow:0 0 20px rgba(0,255,136,0.5); }
-.stat-card.red .num { color:var(--red); text-shadow:0 0 20px rgba(255,0,51,0.5); }
-.stat-card.blue .num { color:var(--blue); text-shadow:0 0 20px rgba(0,240,255,0.5); }
-
-/* MEMBRE CARD */
-.membres-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-  gap:1rem;
-}
-.membre-card {
-  background:rgba(0,0,0,0.4); border:1px solid var(--border);
-  border-radius:14px; padding:1.2rem; transition:all 0.3s;
-}
-.membre-card:hover { border-color:var(--gold); background:rgba(255,215,0,0.04); transform:translateY(-3px); }
-.membre-card .nom { color:var(--gold); font-weight:700; font-size:1rem; font-family:'Orbitron',sans-serif; }
-.membre-card .id { color:var(--text2); font-size:0.75rem; margin-top:0.2rem; }
-.membre-card .statut { margin-top:0.8rem; padding:0.5rem 1rem; border-radius:8px; font-size:0.8rem; font-weight:700; text-align:center; }
-.statut-paye { background:rgba(0,255,136,0.15); border:1px solid var(--green); color:var(--green); }
-.statut-attente { background:rgba(255,215,0,0.15); border:1px solid var(--gold); color:var(--gold); }
-.statut-retard { background:rgba(255,0,51,0.15); border:1px solid var(--red); color:var(--red); }
-.statut-nonpaye { background:rgba(150,150,150,0.15); border:1px solid #888; color:#aaa; }
-.membre-card .actions { display:flex; gap:0.4rem; margin-top:0.8rem; flex-wrap:wrap; }
-.membre-card .actions button {
-  flex:1; padding:0.4rem 0.6rem; font-size:0.7rem; border-radius:7px;
-  border:1px solid var(--border); background:rgba(255,215,0,0.08);
-  color:var(--gold); cursor:pointer; font-weight:700; transition:0.3s;
-}
-.membre-card .actions button:hover { background:rgba(255,215,0,0.2); }
-
-/* HISTORIQUE */
-.historique-item {
-  background:rgba(0,0,0,0.4); border:1px solid var(--border);
-  border-radius:12px; padding:1rem 1.2rem; margin-bottom:0.7rem;
-  display:flex; justify-content:space-between; align-items:center;
-  flex-wrap:wrap; gap:0.6rem;
-}
-.historique-item.retrait { border-color:rgba(255,0,51,0.4); }
-.historique-item.ajout { border-color:rgba(0,255,136,0.4); }
-.historique-item .info { flex:1; min-width:200px; }
-.historique-item .nom { color:var(--gold); font-weight:700; font-size:0.95rem; }
-.historique-item .meta { color:var(--text2); font-size:0.8rem; margin-top:0.2rem; }
-.historique-item .montant {
-  font-family:'Orbitron',sans-serif; font-size:1.3rem;
-  color:var(--green); text-shadow:0 0 15px rgba(0,255,136,0.4);
-}
-.historique-item .montant.negatif {
-  color:var(--red); text-shadow:0 0 15px rgba(255,0,51,0.4);
-}
-.historique-item .actions { display:flex; gap:0.4rem; }
-.historique-item .actions button {
-  padding:0.4rem 0.7rem; border-radius:7px; font-size:0.72rem;
-  border:1px solid var(--border); background:rgba(255,215,0,0.08);
-  color:var(--gold); cursor:pointer; font-weight:700; transition:0.3s;
-}
-.historique-item .actions button.delete { color:var(--red); border-color:rgba(255,0,51,0.4); background:rgba(255,0,51,0.08); }
-.historique-item .actions button.voir { color:var(--blue); border-color:rgba(0,240,255,0.4); background:rgba(0,240,255,0.08); }
-
-/* UPLOAD ZONE */
-.upload-area {
-  border:2px dashed var(--border); border-radius:15px;
-  padding:2rem; text-align:center; cursor:pointer;
-  transition:all 0.3s ease; background:rgba(255,215,0,0.02);
-  margin-bottom:1rem;
-}
-.upload-area:hover { border-color:var(--gold); background:rgba(255,215,0,0.06); }
-.upload-area i { font-size:3rem; color:var(--gold); margin-bottom:0.8rem; display:block; }
-.upload-area p { color:var(--text2); font-size:0.9rem; }
-.upload-area .file-selected { color:var(--gold); font-weight:700; margin-top:0.6rem; font-size:0.9rem; }
-.upload-area input { display:none; }
-
-/* CHOIX JUSTIFICATIF */
-.choix-type {
-  display:flex; gap:0.6rem; margin-bottom:1rem; flex-wrap:wrap;
-}
-.choix-type button {
-  flex:1; min-width:140px; padding:0.8rem 1rem;
-  background:rgba(255,215,0,0.05); border:1px solid var(--border);
-  border-radius:10px; color:var(--text2); font-weight:700;
-  cursor:pointer; transition:0.3s; font-size:0.85rem;
-}
-.choix-type button.active {
-  background:linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,140,0,0.2));
-  border-color:var(--gold); color:var(--gold);
-}
-
-/* ÉDITEUR */
-.editor-toolbar {
-  display:flex; flex-wrap:wrap; gap:0.4rem;
-  margin-bottom:1rem; padding:0.7rem;
-  background:rgba(0,0,0,0.4);
-  border-radius:10px; border:1px solid var(--border);
-}
-.editor-toolbar button {
-  background:rgba(255,215,0,0.08); border:1px solid var(--border);
-  border-radius:6px; padding:0.45rem 0.75rem;
-  color:var(--text); cursor:pointer; transition:all 0.3s; font-size:0.85rem;
-}
-.editor-toolbar button:hover { background:rgba(255,215,0,0.2); border-color:var(--gold); }
-#editorContent {
-  width:100%; min-height:400px; padding:1.5rem;
-  background:linear-gradient(135deg, #ebe4d0 0%, #f0e8d5 50%, #e5ddc8 100%);
-  border:1px solid var(--border); border-radius:12px;
-  color:#1a1000; font-size:1rem; line-height:1.8; outline:none;
-  caret-color:var(--gold-dark);
-}
-#editorContent:empty::before {
-  content: attr(placeholder); color:#8b7a5a; font-style:italic;
-}
-#editorContent:focus { border-color:var(--gold); box-shadow:0 0 25px rgba(255,215,0,0.35); }
-#editorContent table { width:100%; border-collapse:collapse; margin:1rem 0; }
-#editorContent table td, #editorContent table th { border:1px solid rgba(255,215,0,0.4); padding:0.5rem; }
-#editorContent img { max-width:100%; border-radius:10px; }
-
-/* ANALYSE */
-.analyse-panel {
-  margin-top:1rem;
-  background:linear-gradient(135deg, rgba(30,20,0,0.95), rgba(20,15,0,0.95));
-  border:1px solid var(--border); border-radius:15px;
-  padding:1.2rem 1.5rem;
-}
-.analyse-panel .analyse-title {
-  color:var(--gold); font-family:'Orbitron',sans-serif;
-  font-size:0.9rem; letter-spacing:1px; margin-bottom:0.8rem;
-  display:flex; align-items:center; gap:0.6rem;
-}
-.analyse-panel .analyse-title .dot {
-  width:10px; height:10px; border-radius:50%;
-  background:var(--green); box-shadow:0 0 10px var(--green);
-  animation:pulseDot 1.5s infinite;
-}
-@keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.3);} }
-.analyse-list { list-style:none; max-height:180px; overflow-y:auto; }
-.analyse-list li {
-  padding:0.5rem 0.8rem; margin-bottom:0.4rem;
-  border-radius:8px; font-size:0.9rem;
-  background:rgba(255,215,0,0.05);
-  border-left:3px solid var(--gold); color:#e0d5c2;
-}
-.analyse-list li.warn { border-left-color:#ffc800; background:rgba(255,200,0,0.08); }
-.analyse-list li.info { border-left-color:var(--blue); background:rgba(0,240,255,0.08); }
-.analyse-list li.ok { border-left-color:var(--green); background:rgba(0,255,136,0.08); color:#a0ffc0; }
-.analyse-list li strong { color:var(--gold); }
-
-#graphFinance { width:100%; height:200px; background:rgba(0,0,0,0.4); border:1px solid var(--border); border-radius:10px; display:block; }
-
-.modal-overlay {
-  display:none; position:fixed; top:0; left:0;
-  width:100%; height:100%;
-  background:rgba(0,0,0,0.9); backdrop-filter:blur(10px);
-  z-index:9999; align-items:center; justify-content:center; padding:2rem;
-}
-.modal-overlay.active { display:flex; }
-.modal-content {
-  background:linear-gradient(135deg, #0a0a14, #1a1000);
-  border:2px solid var(--gold); border-radius:22px;
-  padding:2rem; max-width:600px; width:100%;
-  max-height:90vh; overflow-y:auto;
-  box-shadow:0 0 60px rgba(255,215,0,0.4);
-}
-.modal-content h2 {
-  font-family:'Orbitron',sans-serif; color:var(--gold);
-  font-size:1.3rem; margin-bottom:1.2rem;
-  display:flex; align-items:center; gap:0.6rem;
-}
-
-.toast {
-  position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%);
-  background:rgba(255,215,0,0.95); color:#1a1000;
-  padding:0.9rem 1.8rem; border-radius:12px; font-weight:700;
-  z-index:10001; animation:fadeInUp 0.3s;
-}
-.toast.error { background:rgba(255,0,51,0.95); color:#fff; }
-.toast.success { background:rgba(0,255,136,0.95); color:#050510; }
-@keyframes fadeInUp { from{opacity:0;transform:translateX(-50%) translateY(20px);} to{opacity:1;transform:translateX(-50%) translateY(0);} }
-
-.empty-state { text-align:center; color:var(--text2); padding:2.5rem; }
-.empty-state i { font-size:3rem; color:rgba(255,215,0,0.2); margin-bottom:1rem; display:block; }
-.loading-text { text-align:center; color:var(--text2); padding:1.5rem; }
-.loading-spinner {
-  display:inline-block; width:28px; height:28px;
-  border:3px solid rgba(255,215,0,0.2); border-top:3px solid var(--gold);
-  border-radius:50%; animation:spin 0.8s linear infinite; margin-bottom:1rem;
-}
-@keyframes spin { 100%{transform:rotate(360deg);} }
-
-@media (max-width:768px) {
-  body { padding:0.8rem; }
-  .page-header h1 { font-size:1.5rem; }
-  .tabs { flex-direction:column; }
-  .historique-item { flex-direction:column; align-items:flex-start; }
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Exo 2',sans-serif}
+:root{--go:#ffd700;--gd:#b8860b;--gr:#00ff88;--rd:#ff4560;--bl:#00f0ff;--or:#ff9f1a;--t2:#c8b48c;--bd:rgba(255,215,0,.28);--pn:rgba(22,17,4,.82)}
+body{background:radial-gradient(circle at 15% 10%,rgba(255,215,0,.1),transparent 45%),radial-gradient(circle at 90% 90%,rgba(255,140,0,.08),transparent 45%),linear-gradient(135deg,#050510,#0a0a14 50%,#1a1000);background-attachment:fixed;color:#fff;min-height:100vh;padding:1.2rem}
+.wrap{max-width:1320px;margin:0 auto}
+.back{display:inline-block;margin-bottom:1rem;color:var(--go);text-decoration:none;font-weight:600;font-size:.9rem}
+.top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;padding:1.2rem 1.5rem;border-radius:20px;background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(255,140,0,.05));border:1px solid var(--bd)}
+.top h1{font:900 1.6rem Orbitron;letter-spacing:2px;background:linear-gradient(45deg,var(--go),#fff,var(--go));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.top p{color:var(--t2);font-size:.85rem}.who{margin-left:auto;color:var(--gr);font-weight:600;font-size:.88rem}
+select,input,textarea{width:100%;padding:.8rem 1rem;background:rgba(0,0,0,.5);border:1px solid var(--bd);border-radius:10px;color:#fff;font-size:1rem;outline:none}
+select option{background:#0a0a14}input:focus,select:focus,textarea:focus{border-color:var(--go);box-shadow:0 0 0 3px rgba(255,215,0,.18)}
+#yr{width:auto}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-bottom:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.3rem;border:none;border-radius:12px;font-weight:700;font-size:.95rem;cursor:pointer;transition:.2s;color:#1a1000}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.5;cursor:wait}
+.gold{background:linear-gradient(135deg,var(--gd),var(--go))}.green{background:linear-gradient(135deg,#008844,var(--gr))}.red{background:linear-gradient(135deg,#a00020,var(--rd));color:#fff}
+.ghost{background:rgba(255,255,255,.07);color:var(--t2);border:1px solid var(--bd)}.ghost:hover{color:#fff}
+.w{width:100%}.sm{padding:.45rem .85rem;font-size:.8rem;border-radius:9px}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;overflow-x:auto;padding-bottom:.2rem}
+.tab{flex-shrink:0;padding:.7rem 1.2rem;border-radius:12px;border:1px solid var(--bd);background:rgba(255,215,0,.05);color:var(--t2);font-weight:700;cursor:pointer;font-size:.92rem}
+.tab.on{background:linear-gradient(135deg,rgba(255,215,0,.25),rgba(255,140,0,.2));color:#fff;border-color:var(--go)}
+.sec{display:none}.sec.on{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--pn);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:18px;padding:1.3rem;margin-bottom:1.1rem}
+.card h2{font:700 1.02rem Orbitron;color:var(--go);margin-bottom:1rem}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}.ch h2{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem;margin-bottom:1.1rem}
+.kpi{padding:1.1rem 1.2rem;border-radius:16px;background:var(--pn);border:1px solid var(--bd)}
+.kpi small{display:block;color:var(--t2);font-size:.78rem;text-transform:uppercase;letter-spacing:.8px}
+.kpi b{display:block;font:900 1.6rem Orbitron;margin:.3rem 0;color:var(--c,var(--go))}.kpi span{font-size:.8rem;color:var(--t2)}
+.prog{height:9px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:.4rem 0}.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--gd),var(--go));transition:width .6s}
+.sum{font-size:1.08rem;line-height:1.6;border-left:4px solid var(--go)}
+.g2{display:grid;grid-template-columns:1.5fr 1fr;gap:1.1rem}
+.mn{display:flex;align-items:center;gap:.5rem}.mn button{width:38px;height:38px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,215,0,.08);color:var(--go);font-size:1.2rem;cursor:pointer}
+.mem{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;margin-bottom:.55rem;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,215,0,.15);flex-wrap:wrap}
+.av{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font:700 .85rem Orbitron;color:#1a1000;background:linear-gradient(135deg,var(--go),var(--or))}
+.mi{flex:1;min-width:140px}.mi b{display:block;font-size:.95rem}.mi small{color:var(--t2)}
+.pill{padding:.25rem .8rem;border-radius:99px;font-size:.78rem;font-weight:700;border:1px solid;white-space:nowrap}
+.p-ok{color:var(--gr);border-color:var(--gr);background:rgba(0,255,136,.1)}.p-part,.p-att{color:var(--go);border-color:var(--go);background:rgba(255,215,0,.1)}.p-late{color:var(--rd);border-color:var(--rd);background:rgba(255,69,96,.1)}.p-todo{color:#aaa;border-color:#777;background:rgba(150,150,150,.1)}
+.li{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;margin-bottom:.55rem;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,215,0,.15);flex-wrap:wrap}
+.li.in{border-left:4px solid var(--gr)}.li.out{border-left:4px solid var(--rd)}
+.li .tx{flex:1;min-width:180px}.li .tx b{display:block}.li .tx small{color:var(--t2);font-size:.8rem}
+.amt{font:700 1.15rem Orbitron;color:var(--gr)}.amt.neg{color:var(--rd)}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1rem}
+.fg label{display:block;margin-bottom:.3rem;color:var(--t2);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.7px}.fg{margin-bottom:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}.chips button{padding:.35rem .8rem;border-radius:99px;border:1px solid var(--bd);background:rgba(255,215,0,.07);color:var(--go);font-size:.82rem;cursor:pointer}.chips button:hover{background:rgba(255,215,0,.2)}
+canvas{display:block;width:100%}.leg{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem;font-size:.85rem;color:var(--t2)}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.help{color:var(--t2);font-size:.85rem;margin-bottom:.8rem;line-height:1.5}
+.empty{text-align:center;color:var(--t2);padding:1.8rem}
+.tip{position:fixed;display:none;z-index:99999;padding:.45rem .8rem;border-radius:8px;background:#000;border:1px solid var(--go);font-size:.82rem;pointer-events:none}
+.md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:1rem}.md.on{display:flex}
+.mc{width:100%;max-width:560px;max-height:94vh;overflow:auto;padding:1.6rem;border-radius:20px;background:linear-gradient(135deg,#0a0a14,#1a1000);border:2px solid var(--go);box-shadow:0 0 60px rgba(255,215,0,.35)}
+.mc h2{font:700 1.15rem Orbitron;color:var(--go);margin-bottom:1.1rem}
+.seg{display:flex;gap:.5rem;margin-bottom:.9rem}.seg button{flex:1;padding:.7rem;border-radius:10px;border:1px solid var(--bd);background:rgba(255,215,0,.05);color:var(--t2);font-weight:700;cursor:pointer}.seg button.on{background:rgba(255,215,0,.22);color:var(--go);border-color:var(--go)}
+.toast{position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1rem;padding:.85rem 1.5rem;border-radius:12px;font-weight:700;z-index:10001;background:rgba(255,215,0,.96);color:#1a1000;animation:rise .3s}
+.toast.success{background:rgba(0,255,136,.96)}.toast.error{background:rgba(255,69,96,.96);color:#fff}.toast button{background:rgba(0,0,0,.25);border:none;border-radius:8px;padding:.3rem .8rem;font-weight:700;cursor:pointer;color:inherit}
+.tbar{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem;padding:.6rem;border-radius:10px;background:rgba(0,0,0,.4);border:1px solid var(--bd)}.tbar button{padding:.45rem .8rem;border-radius:7px;border:1px solid var(--bd);background:rgba(255,215,0,.08);color:#fff;cursor:pointer}
+#ed{min-height:340px;padding:1.4rem;border-radius:12px;background:linear-gradient(135deg,#ebe4d0,#f0e8d5);color:#1a1000;line-height:1.8;outline:none;overflow-wrap:anywhere}
+#ed:empty:before{content:attr(data-ph);color:#8b7a5a;font-style:italic}#ed table{width:100%;border-collapse:collapse;margin:1rem 0}#ed td,#ed th{border:1px solid rgba(184,134,11,.5);padding:.45rem}#ed h2{color:#8a6508}
+@media(max-width:900px){.g2{grid-template-columns:1fr}.who{margin-left:0}body{padding:.7rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="hologram-grid"></div>
+<div class="wrap">
+  <a href="dashboard.html" class="back">← Retour au dashboard</a>
+  <header class="top"><div><h1>ESPACE FINANCE</h1><p>Caisse communautaire</p></div><div class="who" id="who"></div><select id="yr" aria-label="Année"></select></header>
+  <div class="qa"><button class="btn gold" id="qPay">💰 Encaisser une cotisation</button><button class="btn green" id="qIn">➕ Entrée d'argent</button><button class="btn red" id="qOut">➖ Sortie d'argent</button></div>
+  <nav class="tabs" id="tabs"></nav>
 
-<div class="page-container">
-  <a href="dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> RETOUR AU DASHBOARD</a>
-
-  <header class="page-header">
-    <h1><i class="fas fa-coins"></i> ESPACE FINANCE</h1>
-    <p class="subtitle">Gestion de la caisse communautaire — Adja Fama Wade</p>
-    <div class="user-info" id="userInfo"><i class="fas fa-user-shield"></i> CHARGEMENT...</div>
-  </header>
-
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab('dashboard')"><i class="fas fa-tachometer-alt"></i> TABLEAU DE BORD</div>
-    <div class="tab" onclick="switchTab('paiement')"><i class="fas fa-plus-circle"></i> COTISATIONS</div>
-    <div class="tab" onclick="switchTab('mouvements')"><i class="fas fa-exchange-alt"></i> MOUVEMENTS</div>
-    <div class="tab" onclick="switchTab('historique')"><i class="fas fa-history"></i> HISTORIQUE</div>
-    <div class="tab" onclick="switchTab('documents')"><i class="fas fa-file-invoice"></i> DOCUMENTS</div>
-    <div class="tab" onclick="switchTab('stats')"><i class="fas fa-chart-line"></i> STATISTIQUES</div>
-  </div>
-
-  <!-- TABLEAU DE BORD -->
-  <div class="section active" id="sectionDashboard">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="num" id="statTotalCaisse">0</div>
-        <div class="label">Caisse nette (FCFA)</div>
-      </div>
-      <div class="stat-card green">
-        <div class="num" id="statTotalMois">0</div>
-        <div class="label">Ce mois-ci (FCFA)</div>
-      </div>
-      <div class="stat-card blue">
-        <div class="num" id="statAttendu">4000</div>
-        <div class="label">Attendu ce mois (FCFA)</div>
-      </div>
-      <div class="stat-card red">
-        <div class="num" id="statRetard">0</div>
-        <div class="label">Membres en retard</div>
-      </div>
+  <section class="sec on" id="t-home">
+    <div class="kpis" id="kHome"></div>
+    <div class="card sum" id="sum"></div>
+    <div class="g2">
+      <div class="card"><div class="ch"><h2>Cotisations de <span id="mLbl"></span></h2><div class="mn"><button id="mPrev" aria-label="Mois précédent">‹</button><button id="mNext" aria-label="Mois suivant">›</button></div></div><p class="help">Un clic sur « Payé » enregistre la cotisation complète. Pour un autre montant, utilisez « Autre ».</p><div id="mem"></div></div>
+      <div><div class="card"><h2>Qui a payé ?</h2><canvas id="gDonut"></canvas><div class="leg" id="donutLeg"></div></div><div class="card"><button class="btn gold w" id="remind">📲 Copier le message de rappel</button><p class="help" style="margin:.7rem 0 0">Copie la liste des membres qui n'ont pas encore payé, prête à coller sur WhatsApp.</p></div></div>
     </div>
+  </section>
 
-    <div class="card-box">
-      <h2><i class="fas fa-users"></i> STATUT DES 8 MEMBRES — <span id="moisActuel"></span></h2>
-      <div class="form-row" style="margin-bottom:1rem;">
-        <div class="form-group">
-          <label>Mois à consulter</label>
-          <select id="selectMois" onchange="chargerStatutMembres()"></select>
-        </div>
-      </div>
-      <div class="membres-grid" id="membresGrid">
-        <div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>
-      </div>
-    </div>
-  </div>
+  <section class="sec" id="t-coti">
+    <div class="card"><div class="ch"><h2>Toutes les cotisations</h2><button class="btn ghost sm" id="xCoti">⬇ Exporter (Excel)</button></div>
+      <div class="fl"><div><select id="fM"></select></div><div><select id="fMo"></select></div></div><div id="lCoti"></div></div>
+  </section>
 
-  <!-- COTISATIONS -->
-  <div class="section" id="sectionPaiement">
-    <div class="card-box">
-      <h2><i class="fas fa-plus-circle"></i> AJOUTER UNE COTISATION</h2>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Membre</label>
-          <select id="paiementMembre">
-            <option value="">-- Sélectionner --</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Mois</label>
-          <select id="paiementMois"></select>
-        </div>
-        <div class="form-group">
-          <label>Année</label>
-          <input type="number" id="paiementAnnee" value="2026" min="2024" max="2099">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Montant (FCFA)</label>
-          <input type="number" id="paiementMontant" value="500" min="0" step="50">
-        </div>
-        <div class="form-group">
-          <label>Statut</label>
-          <select id="paiementStatut">
-            <option value="paye">✅ Payé</option>
-            <option value="attente">⏳ En attente</option>
-            <option value="retard">❌ En retard</option>
-            <option value="nonpaye">⚪ Non payé</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group" style="margin-bottom:1rem;">
-        <label>Note (optionnel)</label>
-        <input type="text" id="paiementNote" placeholder="Ex: paiement partiel, avance...">
-      </div>
-      <button class="btn btn-gold" onclick="ajouterPaiement()"><i class="fas fa-check"></i> ENREGISTRER</button>
-    </div>
-  </div>
+  <section class="sec" id="t-caisse">
+    <div class="kpis" id="kCaisse"></div>
+    <div class="card"><div class="ch"><h2>Entrées et sorties d'argent</h2><button class="btn ghost sm" id="xMouv">⬇ Exporter (Excel)</button></div><div id="lMouv"></div></div>
+  </section>
 
-  <!-- MOUVEMENTS -->
-  <div class="section" id="sectionMouvements">
-    <div class="card-box">
-      <h2><i class="fas fa-exchange-alt"></i> MOUVEMENT DE FONDS (HORS COTISATIONS)</h2>
+  <section class="sec" id="t-graph">
+    <div class="card"><h2>Cotisations encaissées chaque mois</h2><p class="help">Barre verte : objectif atteint. Barre dorée : objectif non atteint. Ligne pointillée : ce que la caisse devrait recevoir par mois.</p><canvas id="gBars"></canvas></div>
+    <div class="card"><h2>Évolution de l'argent en caisse</h2><p class="help">Cotisations + entrées − sorties, cumulés mois après mois. Une courbe qui monte signifie que la caisse se remplit.</p><canvas id="gLine"></canvas></div>
+  </section>
 
-      <div class="choix-type">
-        <button class="active" id="typeAjout" onclick="choisirTypeMouvement('ajout')">
-          <i class="fas fa-plus-circle"></i> AJOUT DE FONDS
-        </button>
-        <button id="typeRetrait" onclick="choisirTypeMouvement('retrait')">
-          <i class="fas fa-minus-circle"></i> RETRAIT DE FONDS
-        </button>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label>Montant (FCFA)</label>
-          <input type="number" id="mouvMontant" placeholder="Ex: 5000" min="1">
-        </div>
-        <div class="form-group">
-          <label>Motif (obligatoire)</label>
-          <input type="text" id="mouvMotif" placeholder="Ex: Don, achat matériel, déplacement...">
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-bottom:1rem;">
-        <label>Type de justificatif</label>
-        <div class="choix-type">
-          <button class="active" id="justFichier" onclick="choisirJustificatif('fichier')">
-            <i class="fas fa-file-upload"></i> FICHIER (PDF/Image)
-          </button>
-          <button id="justTexte" onclick="choisirJustificatif('texte')">
-            <i class="fas fa-edit"></i> ÉCRIRE UN TEXTE
-          </button>
-        </div>
-      </div>
-
-      <!-- Upload fichier -->
-      <div id="zoneJustFichier">
-        <label class="upload-area" for="mouvFile">
-          <i class="fas fa-cloud-upload-alt"></i>
-          <p>Cliquez pour choisir un fichier</p>
-          <p style="font-size:0.8rem; margin-top:0.3rem;">PDF, JPG, PNG (max 10 Mo)</p>
-          <div class="file-selected" id="mouvFileSelected"></div>
-          <input type="file" id="mouvFile" accept=".pdf,.jpg,.jpeg,.png">
-        </label>
-      </div>
-
-      <!-- Zone texte -->
-      <div id="zoneJustTexte" style="display:none;">
-        <div class="form-group" style="margin-bottom:1rem;">
-          <label>Justificatif écrit</label>
-          <textarea id="mouvJustTexte" rows="5" placeholder="Décrivez la raison, les détails..."></textarea>
-        </div>
-      </div>
-
-      <button class="btn btn-gold" onclick="enregistrerMouvement()"><i class="fas fa-check"></i> ENREGISTRER LE MOUVEMENT</button>
-    </div>
-
-    <div class="card-box">
-      <h2><i class="fas fa-history"></i> HISTORIQUE DES MOUVEMENTS</h2>
-      <div id="mouvementsList">
-        <div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HISTORIQUE COTISATIONS -->
-  <div class="section" id="sectionHistorique">
-    <div class="card-box">
-      <h2><i class="fas fa-history"></i> HISTORIQUE DES COTISATIONS</h2>
-      <div class="form-row" style="margin-bottom:1rem;">
-        <div class="form-group">
-          <label>Filtrer par membre</label>
-          <select id="filtreMembre" onchange="chargerHistorique()">
-            <option value="">Tous les membres</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Filtrer par mois</label>
-          <select id="filtreMois" onchange="chargerHistorique()">
-            <option value="">Tous les mois</option>
-          </select>
-        </div>
-      </div>
-      <div id="historiqueList">
-        <div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DOCUMENTS -->
-  <div class="section" id="sectionDocuments">
-    <div class="card-box">
-      <h2><i class="fas fa-file-invoice"></i> DOCUMENTS ÉCONOMIQUES</h2>
-      <input type="text" id="docTitle" class="input-full" placeholder="Titre du document (ex: Rapport financier Octobre 2026)">
-
-      <div class="editor-toolbar">
-        <button onclick="execCmd('bold')"><i class="fas fa-bold"></i></button>
-        <button onclick="execCmd('italic')"><i class="fas fa-italic"></i></button>
-        <button onclick="execCmd('underline')"><i class="fas fa-underline"></i></button>
-        <span style="width:1px; height:24px; background:rgba(255,215,0,0.3); align-self:center;"></span>
-        <button onclick="execCmd('formatBlock','h1')">H1</button>
-        <button onclick="execCmd('formatBlock','h2')">H2</button>
-        <button onclick="execCmd('formatBlock','h3')">H3</button>
-        <button onclick="execCmd('formatBlock','p')">P</button>
-        <span style="width:1px; height:24px; background:rgba(255,215,0,0.3); align-self:center;"></span>
-        <button onclick="execCmd('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
-        <button onclick="execCmd('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
-        <button onclick="execCmd('justifyLeft')"><i class="fas fa-align-left"></i></button>
-        <button onclick="execCmd('justifyCenter')"><i class="fas fa-align-center"></i></button>
-        <button onclick="execCmd('justifyRight')"><i class="fas fa-align-right"></i></button>
-        <span style="width:1px; height:24px; background:rgba(255,215,0,0.3); align-self:center;"></span>
-        <button onclick="insertTable()"><i class="fas fa-table"></i> Tableau</button>
-        <button onclick="insertRecu()"><i class="fas fa-receipt"></i> Reçu</button>
-        <button onclick="insertBilan()"><i class="fas fa-chart-pie"></i> Bilan</button>
-        <button onclick="execCmd('insertHorizontalRule')"><i class="fas fa-minus"></i></button>
-      </div>
-
-      <div id="editorContent" contenteditable="true" placeholder="Rédigez votre document financier ici..."></div>
-
-      <div class="analyse-panel">
-        <div class="analyse-title">
-          <span class="dot"></span>
-          <i class="fas fa-magic"></i> ANALYSE EN TEMPS RÉEL
-        </div>
-        <ul class="analyse-list" id="analyseList">
-          <li class="ok">✅ Commencez à écrire pour voir les suggestions...</li>
-        </ul>
-      </div>
-
-      <div style="margin-top:1rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="sauvegarderDoc()"><i class="fas fa-save"></i> SAUVEGARDER</button>
-        <button class="btn btn-blue" onclick="chargerDocuments()"><i class="fas fa-sync"></i> SYNC</button>
-        <button class="btn btn-dark" onclick="effacerEditeur()"><i class="fas fa-eraser"></i> EFFACER</button>
-      </div>
-      <input type="hidden" id="editDocId" value="">
-    </div>
-
-    <div class="card-box">
-      <h2><i class="fas fa-archive"></i> DOCUMENTS ENREGISTRÉS</h2>
-      <div id="docsList">
-        <div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STATISTIQUES -->
-  <div class="section" id="sectionStats">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="num" id="statNBPaiements">0</div>
-        <div class="label">Cotisations</div>
-      </div>
-      <div class="stat-card green">
-        <div class="num" id="statTotalAjouts">0</div>
-        <div class="label">Total ajouts (FCFA)</div>
-      </div>
-      <div class="stat-card red">
-        <div class="num" id="statTotalRetraits">0</div>
-        <div class="label">Total retraits (FCFA)</div>
-      </div>
-      <div class="stat-card blue">
-        <div class="num" id="statTauxRecouvrement">0%</div>
-        <div class="label">Taux recouvrement</div>
-      </div>
-    </div>
-
-    <div class="card-box">
-      <h2><i class="fas fa-chart-line"></i> ÉVOLUTION MENSUELLE (COTISATIONS)</h2>
-      <canvas id="graphFinance"></canvas>
-    </div>
-  </div>
+  <section class="sec" id="t-docs">
+    <div class="card"><h2>Rédiger un document</h2>
+      <div class="fg"><input id="dT" placeholder="Titre (ex : Rapport financier du mois)"></div>
+      <div class="tbar"><button data-c="bold"><b>G</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>S</u></button><button data-c="h2">Titre</button><button data-c="insertUnorderedList">• Liste</button><button data-c="insertOrderedList">1. Liste</button><button data-c="justifyCenter">Centrer</button><button id="bBilan">📊 Insérer le bilan de l'année</button></div>
+      <div id="ed" contenteditable="true" data-ph="Écrivez ici…"></div>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn gold" id="dSave">💾 Enregistrer</button><button class="btn ghost" id="dClear">Effacer</button></div></div>
+    <div class="card"><h2>Documents enregistrés</h2><div id="lDocs"></div></div>
+  </section>
 </div>
-
-<!-- MODAL PREUVE -->
-<div class="modal-overlay" id="modalPreuve">
-  <div class="modal-content">
-    <h2><i class="fas fa-file-alt"></i> JUSTIFICATIF</h2>
-    <div id="preuveContenu"></div>
-    <div style="margin-top:1.5rem; text-align:center;">
-      <button class="btn btn-dark" onclick="fermerModalPreuve()">FERMER</button>
-    </div>
-  </div>
-</div>
+<div class="tip" id="tip"></div>
+<div class="md" id="md"><div class="mc" id="mc"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+(function(){'use strict';
+const SB='https://olgrpycxudzuxtzjxoma.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+const ALLOWED=['AT21_0031','AT21_006','Birane186@00'];
+if(localStorage.getItem('memberLoggedIn')!=='true'){location.href='espace-membres.html';return}
+const me=localStorage.getItem('memberId')||'',nom=localStorage.getItem('memberNom')||'',pre=localStorage.getItem('memberPrenom')||'',full=(pre+' '+nom).trim();
+if(!ALLOWED.includes(me)){document.body.innerHTML='<div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;gap:1rem;text-align:center;padding:2rem"><h1 style="color:#ff4560">ACCÈS REFUSÉ</h1><p>Réservé à la Responsable Finance et au Président.</p><a href="dashboard.html" style="color:#00f0ff">Retour</a></div>';return}
+if(!window.supabase){document.body.innerHTML='<p style="padding:2rem">Connexion impossible : Supabase non chargé.</p>';return}
+const sb=window.supabase.createClient(SB,KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round(n)||0).toLocaleString('fr-FR');
+$('who').textContent='👤 '+full;
 
-const ALLOWED_IDS = ['AT21_0031', 'AT21_006', 'Birane186@00'];
-if (localStorage.getItem('memberLoggedIn') !== 'true') window.location.href = 'espace-membres.html';
-const memberId = localStorage.getItem('memberId') || '';
-if (!ALLOWED_IDS.includes(memberId)) {
-  document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;gap:1rem;text-align:center;padding:2rem;"><i class="fas fa-lock" style="font-size:4rem;color:#ff0033;"></i><h1 style="color:#ff0033;">ACCÈS REFUSÉ</h1><p>Réservé à la Responsable Finance et au Président.</p><a href="dashboard.html" style="color:#00f0ff;">Retour</a></div>';
-  throw new Error('Accès refusé');
+const MEMBRES=[{id:'AT21_006',nom:'DIAO BIRANE',o:'direction'},{id:'AT21_0016',nom:'DRAMÉ AICHA',o:'direction'},{id:'AT21-001',nom:'DIAKHATE ABDOU',o:'direction'},{id:'AT21_0011',nom:'DIALLO MOUHAMED',o:'direction'},{id:'AT21_0036',nom:'NDIAYE MARIE ANGÉLIQUE',o:'direction'},{id:'AT21_0031',nom:'WADE ADJA FAMA',o:'direction'},{id:'AT21_0021',nom:'DIOP SALAMATA',o:'externe'},{id:'AT21_0026',nom:'TOURÉ SOKHNA BINTOU',o:'externe'},{id:'AT21_0041',nom:'FALLE SEYDINA MOUHAMED',o:'titulaire'}];
+const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const MONTANT=500,ATTENDU=MEMBRES.length*MONTANT;
+const now=new Date();let Y=now.getFullYear(),M=now.getMonth();
+let coti=[],mouv=[],docs=[],tab='home';
+const nameOf=id=>(MEMBRES.find(m=>m.id===id)||{}).nom||id;
+
+// ============ DONNÉES ============
+function toast(msg,type,undo){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast '+(type||'');t.innerHTML=`<span>${esc(msg)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Annuler';b.onclick=()=>{t.remove();undo()};t.appendChild(b)}document.body.appendChild(t);setTimeout(()=>t.remove(),undo?7000:3500)}
+async function load(){
+ const[a,b,c]=await Promise.all(['finance_cotisations','finance_mouvements','finance_docs'].map(t=>sb.from(t).select('*').order('timestamp',{ascending:false})));
+ const err=a.error||b.error||c.error;if(err)toast('Erreur de chargement : '+err.message,'error');
+ coti=a.data||[];mouv=b.data||[];docs=c.data||[];render();
 }
-const memberNom = localStorage.getItem('memberNom') || '';
-const memberPrenom = localStorage.getItem('memberPrenom') || '';
-document.getElementById('userInfo').innerHTML = `<i class="fas fa-user-shield"></i> ${memberPrenom} ${memberNom}`;
+const stamp=()=>{const d=new Date();return d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+const paid=(id,m,y)=>coti.filter(c=>c.membre_id===id&&c.mois===m&&c.annee===y&&c.statut==='paye').reduce((s,c)=>s+(c.montant||0),0);
+const sumMonth=(m,y)=>MEMBRES.reduce((s,x)=>s+paid(x.id,m,y),0);
+const isPast=(m,y)=>y<now.getFullYear()||(y===now.getFullYear()&&MOIS.indexOf(m)<now.getMonth());
+function etat(id,m,y){const p=paid(id,m,y);if(p>=MONTANT)return['ok','Payé'];if(p>0)return['part','Partiel '+fmt(p)+'/'+fmt(MONTANT)];if(coti.some(c=>c.membre_id===id&&c.mois===m&&c.annee===y&&c.statut==='attente'))return['att','Promis'];return isPast(m,y)?['late','En retard']:['todo','À encaisser']}
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const cotiTotal=()=>sum(coti.filter(c=>c.statut==='paye'),c=>c.montant||0);
+const entrees=()=>sum(mouv.filter(m=>m.type==='ajout'),m=>m.montant||0),sorties=()=>sum(mouv.filter(m=>m.type==='retrait'),m=>m.montant||0);
+const caisse=()=>cotiTotal()+entrees()-sorties();
 
-// ============ LES 9 MEMBRES ============
-const MEMBRES = [
-  { id: 'AT21_006',  nom: 'DIAO BIRANE',          origine: 'direction' },
-  { id: 'AT21-001',  nom: 'DIAKHATE ABDOU',       origine: 'direction' },
-  { id: 'AT21_0011', nom: 'DIALLO MOUHAMED',      origine: 'direction' },
-  { id: 'AT21_0036', nom: 'NDIAYE MARIE ANGÉLIQUE', origine: 'direction' },
-  { id: 'AT21_0031', nom: 'WADE ADJA FAMA',       origine: 'direction' },
-  { id: 'AT21_0087', nom: 'NDIAYE SAHID',        origine: 'titulaire' },
-  { id: 'AT21_0026', nom: 'TOURÉ SOKHNA BINTOU',  origine: 'externe' },
-  { id: 'AT21_0041', nom: 'FALL SEYDINA MOUHAMED',  origine: 'titulaire' },
-  { id: 'AT21_0057', nom: 'SY MOUHAMED',  origine: 'titulaire' }
-];
+// ============ NAVIGATION ============
+const TABS=[['home','🏠 Accueil'],['coti','📋 Cotisations'],['caisse','💼 Caisse'],['graph','📊 Graphiques'],['docs','📝 Documents']];
+$('tabs').innerHTML=TABS.map(t=>`<button class="tab${t[0]==='home'?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
+function go(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));render()}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
+for(let y=now.getFullYear()+1;y>=2024;y--)$('yr').insertAdjacentHTML('beforeend',`<option value="${y}"${y===Y?' selected':''}>Année ${y}</option>`);
+$('yr').onchange=e=>{Y=+e.target.value;render()};
+$('mPrev').onclick=()=>{M--;if(M<0){M=11;Y--;$('yr').value=Y}render()};
+$('mNext').onclick=()=>{M++;if(M>11){M=0;Y++;$('yr').value=Y}render()};
+$('fM').innerHTML='<option value="">Tous les membres</option>'+MEMBRES.map(m=>`<option value="${m.id}">${esc(m.nom)}</option>`).join('');
+$('fMo').innerHTML='<option value="">Tous les mois</option>'+MOIS.map(m=>`<option>${m}</option>`).join('');
+$('fM').onchange=$('fMo').onchange=()=>renderCoti();
 
-const MOIS_LISTE = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
-const MONTANT_MENSUEL = 500;
-const TOTAL_ATTENDU = MEMBRES.length * MONTANT_MENSUEL;
-
-let cotisationsCache = [];
-let docsCache = [];
-let mouvementsCache = [];
-let typeMouvement = 'ajout';
-let typeJustificatif = 'fichier';
-
-function showToast(msg, type='') {
-  const old = document.querySelector('.toast'); if (old) old.remove();
-  const t = document.createElement('div');
-  t.className = 'toast ' + type;
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 3500);
+// ============ RENDU ============
+function render(){renderHome();if(tab==='coti')renderCoti();if(tab==='caisse')renderCaisse();if(tab==='graph')renderGraphs();if(tab==='docs')renderDocs()}
+function renderHome(){
+ const mo=MOIS[M];$('mLbl').textContent=mo+' '+Y;
+ const rows=MEMBRES.map(m=>({m,e:etat(m.id,mo,Y),p:paid(m.id,mo,Y)}));
+ const ok=rows.filter(r=>r.e[0]==='ok').length,enc=sumMonth(mo,Y),reste=Math.max(0,ATTENDU-enc),pct=Math.min(100,Math.round(enc/ATTENDU*100));
+ $('kHome').innerHTML=`<div class="kpi"><small>Argent en caisse</small><b style="--c:var(--gr)">${fmt(caisse())}</b><span>FCFA — tout compris</span></div>
+ <div class="kpi"><small>Encaissé en ${mo}</small><b>${fmt(enc)}</b><div class="prog"><i style="width:${pct}%"></i></div><span>sur ${fmt(ATTENDU)} FCFA attendus (${pct} %)</span></div>
+ <div class="kpi"><small>Reste à encaisser</small><b style="--c:${reste?'var(--or)':'var(--gr)'}">${fmt(reste)}</b><span>FCFA pour ${mo}</span></div>
+ <div class="kpi"><small>Membres à relancer</small><b style="--c:${MEMBRES.length-ok?'var(--rd)':'var(--gr)'}">${MEMBRES.length-ok}</b><span>sur ${MEMBRES.length} membres</span></div>`;
+ $('sum').innerHTML=`<b>En résumé :</b> pour ${mo} ${Y}, <b>${ok} membre${ok>1?'s':''} sur ${MEMBRES.length}</b> ${ok>1?'ont':'a'} payé. ${reste?`Il reste <b>${fmt(reste)} FCFA</b> à encaisser.`:'Tout est encaissé. 🎉'} La caisse contient <b>${fmt(caisse())} FCFA</b>.`;
+ $('mem').innerHTML=rows.map(({m,e,p})=>{const manque=Math.max(0,MONTANT-p);return `<div class="mem"><div class="av">${esc(m.nom.split(' ').slice(0,2).map(w=>w[0]).join(''))}</div><div class="mi"><b>${esc(m.nom)}</b><small>${m.o==='direction'?'Direction':m.o==='externe'?'Membre externe':'Titulaire'}</small></div><span class="pill p-${e[0]}">${esc(e[1])}</span>${manque?`<button class="btn green sm" data-a="quick" data-id="${esc(m.id)}" data-v="${manque}">✔ Payé ${fmt(manque)}</button><button class="btn ghost sm" data-a="pay" data-id="${esc(m.id)}">Autre</button>`:''}</div>`}).join('');
+ donut(rows);
 }
-
-function switchTab(name) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  event.target.closest('.tab').classList.add('active');
-  document.getElementById('section' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
-  setTimeout(() => {
-    if (name === 'stats') { chargerStats(); initGraphFinance(); }
-    if (name === 'mouvements') chargerMouvements();
-  }, 60);
+function donut(rows){
+ const{x,w,h}=setup('gDonut',210);const ok=rows.filter(r=>r.e[0]==='ok').length,part=rows.filter(r=>r.e[0]==='part'||r.e[0]==='att').length,late=rows.length-ok-part;
+ const S=[[ok,'#00ff88','Ont payé'],[part,'#ffd700','Partiel / promis'],[late,'#ff4560','Pas encore payé']],cx=w/2,cy=h/2,R=Math.min(w,h)/2-14;let a=-Math.PI/2;
+ x.lineWidth=30;x.lineCap='butt';x.strokeStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(cx,cy,R-15,0,7);x.stroke();
+ S.forEach(s=>{if(!s[0])return;const d=s[0]/rows.length*Math.PI*2;x.strokeStyle=s[1];x.beginPath();x.arc(cx,cy,R-15,a,a+d-.03);x.stroke();a+=d});
+ x.fillStyle='#fff';x.textAlign='center';x.font='900 30px Orbitron';x.fillText(ok+'/'+rows.length,cx,cy+8);x.font='600 12px "Exo 2"';x.fillStyle='#c8b48c';x.fillText('ont payé',cx,cy+28);
+ $('donutLeg').innerHTML=S.map(s=>`<span><i style="background:${s[1]}"></i>${s[2]} : <b style="color:#fff">${s[0]}</b></span>`).join('');
 }
-
-function initSelects() {
-  const selMois = document.getElementById('paiementMois');
-  const selFiltre = document.getElementById('filtreMois');
-  const selDash = document.getElementById('selectMois');
-  const moisActuelIndex = new Date().getMonth();
-
-  MOIS_LISTE.forEach((m, i) => {
-    const opt1 = document.createElement('option');
-    opt1.value = m; opt1.textContent = m;
-    if (i === moisActuelIndex) opt1.selected = true;
-    selMois.appendChild(opt1);
-
-    const opt2 = document.createElement('option');
-    opt2.value = m; opt2.textContent = m;
-    selFiltre.appendChild(opt2);
-
-    const opt3 = document.createElement('option');
-    opt3.value = m; opt3.textContent = m;
-    if (i === moisActuelIndex) opt3.selected = true;
-    selDash.appendChild(opt3);
-  });
-
-  const selM = document.getElementById('paiementMembre');
-  const selFM = document.getElementById('filtreMembre');
-  MEMBRES.forEach(m => {
-    const opt1 = document.createElement('option');
-    opt1.value = m.id; opt1.textContent = `${m.nom} (${m.id})`;
-    selM.appendChild(opt1);
-
-    const opt2 = document.createElement('option');
-    opt2.value = m.id; opt2.textContent = `${m.nom} (${m.id})`;
-    selFM.appendChild(opt2);
-  });
-
-  document.getElementById('moisActuel').textContent = MOIS_LISTE[moisActuelIndex];
+function renderCoti(){
+ const m=$('fM').value,mo=$('fMo').value;let a=coti.filter(c=>c.annee===Y&&(!m||c.membre_id===m)&&(!mo||c.mois===mo));
+ $('lCoti').innerHTML=a.length?a.map(c=>`<div class="li"><div class="tx"><b>${esc(c.membre_nom||nameOf(c.membre_id))}</b><small>${esc(c.mois)} ${c.annee} · enregistré le ${esc(c.date_paiement)} par ${esc(c.enregistre_par||'—')}${c.note?' · '+esc(c.note):''}${c.statut!=='paye'?' · <b style="color:var(--or)">'+(c.statut==='attente'?'promis':esc(c.statut))+'</b>':''}</small></div><div class="amt">${fmt(c.montant)} FCFA</div><button class="btn ghost sm" data-a="recu" data-id="${c.id}">🧾 Reçu</button><button class="btn ghost sm" data-a="editC" data-id="${c.id}">✏️</button><button class="btn red sm" data-a="delC" data-id="${c.id}">🗑</button></div>`).join(''):'<div class="empty">Aucune cotisation pour ces filtres en '+Y+'.</div>';
 }
-
-// ============ COTISATIONS ============
-async function ajouterPaiement() {
-  const membreId = document.getElementById('paiementMembre').value;
-  const mois = document.getElementById('paiementMois').value;
-  const annee = parseInt(document.getElementById('paiementAnnee').value);
-  const montant = parseInt(document.getElementById('paiementMontant').value);
-  const statut = document.getElementById('paiementStatut').value;
-  const note = document.getElementById('paiementNote').value.trim();
-
-  if (!membreId || !mois || !annee || isNaN(montant)) {
-    showToast('⚠️ Remplissez tous les champs.', 'error');
-    return;
-  }
-
-  const membre = MEMBRES.find(m => m.id === membreId);
-  if (!membre) { showToast('❌ Membre introuvable.', 'error'); return; }
-
-  const now = new Date();
-  try {
-    const { error } = await supabaseClient.from('finance_cotisations').insert([{
-      membre_id: membre.id,
-      membre_nom: membre.nom,
-      mois: mois,
-      annee: annee,
-      montant: montant,
-      statut: statut,
-      date_paiement: now.toLocaleDateString('fr-FR') + ' ' + now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}),
-      note: note,
-      enregistre_par: `${memberPrenom} ${memberNom}`,
-      timestamp: Date.now()
-    }]);
-    if (error) throw error;
-
-    showToast('✅ Cotisation enregistrée !', 'success');
-    document.getElementById('paiementNote').value = '';
-    await chargerCotisations();
-    chargerStatutMembres();
-    chargerStats();
-  } catch (e) { showToast('❌ ' + e.message, 'error'); }
+function renderCaisse(){
+ $('kCaisse').innerHTML=`<div class="kpi"><small>Argent en caisse</small><b style="--c:var(--gr)">${fmt(caisse())}</b><span>FCFA</span></div><div class="kpi"><small>Cotisations reçues</small><b>${fmt(cotiTotal())}</b><span>FCFA depuis le début</span></div><div class="kpi"><small>Entrées d'argent</small><b style="--c:var(--gr)">+${fmt(entrees())}</b><span>dons, apports…</span></div><div class="kpi"><small>Sorties d'argent</small><b style="--c:var(--rd)">−${fmt(sorties())}</b><span>achats, dépenses…</span></div>`;
+ $('lMouv').innerHTML=mouv.length?mouv.map(m=>`<div class="li ${m.type==='ajout'?'in':'out'}"><div class="tx"><b>${m.type==='ajout'?'➕ Entrée':'➖ Sortie'} — ${esc(m.motif)}</b><small>${esc(m.date_mouvement)} · ${esc(m.enregistre_par)}${m.justificatif_texte?' · 📝 '+esc(m.justificatif_texte):''}${m.justificatif_fichier_nom?' · 📎 '+esc(m.justificatif_fichier_nom):''}</small></div><div class="amt ${m.type==='retrait'?'neg':''}">${m.type==='ajout'?'+':'−'}${fmt(m.montant)} FCFA</div>${m.justificatif_fichier_url?`<a class="btn ghost sm" href="${esc(m.justificatif_fichier_url)}" target="_blank" rel="noopener">👁 Voir</a>`:''}<button class="btn red sm" data-a="delM" data-id="${m.id}" data-p="${esc(m.storage_path||'')}">🗑</button></div>`).join(''):'<div class="empty">Aucun mouvement pour le moment.</div>';
 }
+function renderDocs(){$('lDocs').innerHTML=docs.length?docs.map(d=>`<div class="li"><div class="tx"><b>${esc(d.titre)}</b><small>${esc(d.date_creation)} · ${esc(d.membre_nom)}</small></div><button class="btn ghost sm" data-a="viewD" data-id="${d.id}">👁 Voir</button><button class="btn ghost sm" data-a="editD" data-id="${d.id}">✏️ Modifier</button><button class="btn red sm" data-a="delD" data-id="${d.id}">🗑</button></div>`).join(''):'<div class="empty">Aucun document.</div>'}
 
-async function chargerCotisations() {
-  try {
-    const { data, error } = await supabaseClient
-      .from('finance_cotisations')
-      .select('*')
-      .order('timestamp', { ascending: false });
-    if (error) throw error;
-    cotisationsCache = data || [];
-    return cotisationsCache;
-  } catch (e) {
-    console.error(e);
-    cotisationsCache = [];
-    return [];
-  }
+// ============ GRAPHIQUES ============
+function setup(id,h){const c=$(id),w=Math.max(260,c.parentElement.clientWidth-(id==='gDonut'?0:2)),d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tip(c,hits){const f=e=>{const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,k=hits.find(k=>px>=k.x&&px<=k.x+k.w&&py>=k.y&&py<=k.y+k.h),t=$('tip');if(!k){t.style.display='none';return}t.style.display='block';t.textContent=k.t;t.style.left=Math.min(e.clientX+12,innerWidth-230)+'px';t.style.top=e.clientY+14+'px'};c.onpointermove=f;c.onpointerdown=f;c.onpointerleave=()=>$('tip').style.display='none'}
+const short=n=>n>=1000?(n/1000).toFixed(n%1000?1:0).replace('.',',')+' k':String(n);
+function axes(x,w,h,L,T,B,max,min){const ph=h-T-B;x.font='600 11px "Exo 2"';x.textAlign='right';x.fillStyle='#c8b48c';x.strokeStyle='rgba(255,215,0,.12)';x.lineWidth=1;for(let i=0;i<=4;i++){const v=min+(max-min)*i/4,y=T+ph-(ph*i/4);x.beginPath();x.moveTo(L,y);x.lineTo(w-8,y);x.stroke();x.fillText(short(Math.round(v)),L-6,y+4)}return v=>T+ph-(v-min)/(max-min||1)*ph}
+function renderGraphs(){
+ const{c,x,w,h}=setup('gBars',300),L=46,T=26,B=32,vals=MOIS.map(m=>sumMonth(m,Y)),max=Math.max(ATTENDU,...vals)*1.15,Yf=axes(x,w,h,L,T,B,max,0),bw=(w-L-10)/12,hits=[];
+ vals.forEach((v,i)=>{const bx=L+i*bw+bw*.19,bwid=bw*.62,y=Yf(v),col=v>=ATTENDU?'#00ff88':v>0?'#ffd700':'rgba(255,255,255,.1)';x.fillStyle=col;x.fillRect(bx,y,bwid,Yf(0)-y);if(v>0){x.fillStyle='#fff';x.font='700 11px "Exo 2"';x.textAlign='center';x.fillText(short(v),bx+bwid/2,y-5)}x.fillStyle=i===M&&Y===now.getFullYear()?'#ffd700':'#c8b48c';x.font='600 11px "Exo 2"';x.textAlign='center';x.fillText(MOIS[i].slice(0,3),bx+bwid/2,h-12);hits.push({x:bx-4,y:T,w:bwid+8,h:h-T-B,t:`${MOIS[i]} : ${fmt(v)} sur ${fmt(ATTENDU)} FCFA (${Math.round(v/ATTENDU*100)} %)`})});
+ x.setLineDash([6,5]);x.strokeStyle='#00f0ff';x.lineWidth=1.5;x.beginPath();x.moveTo(L,Yf(ATTENDU));x.lineTo(w-8,Yf(ATTENDU));x.stroke();x.setLineDash([]);x.fillStyle='#00f0ff';x.textAlign='left';x.font='700 11px "Exo 2"';x.fillText('Objectif '+fmt(ATTENDU),L+6,Yf(ATTENDU)-6);tip(c,hits);
+ const g=setup('gLine',280),net=Array(12).fill(0);let start=0;
+ coti.filter(k=>k.statut==='paye').forEach(k=>{if(k.annee<Y)start+=k.montant||0;else if(k.annee===Y)net[MOIS.indexOf(k.mois)]+=k.montant||0});
+ mouv.forEach(m=>{const d=new Date(m.timestamp),s=m.type==='ajout'?1:-1;if(d.getFullYear()<Y)start+=s*m.montant;else if(d.getFullYear()===Y)net[d.getMonth()]+=s*m.montant});
+ const last=Y<now.getFullYear()?11:Y>now.getFullYear()?-1:now.getMonth(),pts=[];let run=start;for(let i=0;i<=last;i++){run+=net[i];pts.push(run)}
+ if(!pts.length){g.x.fillStyle='#c8b48c';g.x.font='600 14px "Exo 2"';g.x.textAlign='center';g.x.fillText('Aucune donnée pour '+Y,g.w/2,g.h/2);return}
+ const lo=Math.min(0,...pts),hi=Math.max(1,...pts),pad=(hi-lo)*.15,Y2=axes(g.x,g.w,g.h,L,T,B,hi+pad,lo),sx=i=>L+(g.w-L-18)*(i/11),h2=[];
+ const gr=g.x.createLinearGradient(0,T,0,g.h-B);gr.addColorStop(0,'rgba(255,215,0,.35)');gr.addColorStop(1,'rgba(255,215,0,0)');
+ g.x.beginPath();g.x.moveTo(sx(0),Y2(Math.max(lo,0)));pts.forEach((v,i)=>g.x.lineTo(sx(i),Y2(v)));g.x.lineTo(sx(pts.length-1),Y2(Math.max(lo,0)));g.x.fillStyle=gr;g.x.fill();
+ g.x.beginPath();pts.forEach((v,i)=>i?g.x.lineTo(sx(i),Y2(v)):g.x.moveTo(sx(i),Y2(v)));g.x.strokeStyle='#ffd700';g.x.lineWidth=3;g.x.stroke();
+ pts.forEach((v,i)=>{g.x.beginPath();g.x.arc(sx(i),Y2(v),4.5,0,7);g.x.fillStyle=v<0?'#ff4560':'#ffd700';g.x.fill();h2.push({x:sx(i)-14,y:T,w:28,h:g.h-T-B,t:`Fin ${MOIS[i]} : ${fmt(v)} FCFA en caisse`})});
+ MOIS.forEach((m,i)=>{g.x.fillStyle='#c8b48c';g.x.font='600 11px "Exo 2"';g.x.textAlign='center';g.x.fillText(m.slice(0,3),sx(i),g.h-12)});
+ g.x.fillStyle='#fff';g.x.font='700 13px "Exo 2"';g.x.textAlign='right';g.x.fillText(fmt(pts[pts.length-1])+' FCFA',sx(pts.length-1)+(pts.length>10?0:60),Y2(pts[pts.length-1])-12);tip(g.c,h2);
 }
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{renderHome();if(tab==='graph')renderGraphs()},200)});
 
-// ============ MOUVEMENTS ============
-function choisirTypeMouvement(type) {
-  typeMouvement = type;
-  document.getElementById('typeAjout').classList.toggle('active', type === 'ajout');
-  document.getElementById('typeRetrait').classList.toggle('active', type === 'retrait');
+// ============ FORMULAIRES ============
+const modal=h=>{$('mc').innerHTML=h;$('md').classList.add('on')},closeM=()=>$('md').classList.remove('on');
+$('md').addEventListener('click',e=>{if(e.target===$('md')||e.target.closest('[data-a=close]'))closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function openPay(id,row){
+ const mo=row?row.mois:MOIS[M],an=row?row.annee:Y,mem=row?row.membre_id:id||'',rest=mem?Math.max(0,MONTANT-paid(mem,mo,an)):MONTANT;
+ modal(`<h2>${row?'✏️ Modifier la cotisation':'💰 Encaisser une cotisation'}</h2>
+ <div class="fg"><label>Membre</label><select id="pM"><option value="">— Choisir —</option>${MEMBRES.map(m=>`<option value="${m.id}"${m.id===mem?' selected':''}>${esc(m.nom)}</option>`).join('')}</select></div>
+ <div class="fl"><div class="fg"><label>Mois</label><select id="pMo">${MOIS.map(m=>`<option${m===mo?' selected':''}>${m}</option>`).join('')}</select></div><div class="fg"><label>Année</label><input type="number" id="pY" value="${an}"></div></div>
+ <div class="fg"><label>Montant (FCFA)</label><input type="number" id="pA" min="0" step="50" value="${row?row.montant:rest||MONTANT}"><div class="chips"><button data-v="${MONTANT}">${MONTANT} (complet)</button><button data-v="${MONTANT*2}">${MONTANT*2} (2 mois)</button><button data-v="250">250</button></div></div>
+ <div class="seg" id="pS"><button class="${!row||row.statut==='paye'?'on':''}" data-s="paye">✅ Payé</button><button class="${row&&row.statut==='attente'?'on':''}" data-s="attente">⏳ Promis</button></div>
+ <div class="fg"><label>Note (facultatif)</label><input id="pN" value="${esc(row?row.note:'')}" placeholder="Ex : avance, paiement partiel…"></div>
+ <div style="display:flex;gap:.6rem"><button class="btn gold" style="flex:1" data-a="savePay" data-id="${row?row.id:''}">Enregistrer</button><button class="btn ghost" data-a="close">Annuler</button></div>`);
 }
-function choisirJustificatif(type) {
-  typeJustificatif = type;
-  document.getElementById('justFichier').classList.toggle('active', type === 'fichier');
-  document.getElementById('justTexte').classList.toggle('active', type === 'texte');
-  document.getElementById('zoneJustFichier').style.display = type === 'fichier' ? 'block' : 'none';
-  document.getElementById('zoneJustTexte').style.display = type === 'texte' ? 'block' : 'none';
+function openMove(type){
+ modal(`<h2>${type==='ajout'?'➕ Entrée d\'argent':'➖ Sortie d\'argent'}</h2>
+ <div class="fg"><label>Montant (FCFA)</label><input type="number" id="mA" min="1" placeholder="Ex : 5000"></div>
+ <div class="fg"><label>Pourquoi ?</label><input id="mMo" placeholder="Ex : ${type==='ajout'?'Don, apport…':'Achat de matériel…'}"><div class="chips">${(type==='ajout'?['Don','Apport','Activité','Remboursement']:['Achat matériel','Transport','Nourriture','Autre dépense']).map(c=>`<button data-m="${c}">${c}</button>`).join('')}</div></div>
+ <div class="fg"><label>Preuve ${type==='retrait'?'(obligatoire)':'(facultative)'}</label><div class="seg" id="jS"><button class="on" data-j="fichier">📎 Fichier / photo</button><button data-j="texte">✍️ Texte</button></div><input type="file" id="jF" accept=".pdf,.jpg,.jpeg,.png"><textarea id="jT" rows="3" style="display:none" placeholder="Décrivez la raison, les détails…"></textarea></div>
+ <div style="display:flex;gap:.6rem"><button class="btn ${type==='ajout'?'green':'red'}" style="flex:1" data-a="saveMove" data-type="${type}">Enregistrer</button><button class="btn ghost" data-a="close">Annuler</button></div>`);
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  const fileInput = document.getElementById('mouvFile');
-  if (fileInput) {
-    fileInput.addEventListener('change', (e) => {
-      const f = e.target.files[0];
-      if (f) document.getElementById('mouvFileSelected').textContent = '📄 ' + f.name + ' (' + (f.size/1024).toFixed(0) + ' Ko)';
-    });
-  }
+$('mc').addEventListener('click',e=>{
+ const s=e.target.closest('#pS [data-s]');if(s){document.querySelectorAll('#pS button').forEach(b=>b.classList.toggle('on',b===s))}
+ const v=e.target.closest('.chips [data-v]');if(v)$('pA').value=v.dataset.v;
+ const mo=e.target.closest('.chips [data-m]');if(mo)$('mMo').value=mo.dataset.m;
+ const j=e.target.closest('#jS [data-j]');if(j){document.querySelectorAll('#jS button').forEach(b=>b.classList.toggle('on',b===j));$('jF').style.display=j.dataset.j==='fichier'?'block':'none';$('jT').style.display=j.dataset.j==='texte'?'block':'none'}
 });
+$('qPay').onclick=()=>openPay();$('qIn').onclick=()=>openMove('ajout');$('qOut').onclick=()=>openMove('retrait');
 
-async function enregistrerMouvement() {
-  const montant = parseInt(document.getElementById('mouvMontant').value);
-  const motif = document.getElementById('mouvMotif').value.trim();
-
-  if (!montant || montant <= 0) { showToast('⚠️ Montant invalide.', 'error'); return; }
-  if (!motif) { showToast('⚠️ Motif obligatoire.', 'error'); return; }
-
-  let justificatif_texte = '';
-  let justificatif_fichier_url = '';
-  let justificatif_fichier_nom = '';
-  let storage_path = '';
-
-  const btn = event.target;
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ENREGISTREMENT...';
-
-  try {
-    if (typeJustificatif === 'fichier') {
-      const file = document.getElementById('mouvFile').files[0];
-      if (!file) { showToast('⚠️ Choisissez un fichier.', 'error'); btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> ENREGISTRER LE MOUVEMENT'; return; }
-      if (file.size > 10 * 1024 * 1024) { showToast('⚠️ Fichier trop gros (max 10 Mo).', 'error'); btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> ENREGISTRER LE MOUVEMENT'; return; }
-
-      const timestamp = Date.now();
-      const cleanName = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]/g, '_');
-      const fileName = `finance/${timestamp}_${cleanName}`;
-
-      const { error: upErr } = await supabaseClient.storage
-        .from('documents')
-        .upload(fileName, file);
-      if (upErr) throw upErr;
-
-      const { data: urlData } = supabaseClient.storage
-        .from('documents')
-        .getPublicUrl(fileName);
-
-      justificatif_fichier_url = urlData.publicUrl;
-      justificatif_fichier_nom = file.name;
-      storage_path = fileName;
-    } else {
-      justificatif_texte = document.getElementById('mouvJustTexte').value.trim();
-      if (!justificatif_texte) { showToast('⚠️ Écrivez un justificatif.', 'error'); btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> ENREGISTRER LE MOUVEMENT'; return; }
-    }
-
-    const now = new Date();
-    const { error } = await supabaseClient.from('finance_mouvements').insert([{
-      type: typeMouvement,
-      montant: montant,
-      motif: motif,
-      justificatif_texte: justificatif_texte,
-      justificatif_fichier_url: justificatif_fichier_url,
-      justificatif_fichier_nom: justificatif_fichier_nom,
-      storage_path: storage_path,
-      enregistre_par: `${memberPrenom} ${memberNom}`,
-      date_mouvement: now.toLocaleDateString('fr-FR') + ' ' + now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}),
-      timestamp: Date.now()
-    }]);
-    if (error) throw error;
-
-    showToast(typeMouvement === 'ajout' ? '✅ Ajout enregistré !' : '✅ Retrait enregistré !', 'success');
-    document.getElementById('mouvMontant').value = '';
-    document.getElementById('mouvMotif').value = '';
-    document.getElementById('mouvJustTexte').value = '';
-    document.getElementById('mouvFile').value = '';
-    document.getElementById('mouvFileSelected').textContent = '';
-    chargerMouvements();
-    chargerStats();
-  } catch (e) {
-    showToast('❌ ' + e.message, 'error');
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-check"></i> ENREGISTRER LE MOUVEMENT';
-  }
+// ============ ACTIONS ============
+async function insertPay(id,mois,an,montant,statut,note){
+ const m=MEMBRES.find(x=>x.id===id);
+ return sb.from('finance_cotisations').insert([{membre_id:id,membre_nom:m.nom,mois,annee:an,montant,statut,date_paiement:stamp(),note:note||'',enregistre_par:full,timestamp:Date.now()}]).select().single();
 }
-
-async function chargerMouvements() {
-  const cont = document.getElementById('mouvementsList');
-  cont.innerHTML = '<div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>';
-
-  try {
-    const { data, error } = await supabaseClient
-      .from('finance_mouvements')
-      .select('*')
-      .order('timestamp', { ascending: false });
-    if (error) throw error;
-    mouvementsCache = data || [];
-
-    if (mouvementsCache.length === 0) {
-      cont.innerHTML = '<div class="empty-state"><i class="fas fa-exchange-alt"></i><p>Aucun mouvement.</p></div>';
-      return;
-    }
-
-    cont.innerHTML = mouvementsCache.map(m => `
-      <div class="historique-item ${m.type}">
-        <div class="info">
-          <div class="nom">${m.type === 'ajout' ? '➕ AJOUT' : '➖ RETRAIT'} — ${m.motif}</div>
-          <div class="meta">📅 ${m.date_mouvement} — 👤 ${m.enregistre_par}</div>
-          ${m.justificatif_texte ? `<div class="meta">📝 ${m.justificatif_texte}</div>` : ''}
-          ${m.justificatif_fichier_nom ? `<div class="meta">📎 ${m.justificatif_fichier_nom}</div>` : ''}
-        </div>
-        <div class="montant ${m.type === 'retrait' ? 'negatif' : ''}">
-          ${m.type === 'ajout' ? '+' : '-'}${m.montant} FCFA
-        </div>
-        <div class="actions">
-          ${m.justificatif_fichier_url ? `<button class="voir" onclick="window.open('${m.justificatif_fichier_url}', '_blank')"><i class="fas fa-eye"></i></button>` : ''}
-          <button class="delete" onclick="supprimerMouvement('${m.id}', '${m.storage_path || ''}')"><i class="fas fa-trash"></i></button>
-        </div>
-      </div>
-    `).join('');
-  } catch (e) {
-    cont.innerHTML = '<div class="empty-state">❌ ' + e.message + '</div>';
-  }
-}
-
-async function supprimerMouvement(id, storagePath) {
-  if (!confirm('Supprimer ce mouvement ?')) return;
-  try {
-    const { error } = await supabaseClient.from('finance_mouvements').delete().eq('id', id);
-    if (error) throw error;
-    if (storagePath) {
-      await supabaseClient.storage.from('documents').remove([storagePath]);
-    }
-    showToast('🗑️ Mouvement supprimé.', 'success');
-    chargerMouvements();
-    chargerStats();
-  } catch (e) { showToast('❌ ' + e.message, 'error'); }
-}
-
-// ============ STATUT DES MEMBRES ============
-async function chargerStatutMembres() {
-  const grid = document.getElementById('membresGrid');
-  const mois = document.getElementById('selectMois').value;
-  const annee = new Date().getFullYear();
-
-  grid.innerHTML = '<div class="loading-text" style="grid-column:1/-1;"><div class="loading-spinner"></div> Chargement...</div>';
-
-  await chargerCotisations();
-
-  const maintenant = new Date();
-  const moisIndex = MOIS_LISTE.indexOf(mois);
-  const moisActuelIndex = maintenant.getMonth();
-  const estMoisPasse = (annee < maintenant.getFullYear()) || (annee === maintenant.getFullYear() && moisIndex < moisActuelIndex);
-
-  grid.innerHTML = MEMBRES.map(m => {
-    const paiements = cotisationsCache.filter(c =>
-      c.membre_id === m.id && c.mois === mois && c.annee === annee
-    );
-    const totalPaye = paiements.filter(p => p.statut === 'paye').reduce((s,p) => s + (p.montant || 0), 0);
-    const aPaiement = paiements.some(p => p.statut === 'paye');
-    const enAttente = paiements.some(p => p.statut === 'attente');
-    const nonPaye = paiements.some(p => p.statut === 'nonpaye');
-
-    let statutClass = 'statut-retard';
-    let statutTxt = '❌ Non payé';
-
-    if (aPaiement && totalPaye >= MONTANT_MENSUEL) {
-      statutClass = 'statut-paye';
-      statutTxt = `✅ Payé — ${totalPaye} FCFA`;
-    } else if (aPaiement && totalPaye < MONTANT_MENSUEL) {
-      statutClass = 'statut-attente';
-      statutTxt = `⏳ Partiel — ${totalPaye}/${MONTANT_MENSUEL} FCFA`;
-    } else if (enAttente) {
-      statutClass = 'statut-attente';
-      statutTxt = '⏳ En attente';
-    } else if (nonPaye) {
-      statutClass = 'statut-nonpaye';
-      statutTxt = '⚪ Non payé';
-    } else if (!estMoisPasse && moisIndex === moisActuelIndex) {
-      statutClass = 'statut-attente';
-      statutTxt = '🕐 En cours';
-    }
-
-    return `
-      <div class="membre-card">
-        <div class="nom">${m.nom}</div>
-        <div class="id">${m.id} — ${m.origine === 'direction' ? 'Direction' : 'Membre externe'}</div>
-        <div class="statut ${statutClass}">${statutTxt}</div>
-        <div class="actions">
-          ${!aPaiement ? `<button onclick="preRemplirPaiement('${m.id}', '${mois}')"><i class="fas fa-plus"></i> Ajouter</button>` : ''}
-          <button onclick="voirHistoriqueMembre('${m.id}')"><i class="fas fa-eye"></i> Voir</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function preRemplirPaiement(membreId, mois) {
-  switchTab('paiement');
-  document.querySelectorAll('.tab').forEach((t,i) => {
-    t.classList.toggle('active', i === 1);
-  });
-  document.querySelectorAll('.section').forEach((s,i) => {
-    s.classList.toggle('active', i === 1);
-  });
-  document.getElementById('paiementMembre').value = membreId;
-  document.getElementById('paiementMois').value = mois;
-}
-
-function voirHistoriqueMembre(membreId) {
-  document.getElementById('filtreMembre').value = membreId;
-  document.getElementById('filtreMois').value = '';
-  switchTab('historique');
-  document.querySelectorAll('.tab').forEach((t,i) => {
-    t.classList.toggle('active', i === 3);
-  });
-  document.querySelectorAll('.section').forEach((s,i) => {
-    s.classList.toggle('active', i === 3);
-  });
-  chargerHistorique();
-}
-
-// ============ HISTORIQUE COTISATIONS ============
-async function chargerHistorique() {
-  const cont = document.getElementById('historiqueList');
-  cont.innerHTML = '<div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>';
-
-  await chargerCotisations();
-
-  const membreFiltre = document.getElementById('filtreMembre').value;
-  const moisFiltre = document.getElementById('filtreMois').value;
-
-  let items = [...cotisationsCache];
-  if (membreFiltre) items = items.filter(c => c.membre_id === membreFiltre);
-  if (moisFiltre) items = items.filter(c => c.mois === moisFiltre);
-
-  if (items.length === 0) {
-    cont.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Aucune cotisation.</p></div>';
-    return;
-  }
-
-  cont.innerHTML = items.map(c => `
-    <div class="historique-item">
-      <div class="info">
-        <div class="nom">${c.membre_nom}</div>
-        <div class="meta">📅 ${c.mois} ${c.annee} — Enregistré le ${c.date_paiement}</div>
-        ${c.note ? `<div class="meta">📝 ${c.note}</div>` : ''}
-        <div class="meta">👤 Par ${c.enregistre_par || '—'}</div>
-      </div>
-      <div class="montant">${c.montant} FCFA</div>
-      <div class="actions">
-        <button class="delete" onclick="supprimerPaiement('${c.id}')"><i class="fas fa-trash"></i></button>
-      </div>
-    </div>
-  `).join('');
-}
-
-async function supprimerPaiement(id) {
-  if (!confirm('Supprimer cette cotisation ?')) return;
-  try {
-    const { error } = await supabaseClient.from('finance_cotisations').delete().eq('id', id);
-    if (error) throw error;
-    showToast('🗑️ Cotisation supprimée.', 'success');
-    await chargerCotisations();
-    chargerHistorique();
-    chargerStatutMembres();
-    chargerStats();
-  } catch (e) { showToast('❌ ' + e.message, 'error'); }
-}
-
-// ============ STATS ============
-async function chargerStats() {
-  await chargerCotisations();
-
-  // Charger mouvements
-  let mouvements = [];
-  try {
-    const { data } = await supabaseClient.from('finance_mouvements').select('*');
-    mouvements = data || [];
-  } catch(e) {}
-
-  const totalCotisations = cotisationsCache
-    .filter(c => c.statut === 'paye')
-    .reduce((s,c) => s + (c.montant || 0), 0);
-
-  const totalAjouts = mouvements
-    .filter(m => m.type === 'ajout')
-    .reduce((s,m) => s + (m.montant || 0), 0);
-
-  const totalRetraits = mouvements
-    .filter(m => m.type === 'retrait')
-    .reduce((s,m) => s + (m.montant || 0), 0);
-
-  const caisseNette = totalCotisations + totalAjouts - totalRetraits;
-
-  const annee = new Date().getFullYear();
-  const moisActuelIndex = new Date().getMonth();
-  const moisActuel = MOIS_LISTE[moisActuelIndex];
-
-  const totalMois = cotisationsCache
-    .filter(c => c.statut === 'paye' && c.mois === moisActuel && c.annee === annee)
-    .reduce((s,c) => s + (c.montant || 0), 0);
-
-  const retard = MEMBRES.filter(m => {
-    return !cotisationsCache.some(c =>
-      c.membre_id === m.id && c.mois === moisActuel && c.annee === annee && c.statut === 'paye'
-    );
-  }).length;
-
-  document.getElementById('statTotalCaisse').textContent = caisseNette.toLocaleString('fr-FR');
-  document.getElementById('statTotalMois').textContent = totalMois.toLocaleString('fr-FR');
-  document.getElementById('statAttendu').textContent = TOTAL_ATTENDU.toLocaleString('fr-FR');
-  document.getElementById('statRetard').textContent = retard;
-
-  document.getElementById('statNBPaiements').textContent = cotisationsCache.length;
-  document.getElementById('statTotalAjouts').textContent = totalAjouts.toLocaleString('fr-FR');
-  document.getElementById('statTotalRetraits').textContent = totalRetraits.toLocaleString('fr-FR');
-
-  const taux = TOTAL_ATTENDU > 0 ? Math.round((totalMois / TOTAL_ATTENDU) * 100) : 0;
-  document.getElementById('statTauxRecouvrement').textContent = taux + '%';
-}
-
-// ============ GRAPHE ============
-let graphCanvas, graphCtx;
-function initGraphFinance() {
-  graphCanvas = document.getElementById('graphFinance');
-  if (!graphCanvas) return;
-  const w = graphCanvas.offsetWidth;
-  if (w < 10) return;
-  graphCanvas.width = w;
-  graphCanvas.height = 200;
-  graphCtx = graphCanvas.getContext('2d');
-  drawGraphFinance();
-}
-
-function drawGraphFinance() {
-  if (!graphCtx) return;
-  const w = graphCanvas.width, h = graphCanvas.height;
-  graphCtx.clearRect(0, 0, w, h);
-
-  graphCtx.strokeStyle = 'rgba(255,215,0,0.08)';
-  for (let i = 0; i < w; i += 50) { graphCtx.beginPath(); graphCtx.moveTo(i, 0); graphCtx.lineTo(i, h); graphCtx.stroke(); }
-  for (let i = 0; i < h; i += 30) { graphCtx.beginPath(); graphCtx.moveTo(0, i); graphCtx.lineTo(w, i); graphCtx.stroke(); }
-
-  const annee = new Date().getFullYear();
-  const totaux = MOIS_LISTE.map(m => {
-    return cotisationsCache
-      .filter(c => c.statut === 'paye' && c.mois === m && c.annee === annee)
-      .reduce((s,c) => s + (c.montant || 0), 0);
-  });
-
-  const maxVal = Math.max(TOTAL_ATTENDU, ...totaux, 1);
-  const barWidth = (w - 40) / MOIS_LISTE.length;
-  const offsetX = 20;
-  const baseY = h - 30;
-
-  graphCtx.strokeStyle = 'rgba(0,240,255,0.3)';
-  graphCtx.setLineDash([5,5]);
-  graphCtx.beginPath();
-  const targetY = baseY - (TOTAL_ATTENDU / maxVal) * (h - 60);
-  graphCtx.moveTo(0, targetY);
-  graphCtx.lineTo(w, targetY);
-  graphCtx.stroke();
-  graphCtx.setLineDash([]);
-
-  totaux.forEach((v, i) => {
-    const x = offsetX + i * barWidth;
-    const barH = (v / maxVal) * (h - 60);
-    const y = baseY - barH;
-
-    const grad = graphCtx.createLinearGradient(0, y, 0, baseY);
-    grad.addColorStop(0, '#ffd700');
-    grad.addColorStop(1, '#b8860b');
-    graphCtx.fillStyle = grad;
-    graphCtx.fillRect(x + 3, y, barWidth - 6, barH);
-
-    graphCtx.strokeStyle = '#ffd700';
-    graphCtx.strokeRect(x + 3, y, barWidth - 6, barH);
-
-    graphCtx.fillStyle = '#c0a080';
-    graphCtx.font = 'bold 10px "Orbitron"';
-    graphCtx.textAlign = 'center';
-    graphCtx.fillText(MOIS_LISTE[i].substring(0,3), x + barWidth/2, h - 10);
-
-    if (v > 0) {
-      graphCtx.fillStyle = '#00ff88';
-      graphCtx.font = 'bold 9px "Orbitron"';
-      graphCtx.fillText(v, x + barWidth/2, y - 5);
-    }
-  });
-
-  graphCtx.fillStyle = '#ffd700';
-  graphCtx.font = 'bold 11px "Orbitron"';
-  graphCtx.textAlign = 'left';
-  graphCtx.fillText('OBJECTIF: ' + TOTAL_ATTENDU + ' FCFA', 10, 15);
-}
+const ACT={
+ async quick(id,b){const v=+b.dataset.v;b.disabled=true;const{data,error}=await insertPay(id,MOIS[M],Y,v,'paye','');if(error){b.disabled=false;return toast('❌ '+error.message,'error')}
+  await load();toast(`✅ ${nameOf(id)} : ${fmt(v)} FCFA encaissés`,'success',async()=>{await sb.from('finance_cotisations').delete().eq('id',data.id);toast('Annulé','');load()})},
+ pay(id){openPay(id)},
+ editC(id){openPay(null,coti.find(c=>String(c.id)===id))},
+ async savePay(id,b){const mem=$('pM').value,mo=$('pMo').value,an=+$('pY').value,mt=+$('pA').value,st=document.querySelector('#pS .on').dataset.s,note=$('pN').value.trim();
+  if(!mem||!an||isNaN(mt)||mt<=0)return toast('⚠️ Choisissez un membre et un montant.','error');
+  b.disabled=true;const m=MEMBRES.find(x=>x.id===mem);
+  const{error}=id?await sb.from('finance_cotisations').update({membre_id:mem,membre_nom:m.nom,mois:mo,annee:an,montant:mt,statut:st,note}).eq('id',id):await insertPay(mem,mo,an,mt,st,note);
+  b.disabled=false;if(error)return toast('❌ '+error.message,'error');closeM();toast('✅ Cotisation enregistrée','success');load()},
+ async delC(id){if(!confirm('Supprimer cette cotisation ?'))return;const{error}=await sb.from('finance_cotisations').delete().eq('id',id);if(error)return toast('❌ '+error.message,'error');toast('🗑 Supprimée','success');load()},
+ recu(id){const c=coti.find(k=>String(k.id)===id);if(!c)return;const w=window.open('','_blank');if(!w)return toast('Autorisez les fenêtres pop-up','error');
+  w.document.write(`<html><head><title>Reçu</title><style>body{font-family:Arial,sans-serif;max-width:560px;margin:3rem auto;padding:2rem;border:3px double #b8860b;line-height:1.9}h1{text-align:center;color:#8a6508}.r{text-align:right;margin-top:3rem}</style></head><body><h1>REÇU DE COTISATION</h1><p style="text-align:center">AFRICA.TECH21 — Caisse communautaire</p><hr><p><b>Membre :</b> ${esc(c.membre_nom)}</p><p><b>Période :</b> ${esc(c.mois)} ${c.annee}</p><p><b>Montant :</b> ${fmt(c.montant)} FCFA</p><p><b>Date :</b> ${esc(c.date_paiement)}</p><p><b>Reçu par :</b> ${esc(c.enregistre_par||full)}</p><p class="r"><i>Signature : ______________</i></p></body></html>`);w.document.close();setTimeout(()=>w.print(),400)},
+ async saveMove(_,b){const type=b.dataset.type,mt=+$('mA').value,motif=$('mMo').value.trim(),texte=$('jT').value.trim(),file=$('jF').files[0],mode=document.querySelector('#jS .on').dataset.j;
+  if(!mt||mt<=0)return toast('⚠️ Entrez un montant.','error');if(!motif)return toast('⚠️ Dites pourquoi.','error');
+  const preuve=mode==='fichier'?!!file:!!texte;if(type==='retrait'&&!preuve)return toast('⚠️ Une preuve est obligatoire pour une sortie.','error');
+  if(file&&file.size>10*1024*1024)return toast('⚠️ Fichier trop gros (max 10 Mo).','error');
+  b.disabled=true;b.textContent='Enregistrement…';
+  try{let url='',nm='',path='';
+   if(mode==='fichier'&&file){path='finance/'+Date.now()+'_'+file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'_');const{error:u}=await sb.storage.from('documents').upload(path,file);if(u)throw u;url=sb.storage.from('documents').getPublicUrl(path).data.publicUrl;nm=file.name}
+   const{error}=await sb.from('finance_mouvements').insert([{type,montant:mt,motif,justificatif_texte:mode==='texte'?texte:'',justificatif_fichier_url:url,justificatif_fichier_nom:nm,storage_path:path,enregistre_par:full,date_mouvement:stamp(),timestamp:Date.now()}]);if(error)throw error;
+   closeM();toast(type==='ajout'?'✅ Entrée enregistrée':'✅ Sortie enregistrée','success');load()}
+  catch(e){b.disabled=false;b.textContent='Enregistrer';toast('❌ '+e.message,'error')}},
+ async delM(id,b){if(!confirm('Supprimer ce mouvement ?'))return;const{error}=await sb.from('finance_mouvements').delete().eq('id',id);if(error)return toast('❌ '+error.message,'error');if(b.dataset.p)await sb.storage.from('documents').remove([b.dataset.p]);toast('🗑 Supprimé','success');load()},
+ viewD(id){const d=docs.find(x=>String(x.id)===id);if(!d)return;const w=window.open('','_blank');if(!w)return;w.document.write(`<html><head><title>${esc(d.titre)}</title><style>body{font-family:Arial,sans-serif;padding:3rem;max-width:900px;margin:0 auto;line-height:1.8}h1,h2{color:#8a6508}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:.5rem}</style></head><body><h1>${esc(d.titre)}</h1><p><em>${esc(d.date_creation)} — ${esc(d.membre_nom)}</em></p><hr>${d.contenu}</body></html>`);w.document.close()},
+ editD(id){const d=docs.find(x=>String(x.id)===id);if(!d)return;$('dT').value=d.titre;$('ed').innerHTML=d.contenu;$('dSave').dataset.id=d.id;scrollTo({top:0,behavior:'smooth'});toast('Document chargé : modifiez puis enregistrez')},
+ async delD(id){if(!confirm('Supprimer ce document ?'))return;const{error}=await sb.from('finance_docs').delete().eq('id',id);if(error)return toast('❌ '+error.message,'error');toast('🗑 Supprimé','success');load()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!ACT[b.dataset.a])return;const a=b.dataset.a;if(a==='quick'||a==='saveMove'||a==='delM')ACT[a](b.dataset.id,b);else if(a==='savePay')ACT[a](b.dataset.id,b);else ACT[a](b.dataset.id,b)});
 
 // ============ DOCUMENTS ============
-function execCmd(cmd, val=null) {
-  document.execCommand(cmd, false, val);
-  document.getElementById('editorContent').focus();
-}
-function insertTable() {
-  const rows = prompt('Nombre de lignes :', '4');
-  const cols = prompt('Nombre de colonnes :', '3');
-  if (!rows || !cols) return;
-  let html = '<table>';
-  for (let i = 0; i < rows; i++) { html += '<tr>'; for (let j = 0; j < cols; j++) html += '<td>&nbsp;</td>'; html += '</tr>'; }
-  html += '</table>';
-  execCmd('insertHTML', html);
-}
-function insertRecu() {
-  const nom = prompt('Nom du membre :');
-  const mois = prompt('Mois :', MOIS_LISTE[new Date().getMonth()]);
-  const montant = prompt('Montant :', '500');
-  if (!nom) return;
-  const html = `
-    <h2 style="color:#b8860b; text-align:center;">REÇU DE PAIEMENT</h2>
-    <hr>
-    <p><strong>Membre :</strong> ${nom}</p>
-    <p><strong>Mois :</strong> ${mois}</p>
-    <p><strong>Montant :</strong> ${montant} FCFA</p>
-    <p><strong>Date :</strong> ${new Date().toLocaleDateString('fr-FR')}</p>
-    <hr>
-    <p style="text-align:right;"><em>Signature : _________________</em></p>
-  `;
-  execCmd('insertHTML', html);
-}
-function insertBilan() {
-  const html = `
-    <h2 style="color:#b8860b;">BILAN FINANCIER</h2>
-    <table>
-      <tr><th>Mois</th><th>Total attendu</th><th>Total perçu</th><th>Écart</th></tr>
-      <tr><td>Octobre 2026</td><td>4 000 FCFA</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-      <tr><td>Novembre 2026</td><td>4 000 FCFA</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-      <tr><td>Décembre 2026</td><td>4 000 FCFA</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-    </table>
-    <p><strong>Total annuel :</strong> ___________ FCFA</p>
-  `;
-  execCmd('insertHTML', html);
-}
+document.querySelector('.tbar').addEventListener('mousedown',e=>e.preventDefault());
+document.querySelector('.tbar').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$('ed').focus();if(b.dataset.c==='h2')document.execCommand('formatBlock',false,'H2');else document.execCommand(b.dataset.c)});
+$('bBilan').onclick=()=>{let t=0,tp=0;const rows=MOIS.map((m,i)=>{const p=sumMonth(m,Y);t+=ATTENDU;tp+=p;return`<tr><td>${m} ${Y}</td><td>${fmt(ATTENDU)}</td><td>${fmt(p)}</td><td>${fmt(p-ATTENDU)}</td></tr>`}).join('');
+ $('ed').focus();document.execCommand('insertHTML',false,`<h2>BILAN FINANCIER ${Y}</h2><table><tr><th>Mois</th><th>Attendu (FCFA)</th><th>Perçu (FCFA)</th><th>Écart</th></tr>${rows}<tr><th>Total</th><th>${fmt(t)}</th><th>${fmt(tp)}</th><th>${fmt(tp-t)}</th></tr></table><p><b>Entrées d'argent :</b> ${fmt(entrees())} FCFA — <b>Sorties :</b> ${fmt(sorties())} FCFA</p><p><b>Argent en caisse :</b> ${fmt(caisse())} FCFA</p>`)};
+$('dSave').onclick=async()=>{const titre=$('dT').value.trim()||'Sans titre',contenu=$('ed').innerHTML.trim(),id=$('dSave').dataset.id;if(!$('ed').innerText.trim())return toast('⚠️ Écrivez du contenu.','error');
+ const p={membre_id:me,membre_nom:full,titre,contenu,date_creation:stamp(),timestamp:Date.now()};const r=id?await sb.from('finance_docs').update(p).eq('id',id):await sb.from('finance_docs').insert([p]);
+ if(r.error)return toast('❌ '+r.error.message,'error');toast('✅ Document enregistré','success');$('dT').value='';$('ed').innerHTML='';delete $('dSave').dataset.id;load()};
+$('dClear').onclick=()=>{if(!confirm('Effacer le contenu ?'))return;$('dT').value='';$('ed').innerHTML='';delete $('dSave').dataset.id};
 
-async function sauvegarderDoc() {
-  const title = document.getElementById('docTitle').value.trim() || 'Sans titre';
-  const content = document.getElementById('editorContent').innerHTML.trim();
-  const editId = document.getElementById('editDocId').value;
+// ============ RAPPEL + EXPORTS ============
+$('remind').onclick=async()=>{const mo=MOIS[M],l=MEMBRES.filter(m=>etat(m.id,mo,Y)[0]!=='ok').map(m=>'• '+m.nom);
+ const t=l.length?`📢 Rappel cotisation ${mo} ${Y}\nMontant : ${MONTANT} FCFA par membre.\nMembres qui n'ont pas encore payé :\n${l.join('\n')}\nMerci de régulariser. — ${full}, Finance`:`Cotisation ${mo} ${Y} : tout le monde a payé. Merci à tous ! 🎉`;
+ try{await navigator.clipboard.writeText(t);toast('📋 Message copié, collez-le sur WhatsApp','success')}catch(e){prompt('Copiez ce message :',t)}};
+function csv(rows,name){const b=new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('xCoti').onclick=()=>csv([['Membre','Mois','Année','Montant FCFA','Statut','Date','Enregistré par','Note']].concat(coti.map(c=>[c.membre_nom,c.mois,c.annee,c.montant,c.statut,c.date_paiement,c.enregistre_par,c.note])),`cotisations-${Y}.csv`);
+$('xMouv').onclick=()=>csv([['Type','Montant FCFA','Motif','Date','Enregistré par','Justificatif']].concat(mouv.map(m=>[m.type==='ajout'?'Entrée':'Sortie',m.montant,m.motif,m.date_mouvement,m.enregistre_par,m.justificatif_texte||m.justificatif_fichier_nom||''])),'mouvements-caisse.csv');
 
-  if (!content || content === '<br>') { showToast('⚠️ Écrivez du contenu.', 'error'); return; }
-
-  try {
-    const now = new Date();
-    const payload = {
-      membre_id: memberId,
-      membre_nom: `${memberPrenom} ${memberNom}`,
-      titre: title,
-      contenu: content,
-      date_creation: now.toLocaleDateString('fr-FR') + ' ' + now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}),
-      timestamp: Date.now()
-    };
-
-    let res;
-    if (editId) {
-      res = await supabaseClient.from('finance_docs').update(payload).eq('id', editId);
-    } else {
-      res = await supabaseClient.from('finance_docs').insert([payload]);
-    }
-    if (res.error) throw res.error;
-
-    showToast('✅ Document sauvegardé !', 'success');
-    document.getElementById('docTitle').value = '';
-    document.getElementById('editorContent').innerHTML = '';
-    document.getElementById('editDocId').value = '';
-    chargerDocuments();
-  } catch (e) { showToast('❌ ' + e.message, 'error'); }
-}
-
-async function chargerDocuments() {
-  const cont = document.getElementById('docsList');
-  cont.innerHTML = '<div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>';
-
-  try {
-    const { data, error } = await supabaseClient
-      .from('finance_docs')
-      .select('*')
-      .order('timestamp', { ascending: false });
-    if (error) throw error;
-    docsCache = data || [];
-
-    if (docsCache.length === 0) {
-      cont.innerHTML = '<div class="empty-state"><i class="fas fa-file-invoice"></i><p>Aucun document.</p></div>';
-      return;
-    }
-
-    cont.innerHTML = docsCache.map(d => `
-      <div class="historique-item">
-        <div class="info">
-          <div class="nom">${d.titre}</div>
-          <div class="meta">📅 ${d.date_creation} — ✍️ ${d.membre_nom}</div>
-        </div>
-        <div class="actions">
-          <button onclick="voirDoc('${d.id}')"><i class="fas fa-eye"></i> Voir</button>
-          <button onclick="editerDoc('${d.id}')"><i class="fas fa-edit"></i> Modifier</button>
-          <button class="delete" onclick="supprimerDoc('${d.id}')"><i class="fas fa-trash"></i></button>
-        </div>
-      </div>
-    `).join('');
-  } catch (e) {
-    cont.innerHTML = '<div class="empty-state">❌ ' + e.message + '</div>';
-  }
-}
-
-function voirDoc(id) {
-  const d = docsCache.find(x => x.id === id);
-  if (!d) return;
-  const w = window.open('', '_blank');
-  w.document.write(`
-    <html><head><title>${d.titre}</title>
-    <style>body{font-family:'Exo 2',sans-serif;padding:3rem;max-width:900px;margin:0 auto;line-height:1.8;}
-    h1,h2,h3{color:#b8860b;} table{width:100%;border-collapse:collapse;margin:1rem 0;}
-    td,th{border:1px solid #ccc;padding:0.5rem;}</style>
-    </head><body>
-    <h1>${d.titre}</h1>
-    <p><em>${d.date_creation} — ${d.membre_nom}</em></p>
-    <hr>
-    ${d.contenu}
-    </body></html>
-  `);
-}
-
-function editerDoc(id) {
-  const d = docsCache.find(x => x.id === id);
-  if (!d) return;
-  document.getElementById('docTitle').value = d.titre;
-  document.getElementById('editorContent').innerHTML = d.contenu;
-  document.getElementById('editDocId').value = id;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-async function supprimerDoc(id) {
-  if (!confirm('Supprimer ce document ?')) return;
-  try {
-    const { error } = await supabaseClient.from('finance_docs').delete().eq('id', id);
-    if (error) throw error;
-    showToast('🗑️ Document supprimé.', 'success');
-    chargerDocuments();
-  } catch (e) { showToast('❌ ' + e.message, 'error'); }
-}
-
-function effacerEditeur() {
-  if (!confirm('Effacer le contenu ?')) return;
-  document.getElementById('editorContent').innerHTML = '';
-  document.getElementById('docTitle').value = '';
-  document.getElementById('editDocId').value = '';
-  analyserTexte();
-}
-
-// ============ ANALYSE TEXTE ============
-function analyserTexte() {
-  const editor = document.getElementById('editorContent');
-  const liste = document.getElementById('analyseList');
-  if (!editor || !liste) return;
-  const texte = editor.innerText.trim();
-  const suggestions = [];
-
-  if (!texte) {
-    liste.innerHTML = '<li class="ok">✅ Commencez à écrire pour voir les suggestions...</li>';
-    return;
-  }
-
-  if (/  +/.test(texte)) suggestions.push({t:'warn', txt:'⚠️ <strong>Doubles espaces</strong> détectés.'});
-  if (/\s+[,.;!?]/.test(texte)) suggestions.push({t:'warn', txt:'⚠️ <strong>Espace avant ponctuation</strong>.'});
-
-  const phrases = texte.split(/[.!?]+/).filter(p => p.trim().length > 5);
-  const sansMaj = phrases.filter(p => /^[a-zàâäéèêëîïôöùûüç]/.test(p.trim()));
-  if (sansMaj.length > 0) suggestions.push({t:'warn', txt:`⚠️ <strong>${sansMaj.length} phrase(s)</strong> sans majuscule.`});
-
-  const nbMots = texte.split(/\s+/).filter(m => m).length;
-  suggestions.push({t:'ok', txt:`📊 <strong>${nbMots} mots</strong> • ${phrases.length} phrases`});
-
-  if (!/\d/.test(texte) && nbMots > 20) {
-    suggestions.push({t:'info', txt:'💡 Aucun montant détecté. Est-ce un document financier ?'});
-  }
-
-  liste.innerHTML = suggestions.map(s => `<li class="${s.t}">${s.txt}</li>`).join('');
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const editor = document.getElementById('editorContent');
-  if (editor) {
-    let timeout;
-    editor.addEventListener('input', () => {
-      clearTimeout(timeout);
-      timeout = setTimeout(analyserTexte, 800);
-    });
-  }
-});
-
-// ============ MODAL PREUVE ============
-function fermerModalPreuve() {
-  document.getElementById('modalPreuve').classList.remove('active');
-}
-
-// ============ INIT ============
-document.addEventListener('DOMContentLoaded', async () => {
-  initSelects();
-  await chargerCotisations();
-  chargerStatutMembres();
-  chargerHistorique();
-  chargerStats();
-  chargerDocuments();
-  chargerMouvements();
-});
+load();
+})();
 </script>
 </body>
 </html>
