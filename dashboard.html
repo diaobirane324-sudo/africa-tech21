@@ -1,1468 +1,309 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | AFRICA.TECH21</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Exo 2', 'Segoe UI', sans-serif; }
-        :root {
-            --neon-blue: #00f0ff;
-            --neon-purple: #7b2cbf;
-            --neon-violet: #9d00ff;
-            --neon-pink: #ff00ff;
-            --neon-green: #00ff88;
-            --neon-gold: #ffd700;
-            --neon-orange: #ff8c00;
-            --neon-red: #ff003c;
-            --dark-space: #0a0a12;
-            --deep-space: #050510;
-            --panel-dark: rgba(16, 16, 32, 0.95);
-            --panel-glow: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(123, 44, 191, 0.2);
-            --text-primary: #ffffff;
-            --text-secondary: #a0a8c0;
-            --accent-glow: 0 0 15px var(--neon-blue);
-            --glass: rgba(255, 255, 255, 0.08);
-            --glass-border: rgba(255, 255, 255, 0.1);
-        }
-
-        html, body {
-            margin: 0; padding: 0; min-height: 100vh;
-            background: linear-gradient(135deg, var(--deep-space) 0%, var(--dark-space) 50%, #0f0f1f 100%);
-            color: var(--text-primary);
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        .hologram-grid {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background:
-                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(180deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridScan 20s linear infinite;
-            pointer-events: none; z-index: -2;
-        }
-        @keyframes gridScan { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
-
-        .ambient-light {
-            position: fixed; width: 600px; height: 600px;
-            border-radius: 50%; filter: blur(120px); opacity: 0.12;
-            z-index: -1; pointer-events: none;
-        }
-        .light-1 { background: var(--neon-blue); top: -200px; right: -100px; animation: floatLight 8s ease-in-out infinite; }
-        .light-2 { background: var(--neon-purple); bottom: -150px; left: -100px; animation: floatLight 10s ease-in-out infinite reverse; }
-        .light-3 { background: var(--neon-gold); top: 40%; left: 40%; opacity: 0.05; animation: floatLight 12s ease-in-out infinite; }
-        @keyframes floatLight { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -30px) scale(1.1); } }
-
-        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
-        .particle {
-            position: absolute; width: 3px; height: 3px;
-            background: var(--neon-blue); border-radius: 50%;
-            animation: float 15s infinite linear;
-            box-shadow: 0 0 10px var(--neon-blue);
-        }
-        @keyframes float {
-            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100px) translateX(100px) rotate(360deg); opacity: 0; }
-        }
-
-        .neuro-header {
-            background: rgba(20, 20, 35, 0.85);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-            padding: 1.2rem 2rem;
-            position: sticky; top: 0; z-index: 100;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        }
-        .neuro-header::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
-        }
-        .header-content {
-            display: flex; justify-content: space-between; align-items: center;
-            max-width: 1800px; margin: 0 auto; gap: 1rem; flex-wrap: wrap;
-        }
-        .logo-container h1 {
-            font-family: 'Orbitron', sans-serif; font-size: 2rem;
-            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; text-shadow: var(--accent-glow);
-            letter-spacing: 2px; font-weight: 900;
-        }
-        .logo-container .subtitle {
-            font-size: 0.75rem; color: var(--text-secondary);
-            letter-spacing: 3px; text-transform: uppercase; margin-top: 0.3rem;
-        }
-        .user-panel { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-        .user-badge {
-            background: rgba(0, 240, 255, 0.1);
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            border-radius: 12px; padding: 0.6rem 1.2rem;
-            backdrop-filter: blur(10px); text-align: center;
-        }
-        .user-email { color: var(--neon-blue); font-weight: 600; font-size: 0.9rem; }
-        .user-role { color: var(--neon-green); font-size: 0.75rem; margin-top: 3px; }
-        .nav-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .nav-btn {
-            background: transparent; border: 1.5px solid rgba(0, 240, 255, 0.4);
-            color: var(--neon-blue); padding: 0.5rem 0.9rem; border-radius: 8px;
-            cursor: pointer; font-family: 'Orbitron', sans-serif;
-            font-size: 0.7rem; text-transform: uppercase;
-            letter-spacing: 1px; transition: all 0.3s ease;
-            text-decoration: none;
-        }
-        .nav-btn:hover {
-            background: rgba(0, 240, 255, 0.15);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-            transform: translateY(-2px);
-        }
-        .logout-btn {
-            background: linear-gradient(135deg, var(--neon-red), #cc0033);
-            color: white; border: none; padding: 0.6rem 1.2rem;
-            border-radius: 8px; cursor: pointer; font-weight: 700;
-            font-size: 0.75rem; text-transform: uppercase;
-            letter-spacing: 1px; transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 0, 60, 0.4);
-            font-family: 'Orbitron', sans-serif;
-        }
-        .logout-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255, 0, 60, 0.6); }
-
-        .dashboard-container {
-            padding: 2rem; max-width: 1800px; margin: 0 auto;
-        }
-
-        .info-banner {
-            background: linear-gradient(90deg, #00f0ff, #7b2cbf, #ff00ff, #00f0ff);
-            background-size: 300%;
-            padding: 1rem 2rem; border-radius: 15px; margin-bottom: 1.5rem;
-            text-align: center; font-size: 1.1rem; font-weight: 700;
-            color: #ffffff; text-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
-            box-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
-            animation: clignoter 1.5s infinite, bgMove 4s linear infinite;
-            position: relative; overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-        }
-        @keyframes clignoter { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.01); } }
-        @keyframes bgMove { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
-        .info-banner .icon { margin-right: 0.8rem; font-size: 1.5rem; animation: pulseIcon 1.5s ease-in-out infinite; }
-        @keyframes pulseIcon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
-
-        .hero-section {
-            background: var(--glass); backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border); border-radius: 25px;
-            padding: 2.5rem 2rem; margin-bottom: 2rem;
-            position: relative; overflow: hidden;
-            box-shadow: var(--panel-glow);
-            text-align: center;
-        }
-        .hero-section::before {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(circle at 20% 80%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(123, 44, 191, 0.08) 0%, transparent 50%);
-            pointer-events: none;
-        }
-        .hero-title {
-            font-family: 'Orbitron', sans-serif; font-size: 2.5rem;
-            background: linear-gradient(45deg, var(--neon-blue), #ffffff, var(--neon-pink));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; margin-bottom: 0.8rem;
-            text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
-            position: relative; z-index: 1;
-        }
-        .hero-subtitle {
-            font-size: 1.05rem; color: var(--text-secondary);
-            max-width: 800px; margin: 0 auto; line-height: 1.6;
-            position: relative; z-index: 1;
-        }
-
-        .tech-tree {
-            position: relative;
-            width: 100%;
-            min-height: 1400px;
-            margin: 3rem 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .circuit-lines {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .circuit-lines path {
-            fill: none;
-            stroke: url(#circuitGradient);
-            stroke-width: 2;
-            stroke-dasharray: 8 4;
-            animation: dashFlow 3s linear infinite;
-            filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6));
-        }
-        @keyframes dashFlow {
-            0% { stroke-dashoffset: 0; }
-            100% { stroke-dashoffset: -24; }
-        }
-        .circuit-lines path.branch {
-            stroke-width: 1.5;
-            opacity: 0.7;
-        }
-        .circuit-node {
-            fill: var(--neon-blue);
-            filter: drop-shadow(0 0 8px var(--neon-blue));
-            animation: nodePulse 2s ease-in-out infinite;
-        }
-        @keyframes nodePulse {
-            0%, 100% { r: 3; opacity: 1; }
-            50% { r: 5; opacity: 0.6; }
-        }
-
-        .tree-nodes {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-        }
-
-        .node-core {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 320px;
-            cursor: pointer;
-            z-index: 10;
-        }
-        .node-core-inner {
-            background: linear-gradient(135deg, rgba(255, 0, 60, 0.15), rgba(157, 0, 255, 0.15));
-            backdrop-filter: blur(20px);
-            border: 3px solid var(--neon-red);
-            border-radius: 24px;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow:
-                0 0 40px rgba(255, 0, 60, 0.4),
-                0 0 80px rgba(157, 0, 255, 0.2),
-                inset 0 0 30px rgba(255, 0, 60, 0.1);
-            animation: corePulse 3s ease-in-out infinite;
-            transition: transform 0.4s ease;
-        }
-        @keyframes corePulse {
-            0%, 100% {
-                box-shadow: 0 0 40px rgba(255, 0, 60, 0.4), 0 0 80px rgba(157, 0, 255, 0.2), inset 0 0 30px rgba(255, 0, 60, 0.1);
-            }
-            50% {
-                box-shadow: 0 0 60px rgba(255, 0, 60, 0.7), 0 0 120px rgba(157, 0, 255, 0.4), inset 0 0 50px rgba(255, 0, 60, 0.2);
-            }
-        }
-        .node-core-inner::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
-            animation: shimmer 4s linear infinite;
-        }
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) rotate(45deg); }
-        }
-        .node-core:hover .node-core-inner {
-            transform: scale(1.05);
-        }
-        .node-core .core-icon {
-            font-size: 3rem; color: var(--neon-gold);
-            margin-bottom: 1rem;
-            filter: drop-shadow(0 0 20px var(--neon-gold));
-            animation: iconFloat 2.5s ease-in-out infinite;
-            position: relative; z-index: 2;
-        }
-        @keyframes iconFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-        .node-core .core-title {
-            font-family: 'Orbitron', sans-serif; font-size: 1.3rem;
-            color: var(--neon-gold); font-weight: 900;
-            letter-spacing: 1.5px; margin-bottom: 0.6rem;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-            position: relative; z-index: 2;
-        }
-        .node-core .core-sub {
-            font-size: 0.8rem; color: var(--text-secondary);
-            letter-spacing: 2px; text-transform: uppercase;
-            position: relative; z-index: 2;
-        }
-        .node-core .core-badge {
-            display: inline-block; margin-top: 1rem;
-            padding: 0.4rem 1rem; font-size: 0.7rem;
-            background: rgba(255, 0, 60, 0.15);
-            border: 1px solid var(--neon-red);
-            border-radius: 20px; color: var(--neon-red);
-            font-family: 'JetBrains Mono', monospace;
-            letter-spacing: 1px; position: relative; z-index: 2;
-        }
-
-        .chip-pins {
-            position: absolute; inset: -15px;
-            pointer-events: none;
-        }
-        .chip-pin {
-            position: absolute; width: 8px; height: 8px;
-            background: var(--neon-gold);
-            box-shadow: 0 0 10px var(--neon-gold);
-            border-radius: 2px;
-        }
-        .chip-pin.top { top: 0; }
-        .chip-pin.bottom { bottom: 0; }
-        .chip-pin.left { left: 0; }
-        .chip-pin.right { right: 0; }
-
-        .node-satellite {
-            position: absolute;
-            width: 240px;
-            cursor: pointer;
-            z-index: 5;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .node-satellite:hover { transform: scale(1.1); z-index: 20; }
-
-        .node-satellite-inner {
-            background: rgba(10, 10, 25, 0.92);
-            backdrop-filter: blur(15px);
-            border: 1.5px solid var(--neon-blue);
-            border-radius: 16px;
-            padding: 1.2rem 1rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
-        }
-        .node-satellite-inner::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
-            opacity: 0.6;
-        }
-        .node-satellite-inner::after {
-            content: '';
-            position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-            background: linear-gradient(180deg, transparent, var(--neon-blue), transparent);
-            opacity: 0.6;
-        }
-        .node-satellite:hover .node-satellite-inner {
-            border-color: var(--neon-gold);
-            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5), 0 15px 40px rgba(0, 0, 0, 0.5);
-            background: rgba(15, 15, 35, 0.98);
-        }
-
-        .node-satellite .sat-icon {
-            font-size: 1.8rem; color: var(--neon-blue);
-            margin-bottom: 0.6rem;
-            filter: drop-shadow(0 0 10px var(--neon-blue));
-            transition: all 0.3s ease;
-        }
-        .node-satellite:hover .sat-icon {
-            color: var(--neon-gold);
-            filter: drop-shadow(0 0 15px var(--neon-gold));
-            transform: scale(1.15);
-        }
-        .node-satellite .sat-title {
-            font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
-            font-weight: 700; color: var(--text-primary);
-            letter-spacing: 0.5px; margin-bottom: 0.3rem;
-            line-height: 1.3;
-        }
-        .node-satellite .sat-desc {
-            font-size: 0.68rem; color: var(--text-secondary);
-            line-height: 1.3; margin-top: 0.3rem;
-        }
-        .node-satellite .sat-status {
-            display: inline-block; margin-top: 0.6rem;
-            padding: 0.2rem 0.6rem; font-size: 0.6rem;
-            border-radius: 10px; font-weight: 700;
-            letter-spacing: 0.5px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .sat-status.active { color: var(--neon-green); border: 1px solid var(--neon-green); background: rgba(0, 255, 136, 0.08); }
-        .sat-status.locked { color: var(--neon-gold); border: 1px solid var(--neon-gold); background: rgba(255, 215, 0, 0.08); }
-        .sat-status.restricted { color: var(--neon-red); border: 1px solid var(--neon-red); background: rgba(255, 0, 60, 0.08); }
-        .sat-status.special { color: var(--neon-purple); border: 1px solid var(--neon-violet); background: rgba(157, 0, 255, 0.08); }
-
-        .node-satellite.pos-1 { top: 50%; left: 50%; transform: translate(calc(-50% + 0px), calc(-50% - 380px)); }
-        .node-satellite.pos-1:hover { transform: translate(calc(-50% + 0px), calc(-50% - 380px)) scale(1.1); }
-        .node-satellite.pos-2 { top: 50%; left: 50%; transform: translate(calc(-50% + 330px), calc(-50% - 220px)); }
-        .node-satellite.pos-2:hover { transform: translate(calc(-50% + 330px), calc(-50% - 220px)) scale(1.1); }
-        .node-satellite.pos-3 { top: 50%; left: 50%; transform: translate(calc(-50% + 420px), calc(-50% + 0px)); }
-        .node-satellite.pos-3:hover { transform: translate(calc(-50% + 420px), calc(-50% + 0px)) scale(1.1); }
-        .node-satellite.pos-4 { top: 50%; left: 50%; transform: translate(calc(-50% + 330px), calc(-50% + 220px)); }
-        .node-satellite.pos-4:hover { transform: translate(calc(-50% + 330px), calc(-50% + 220px)) scale(1.1); }
-        .node-satellite.pos-5 { top: 50%; left: 50%; transform: translate(calc(-50% + 0px), calc(-50% + 380px)); }
-        .node-satellite.pos-5:hover { transform: translate(calc(-50% + 0px), calc(-50% + 380px)) scale(1.1); }
-        .node-satellite.pos-6 { top: 50%; left: 50%; transform: translate(calc(-50% - 330px), calc(-50% + 220px)); }
-        .node-satellite.pos-6:hover { transform: translate(calc(-50% - 330px), calc(-50% + 220px)) scale(1.1); }
-        .node-satellite.pos-7 { top: 50%; left: 50%; transform: translate(calc(-50% - 420px), calc(-50% + 0px)); }
-        .node-satellite.pos-7:hover { transform: translate(calc(-50% - 420px), calc(-50% + 0px)) scale(1.1); }
-        .node-satellite.pos-8 { top: 50%; left: 50%; transform: translate(calc(-50% - 330px), calc(-50% - 220px)); }
-        .node-satellite.pos-8:hover { transform: translate(calc(-50% - 330px), calc(-50% - 220px)) scale(1.1); }
-
-        .node-satellite.inner.pos-9 { top: 50%; left: 50%; transform: translate(calc(-50% + 200px), calc(-50% - 100px)); }
-        .node-satellite.inner.pos-9:hover { transform: translate(calc(-50% + 200px), calc(-50% - 100px)) scale(1.1); }
-        .node-satellite.inner.pos-10 { top: 50%; left: 50%; transform: translate(calc(-50% - 200px), calc(-50% + 100px)); }
-        .node-satellite.inner.pos-10:hover { transform: translate(calc(-50% - 200px), calc(-50% + 100px)) scale(1.1); }
-        .node-satellite.inner.pos-11 { top: 50%; left: 50%; transform: translate(calc(-50% - 200px), calc(-50% - 100px)); }
-        .node-satellite.inner.pos-11:hover { transform: translate(calc(-50% - 200px), calc(-50% - 100px)) scale(1.1); }
-        .node-satellite.inner.pos-12 { top: 50%; left: 50%; transform: translate(calc(-50% + 200px), calc(-50% + 100px)); }
-        .node-satellite.inner.pos-12:hover { transform: translate(calc(-50% + 200px), calc(-50% + 100px)) scale(1.1); }
-
-        @media (max-width: 1100px) {
-            .tech-tree { display: none; }
-            .mobile-grid { display: grid; }
-        }
-        @media (min-width: 1101px) {
-            .mobile-grid { display: none; }
-        }
-
-        .mobile-grid {
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .projects-section {
-            margin: 3rem 0;
-            padding: 2.5rem;
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            border-radius: 25px;
-            box-shadow: var(--panel-glow);
-        }
-        .projects-section .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2rem;
-            color: var(--neon-blue);
-            text-align: center;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: var(--accent-glow);
-        }
-        .projects-section .section-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            line-height: 1.6;
-        }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .feature-card {
-            position: relative;
-            padding: 2rem 1.5rem;
-            background: rgba(10, 10, 20, 0.85);
-            backdrop-filter: blur(15px);
-            cursor: pointer;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            border-radius: 18px;
-            overflow: hidden;
-        }
-        .feature-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--neon-gold);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4);
-        }
-        .feature-card .feature-icon {
-            font-size: 2.5rem; color: var(--neon-blue);
-            margin-bottom: 1rem; text-align: center;
-            text-shadow: var(--accent-glow);
-        }
-        .feature-card .feature-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem; color: var(--neon-blue);
-            margin-bottom: 0.8rem; text-transform: uppercase;
-            letter-spacing: 1px; text-align: center; font-weight: 700;
-        }
-        .feature-card .feature-desc {
-            color: var(--text-secondary); font-size: 0.85rem;
-            text-align: center; line-height: 1.5; margin-bottom: 1rem;
-        }
-        .feature-card .feature-status {
-            text-align: center; font-size: 0.75rem;
-            font-weight: 700; letter-spacing: 1px;
-            color: var(--neon-green);
-        }
-
-        .forum-section {
-            background: var(--glass); backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border); border-radius: 25px;
-            padding: 2.5rem; margin: 3rem 0; box-shadow: var(--panel-glow);
-        }
-        .section-title {
-            font-family: 'Orbitron', sans-serif; font-size: 2rem;
-            color: var(--neon-blue); text-align: center; margin-bottom: 2rem;
-            text-transform: uppercase; letter-spacing: 2px;
-            text-shadow: var(--accent-glow);
-        }
-        .messages-container {
-            max-height: 400px; overflow-y: auto; margin-bottom: 2rem;
-            border: 1px solid var(--glass-border); border-radius: 15px;
-            padding: 1.5rem; background: rgba(10, 10, 20, 0.6);
-        }
-        .message {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px; padding: 1.5rem; margin-bottom: 1rem;
-            transition: all 0.3s ease; position: relative;
-        }
-        .message::before {
-            content: ''; position: absolute; top: 0; left: 0;
-            width: 4px; height: 100%;
-            background: linear-gradient(180deg, var(--neon-blue), var(--neon-purple));
-            border-radius: 15px 0 0 15px;
-        }
-        .message:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(0, 240, 255, 0.3);
-            transform: translateX(5px);
-        }
-        .message-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 0.8rem;
-        }
-        .message-user { color: var(--neon-blue); font-weight: 700; font-size: 1rem; }
-        .message-time { color: var(--text-secondary); font-size: 0.8rem; }
-        .message-content { color: var(--text-primary); line-height: 1.6; font-size: 0.95rem; }
-        .input-group { display: flex; gap: 1rem; align-items: center; }
-        .message-input {
-            flex-grow: 1; padding: 1rem 1.5rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border); border-radius: 15px;
-            color: var(--text-primary); font-size: 1rem;
-            transition: all 0.3s ease; backdrop-filter: blur(10px);
-        }
-        .message-input:focus {
-            outline: none; border-color: var(--neon-blue);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-            background: rgba(255, 255, 255, 0.08);
-        }
-        .message-input::placeholder { color: var(--text-secondary); }
-        .send-btn {
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
-            color: white; border: none; padding: 1rem 2rem;
-            border-radius: 15px; cursor: pointer; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 1.5px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);
-            font-family: 'Orbitron', sans-serif; font-size: 0.85rem;
-        }
-        .send-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(123, 44, 191, 0.6);
-        }
-
-        /* ============================================================
-           BOUTON SPHÉRIQUE — ESPACE RÉUNION (FLOATING)
-           ============================================================ */
-        .reunion-orb {
-            position: fixed;
-            bottom: 2.5rem;
-            right: 2.5rem;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            cursor: pointer;
-            z-index: 9997;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            animation: orbFloat 4s ease-in-out infinite;
-        }
-        @keyframes orbFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .reunion-orb::before {
-            content: '';
-            position: absolute;
-            inset: -12px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(0, 240, 255, 0.35) 0%, rgba(123, 44, 191, 0.2) 50%, transparent 80%);
-            animation: orbGlow 3s ease-in-out infinite;
-            z-index: -1;
-        }
-        @keyframes orbGlow {
-            0%, 100% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.3); opacity: 1; }
-        }
-
-        .reunion-orb::after {
-            content: '';
-            position: absolute;
-            inset: -20px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            border-top-color: var(--neon-blue);
-            border-right-color: var(--neon-purple);
-            animation: orbRing 4s linear infinite;
-            z-index: -1;
-        }
-        @keyframes orbRing {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .reunion-orb-inner {
-            width: 100%; height: 100%;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #0a0a18 0%, #050510 100%);
-            border: 3px solid var(--neon-blue);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow:
-                0 0 30px rgba(0, 240, 255, 0.6),
-                0 0 60px rgba(123, 44, 191, 0.4),
-                inset 0 0 30px rgba(0, 240, 255, 0.15);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .reunion-orb-inner::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(0, 240, 255, 0.25) 0%, transparent 60%);
-            opacity: 0.8;
-        }
-
-        .reunion-orb:hover {
-            transform: scale(1.15) translateY(-8px);
-            animation-play-state: paused;
-        }
-        .reunion-orb:hover .reunion-orb-inner {
-            border-color: var(--neon-gold);
-            box-shadow:
-                0 0 40px rgba(255, 215, 0, 0.7),
-                0 0 80px rgba(255, 0, 60, 0.5),
-                inset 0 0 40px rgba(255, 215, 0, 0.25);
-        }
-
-        .reunion-orb .orb-icon {
-            font-size: 2.2rem;
-            color: var(--neon-blue);
-            filter: drop-shadow(0 0 15px var(--neon-blue));
-            transition: all 0.4s ease;
-            z-index: 1;
-        }
-        .reunion-orb:hover .orb-icon {
-            color: var(--neon-gold);
-            filter: drop-shadow(0 0 20px var(--neon-gold));
-            transform: scale(1.1);
-        }
-        .reunion-orb .orb-label {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.55rem;
-            color: var(--neon-blue);
-            letter-spacing: 1px;
-            margin-top: 0.2rem;
-            text-align: center;
-            z-index: 1;
-            text-shadow: 0 0 8px var(--neon-blue);
-            font-weight: 700;
-        }
-        .reunion-orb:hover .orb-label { color: var(--neon-gold); }
-
-        /* Badge de réunion active */
-        .reunion-badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ff003c, #ff00ff);
-            border: 2px solid #fff;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 900;
-            color: #fff;
-            z-index: 3;
-            box-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
-            animation: badgePulse 1.2s ease-in-out infinite;
-        }
-        .reunion-badge.show {
-            display: flex;
-        }
-        @keyframes badgePulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 60, 0.8); }
-            50% { transform: scale(1.25); box-shadow: 0 0 35px rgba(255, 0, 60, 1); }
-        }
-
-        /* Mode attente : badge orange */
-        .reunion-badge.attente {
-            background: linear-gradient(135deg, #ff8c00, #ffd700);
-            box-shadow: 0 0 20px rgba(255, 140, 0, 0.8);
-            animation: badgePulseOrange 1.2s ease-in-out infinite;
-        }
-        @keyframes badgePulseOrange {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 140, 0, 0.8); }
-            50% { transform: scale(1.25); box-shadow: 0 0 35px rgba(255, 140, 0, 1); }
-        }
-
-        /* Mode actif : orbe accélérée */
-        .reunion-orb.active-reunion {
-            animation: orbFloat 1.5s ease-in-out infinite;
-        }
-        .reunion-orb.active-reunion::before {
-            background: radial-gradient(circle, rgba(255, 0, 60, 0.5) 0%, rgba(255, 140, 0, 0.3) 50%, transparent 80%);
-            animation: orbGlow 1.5s ease-in-out infinite;
-        }
-        .reunion-orb.active-reunion .reunion-orb-inner {
-            border-color: var(--neon-red);
-            box-shadow:
-                0 0 40px rgba(255, 0, 60, 0.8),
-                0 0 80px rgba(255, 140, 0, 0.5),
-                inset 0 0 30px rgba(255, 0, 60, 0.25);
-        }
-
-        .reunion-tooltip {
-            position: absolute;
-            bottom: -45px;
-            right: 0;
-            background: linear-gradient(135deg, #0a0a18 0%, #050510 100%);
-            border: 1.5px solid var(--neon-blue);
-            border-radius: 10px;
-            padding: 0.5rem 1rem;
-            white-space: nowrap;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.7rem;
-            color: var(--neon-blue);
-            letter-spacing: 1px;
-            opacity: 0;
-            transform: translateY(-5px);
-            transition: all 0.3s ease;
-            pointer-events: none;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-        }
-        .reunion-orb:hover .reunion-tooltip {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 768px) {
-            .reunion-orb {
-                width: 80px;
-                height: 80px;
-                bottom: 1.5rem;
-                right: 1.5rem;
-            }
-            .reunion-orb .orb-icon { font-size: 1.7rem; }
-            .reunion-orb .orb-label { font-size: 0.45rem; }
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--neon-blue), var(--neon-purple));
-            border-radius: 10px;
-        }
-
-        @media (max-width: 768px) {
-            .neuro-header { padding: 1rem; }
-            .header-content { flex-direction: column; gap: 1rem; }
-            .user-panel { flex-direction: column; gap: 0.8rem; width: 100%; }
-            .nav-buttons { justify-content: center; }
-            .dashboard-container { padding: 1rem; }
-            .hero-section { padding: 1.5rem 1rem; }
-            .hero-title { font-size: 1.8rem; }
-            .hero-subtitle { font-size: 0.9rem; }
-            .info-banner { font-size: 0.9rem; padding: 0.8rem 1rem; }
-            .info-banner .icon { font-size: 1.1rem; }
-            .input-group { flex-direction: column; }
-            .send-btn { width: 100%; }
-            .forum-section { padding: 1.5rem; }
-            .section-title { font-size: 1.5rem; }
-            .projects-section { padding: 1.5rem; }
-            .projects-section .section-title { font-size: 1.5rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | AFRICA.TECH21</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Exo 2','Segoe UI',sans-serif}
+:root{--bl:#00f0ff;--pu:#7b2cbf;--vi:#9d00ff;--gr:#00ff88;--go:#ffd700;--rd:#ff003c;--or:#ff8c00;--t2:#a0a8c0;--bd:rgba(0,240,255,.2);--pn:rgba(16,18,38,.78)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 85% -5%,rgba(0,240,255,.14),transparent 40%),radial-gradient(circle at 5% 100%,rgba(123,44,191,.22),transparent 45%),linear-gradient(135deg,#050510,#0a0a12 50%,#0f0f1f);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,240,255,.03) 1px,transparent 1px),linear-gradient(rgba(0,240,255,.03) 1px,transparent 1px);background-size:52px 52px;animation:gs 22s linear infinite}
+@keyframes gs{to{background-position:52px 52px}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hd{position:sticky;top:0;z-index:100;padding:.9rem 2rem;background:rgba(14,14,30,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--bd);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.hd:before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--bl),transparent)}
+.hw{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;max-width:1700px;margin:0 auto}
+.br h1{font:900 1.7rem Orbitron;letter-spacing:2px;background:linear-gradient(45deg,var(--bl),#fff,var(--vi));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.br small{display:block;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--t2)}
+.us{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.ub{padding:.5rem 1.1rem;border-radius:12px;background:rgba(0,240,255,.08);border:1px solid var(--bd);text-align:center}
+.ub b{display:block;color:var(--bl);font-size:.88rem}.ub span{color:var(--gr);font-size:.72rem}
+.us nav{display:flex;gap:.4rem}
+.us nav a{padding:.5rem .9rem;border:1.5px solid rgba(0,240,255,.35);border-radius:9px;color:var(--bl);text-decoration:none;font:600 .68rem Orbitron;letter-spacing:1px;text-transform:uppercase;transition:.25s}
+.us nav a:hover{background:rgba(0,240,255,.14);transform:translateY(-2px)}
+#lo{padding:.55rem 1.1rem;border:none;border-radius:9px;background:linear-gradient(135deg,var(--rd),#cc0033);color:#fff;font:700 .7rem Orbitron;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 15px rgba(255,0,60,.35);transition:.25s}
+#lo:hover{transform:translateY(-2px)}
+.ct{max-width:1700px;margin:0 auto;padding:1.6rem 2rem 6rem}
+.ib{display:flex;align-items:center;gap:.9rem;padding:.8rem 1.4rem;margin-bottom:1.3rem;border-radius:14px;background:linear-gradient(90deg,rgba(0,240,255,.16),rgba(157,0,255,.16),rgba(0,240,255,.16));background-size:300%;border:1px solid var(--bd);animation:bgm 8s linear infinite;font-weight:600}
+.ib i{color:var(--go);font-size:1.2rem}
+@keyframes bgm{to{background-position:300% 0}}
+.hr{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:center;padding:2rem 2.2rem;margin-bottom:1.3rem;border-radius:26px;background:linear-gradient(135deg,rgba(0,240,255,.07),rgba(123,44,191,.12));border:1px solid rgba(255,255,255,.1);box-shadow:0 0 60px rgba(0,240,255,.1),inset 0 1px 0 rgba(255,255,255,.07)}
+.hr h2{font:900 2rem Orbitron;background:linear-gradient(45deg,var(--bl),#fff,var(--vi));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hr p{color:var(--t2);line-height:1.6;margin-top:.5rem;max-width:760px}
+.clk{text-align:right;color:var(--t2);font-size:.85rem;line-height:1.5}.clk b{display:block;font:900 2rem Orbitron;color:var(--bl);text-shadow:0 0 20px rgba(0,240,255,.5)}
+.sr{grid-column:1/-1;position:relative}.sr i{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);color:var(--t2)}
+.sr input{width:100%;padding:.95rem 1.2rem .95rem 2.9rem;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--bd);color:#fff;font-size:1rem;outline:none;transition:.25s}
+.sr input:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(0,240,255,.15)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem;margin-bottom:1.3rem}
+.sk{display:flex;align-items:center;gap:.9rem;padding:1rem 1.2rem;border-radius:16px;background:var(--pn);border:1px solid var(--bd)}
+.sk i{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--c,var(--bl));background:color-mix(in srgb,var(--c,var(--bl)) 14%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--bl)) 40%,transparent)}
+.sk b{display:block;font:900 1.4rem Orbitron}.sk span{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--t2)}
+.fl{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.fl button{padding:.5rem 1.1rem;border-radius:99px;border:1px solid var(--bd);background:var(--pn);color:var(--t2);font:600 .76rem Orbitron;letter-spacing:.8px;cursor:pointer;transition:.25s}
+.fl button:hover,.fl button.on{color:#fff;border-color:var(--bl);background:rgba(0,240,255,.14);box-shadow:0 0 18px rgba(0,240,255,.25)}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem}
+.cd{--c:var(--bl);position:relative;overflow:hidden;padding:1.5rem 1.3rem;border-radius:20px;cursor:pointer;background:var(--pn);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:.35s;animation:rise .5s ease backwards}
+.cd:before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.cd:after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transition:.7s}
+.cd:hover:after{left:140%}
+.cd:hover,.cd:focus-visible{transform:translateY(-7px);border-color:var(--c);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 36px color-mix(in srgb,var(--c) 40%,transparent);outline:none}
+.cd .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--c);margin-bottom:1rem;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 50%,transparent))}
+.cd h3{font:700 .95rem Orbitron;letter-spacing:.6px;margin-bottom:.4rem}
+.cd p{color:var(--t2);font-size:.84rem;line-height:1.5;min-height:2.5em}
+.ch{display:inline-block;margin-top:.9rem;padding:.22rem .7rem;border-radius:99px;font:700 .64rem 'Exo 2';letter-spacing:.8px;border:1px solid;color:var(--k);border-color:var(--k);background:color-mix(in srgb,var(--k) 10%,transparent)}
+.ch.ok{--k:var(--gr)}.ch.lk{--k:var(--go)}.ch.rs{--k:var(--rd)}.ch.nw{--k:var(--bl)}.ch.lv{--k:var(--or)}
+.cd.hide{display:none}
+.none{grid-column:1/-1;text-align:center;color:var(--t2);padding:2.5rem}
+.fm{margin-top:2.2rem;padding:1.8rem;border-radius:24px;background:var(--pn);backdrop-filter:blur(14px);border:1px solid var(--bd)}
+.fm h2{font:700 1.2rem Orbitron;color:var(--bl);letter-spacing:2px;margin-bottom:1.2rem;display:flex;gap:.7rem;align-items:center}
+#fmsg{max-height:340px;overflow-y:auto;margin-bottom:1.2rem;padding:1rem;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.ms{position:relative;padding:.9rem 1.1rem .9rem 1.3rem;margin-bottom:.7rem;border-radius:12px;background:rgba(255,255,255,.05);animation:rise .3s ease}
+.ms:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:12px 0 0 12px;background:linear-gradient(180deg,var(--bl),var(--pu))}
+.mh{display:flex;justify-content:space-between;gap:1rem;font-size:.76rem;margin-bottom:.3rem}.mh b{color:var(--bl)}.mh span{color:var(--t2)}
+.ms div:last-child{line-height:1.55;font-size:.93rem;overflow-wrap:anywhere}
+.ig{display:flex;gap:.8rem}.ig input{flex:1;padding:.9rem 1.2rem;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:.98rem;outline:none}
+.ig input:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(0,240,255,.15)}
+.ig button{padding:.9rem 1.6rem;border:none;border-radius:14px;background:linear-gradient(135deg,var(--pu),var(--bl));color:#fff;font:700 .8rem Orbitron;letter-spacing:1px;cursor:pointer;transition:.25s}
+.ig button:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(123,44,191,.55)}
+.ro{position:fixed;left:1.8rem;bottom:1.8rem;z-index:9997;display:flex;align-items:center;gap:.7rem;padding:.7rem 1.1rem .7rem .8rem;border-radius:99px;text-decoration:none;color:#fff;background:rgba(10,10,24,.94);border:2px solid var(--bl);box-shadow:0 0 26px rgba(0,240,255,.45);transition:.3s}
+.ro:hover{transform:translateY(-4px);border-color:var(--go);box-shadow:0 0 34px rgba(255,215,0,.55)}
+.ro i{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--bl);background:rgba(0,240,255,.12)}
+.ro b{display:block;font:700 .72rem Orbitron;letter-spacing:1px}.ro span{font-size:.7rem;color:var(--t2)}
+.ro.on{border-color:var(--rd);box-shadow:0 0 30px rgba(255,0,60,.6);animation:pl 1.6s infinite}.ro.on i{color:var(--rd)}
+.ro.wt{border-color:var(--or)}.ro.wt i{color:var(--or)}
+@keyframes pl{50%{box-shadow:0 0 44px rgba(255,0,60,.95)}}
+.orb{position:fixed;bottom:1.8rem;right:1.8rem;width:70px;height:70px;border-radius:50%;border:3px solid var(--bl);background:linear-gradient(135deg,var(--pu),#4b0082);color:var(--bl);font-size:1.6rem;cursor:pointer;z-index:9990;box-shadow:0 0 30px rgba(0,240,255,.55);transition:.3s}
+.orb:hover{transform:scale(1.08)}
+.orb.ec{border-color:#fff;color:#fff;background:linear-gradient(135deg,#8b0000,var(--rd));animation:rg 1.4s infinite}
+.orb.pa{background:linear-gradient(135deg,#00b894,var(--gr));color:#031a0a;border-color:#fff;animation:rg 1s infinite}
+@keyframes rg{0%{box-shadow:0 0 0 0 rgba(0,240,255,.7)}100%{box-shadow:0 0 0 26px rgba(0,240,255,0)}}
+.vp{position:fixed;bottom:6.2rem;right:1.8rem;width:350px;max-width:calc(100vw - 2.4rem);padding:1rem 1.1rem;border-radius:18px;background:linear-gradient(135deg,rgba(5,5,16,.98),rgba(20,20,46,.98));border:1px solid var(--bl);box-shadow:0 0 40px rgba(0,240,255,.4);z-index:9991;display:none}
+.vp.on{display:block;animation:rise .3s ease}
+.vh{display:flex;align-items:center;gap:.6rem;font:700 .74rem Orbitron;letter-spacing:1px;color:var(--bl)}
+.vd{width:10px;height:10px;border-radius:50%;background:#6b7390}.vp.ec .vd{background:var(--rd);box-shadow:0 0 10px var(--rd)}.vp.pa .vd{background:var(--gr);box-shadow:0 0 10px var(--gr)}
+.vh button{margin-left:auto;background:none;border:none;color:var(--t2);cursor:pointer;font-size:1rem}
+.vt{margin:.7rem 0;font-size:.88rem;line-height:1.5;color:#e6efff;min-height:2.6rem}
+.vc{display:flex;flex-wrap:wrap;gap:.35rem}.vc button{padding:.3rem .7rem;border-radius:99px;border:1px solid var(--bd);background:rgba(0,240,255,.08);color:var(--t2);font-size:.72rem;cursor:pointer}.vc button:hover{color:var(--bl);border-color:var(--bl)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--bl),var(--pu));border-radius:10px}
+@media(max-width:900px){.hd{padding:.8rem 1rem}.hw{flex-direction:column}.ct{padding:1rem 1rem 7rem}.hr{grid-template-columns:1fr;padding:1.4rem 1.1rem}.clk{text-align:left}.hr h2{font-size:1.5rem}.ig{flex-direction:column}.ro span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <div class="hologram-grid"></div>
-    <div class="ambient-light light-1"></div>
-    <div class="ambient-light light-2"></div>
-    <div class="ambient-light light-3"></div>
-    <div class="particles" id="particles"></div>
+<header class="hd"><div class="hw">
+  <div class="br"><h1>AFRICA.TECH21</h1><small>Système de contrôle principal</small></div>
+  <div class="us">
+    <div class="ub"><b id="uN">CHARGEMENT…</b><span id="uR"></span></div>
+    <nav><a href="index.html"><i class="fas fa-home"></i> Accueil</a><a href="cours.html"><i class="fas fa-graduation-cap"></i> Cours</a><a href="ia.html"><i class="fas fa-brain"></i> IA</a></nav>
+    <button id="lo"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+  </div>
+</div></header>
 
-    <header class="neuro-header">
-        <div class="header-content">
-            <div class="logo-container">
-                <h1>AFRICA.TECH21</h1>
-                <div class="subtitle">SYSTÈME DE CONTRÔLE PRINCIPAL</div>
-            </div>
-            <div class="user-panel">
-                <div class="user-badge">
-                    <div class="user-email" id="userEmail">CHARGEMENT...</div>
-                    <div class="user-role" id="userRole"></div>
-                </div>
-                <div class="nav-buttons">
-                    <a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Accueil</a>
-                    <a href="cours.html" class="nav-btn"><i class="fas fa-graduation-cap"></i> Cours</a>
-                    <a href="ia.html" class="nav-btn"><i class="fas fa-brain"></i> IA</a>
-                </div>
-                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> DÉCONNEXION</button>
-            </div>
-        </div>
-    </header>
+<main class="ct">
+  <div class="ib"><i class="fas fa-bullhorn"></i><span id="im">Chargement de l'information du jour…</span></div>
+  <section class="hr">
+    <div><h2 id="gr">Tableau de bord principal</h2><p>Interface de collaboration des membres d'AFRICA.TECH21. Accédez aux projets, à la formation et aux espaces de direction, ou demandez simplement à l'assistant vocal.</p></div>
+    <div class="clk" id="clk"></div>
+    <div class="sr"><i class="fas fa-search"></i><input id="q" placeholder="Rechercher un module ou un projet…  (touche /)" autocomplete="off"></div>
+  </section>
+  <div class="st" id="st"></div>
+  <div class="fl" id="fl"></div>
+  <div class="gd" id="gd"></div>
 
-    <div class="dashboard-container">
-        <div class="info-banner" id="infoBanner">
-            <span class="icon"><i class="fas fa-bullhorn"></i></span>
-            <span class="message-text" id="infoMessage"><i class="fas fa-spinner fa-spin"></i> Bienvenue sur AFRICA.TECH21 !</span>
-        </div>
+  <section class="fm">
+    <h2><i class="fas fa-comments"></i> CANAL DE COMMUNICATION</h2>
+    <div id="fmsg"></div>
+    <div class="ig"><input id="nm" placeholder="Saisissez votre message…" maxlength="500"><button id="sd"><i class="fas fa-paper-plane"></i> TRANSMETTRE</button></div>
+  </section>
+</main>
 
-        <section class="hero-section">
-            <h1 class="hero-title">TABLEAU DE BORD PRINCIPAL</h1>
-            <p class="hero-subtitle">Interface de collaboration avancée pour les membres d'AFRICA.TECH21. Accédez aux projets confidentiels, communiquez avec l'équipe et gérez les développements techniques.</p>
-        </section>
+<a href="espace-reunion.html" class="ro" id="ro"><i class="fas fa-users"></i><div><b>ESPACE RÉUNION</b><span id="rs">Aucune réunion</span></div></a>
 
-        <!-- TECH-TREE (DESKTOP) -->
-        <div class="tech-tree" id="techTree">
-            <svg class="circuit-lines" id="circuitSVG" viewBox="0 0 1800 1400" preserveAspectRatio="none">
-                <defs>
-                    <linearGradient id="circuitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9"/>
-                        <stop offset="50%" stop-color="#9d00ff" stop-opacity="0.7"/>
-                        <stop offset="100%" stop-color="#ffd700" stop-opacity="0.9"/>
-                    </linearGradient>
-                </defs>
-            </svg>
+<button class="orb" id="orb" aria-label="Assistant vocal"><i class="fas fa-microphone"></i></button>
+<div class="vp" id="vp"><div class="vh"><span class="vd"></span><span id="vS">Assistant en veille</span><button id="vX" aria-label="Fermer">✕</button></div><div class="vt" id="vT">Cliquez sur le micro, puis parlez naturellement.</div><div class="vc" id="vC"></div></div>
 
-            <div class="tree-nodes">
-                <!-- CARTE CENTRALE -->
-                <div class="node-core" onclick="accederEspaceDirection()">
-                    <div class="chip-pins">
-                        <div class="chip-pin top" style="left: 20%;"></div>
-                        <div class="chip-pin top" style="left: 40%;"></div>
-                        <div class="chip-pin top" style="left: 60%;"></div>
-                        <div class="chip-pin top" style="left: 80%;"></div>
-                        <div class="chip-pin bottom" style="left: 20%;"></div>
-                        <div class="chip-pin bottom" style="left: 40%;"></div>
-                        <div class="chip-pin bottom" style="left: 60%;"></div>
-                        <div class="chip-pin bottom" style="left: 80%;"></div>
-                        <div class="chip-pin left" style="top: 20%;"></div>
-                        <div class="chip-pin left" style="top: 40%;"></div>
-                        <div class="chip-pin left" style="top: 60%;"></div>
-                        <div class="chip-pin left" style="top: 80%;"></div>
-                        <div class="chip-pin right" style="top: 20%;"></div>
-                        <div class="chip-pin right" style="top: 40%;"></div>
-                        <div class="chip-pin right" style="top: 60%;"></div>
-                        <div class="chip-pin right" style="top: 80%;"></div>
-                    </div>
-                    <div class="node-core-inner">
-                        <i class="fas fa-shield-alt core-icon"></i>
-                        <div class="core-title">ESPACE DIRECTION</div>
-                        <div class="core-sub">PROCESSEUR CENTRAL</div>
-                        <div class="core-badge"><i class="fas fa-lock"></i> ACCÈS RESTREINT</div>
-                    </div>
-                </div>
+<script src="tracker.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){'use strict';
+const INFO_URL='https://script.google.com/macros/s/AKfycbwESkPKPu4svg_ZDnCj-LSTZWlCE_GRLNAP00F_GQXqTBKhqxcmsRjHGk7aXBn5GbfF/exec';
+const SB='https://olgrpycxudzuxtzjxoma.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+if(localStorage.getItem('memberLoggedIn')!=='true'){location.href='espace-membres.html';return}
+const sb=window.supabase&&window.supabase.createClient?window.supabase.createClient(SB,KEY):null;
+const nom=localStorage.getItem('memberNom')||'',pre=localStorage.getItem('memberPrenom')||'',fonc=localStorage.getItem('memberFonction')||'',mail=localStorage.getItem('memberEmail')||'';
+const full=(pre+' '+nom).trim();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+$('uN').textContent=full||'UTILISATEUR';$('uR').textContent='🎯 '+(fonc||'MEMBRE');
 
-                <!-- SATELLITES POS 1-8 -->
-                <div class="node-satellite pos-1" onclick="window.location.href='rapport.html'">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-clipboard-check sat-icon"></i>
-                        <div class="sat-title">RAPPORT JOURNALIER</div>
-                        <div class="sat-desc">Rapport d'activité quotidien</div>
-                        <div class="sat-status active">ACCÈS MEMBRES</div>
-                    </div>
-                </div>
+// ============ MODULES (source unique : cartes + assistant vocal) ============
+// k : open = accès direct · code = code d'accès demandé · major = code Major demandé
+// s : ok (ouvert) · lk (réservé) · rs (restreint) · nw (nouveau) · lv (en direct)
+const CATS={all:'Tous',direction:'Direction',membres:'Membres',formation:'Formation',outils:'Outils',projets:'Projets techniques'};
+const MODS=[
+{id:'direction',cat:'direction',ic:'fa-shield-halved',c:'var(--rd)',t:'Espace Direction',d:'Postes de travail et pilotage de la direction.',ch:'ACCÈS RESTREINT',s:'rs',k:'open',pg:'direction.html',al:['direction','espace direction','bureau de direction']},
+{id:'surveillance',cat:'direction',ic:'fa-eye',c:'var(--rd)',t:'Surveillance',d:'Suivi des membres.',ch:'MAJOR',s:'rs',k:'major',pg:'surveillance.html',al:['surveillance','suivi des membres','major']},
+{id:'reunion',cat:'membres',ic:'fa-users',c:'var(--bl)',t:'Espace Réunion',d:'Réunions vocales en direct avec prise de parole, partage d\'écran et historique.',ch:'RÉUNION',s:'lv',k:'open',pg:'espace-reunion.html',al:['reunion','espace reunion','salle de reunion']},
+{id:'rapport',cat:'membres',ic:'fa-clipboard-check',c:'var(--gr)',t:'Rapport journalier',d:'Rapport d\'activité quotidien.',ch:'ACCÈS MEMBRES',s:'ok',k:'open',pg:'rapport.html',al:['rapport journalier','rapport','rapport quotidien','rapport du jour']},
+{id:'depot',cat:'membres',ic:'fa-file-pdf',c:'var(--gr)',t:'Déposer mon travail',d:'Soumission de son travail au format PDF.',ch:'MEMBRES',s:'ok',k:'open',pg:'examiner.html',al:['deposer mon travail','deposer','depot','soumission','soumettre','pdf','examiner']},
+{id:'collab',cat:'membres',ic:'fa-users-gear',c:'var(--vi)',t:'Réseau collaboratif',d:'Collaboration en temps réel entre membres.',ch:'DISPONIBLE',s:'ok',k:'open',pg:'collaboratif.html',al:['reseau collaboratif','collaboratif','collaboration']},
+{id:'csiv',cat:'membres',ic:'fa-crown',c:'var(--go)',t:'Rejoindre la CSIV',d:'Postuler ou demander un transfert vers la CSIV.',ch:'TOUS',s:'ok',k:'open',pg:'rejoindre-csiv.html',al:['rejoindre la csiv','csiv','postuler','transfert']},
+{id:'cours',cat:'formation',ic:'fa-graduation-cap',c:'var(--bl)',t:'Cours AFRICA.TECH21',d:'Formation FFAM.',ch:'OUVERT',s:'ok',k:'open',pg:'cours.html',al:['cours','formation','cours africa tech','ffam formation']},
+{id:'examen',cat:'formation',ic:'fa-certificate',c:'var(--go)',t:'Examen FFAM',d:'Évaluation technique.',ch:'RÉSERVÉ',s:'lk',k:'open',pg:'examen-ffam.html',al:['examen','examen ffam','evaluation','evaluation technique']},
+{id:'quiz',cat:'formation',ic:'fa-brain',c:'var(--vi)',t:'Pause Quiz',d:'100 questions techniques pour se tester.',ch:'DISPONIBLE',s:'ok',k:'open',pg:'quiz.html',al:['quiz','pause quiz','questions','jeu']},
+{id:'qr',cat:'outils',ic:'fa-qrcode',c:'var(--go)',t:'Générateur QR',d:'Création des cartes membres.',ch:'PRÉSIDENT',s:'lk',k:'open',pg:'qr-generator.html',al:['generateur qr','qr','qr code','carte membre','cartes membres']},
+{id:'controle',cat:'outils',ic:'fa-satellite-dish',c:'var(--bl)',t:'Centre de contrôle',d:'Pilotage ESP32, ROS2 et robots.',ch:'PRÉSIDENT',s:'lk',k:'open',pg:'centre-controle.html',al:['centre de controle','controle','esp32','ros2','robots']},
+{id:'oxy',cat:'projets',ic:'fa-wind',c:'var(--bl)',t:'Projet OXY',d:'Assistance respiratoire.',ch:'RESTREINT',s:'rs',k:'code',pg:'oxy.html',al:['oxy','oxi','oxygene','assistance respiratoire']},
+{id:'mk40',cat:'projets',ic:'fa-egg',c:'var(--bl)',t:'MK-40',d:'Couveuse intelligente.',ch:'RESTREINT',s:'rs',k:'code',pg:'mk40.html',al:['mk 40','mk40','emka 40','couveuse']},
+{id:'binv',cat:'projets',ic:'fa-eye-slash',c:'var(--bl)',t:'BINV',d:'Bâton pour non-voyants.',ch:'RESTREINT',s:'rs',k:'code',pg:'binv.html',al:['binv','bin v','baton','baton non voyants','non voyants']},
+{id:'sagaf',cat:'projets',ic:'fa-triangle-exclamation',c:'var(--or)',t:'SAGAF',d:'Alerte fuite de gaz.',ch:'RESTREINT',s:'rs',k:'code',pg:'sagaf.html',al:['sagaf','fuite de gaz','alerte gaz','gaz']},
+{id:'irritech',cat:'projets',ic:'fa-droplet',c:'var(--bl)',t:'IRRITECH',d:'Arrosage intelligent.',ch:'RESTREINT',s:'rs',k:'code',pg:'irritech.html',al:['irritech','irri tech','arrosage','arrosage intelligent']},
+{id:'rga',cat:'projets',ic:'fa-robot',c:'var(--vi)',t:'RGA',d:'Robot guide autonome.',ch:'RESTREINT',s:'rs',k:'code',pg:'rga.html',al:['rga','r g a','robot guide','robot guide autonome']},
+{id:'rsma',cat:'projets',ic:'fa-water',c:'var(--bl)',t:'RSMA',d:'Robot sous-marin.',ch:'RESTREINT',s:'rs',k:'code',pg:'rsma.html',al:['rsma','r s m a','robot sous marin','sous marin']},
+{id:'qualiwash',cat:'projets',ic:'fa-soap',c:'var(--gr)',t:'QUALIWASH',d:'Machine à laver locale.',ch:'NOUVEAU',s:'nw',k:'code',pg:'qualwash.html',al:['qualiwash','quali wash','qualwash','machine a laver','laveuse']}
+];
+const ACCESS={open:'accès direct',code:'code d\'accès requis',major:'code Major requis'};
+const byId=id=>MODS.find(m=>m.id===id);
 
-                <div class="node-satellite pos-2" onclick="window.location.href='examiner.html'">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-file-pdf sat-icon"></i>
-                        <div class="sat-title">DÉPOSER MON TRAVAIL</div>
-                        <div class="sat-desc">Soumission PDF</div>
-                        <div class="sat-status active">MEMBRES</div>
-                    </div>
-                </div>
+// ============ CODES ============
+const ACCES_AUTORISES=['Birane186@00','AT21_0036','AT21-001','AT21_ZAM68','AT21_0071','AT21_0072','AT21_0041','AT21_0087'];
+const MAJOR_CODE='MAJOR2024';
+function openMod(m){
+ if(m.k==='code'){const c=prompt("🔒 Entrez votre code d'accès :");if(c===null)return;if(ACCES_AUTORISES.includes(c.trim()))location.href=m.pg;else alert('❌ Code incorrect. Accès refusé.')}
+ else if(m.k==='major'){const c=prompt("🔒 ACCÈS RÉSERVÉ AU MAJOR\n\nEntrez votre code MAJOR :");if(c===null)return;if(c.trim()===MAJOR_CODE){sessionStorage.setItem('major_unlocked','true');location.href=m.pg}else alert('❌ Code incorrect. Accès refusé.')}
+ else location.href=m.pg;
+}
 
-                <div class="node-satellite pos-3" onclick="window.location.href='cours.html'">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-graduation-cap sat-icon"></i>
-                        <div class="sat-title">COURS AFRICA.TECH21</div>
-                        <div class="sat-desc">Formation FFAM</div>
-                        <div class="sat-status active">OUVERT</div>
-                    </div>
-                </div>
+// ============ RENDU ============
+let cat='all',q='';
+$('fl').innerHTML=Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}"${k==='all'?' class="on"':''}>${v}</button>`).join('');
+$('gd').innerHTML=MODS.map((m,i)=>`<article class="cd" data-id="${m.id}" tabindex="0" role="button" style="--c:${m.c};animation-delay:${i*35}ms"><div class="ic"><i class="fas ${m.ic}"></i></div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><span class="ch ${m.s}" id="ch-${m.id}">${m.ch}</span></article>`).join('')+'<div class="none" id="none" hidden>Aucun module ne correspond.</div>';
+function filtre(){const nq=norm(q);let n=0;MODS.forEach(m=>{const ok=(cat==='all'||m.cat===cat)&&(!nq||norm(m.t+' '+m.d+' '+m.al.join(' ')).includes(nq));document.querySelector(`.cd[data-id="${m.id}"]`).classList.toggle('hide',!ok);if(ok)n++});$('none').hidden=n>0}
+$('fl').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;document.querySelectorAll('#fl button').forEach(x=>x.classList.toggle('on',x===b));filtre()});
+$('q').addEventListener('input',e=>{q=e.target.value;filtre()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
+$('gd').addEventListener('click',e=>{const c=e.target.closest('.cd');if(c)openMod(byId(c.dataset.id))});
+$('gd').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.cd');if(c)openMod(byId(c.dataset.id))}});
+const restr=MODS.filter(m=>m.k!=='open').length;
+$('st').innerHTML=[['fa-cubes',MODS.length,'Modules','var(--bl)'],['fa-lock',restr,'Accès par code','var(--rd)'],['fa-flask',MODS.filter(m=>m.cat==='projets').length,'Projets techniques','var(--vi)'],['fa-users','<span id="sr">—</span>','Réunion','var(--or)']].map(s=>`<div class="sk" style="--c:${s[3]}"><i class="fas ${s[0]}"></i><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('');
+function clock(){const d=new Date(),h=d.getHours();$('clk').innerHTML=`<b>${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</b>${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;$('gr').textContent=(h<18?'Bonjour':'Bonsoir')+(pre?' '+pre:'')}
+clock();setInterval(clock,20000);
 
-                <div class="node-satellite pos-4" onclick="window.location.href='examen-ffam.html'">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-certificate sat-icon"></i>
-                        <div class="sat-title">EXAMEN FFAM</div>
-                        <div class="sat-desc">Évaluation technique</div>
-                        <div class="sat-status locked">RÉSERVÉ</div>
-                    </div>
-                </div>
+// ============ RÉUNION EN DIRECT ============
+let reu={etat:'aucune'};
+const hh=i=>new Date(i).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+async function verifReunion(){
+ if(!sb)return;
+ try{const{data,error}=await sb.from('reunions').select('id,titre,statut,heure_debut,heure_fin').in('statut',['attente','en_cours']).order('created_at',{ascending:false}).limit(1);
+  if(error)return;const now=new Date();reu={etat:'aucune'};
+  if(data&&data.length){const r=data[0],d=r.heure_debut?new Date(r.heure_debut):null,f=r.heure_fin?new Date(r.heure_fin):null;
+   if(f&&now>=f)reu={etat:'aucune'};else if(d&&now<d)reu={etat:'attente',titre:r.titre,debut:r.heure_debut,fin:r.heure_fin};else reu={etat:'en_cours',titre:r.titre,debut:r.heure_debut,fin:r.heure_fin}}
+  const t=reu.etat==='en_cours'?'En cours':reu.etat==='attente'?'À '+hh(reu.debut):'Aucune réunion';
+  $('rs').textContent=t;$('sr').textContent=reu.etat==='en_cours'?'En cours':reu.etat==='attente'?'En attente':'Aucune';
+  $('ro').classList.toggle('on',reu.etat==='en_cours');$('ro').classList.toggle('wt',reu.etat==='attente');
+  const ch=$('ch-reunion');ch.textContent=reu.etat==='en_cours'?'EN COURS':reu.etat==='attente'?'EN ATTENTE':'AUCUNE';
+ }catch(e){console.warn(e)}
+}
+verifReunion();setInterval(verifReunion,20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifReunion()});
 
-                <div class="node-satellite pos-5" onclick="window.location.href='quiz.html'">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-brain sat-icon"></i>
-                        <div class="sat-title">PAUSE QUIZ</div>
-                        <div class="sat-desc">100 questions tech</div>
-                        <div class="sat-status active">DISPONIBLE</div>
-                    </div>
-                </div>
+// ============ INFO DU JOUR ============
+let info='Aucune information du jour.';
+fetch(INFO_URL+'?action=getInfo').then(r=>r.json()).then(d=>{info=d&&d.success&&d.message?d.message:'Projet OXY en développement actif !'}).catch(()=>{info='AFRICA.TECH21 — Innovation en mouvement !'}).finally(()=>{$('im').textContent=info});
 
-                <div class="node-satellite pos-6" onclick="window.location.href='qr-generator.html'">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-qrcode sat-icon"></i>
-                        <div class="sat-title">GÉNÉRATEUR QR</div>
-                        <div class="sat-desc">Cartes membres</div>
-                        <div class="sat-status locked">PRÉSIDENT</div>
-                    </div>
-                </div>
+// ============ FORUM (temps réel entre membres + historique local) ============
+const KEYF='forumMessages';
+function addMsg(m){const d=document.createElement('div');d.className='ms';d.innerHTML=`<div class="mh"><b>${esc(m.user)}</b><span>${esc(m.date)}</span></div><div>${esc(m.text)}</div>`;$('fmsg').appendChild(d);$('fmsg').scrollTop=$('fmsg').scrollHeight}
+(JSON.parse(localStorage.getItem(KEYF)||'[]')).slice(-60).forEach(m=>addMsg({user:m.user||m.email||'Membre',date:m.date,text:m.text||m.message}));
+if(!$('fmsg').children.length)addMsg({user:'SYSTÈME CENTRAL',date:'',text:'Bienvenue sur le canal de communication principal.'});
+const fch=sb?sb.channel('forum-general',{config:{broadcast:{self:false}}}):null;
+if(fch)fch.on('broadcast',{event:'msg'},({payload})=>{addMsg(payload);keep(payload)}).subscribe();
+function keep(m){try{const a=JSON.parse(localStorage.getItem(KEYF)||'[]');a.push(m);localStorage.setItem(KEYF,JSON.stringify(a.slice(-100)))}catch(e){}}
+function sendMsg(text){const t=String(text||'').trim();if(!t)return false;const n=new Date(),m={user:full||mail||'Membre',date:n.toLocaleDateString('fr-FR')+' - '+n.toLocaleTimeString('fr-FR'),text:t};addMsg(m);keep(m);if(fch)fch.send({type:'broadcast',event:'msg',payload:m});return true}
+$('sd').onclick=()=>{if(sendMsg($('nm').value))$('nm').value=''};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('sd').click()});
 
-                <div class="node-satellite pos-7" onclick="window.location.href='centre-controle.html'">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-satellite-dish sat-icon"></i>
-                        <div class="sat-title">CENTRE DE CONTRÔLE</div>
-                        <div class="sat-desc">ESP32 · ROS2 · Robots</div>
-                        <div class="sat-status locked">PRÉSIDENT</div>
-                    </div>
-                </div>
+// ============ DÉCONNEXION ============
+function logout(){['bienvenue_dite','major_unlocked'].forEach(k=>sessionStorage.removeItem(k));['memberLoggedIn','memberId','memberNom','memberPrenom','memberFonction','memberEmail','currentUser','directionMemberId','directionMemberNom','directionMemberPrenom','directionMemberFonction'].forEach(k=>localStorage.removeItem(k));location.href='index.html'}
+$('lo').onclick=logout;
 
-                <div class="node-satellite pos-8" onclick="ouvrirSurveillance()">
-                    <div class="node-satellite-inner" style="border-color: var(--neon-red);">
-                        <i class="fas fa-eye sat-icon" style="color: var(--neon-red); filter: drop-shadow(0 0 10px var(--neon-red));"></i>
-                        <div class="sat-title" style="color: var(--neon-red);">SURVEILLANCE</div>
-                        <div class="sat-desc">Suivi des membres</div>
-                        <div class="sat-status restricted">MAJOR</div>
-                    </div>
-                </div>
+// ============ ASSISTANT VOCAL ============
+const synth=window.speechSynthesis;let voice=null,speaking=false,active=false,rec=null,pending=null;
+function pick(){if(!synth)return;const f=synth.getVoices().filter(v=>/^fr/i.test(v.lang));if(!f.length)return;const K=[['natural',60],['neural',60],['online',40],['denise',30],['eloise',30],['henri',30],['vivienne',30],['google',20],['amelie',15],['audrey',15]];let b=f[0],bs=-99;f.forEach(v=>{const n=v.name.toLowerCase();let s=/fr-fr/i.test(v.lang)?8:0;K.forEach(([w,p])=>{if(n.includes(w))s+=p});if(/compact|espeak/.test(n))s-=40;if(s>bs){bs=s;b=v}});voice=b}
+if(synth){synth.onvoiceschanged=pick;pick()}
+function vp(txt,st){if(txt!=null)$('vT').textContent=txt;if(st!==undefined){$('vp').classList.remove('ec','pa');$('orb').classList.remove('ec','pa');if(st){$('vp').classList.add(st);$('orb').classList.add(st)}$('vS').textContent=st==='ec'?'Je vous écoute…':st==='pa'?'Je réponds…':'Assistant en veille'}}
+function say(t){if(!t)return;vp(t,active?'pa':undefined);if(!synth)return;synth.cancel();
+ setTimeout(()=>{const parts=(t.match(/[^.!?:]+[.!?:]?/g)||[t]).map(s=>s.trim()).filter(Boolean);speaking=true;
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='fr-FR';u.rate=.95+Math.random()*.05;u.pitch=1+(Math.random()*.06-.03);const end=()=>{if(i===parts.length-1){speaking=false;if(active)vp(null,'ec')}};u.onend=end;u.onerror=end;synth.speak(u)})},60)}
+const CHIPS=['Liste des projets','C\'est quoi OXY ?','Ouvre le quiz','Y a-t-il une réunion ?','Info du jour','Lis les messages','Aide'];
+$('vC').innerHTML=CHIPS.map(c=>`<button>${c}</button>`).join('');
+$('vC').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){const t=e.target.textContent;vp('« '+t+' »');handle(t)}});
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Reconnaissance vocale non supportée. Utilisez Chrome ou Edge.');
+ rec=new SR();rec.lang='fr-FR';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=1;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal||speaking)continue;const t=e.results[i][0].transcript.trim();if(!t)continue;vp('« '+t+' »');handle(t)}};
+ rec.onend=()=>{if(active)setTimeout(()=>{try{rec.start()}catch(x){}},250)};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){alert('Micro refusé par le navigateur.');stopVoice()}};
+ active=true;$('vp').classList.add('on');try{rec.start()}catch(x){}
+ vp(null,'ec');say(`Assistant activé${pre?', '+pre:''}. Je connais tout le tableau de bord. Dites aide pour la liste des commandes.`);
+}
+function stopVoice(msg){active=false;pending=null;try{rec&&rec.stop()}catch(x){}if(synth)synth.cancel();speaking=false;vp(null,'');if(msg)say(msg);setTimeout(()=>{if(!active)$('vp').classList.remove('on')},2600)}
+$('orb').onclick=()=>active?stopVoice('À bientôt.'):startVoice();$('vX').onclick=()=>stopVoice();
+document.addEventListener('pointerdown',()=>{if(sessionStorage.getItem('bienvenue_dite')==='true'||!synth||(!pre&&!nom)||active)return;sessionStorage.setItem('bienvenue_dite','true');const u=new SpeechSynthesisUtterance(`Bienvenue ${full}${fonc?', '+fonc.toLowerCase():''}, sur AFRICA.TECH21.`);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='fr-FR';u.rate=.97;synth.speak(u)},{once:true});
 
-                <!-- SATELLITES INNER POS 9-12 -->
-                <div class="node-satellite inner pos-9" onclick="verifierAcces('oxy.html')">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-wind sat-icon"></i>
-                        <div class="sat-title">OXY</div>
-                        <div class="sat-status restricted">RESTREINT</div>
-                    </div>
-                </div>
-
-                <div class="node-satellite inner pos-10" onclick="verifierAcces('mk40.html')">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-egg sat-icon"></i>
-                        <div class="sat-title">MK-40</div>
-                        <div class="sat-status restricted">RESTREINT</div>
-                    </div>
-                </div>
-
-                <div class="node-satellite inner pos-11" onclick="verifierAcces('binv.html')">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-eye-slash sat-icon"></i>
-                        <div class="sat-title">BINV</div>
-                        <div class="sat-status restricted">RESTREINT</div>
-                    </div>
-                </div>
-
-                <div class="node-satellite inner pos-12" onclick="verifierAcces('sagaf.html')">
-                    <div class="node-satellite-inner">
-                        <i class="fas fa-exclamation-triangle sat-icon"></i>
-                        <div class="sat-title">SAGAF</div>
-                        <div class="sat-status restricted">RESTREINT</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- PROJETS TECHNIQUES (DESKTOP) -->
-        <section class="projects-section">
-            <h2 class="section-title"><i class="fas fa-cubes"></i> PROJETS TECHNIQUES</h2>
-            <p class="section-subtitle">Découvrez les projets développés par l'équipe AFRICA.TECH21. Certains nécessitent un code d'accès.</p>
-            <div class="projects-grid">
-                <div class="feature-card" onclick="verifierAcces('irritech.html')">
-                    <div class="feature-icon"><i class="fas fa-tint"></i></div>
-                    <h3 class="feature-title">IRRITECH</h3>
-                    <p class="feature-desc">Arrosage intelligent</p>
-                    <div class="feature-status">RESTREINT</div>
-                </div>
-
-                <div class="feature-card" onclick="verifierAcces('rga.html')">
-                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
-                    <h3 class="feature-title">RGA</h3>
-                    <p class="feature-desc">Robot guide autonome</p>
-                    <div class="feature-status">RESTREINT</div>
-                </div>
-
-                <div class="feature-card" onclick="verifierAcces('rsma.html')">
-                    <div class="feature-icon"><i class="fas fa-water"></i></div>
-                    <h3 class="feature-title">RSMA</h3>
-                    <p class="feature-desc">Robot sous-marin</p>
-                    <div class="feature-status">RESTREINT</div>
-                </div>
-
-                <div class="feature-card" onclick="verifierAcces('qualwash.html')" style="border-color: var(--neon-blue);">
-                    <div class="feature-icon" style="color: var(--neon-blue);"><i class="fas fa-soap"></i></div>
-                    <h3 class="feature-title" style="color: var(--neon-blue);">QUALIWASH</h3>
-                    <p class="feature-desc">Machine à laver locale</p>
-                    <div class="feature-status" style="color: var(--neon-blue);">NOUVEAU</div>
-                </div>
-
-                <div class="feature-card" onclick="window.location.href='rejoindre-csiv.html'">
-                    <div class="feature-icon"><i class="fas fa-crown"></i></div>
-                    <h3 class="feature-title">REJOINDRE LA CSIV</h3>
-                    <p class="feature-desc">Postuler / transfert</p>
-                    <div class="feature-status">TOUS</div>
-                </div>
-
-                <div class="feature-card" onclick="window.location.href='collaboratif.html'">
-                    <div class="feature-icon"><i class="fas fa-users-cog"></i></div>
-                    <h3 class="feature-title">RÉSEAU COLLABORATIF</h3>
-                    <p class="feature-desc">Collaboration temps réel</p>
-                    <div class="feature-status">DISPONIBLE</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FALLBACK MOBILE -->
-        <div class="mobile-grid">
-            <div class="feature-card" onclick="accederEspaceDirection()" style="border-color: var(--neon-red);">
-                <div class="feature-icon" style="color: var(--neon-red);"><i class="fas fa-shield-alt"></i></div>
-                <h3 class="feature-title" style="color: var(--neon-red);">ESPACE DIRECTION</h3>
-                <p class="feature-desc">Postes de travail direction</p>
-                <div class="feature-status" style="color: var(--neon-red);">🔒 DIRECTION</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='rapport.html'">
-                <div class="feature-icon"><i class="fas fa-clipboard-check"></i></div>
-                <h3 class="feature-title">RAPPORT JOURNALIER</h3>
-                <p class="feature-desc">Rapport d'activité quotidien</p>
-                <div class="feature-status">ACCÈS MEMBRES</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='examiner.html'">
-                <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
-                <h3 class="feature-title">DÉPOSER MON TRAVAIL</h3>
-                <p class="feature-desc">Soumission PDF</p>
-                <div class="feature-status">MEMBRES</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='cours.html'">
-                <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
-                <h3 class="feature-title">COURS AFRICA.TECH21</h3>
-                <p class="feature-desc">Formation FFAM</p>
-                <div class="feature-status">OUVERT</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='examen-ffam.html'">
-                <div class="feature-icon"><i class="fas fa-certificate"></i></div>
-                <h3 class="feature-title">EXAMEN FFAM</h3>
-                <p class="feature-desc">Évaluation technique</p>
-                <div class="feature-status">RÉSERVÉ</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='quiz.html'">
-                <div class="feature-icon"><i class="fas fa-brain"></i></div>
-                <h3 class="feature-title">PAUSE QUIZ</h3>
-                <p class="feature-desc">100 questions tech</p>
-                <div class="feature-status">DISPONIBLE</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='qr-generator.html'">
-                <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
-                <h3 class="feature-title">GÉNÉRATEUR QR</h3>
-                <p class="feature-desc">Cartes membres</p>
-                <div class="feature-status">PRÉSIDENT</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='centre-controle.html'">
-                <div class="feature-icon"><i class="fas fa-satellite-dish"></i></div>
-                <h3 class="feature-title">CENTRE DE CONTRÔLE</h3>
-                <p class="feature-desc">ESP32 · ROS2 · Robots</p>
-                <div class="feature-status">PRÉSIDENT</div>
-            </div>
-            <div class="feature-card" onclick="ouvrirSurveillance()" style="border-color: var(--neon-red);">
-                <div class="feature-icon" style="color: var(--neon-red);"><i class="fas fa-eye"></i></div>
-                <h3 class="feature-title" style="color: var(--neon-red);">SURVEILLANCE</h3>
-                <p class="feature-desc">Suivi des membres</p>
-                <div class="feature-status" style="color: var(--neon-red);">MAJOR</div>
-            </div>
-            <div class="feature-card" onclick="verifierAcces('oxy.html')">
-                <div class="feature-icon"><i class="fas fa-wind"></i></div>
-                <h3 class="feature-title">PROJET OXY</h3>
-                <p class="feature-desc">Assistance respiratoire</p>
-                <div class="feature-status">RESTREINT</div>
-            </div>
-            <div class="feature-card" onclick="verifierAcces('mk40.html')">
-                <div class="feature-icon"><i class="fas fa-egg"></i></div>
-                <h3 class="feature-title">MK-40</h3>
-                <p class="feature-desc">Couveuse intelligente</p>
-                <div class="feature-status">RESTREINT</div>
-            </div>
-            <div class="feature-card" onclick="verifierAcces('binv.html')">
-                <div class="feature-icon"><i class="fas fa-eye-slash"></i></div>
-                <h3 class="feature-title">BINV</h3>
-                <p class="feature-desc">Bâton non-voyants</p>
-                <div class="feature-status">RESTREINT</div>
-            </div>
-            <div class="feature-card" onclick="verifierAcces('sagaf.html')">
-                <div class="feature-icon"><i class="fas fa-exclamation-triangle"></i></div>
-                <h3 class="feature-title">SAGAF</h3>
-                <p class="feature-desc">Alerte fuite de gaz</p>
-                <div class="feature-status">RESTREINT</div>
-            </div>
-            <div class="feature-card" onclick="verifierAcces('irritech.html')">
-                <div class="feature-icon"><i class="fas fa-tint"></i></div>
-                <h3 class="feature-title">IRRITECH</h3>
-                <p class="feature-desc">Arrosage intelligent</p>
-                <div class="feature-status">RESTREINT</div>
-            </div>
-            <div class="feature-card" onclick="verifierAcces('rga.html')">
-                <div class="feature-icon"><i class="fas fa-robot"></i></div>
-                <h3 class="feature-title">RGA</h3>
-                <p class="feature-desc">Robot guide autonome</p>
-                <div class="feature-status">RESTREINT</div>
-            </div>
-            <div class="feature-card" onclick="verifierAcces('rsma.html')">
-                <div class="feature-icon"><i class="fas fa-water"></i></div>
-                <h3 class="feature-title">RSMA</h3>
-                <p class="feature-desc">Robot sous-marin</p>
-                <div class="feature-status">RESTREINT</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='rejoindre-csiv.html'">
-                <div class="feature-icon"><i class="fas fa-crown"></i></div>
-                <h3 class="feature-title">REJOINDRE LA CSIV</h3>
-                <p class="feature-desc">Postuler / transfert</p>
-                <div class="feature-status">TOUS</div>
-            </div>
-            <div class="feature-card" onclick="window.location.href='collaboratif.html'">
-                <div class="feature-icon"><i class="fas fa-users-cog"></i></div>
-                <h3 class="feature-title">RÉSEAU COLLABORATIF</h3>
-                <p class="feature-desc">Collaboration temps réel</p>
-                <div class="feature-status">DISPONIBLE</div>
-            </div>
-        </div>
-
-        <!-- FORUM -->
-        <section class="forum-section">
-            <h2 class="section-title">CANAL DE COMMUNICATION</h2>
-            <div class="messages-container" id="forumMessages">
-                <div class="message">
-                    <div class="message-header">
-                        <span class="message-user">SYSTÈME CENTRAL</span>
-                        <span class="message-time">05 JAN 2024 - 14:30</span>
-                    </div>
-                    <p class="message-content">Bienvenue sur le canal de communication principal.</p>
-                </div>
-            </div>
-            <div class="input-group">
-                <input type="text" id="newMessage" placeholder="Saisissez votre message technique..." class="message-input">
-                <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> TRANSMETTRE</button>
-            </div>
-        </section>
-    </div>
-
-    <!-- BOUTON SPHÉRIQUE — ESPACE RÉUNION -->
-    <a href="espace-reunion.html" class="reunion-orb" id="reunionOrb" title="Espace Réunion">
-        <div class="reunion-orb-inner">
-            <i class="fas fa-users orb-icon"></i>
-            <div class="orb-label">RÉUNION</div>
-            <div class="reunion-badge" id="reunionBadge">!</div>
-        </div>
-        <div class="reunion-tooltip">ESPACE RÉUNION</div>
-    </a>
-
-    <!-- TRACKER SURVEILLANCE -->
-    <script src="tracker.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyyV86rnSYPMRVIyZ-sE62lQXoVRDvhfKPOppMW7Z2IACqM8s2pGbpXC0BcKUNydxs/exec';
-        const INFO_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwESkPKPu4svg_ZDnCj-LSTZWlCE_GRLNAP00F_GQXqTBKhqxcmsRjHGk7aXBn5GbfF/exec';
-
-        // ============ SUPABASE (safe) ============
-        const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
-        const supabaseClient = (window.supabase && window.supabase.createClient)
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-            : null;
-
-        // ============ AUTH CHECK ============
-        if (localStorage.getItem('memberLoggedIn') !== 'true') {
-            window.location.href = 'espace-membres.html';
-        }
-
-        const memberNom = localStorage.getItem('memberNom') || '';
-        const memberPrenom = localStorage.getItem('memberPrenom') || '';
-        const memberFonction = localStorage.getItem('memberFonction') || '';
-        const memberEmail = localStorage.getItem('memberEmail') || '';
-
-        document.getElementById('userEmail').textContent =
-            (memberPrenom && memberNom) ? (memberPrenom + ' ' + memberNom) : 'UTILISATEUR';
-        document.getElementById('userRole').textContent = '🎯 ' + (memberFonction || 'MEMBRE');
-
-        // ============ BADGE RÉUNION ============
-        let reunionCheckInterval = null;
-
-        async function verifierReunionActive() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from('reunions')
-                    .select('id, statut, heure_debut, heure_fin')
-                    .in('statut', ['attente', 'en_cours'])
-                    .order('created_at', { ascending: false })
-                    .limit(1);
-
-                if (error) { console.warn('Vérification réunion :', error); return; }
-
-                const badge = document.getElementById('reunionBadge');
-                const orb = document.getElementById('reunionOrb');
-                if (!badge || !orb) return;
-
-                const now = new Date();
-                let active = false;
-                let enAttente = false;
-
-                if (data && data.length > 0) {
-                    const r = data[0];
-                    const debut = r.heure_debut ? new Date(r.heure_debut) : null;
-                    const fin = r.heure_fin ? new Date(r.heure_fin) : null;
-
-                    if (r.statut === 'en_cours' && (!fin || now < fin)) {
-                        active = true;
-                    } else if (r.statut === 'attente' && debut && now < debut) {
-                        enAttente = true;
-                    } else if (r.statut === 'attente' && debut && fin && now >= debut && now < fin) {
-                        active = true;
-                    }
-                }
-
-                badge.classList.toggle('show', active || enAttente);
-                badge.classList.toggle('attente', !active && enAttente);
-                badge.textContent = active ? '!' : (enAttente ? '⏳' : '!');
-                orb.classList.toggle('active-reunion', active);
-            } catch (e) {
-                console.warn('Vérification réunion :', e);
-            }
-        }
-
-        // ============ CIRCUIT SVG ============
-        function generateCircuitLines() {
-            const svg = document.getElementById('circuitSVG');
-            if (!svg) return;
-            const centerX = 900;
-            const centerY = 700;
-            const satellites = [
-                { x: centerX, y: centerY - 380 }, { x: centerX + 330, y: centerY - 220 },
-                { x: centerX + 420, y: centerY }, { x: centerX + 330, y: centerY + 220 },
-                { x: centerX, y: centerY + 380 }, { x: centerX - 330, y: centerY + 220 },
-                { x: centerX - 420, y: centerY }, { x: centerX - 330, y: centerY - 220 },
-                { x: centerX + 200, y: centerY - 100 }, { x: centerX - 200, y: centerY + 100 },
-                { x: centerX - 200, y: centerY - 100 }, { x: centerX + 200, y: centerY + 100 }
-            ];
-            svg.querySelectorAll('path, .circuit-node').forEach(n => n.remove());
-
-            satellites.forEach((sat, idx) => {
-                const midX = (centerX + sat.x) / 2;
-                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                path.setAttribute('d', `M ${centerX} ${centerY} L ${midX} ${centerY} L ${midX} ${sat.y} L ${sat.x} ${sat.y}`);
-                path.setAttribute('class', 'branch');
-                path.style.animationDelay = (idx * 0.2) + 's';
-                svg.appendChild(path);
-
-                const ns = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                ns.setAttribute('cx', centerX); ns.setAttribute('cy', centerY); ns.setAttribute('r', '4'); ns.setAttribute('class', 'circuit-node');
-                svg.appendChild(ns);
-
-                const ne = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                ne.setAttribute('cx', sat.x); ne.setAttribute('cy', sat.y); ne.setAttribute('r', '3'); ne.setAttribute('class', 'circuit-node');
-                ne.style.animationDelay = (idx * 0.2) + 's';
-                svg.appendChild(ne);
-
-                const nm = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                nm.setAttribute('cx', midX); nm.setAttribute('cy', sat.y); nm.setAttribute('r', '2'); nm.setAttribute('class', 'circuit-node'); nm.setAttribute('fill', '#9d00ff');
-                nm.style.animationDelay = (idx * 0.15) + 's';
-                svg.appendChild(nm);
-            });
-        }
-
-        // ============ MESSAGE VOCAL ============
-        function messageVocalBienvenue() {
-            if (!window.speechSynthesis) return;
-            if (!memberPrenom && !memberNom) return;
-            if (sessionStorage.getItem('bienvenue_dite') === 'true') return;
-            let texte = `Bienvenue ${memberPrenom || ''} ${memberNom || ''}`.trim();
-            if (memberFonction) texte += `, ${memberFonction.toLowerCase()}`;
-            texte += `, sur AFRICA.TECH21.`;
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(texte);
-            u.lang = 'fr-FR'; u.rate = 0.95; u.pitch = 1; u.volume = 1;
-            u.onend = () => sessionStorage.setItem('bienvenue_dite', 'true');
-            setTimeout(() => window.speechSynthesis.speak(u), 800);
-        }
-
-        // ============ PARTICULES ============
-        function createParticles() {
-            const c = document.getElementById('particles');
-            if (!c) return;
-            const colors = ['#00f0ff', '#00ff88', '#9d00ff', '#ffd700'];
-            for (let i = 0; i < 50; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                p.style.left = Math.random() * 100 + 'vw';
-                p.style.animationDelay = Math.random() * 15 + 's';
-                p.style.animationDuration = (8 + Math.random() * 12) + 's';
-                const col = colors[Math.floor(Math.random() * colors.length)];
-                p.style.background = col;
-                p.style.boxShadow = `0 0 10px ${col}`;
-                c.appendChild(p);
-            }
-        }
-
-        // ============ FORUM ============
-        function sendMessage() {
-            const input = document.getElementById('newMessage');
-            const msg = input.value.trim();
-            if (!msg) return;
-            const container = document.getElementById('forumMessages');
-            const now = new Date();
-            const dateStr = now.toLocaleDateString('fr-FR') + ' - ' + now.toLocaleTimeString('fr-FR');
-            const email = localStorage.getItem('memberEmail') || 'Membre';
-            const div = document.createElement('div');
-            div.className = 'message';
-            div.innerHTML = `<div class="message-header"><span class="message-user">${escapeHtml(email)}</span><span class="message-time">${escapeHtml(dateStr)}</span></div><p class="message-content">${escapeHtml(msg)}</p>`;
-            container.appendChild(div);
-            input.value = '';
-            container.scrollTop = container.scrollHeight;
-            saveMessage(msg, dateStr);
-        }
-
-        function escapeHtml(s) {
-            return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-        }
-
-        function saveMessage(msg, date) {
-            const messages = JSON.parse(localStorage.getItem('forumMessages') || '[]');
-            messages.push({ email: localStorage.getItem('memberEmail') || 'Membre', message: msg, date: date, timestamp: new Date().toISOString() });
-            localStorage.setItem('forumMessages', JSON.stringify(messages));
-        }
-
-        function loadMessages() {
-            const messages = JSON.parse(localStorage.getItem('forumMessages') || '[]');
-            const container = document.getElementById('forumMessages');
-            while (container.children.length > 1) container.removeChild(container.lastChild);
-            messages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
-            messages.forEach(msg => {
-                const div = document.createElement('div');
-                div.className = 'message';
-                div.innerHTML = `<div class="message-header"><span class="message-user">${escapeHtml(msg.email)}</span><span class="message-time">${escapeHtml(msg.date)}</span></div><p class="message-content">${escapeHtml(msg.message)}</p>`;
-                container.appendChild(div);
-            });
-            container.scrollTop = container.scrollHeight;
-        }
-
-        // ============ INFO JOUR ============
-        async function chargerInfoJour() {
-            try {
-                const response = await fetch(INFO_SCRIPT_URL + '?action=getInfo');
-                const data = await response.json();
-                if (data.success && data.message) {
-                    document.getElementById('infoMessage').innerHTML = '<i class="fas fa-bullhorn"></i> ' + escapeHtml(data.message);
-                } else {
-                    document.getElementById('infoMessage').innerHTML = '<i class="fas fa-bullhorn"></i> Projet OXY en développement actif !';
-                }
-            } catch (error) {
-                document.getElementById('infoMessage').innerHTML = '<i class="fas fa-bullhorn"></i> 🚀 AFRICA.TECH21 - Innovation en mouvement !';
-            }
-        }
-
-        // ============ ACCÈS PROJETS ============
-        const ACCES_AUTORISES = [
-            'Birane186@00',
-            'AT21_0036',
-            'AT21-001',
-            'AT21_ZAM68',
-            'AT21_0071',
-            'AT21_0072',
-            'AT21_0041',
-            'AT21_0087'
-        ];
-
-        function verifierAcces(page) {
-            const codeSaisi = prompt("🔒 Entrez votre code d'accès :");
-            if (codeSaisi === null) return;
-            const code = codeSaisi.trim();
-            if (ACCES_AUTORISES.includes(code)) {
-                window.location.href = page;
-            } else {
-                alert("❌ Code incorrect. Accès refusé.");
-            }
-        }
-
-      function accederEspaceDirection() { window.location.href = 'direction.html'; }
-        const MAJOR_CODE = 'MAJOR2024';
-        function ouvrirSurveillance() {
-            const codeSaisi = prompt("🔒 ACCÈS RÉSERVÉ AU MAJOR\n\nEntrez votre code MAJOR :");
-            if (codeSaisi === null) return;
-            if (codeSaisi.trim() === MAJOR_CODE) {
-                sessionStorage.setItem('major_unlocked', 'true');
-                window.location.href = 'surveillance.html';
-            } else {
-                alert("❌ Code incorrect. Accès refusé.\n\nCet accès est réservé au Major.");
-            }
-        }
-
-        // ============ LOGOUT ============
-        function logout() {
-            ['bienvenue_dite', 'major_unlocked'].forEach(k => sessionStorage.removeItem(k));
-            ['memberLoggedIn','memberId','memberNom','memberPrenom','memberFonction','memberEmail','currentUser','directionMemberId','directionMemberNom','directionMemberPrenom','directionMemberFonction'].forEach(k => localStorage.removeItem(k));
-            window.location.href = 'index.html';
-        }
-
-        // ============ INIT ============
-        window.addEventListener('load', () => {
-            createParticles();
-            loadMessages();
-            chargerInfoJour();
-            messageVocalBienvenue();
-            generateCircuitLines();
-            verifierReunionActive();
-
-            if (reunionCheckInterval) clearInterval(reunionCheckInterval);
-            reunionCheckInterval = setInterval(verifierReunionActive, 20000);
-        });
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') verifierReunionActive();
-        });
-
-        window.addEventListener('beforeunload', () => {
-            if (reunionCheckInterval) {
-                clearInterval(reunionCheckInterval);
-                reunionCheckInterval = null;
-            }
-        });
-
-        window.addEventListener('resize', () => { setTimeout(generateCircuitLines, 200); });
-    </script>
+// --- connaissance ---
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+const names=a=>list(a.map(m=>m.t));
+function findMod(n){let best=null,bs=0;const pad=' '+n+' ',flat=n.replace(/ /g,'');
+ MODS.forEach(m=>m.al.concat([norm(m.t)]).forEach(a=>{const na=norm(a);if(pad.includes(' '+na+' ')&&na.length>bs){bs=na.length;best=m}}));
+ if(best)return best;
+ MODS.forEach(m=>m.al.forEach(a=>{const fa=norm(a).replace(/ /g,'');if(fa.length>=3&&flat.includes(fa)&&fa.length>bs){bs=fa.length;best=m}}));return best}
+function level(m){return m.k==='open'?(m.s==='lk'?`Cet espace est ${m.ch.toLowerCase()}, la page vérifie vos droits à l'ouverture.`:'Accès direct, sans code.'):m.k==='major'?'Réservé au Major : un code Major est demandé.':'Accès restreint : un code d\'accès est demandé.'}
+function describe(m){return `${m.t} : ${m.d} ${level(m)}`}
+function readReunion(){if(reu.etat==='en_cours')return say(`Une réunion est en cours${reu.titre?' : '+reu.titre:''}, jusqu'à ${hh(reu.fin)}. Dites ouvre la réunion pour la rejoindre.`);if(reu.etat==='attente')return say(`Une réunion est programmée${reu.titre?' : '+reu.titre:''}, elle commence à ${hh(reu.debut)}.`);say("Il n'y a aucune réunion active pour le moment.")}
+function readForum(){const a=[...$('fmsg').querySelectorAll('.ms')].slice(-3);if(!a.length)return say('Le canal est vide.');say('Derniers messages. '+a.map(x=>`${x.querySelector('b').textContent} : ${x.lastChild.textContent}`).join('. '))}
+function scrollTo_(id){const e=$(id)||document.querySelector(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+const NAV=['ouvre','ouvrir','va a','va sur','aller','emmene','lance','demarre','rejoins','accede','acces a','affiche la page'];
+const ASK=['c est quoi','qu est ce','explique','parle moi','decris','a quoi sert','information','renseigne','dis moi','detail'];
+function handle(raw){
+ const n=norm(raw),has=(...w)=>w.some(x=>n.includes(x));
+ if(pending){const p=pending;pending=null;if(/^(oui|ok|d accord|confirme|vas y|bien sur)/.test(n))return p();return say('D\'accord, annulé.')}
+ if(has('silence','tais toi','arrete de parler')){synth.cancel();speaking=false;return vp('Silence.','ec')}
+ if(has('au revoir','desactive','eteins l assistant','merci beaucoup'))return stopVoice('À bientôt.');
+ if(has('aide','que peux tu faire','quelles commandes','comment ca marche'))return say("Je peux ouvrir n'importe quel module, vous expliquer chaque projet et son niveau d'accès, lister les projets, dire s'il y a une réunion, lire l'information du jour et les messages, envoyer un message au canal, filtrer ou chercher un module, et vous déconnecter. Essayez : c'est quoi OXY, ou ouvre le quiz.");
+ const m=raw.toLowerCase().match(/(?:envoie|écris|ecris|poste|transmets|publie)\s+(?:un\s+)?message\s*(?:disant|:|que)?\s*(.+)/);
+ if(m){const t=m[1].trim();return sendMsg(t)?say('Message transmis au canal.'):say('Message vide.')}
+ if(has('qui suis je','mon role','ma fonction','mon nom','qui je suis'))return say(`Vous êtes ${full||'un membre'}${fonc?', '+fonc.toLowerCase():''}.`);
+ if(has('quelle heure','quel jour','la date','on est quel'))return say(`Il est ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}, nous sommes le ${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}.`);
+ if(has('info du jour','annonce','message du jour','bandeau','actualite'))return say('Information du jour : '+info);
+ if(has('lis les messages','derniers messages','messages du forum','canal de communication','lis le canal'))return readForum();
+ if(has('descends','forum','communication')&&!has('ouvre')){scrollTo_('.fm');return say('Voici le canal de communication.')}
+ if(has('remonte','haut de page','en haut')){window.scrollTo({top:0,behavior:'smooth'});return say("Retour en haut de la page.")}
+ if(has('deconnecte','deconnexion','me deconnecter','fermer la session'))return(pending=logout,say('Voulez-vous vraiment vous déconnecter ? Dites oui pour confirmer.'));
+ if(has('combien'))return say(`Le tableau de bord contient ${MODS.length} modules, dont ${MODS.filter(x=>x.cat==='projets').length} projets techniques. ${restr} nécessitent un code d'accès.`);
+ if(has('cherche','recherche')&&!findMod(n)){const t=raw.replace(/.*(cherche|recherche)\s*/i,'');$('q').value=t;q=t;filtre();return say(`Recherche de ${t}.`)}
+ const mod=findMod(n);
+ if(has('code','mot de passe')&&(has('donne','quel est','c est quoi','dis moi')||!mod))return say("Pour des raisons de sécurité, je ne communique jamais les codes d'accès.");
+ if(has('reunion')&&!(mod&&has(...NAV)&&false)){if(has(...NAV)||has('rejoins')){location.href='espace-reunion.html';return say('Ouverture de l\'espace réunion.')}return readReunion()}
+ if(has('liste','quels sont','quelles sont','montre')||has('tous les')){
+  if(has('restreint','code','protege','secret'))return say(`Modules à code d'accès : ${names(MODS.filter(x=>x.k!=='open'))}.`);
+  for(const[k,v]of Object.entries(CATS)){if(k!=='all'&&n.includes(norm(v).split(' ')[0].replace(/s$/,''))){cat=k;document.querySelectorAll('#fl button').forEach(x=>x.classList.toggle('on',x.dataset.cat===k));filtre();return say(`${v} : ${names(MODS.filter(x=>x.cat===k))}.`)}}
+  if(has('projet'))return say(`Projets techniques : ${names(MODS.filter(x=>x.cat==='projets'))}.`);
+  return say(`Les ${MODS.length} modules : ${names(MODS)}.`)}
+ if(has('qui peut','faut il un code','acces a','niveau d acces','est ce restreint','est ce ouvert')&&mod)return say(`${mod.t} : ${level(mod)}`);
+ if(mod&&has(...ASK))return say(describe(mod));
+ if(mod&&has(...NAV)){say(mod.k==='open'?`Ouverture de ${mod.t}.`:`${mod.t} est protégé. Saisissez votre code dans la fenêtre qui s'affiche.`);return setTimeout(()=>openMod(mod),mod.k==='open'?900:1700)}
+ if(mod)return say(`${describe(mod)} Dites ouvre ${mod.t} pour y accéder.`);
+ say("Je n'ai pas compris. Dites aide pour connaître mes commandes.");
+}
+})();
+</script>
 </body>
 </html>
