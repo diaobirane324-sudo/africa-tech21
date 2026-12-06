@@ -127,7 +127,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const fmt=n=>(Math.round(n)||0).toLocaleString('fr-FR');
 $('who').textContent='👤 '+full;
 
-const MEMBRES=[{id:'AT21_006',nom:'DIAO BIRANE',o:'direction'},{id:'AT21_0016',nom:'DRAMÉ AICHA',o:'direction'},{id:'AT21-001',nom:'DIAKHATE ABDOU',o:'direction'},{id:'AT21_0011',nom:'DIALLO MOUHAMED',o:'direction'},{id:'AT21_0036',nom:'NDIAYE MARIE ANGÉLIQUE',o:'direction'},{id:'AT21_0031',nom:'WADE ADJA FAMA',o:'direction'},{id:'AT21_0021',nom:'DIOP SALAMATA',o:'externe'},{id:'AT21_0026',nom:'TOURÉ SOKHNA BINTOU',o:'externe'},{id:'AT21_0041',nom:'FALLE SEYDINA MOUHAMED',o:'titulaire'}];
+const MEMBRES=[{id:'AT21_006',nom:'DIAO BIRANE',o:'direction'},{id:'AT21_0016',nom:'DRAMÉ AICHA',o:'direction'},{id:'AT21-001',nom:'DIAKHATE ABDOU',o:'direction'},{id:'AT21_0011',nom:'DIALLO MOUHAMED',o:'direction'},{id:'AT21_0036',nom:'NDIAYE MARIE ANGÉLIQUE',o:'direction'},{id:'AT21_0031',nom:'WADE ADJA FAMA',o:'direction'},{id:'AT21_0057',nom:'SY MOUHAMED',o:'TITULAIRE'},{id:'AT21_0087',nom:'NDIAYE SAHID',o:'TITULAIRE'},{id:'AT21_0041',nom:'FALLE SEYDINA MOUHAMED',o:'titulaire'}];
 const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const MONTANT=500,ATTENDU=MEMBRES.length*MONTANT;
 const now=new Date();let Y=now.getFullYear(),M=now.getMonth();
