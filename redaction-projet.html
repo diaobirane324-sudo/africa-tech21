@@ -62,7 +62,6 @@ input:focus,textarea:focus{border-color:var(--go);box-shadow:0 0 0 3px rgba(255,
 .md .top{max-width:860px;margin:0 auto .8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .toast{position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%);padding:.85rem 1.6rem;border-radius:12px;font-weight:700;z-index:10001;background:rgba(255,215,0,.96);color:#1a0f00;animation:rise .3s;max-width:90vw;text-align:center}.toast.err{background:rgba(255,71,87,.96);color:#fff}.toast.ok{background:rgba(0,255,136,.96);color:#031a0a}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--go);outline-offset:2px}
-/* ===== DOCUMENT (aperçu + PDF) ===== */
 .doc{background:#fff;color:#1a1a1a;max-width:860px;margin:0 auto;padding:16mm 15mm;font-size:11.5pt;line-height:1.7;border-radius:6px}
 .doc .cv{text-align:center;padding:30mm 10mm 22mm;border-bottom:3px solid #6a0dad;margin-bottom:12mm;page-break-after:always}
 .doc .lg{font:900 22pt Orbitron;letter-spacing:4px;color:#6a0dad}.doc .lg small{display:block;font:400 9pt 'Exo 2';letter-spacing:6px;color:#999;margin-top:2mm}
@@ -102,7 +101,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div id="pdf"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="projets-sources.js"></script>
 <script>
 (function(){'use strict';
 const SB='https://olgrpycxudzuxtzjxoma.supabase.co';
@@ -119,8 +117,106 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 $('who').innerHTML='<i class="fas fa-user-shield"></i> '+esc(who||'Direction');
 function toast(m,t){const o=document.querySelector('.toast');if(o)o.remove();const e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}
 
-// ============ DONNÉES ============
-const BASE=typeof PROJETS_SOURCES!=='undefined'&&Array.isArray(PROJETS_SOURCES)?PROJETS_SOURCES:[];
+// ============ DONNÉES — 8 PROJETS INTÉGRÉS ============
+const BASE=[
+{
+    id:'irritech',
+    titre:'IRRITECH — Système d\'arrosage automatique intelligent',
+    contexte:"L'agriculture africaine fait face à un défi majeur : l'arrosage manuel des cultures est chronophage, inefficace en eau et difficile à maintenir sur de grandes surfaces. Les petits et moyens exploitants perdent régulièrement des récoltes à cause d'un arrosage insuffisant ou mal dosé. IRRITECH propose un système d'arrosage automatique intelligent capable de décider quand et combien arroser, en s'adaptant à l'humidité réelle du sol et aux besoins spécifiques des plantes. Une première version à petite échelle a déjà été conçue par AFRICA.TECH21 ; cette nouvelle version doit être adaptée aux grandes surfaces agricoles.",
+    probleme:"Les agriculteurs africains font face à plusieurs problèmes structurels liés à l'irrigation : (1) dépendance à l'arrosage manuel entraînant une consommation excessive ou insuffisante d'eau ; (2) sécheresses récurrentes et changement climatique rendant l'eau plus rare ; (3) pertes de récoltes dues à un arrosage inadapté ; (4) absence d'outils intelligents accessibles ; (5) solutions importées chères et non adaptées aux réalités locales. Conséquences : baisse des rendements, gaspillage d'eau, exode rural, insécurité alimentaire.",
+    objectifs:"Objectif général : concevoir et déployer un système d'arrosage automatique intelligent et accessible aux exploitations africaines. Objectifs spécifiques (SMART) : (1) système piloté par ESP32 lisant 4 capteurs d'humidité (Soil Moisture V1.2) ; (2) adapter aux grandes surfaces par blocs de 4 capteurs sur modules 1,70 m × 1,20 m ; (3) étudier au moins 6 variétés de plantes ; (4) autonomie minimale de 24h via pompe 12-24V DC et solaire ; (5) réduire la consommation d'eau d'au moins 30%.",
+    beneficiaires:"Bénéficiaires directs : petits et moyens agriculteurs, coopératives, maraîchers, jardins communautaires. Bénéficiaires indirects : familles rurales, consommateurs urbains, collectivités locales, étudiants et techniciens formés.",
+    realisations:"Déjà réalisé : (1) version réduite conçue ; (2) choix de l'ESP32 (15-18 ADC, 12 bits) ; (3) capteurs Soil Moisture V1.2 avec résine et gaine ; (4) DHT22 en complémentarité ; (5) code MicroPython sous Thonny (moyenne pondérée, seuil 1500) ; (6) contraintes terrain identifiées. À venir : prototypage, calibration, industrialisation.",
+    partenaires:"Partenaires techniques : coopératives agricoles, écoles d'agronomie, laboratoires d'électronique, ONG. Partenaires financiers : fonds d'investissement agricole, bailleurs souveraineté alimentaire, programmes climat.",
+    budget:"",
+    benefice_financeur:"Pour le financeur : (1) impact sécurité alimentaire et souveraineté agricole ; (2) ODD 2, 6, 13 ; (3) scalabilité vers des centaines d'exploitations ; (4) visibilité sur un projet made in Africa ; (5) économies d'eau mesurables ; (6) création d'emplois locaux."
+},
+{
+    id:'mk40',
+    titre:'MK-40 — Couveuse automatique intelligente',
+    contexte:"L'élevage de volaille est une activité économique majeure en Afrique de l'Ouest. La couvaison naturelle est lente, aléatoire et dépend fortement des conditions climatiques. Les éleveurs ont besoin d'outils fiables pour automatiser la couvaison et améliorer les taux d'éclosion. MK-40, successeur de la MK08 conçue par AFRICA.TECH21, recrée les conditions de couvaison naturelle avec un haut niveau de précision. Elle s'adresse aux éleveurs professionnels, coopératives et projets d'insertion.",
+    probleme:"Les éleveurs de volaille africains font face à : (1) taux d'éclosion faibles (<50%) dus à un contrôle imprécis température/humidité ; (2) pertes d'œufs par méconnaissance du bon moment du mirage ; (3) couveuses importées chères et impossibles à réparer ; (4) absence de retournement automatique ; (5) climat chaud compliquant la régulation thermique ; (6) manque de traçabilité des jours d'incubation.",
+    objectifs:"Objectif général : fournir une couveuse automatique fiable et locale améliorant les taux d'éclosion. Objectifs spécifiques (SMART) : (1) capteur TMP117 ultra-précis ; (2) SHT30 + BME280 pour redondance humidité ; (3) retournement automatique 3-5 fois/jour du 3e au 18e jour ; (4) RTC DS3231 pour jours d'incubation ; (5) ESP32-CAM pour mirage automatisé ; (6) écran tactile 3,5 pouces ; (7) taux d'éclosion ≥ 80% en conditions pilotes.",
+    beneficiaires:"Bénéficiaires directs : éleveurs de volaille (poules, cailles, canards, oies), coopératives avicoles, jeunes entrepreneurs. Bénéficiaires indirects : ménages ruraux et urbains, vétérinaires, techniciens formés, filière avicole.",
+    realisations:"Déjà réalisé : (1) retour d'expérience MK08 ; (2) sélection complète (TMP117, SHT30, BME280, ESP32-CAM, RTC DS3231, écran TFT 3,5\", minuterie T3230, thermostat, lampe 12V, ventilateur 220V, moteur pas-à-pas) ; (3) schéma autour d'ARDUINO UNO ; (4) plan conçu par le MAJOR DIAO ; (5) cycles de retournement définis. À venir : prototypage et tests.",
+    partenaires:"Partenaires techniques : écoles vétérinaires, coopératives avicoles, laboratoires d'électronique. Partenaires financiers : bailleurs agricoles, programmes insertion jeunes, fonds d'innovation.",
+    budget:"",
+    benefice_financeur:"Pour le financeur : (1) souveraineté alimentaire ; (2) ODD 1, 2, 8 ; (3) déploiement rapide auprès de milliers d'éleveurs ; (4) visibilité sur un produit made in Africa ; (5) création d'emplois locaux ; (6) modèle économique viable."
+},
+{
+    id:'oxy',
+    titre:'Projet OXY — Système d\'assistance respiratoire automatique',
+    contexte:"Dans de nombreux hôpitaux africains, les ventilateurs mécaniques sont rares, coûteux et dépendent de pièces importées. Lors de crises sanitaires, les services de réanimation sont saturés. Le Projet OXY vise à concevoir un système d'assistance respiratoire automatique, robuste et réparable localement, à partir d'un ballon Ambu compressé par un bras motorisé. Destiné aux hôpitaux, cliniques, centres de santé et situations d'urgence.",
+    probleme:"Les systèmes de santé africains font face à : (1) pénurie critique de ventilateurs ; (2) équipements importés coûteux (millions FCFA) souvent hors service ; (3) dépendance aux chaînes internationales ; (4) absence de solutions adaptées aux réalités locales ; (5) mortalité élevée en insuffisance respiratoire aiguë (SDRA, AVC, SLA, Guillain-Barré, traumatismes, prématurés, pneumonies).",
+    objectifs:"Objectif général : concevoir un système d'assistance respiratoire automatique, sûr et réparable localement. Objectifs spécifiques (SMART) : (1) compression automatique d'un ballon Ambu via NEMA23 + TB6600 piloté par ESP32 ; (2) base de données médicale sur MicroSD (volume, fréquence, PEP) ; (3) interface tactile 3,5\" ILI9488 ; (4) redondance mécanique via boutons IP67 et E-STOP ; (5) monitoring temps réel (pression, débit, SpO2, température, courant) ; (6) autonomie 4h via batterie Li-ion ; (7) validation avec comité médical.",
+    beneficiaires:"Bénéficiaires directs : patients en détresse respiratoire, hôpitaux, cliniques, centres de santé. Bénéficiaires indirects : personnel soignant, familles, système de santé, ingénieurs biomédicaux formés.",
+    realisations:"Déjà réalisé : (1) étude médicale de 7 familles de pathologies ; (2) sélection des composants (NEMA23, TB6600, ESP32, TFT ILI9488, MPXV7002DP, MAX30102, SFM3000, DS3231, TPL5110, LM2596, INA219, DS18B20, filtre HEPA, ballon Ambu ISO 10651-4) ; (3) architecture système ; (4) paramètres ventilatoires par pathologie ; (5) conception mécanique préliminaire.",
+    partenaires:"Partenaires techniques : hôpitaux universitaires, écoles de médecine, ingénierie biomédicale. Partenaires financiers : ministères de la Santé, OMS, UNICEF, fonds d'innovation médicale.",
+    budget:"",
+    benefice_financeur:"Pour le financeur : (1) impact sanitaire mesurable (vies sauvées) ; (2) ODD 3 ; (3) souveraineté sanitaire africaine ; (4) visibilité forte ; (5) potentiel d'exportation ; (6) alignement politique nationale de santé."
+},
+{
+    id:'qualiwash',
+    titre:'QUALIWASH — Mini machines à laver locales',
+    contexte:"Le marché africain des machines à laver est dominé par des produits importés, souvent de qualité douteuse et à des prix prohibitifs. De nombreux foyers n'ont pas accès à des équipements fiables, et les arnaques sur la qualité sont fréquentes. AFRICA.TECH21 propose QUALIWASH : une mini machine à laver conçue et fabriquée localement, avec un design sphérique innovant, des ailettes en silicone et un rapport qualité/prix transparent.",
+    probleme:"Le marché africain du lavage domestique fait face à : (1) machines importées chères et de qualité médiocre ; (2) arnaques récurrentes sur la qualité ; (3) absence de production locale ; (4) design inadapté aux réalités locales ; (5) coût total de possession élevé. Conséquences : dépenses inutiles, dépendance aux importations, frustration, perte de devises.",
+    objectifs:"Objectif général : concevoir et produire localement une mini machine à laver fiable et abordable. Objectifs spécifiques (SMART) : (1) analyser la machine existante et benchmark complet ; (2) design sphérique avec ailettes en silicone ; (3) respecter les normes (sécurité, étanchéité, bruit) ; (4) coût de production ≤ 50 000 FCFA ; (5) transparence qualité/prix ; (6) série pilote d'au moins 20 unités.",
+    beneficiaires:"Bénéficiaires directs : ménages urbains et périurbains, jeunes actifs, petites structures (salons de coiffure, restaurants, cliniques). Bénéficiaires indirects : réparateurs locaux, distributeurs, filière fabrication locale, économie nationale.",
+    realisations:"Déjà réalisé : (1) analyse de la machine existante ; (2) décision design sphérique avec ailettes silicone ; (3) budget cible ≤ 50 000 FCFA ; (4) priorités identifiées ; (5) vision souveraineté technologique. À venir : dimensionnement, prototypage, tests durabilité, série pilote.",
+    partenaires:"Partenaires techniques : ateliers de fabrication mécanique, laboratoires matériaux, écoles d'ingénieurs. Partenaires financiers : fonds d'innovation industrielle, bailleurs PME, programmes artisanat.",
+    budget:"Budget cible : 50 000 FCFA maximum (à affiner par le responsable finance).",
+    benefice_financeur:"Pour le financeur : (1) souveraineté technologique ; (2) ODD 8, 9, 12 ; (3) impact social fort ; (4) création d'emplois locaux ; (5) potentiel de réplication africaine ; (6) visibilité sur un design unique."
+},
+{
+    id:'rga',
+    titre:'RGA — Robot de guide et assistance',
+    contexte:"Les universités, hôpitaux et grandes infrastructures africaines accueillent chaque jour des milliers de visiteurs qui peinent à s'orienter. Les agents d'accueil sont insuffisants et les panneaux ne suffisent pas. AFRICA.TECH21 propose RGA : un robot autonome intelligent capable d'accueillir, reconnaître et guider les visiteurs. Projet pionnier pour développer les compétences locales en robotique.",
+    probleme:"Les grandes infrastructures africaines font face à : (1) déficit d'accueil humain ; (2) absence de solutions robotiques locales ; (3) manque de compétences locales en robotique/IA ; (4) expérience visiteur dégradée ; (5) besoin croissant d'automatisation sous pression budgétaire.",
+    objectifs:"Objectif général : développer un robot autonome intelligent d'accueil et de guidage. Objectifs spécifiques (SMART) : (1) reconnaissance faciale via Pi Camera Module 3 et Deep Learning ; (2) navigation autonome avec évitement d'obstacles ; (3) interface vocale interactive ; (4) écran HDMI ; (5) Raspberry Pi 5 8GB ; (6) autonomie minimale 4h via batterie LiPo 12-24V ; (7) valider dans 2 environnements réels.",
+    beneficiaires:"Bénéficiaires directs : étudiants, patients, visiteurs, personnel administratif. Bénéficiaires indirects : institutions, étudiants en robotique/IA, écosystème tech local.",
+    realisations:"Déjà réalisé : (1) fonctionnalités définies (reconnaissance faciale, navigation, interface vocale, IA) ; (2) composants sélectionnés (Raspberry Pi 5 8GB, Pi Camera Module 3, moteurs RS-550 12V, driver TB6612FNG, batterie LiPo 12-24V, écran HDMI, haut-parleurs USB) ; (3) architecture électronique validée (TB6612FNG, rendement >90%) ; (4) conception mécanique (2 roues motrices + 2 directrices) ; (5) feuille de route logicielle (Python, TensorFlow, OpenCV).",
+    partenaires:"Partenaires techniques : universités, hôpitaux pilotes, laboratoires de robotique. Partenaires financiers : ministères Enseignement supérieur et Santé, fonds d'innovation, bailleurs tech.",
+    budget:"",
+    benefice_financeur:"Pour le financeur : (1) projet emblématique robotique africaine ; (2) ODD 4, 9, 11 ; (3) visibilité médiatique forte ; (4) création filière robotique locale ; (5) impact direct expérience usagers ; (6) potentiel d'exportation."
+},
+{
+    id:'rsma',
+    titre:'RSMA — Robot sous-marin autonome',
+    contexte:"L'Afrique dispose d'immenses ressources maritimes encore très peu explorées. La recherche marine, la surveillance des fonds, la cartographie et l'exploration pétrolière/gazière nécessitent des équipements sophistiqués importés à des coûts très élevés. AFRICA.TECH21 propose RSMA : un robot sous-marin autonome conçu localement pour l'exploration et la recherche marine.",
+    probleme:"L'exploration marine africaine est freinée par : (1) absence de robots sous-marins locaux ; (2) manque de compétences locales ; (3) méconnaissance des fonds marins ; (4) enjeux de sécurité (surveillance, pêche illégale) ; (5) dépendance technologique étrangère pour missions stratégiques.",
+    objectifs:"Objectif général : développer un robot sous-marin autonome accessible et réparable localement. Objectifs spécifiques (SMART) : (1) robot étanche IP68 avec structure PVC ; (2) 3 à 6 thrusters ; (3) caméra ESP32-CAM pour photos/vidéos HD ; (4) IMU MPU6050 pour stabilisation ; (5) capteur barométrique étanche pour profondeur ; (6) autonomie minimale 1h via batterie Li-ion 11,1V 2200mAh ; (7) communication WiFi/Radio temps réel.",
+    beneficiaires:"Bénéficiaires directs : chercheurs marins, étudiants en océanographie et robotique, industries maritimes, autorités portuaires. Bénéficiaires indirects : communautés de pêcheurs, écosystème académique, industries pétrolières et gazières, ONG environnementales.",
+    realisations:"Déjà réalisé : (1) fonctionnalités définies (capture multimedia, cartographie, autonomie, communication) ; (2) composants sélectionnés (Arduino Uno/Mega, ESP32, 3-6 thrusters, MPU6050, capteur barométrique, ESP32-CAM, batterie Li-ion 11,1V 2200mAh, structure PVC) ; (3) architecture système ; (4) contraintes étanchéité (résine époxy, IP68) ; (5) design 3D hydrodynamique.",
+    partenaires:"Partenaires techniques : instituts de recherche marine, universités, écoles d'ingénieurs, autorités portuaires. Partenaires financiers : ministères Pêche et Environnement, fonds maritimes, bailleurs scientifiques.",
+    budget:"",
+    benefice_financeur:"Pour le financeur : (1) souveraineté maritime ; (2) ODD 14, 9 ; (3) impact scientifique et économique fort ; (4) création filière robotique sous-marine locale ; (5) applications multiples ; (6) visibilité internationale."
+},
+{
+    id:'sagaf',
+    titre:'SAGAF — Système d\'alerte pour fuite de gaz',
+    contexte:"Les explosions de gaz domestique causent chaque année des centaines de victimes et des dégâts matériels considérables en Afrique. De par l'imprudence des individus et l'absence de dispositifs de sécurité accessibles, des catastrophes surviennent régulièrement dans les foyers, les restaurants et les petits commerces. AFRICA.TECH21 propose SAGAF : un système d'alerte précoce compact et abordable.",
+    probleme:"La sécurité gaz domestique est un enjeu majeur : (1) fuites non détectées à temps, explosions mortelles ; (2) détecteurs chers, importés et peu fiables ; (3) aucune alerte précoce ; (4) foyers, restaurants et écoles exposés sans protection ; (5) absence de solution locale et réparable.",
+    objectifs:"Objectif général : concevoir un système d'alerte précoce pour fuite de gaz, compact et abordable. Objectifs spécifiques (SMART) : (1) capteur MQ-2 (GPL, propane, méthane, fumée) ; (2) MQ-4 ou MQ-5 pour le butane ; (3) buzzer 80-95 dB et LEDs bleues ; (4) ESP32 (WiFi + Bluetooth) ; (5) boîtier type smartphone avec batterie 5V ; (6) version SMS via SIM800L ; (7) validation sur 50 foyers pilotes.",
+    beneficiaires:"Bénéficiaires directs : ménages, restaurants, petits commerces, écoles, lieux publics. Bénéficiaires indirects : pompiers, assureurs, collectivités, système de santé, familles.",
+    realisations:"Déjà réalisé : (1) problème et contexte définis ; (2) architecture (ESP32 + MQ-2/MQ-4/MQ-5 + buzzer + LEDs + batterie) ; (3) logique (détection → lecture ADC → analyse → alerte → réinitialisation) ; (4) format cible identifié ; (5) feuille de route (SMS, WiFi, notifications, solaire).",
+    partenaires:"Partenaires techniques : laboratoires d'électronique, écoles d'ingénieurs, associations de consommateurs. Partenaires financiers : ministères Énergie et Sécurité civile, assureurs, fonds santé publique, ONG.",
+    budget:"",
+    benefice_financeur:"Pour le financeur : (1) impact direct sécurité familles ; (2) ODD 3, 11 ; (3) faible coût unitaire → effet levier ; (4) déploiement massif ; (5) visibilité prévention concrète ; (6) alignement politique sécurité civile."
+},
+{
+    id:'binv',
+    titre:'BINV — Bâton intelligent pour les non-voyants',
+    contexte:"Les personnes non-voyantes rencontrent d'énormes difficultés dans leurs déplacements quotidiens : obstacles, trous, murs, roches, véhicules. Les cannes blanches traditionnelles n'offrent qu'une détection tactile limitée. AFRICA.TECH21 propose BINV (V360) : un bâton intelligent qui détecte les obstacles, analyse l'environnement par IA et alerte par message vocal multilingue (français, wolof, anglais).",
+    probleme:"Les personnes non-voyantes africaines font face à : (1) manque d'outils technologiques abordables ; (2) détection limitée avec la canne blanche (tactile, courte distance) ; (3) risques élevés d'accidents ; (4) absence de messages vocaux en langues locales ; (5) faible autonomie dans les déplacements.",
+    objectifs:"Objectif général : concevoir un bâton intelligent améliorant l'autonomie et la sécurité des non-voyants. Objectifs spécifiques (SMART) : (1) capture environnement via ESP32-CAM ; (2) analyse IA des obstacles ; (3) alertes vocales FR/Wolof/EN via DFPlayer Mini ; (4) stockage audio sur microSD ; (5) alimentation Li-ion 7,4V ; (6) versions Bluetooth + GPS + solaire ; (7) validation avec 10 utilisateurs non-voyants.",
+    beneficiaires:"Bénéficiaires directs : personnes non-voyantes et malvoyantes, enfants et adultes, associations d'insertion. Bénéficiaires indirects : familles, aidants, écoles spécialisées, système de santé, société (inclusion).",
+    realisations:"Déjà réalisé : (1) fonctionnement défini (capture → IA → décision → alerte) ; (2) composants sélectionnés (ESP32-CAM, DFPlayer Mini, haut-parleur, microSD, batterie Li-ion 7,4V) ; (3) architecture système ; (4) rôle central IA ; (5) feuille de route évolutive.",
+    partenaires:"Partenaires techniques : associations de non-voyants, écoles spécialisées, laboratoires IA, écoles d'ingénieurs. Partenaires financiers : ministères Solidarité et Santé, fonds inclusion, ONG, bailleurs sociaux.",
+    budget:"",
+    benefice_financeur:"Pour le financeur : (1) impact social direct et profond ; (2) ODD 3, 10 ; (3) projet innovant à forte charge émotionnelle ; (4) visibilité médiatique et RSE ; (5) déploiement grande échelle ; (6) alignement politiques d'inclusion."
+}
+];
+
 let custom=[];try{custom=JSON.parse(localStorage.getItem('customSources')||'[]')}catch(e){}
 const sources=()=>BASE.concat(custom);
 const SECTIONS=[['contexte','Contexte','Décrivez la situation générale et le problème de société que le projet veut résoudre.',1],['probleme','Étude du problème','Causes, conséquences et populations touchées. Appuyez-vous sur des faits et des chiffres si possible.',1],['objectifs','Objectifs','Un objectif général, puis des objectifs précis, mesurables et datés.',1],['beneficiaires','Bénéficiaires','Qui profite du projet ? Séparez bénéficiaires directs et indirects.',0],['realisations','Réalisations et activités','Ce qui est déjà fait, et ce qui reste à faire.',0],['partenaires','Partenaires','Partenaires techniques actuels et financeurs recherchés.',0],['budget','Budget et financement','Laissez vide si non disponible : la responsable finance le complétera.',0],['benefice_financeur','Bénéfice pour le financeur','Pourquoi financer ce projet ? Impact, objectifs de développement durable, visibilité.',0]];
@@ -221,7 +317,6 @@ $('ePrev').onclick=()=>{$('mDoc').innerHTML=docHtml();$('md').classList.add('on'
 $('mClose').onclick=()=>$('md').classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('on')});
 addEventListener('beforeunload',()=>{if(timer&&cur&&cur.titre&&cur.titre.trim())save()});
-if(!BASE.length)setTimeout(()=>toast('Aucun projet source chargé : ajoutez le fichier projets-sources.js (voir les instructions).'),600);
 homeRender();
 })();
 </script>
