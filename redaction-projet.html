@@ -5,1091 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rédaction Projet | AFRICA.TECH21</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Exo 2','Segoe UI',sans-serif; }
-    :root{
-        --gold:#ffd700; --gold-glow:0 0 30px rgba(255,215,0,.5);
-        --neon-green:#00ff88; --neon-blue:#00f0ff; --neon-purple:#7b2cbf;
-        --deep-space:#050510; --dark-space:#0a0a12;
-        --text-primary:#fff; --text-secondary:#a0a8c0;
-        --glass:rgba(255,255,255,.05); --glass-border:rgba(255,255,255,.1);
-    }
-    body{
-        background:
-            radial-gradient(circle at 20% 20%, rgba(255,215,0,.05) 0%, transparent 50%),
-            radial-gradient(circle at 80% 80%, rgba(123,44,191,.08) 0%, transparent 50%),
-            linear-gradient(135deg,var(--deep-space) 0%,var(--dark-space) 50%,#0f0f1f 100%);
-        color:var(--text-primary); min-height:100vh; padding:2rem;
-    }
-    .hologram-grid{
-        position:fixed; top:0; left:0; width:100%; height:100%;
-        background:
-            linear-gradient(90deg, rgba(255,215,0,.02) 1px, transparent 1px),
-            linear-gradient(180deg, rgba(255,215,0,.02) 1px, transparent 1px);
-        background-size:60px 60px; animation:gridScan 25s linear infinite;
-        pointer-events:none; z-index:-2;
-    }
-    @keyframes gridScan{0%{transform:translate(0,0);}100%{transform:translate(60px,60px);}}
-    .page-container{max-width:1400px; margin:0 auto;}
-    .back-btn{
-        display:inline-block; padding:.8rem 2rem; margin-bottom:2rem;
-        background:rgba(255,215,0,.1); border:1px solid var(--gold);
-        border-radius:10px; color:var(--gold); text-decoration:none;
-        font-weight:600; transition:all .3s ease;
-    }
-    .back-btn:hover{background:rgba(255,215,0,.2); box-shadow:var(--gold-glow);}
-    .page-header{
-        background:linear-gradient(135deg, rgba(255,215,0,.08), rgba(123,44,191,.08));
-        backdrop-filter:blur(20px); border:1px solid rgba(255,215,0,.3);
-        border-radius:30px; padding:3rem 2.5rem; margin-bottom:2.5rem;
-        text-align:center; box-shadow:0 0 60px rgba(255,215,0,.15);
-        position:relative; overflow:hidden;
-    }
-    .page-header::before{
-        content:''; position:absolute; top:-50%; left:-50%;
-        width:200%; height:200%;
-        background:radial-gradient(circle, rgba(255,215,0,.05) 0%, transparent 60%);
-        animation:rotateGlow 20s linear infinite;
-    }
-    @keyframes rotateGlow{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
-    .page-header h1{
-        font-family:'Orbitron',sans-serif; font-size:2.6rem;
-        background:linear-gradient(45deg,var(--gold),#fff,var(--gold));
-        -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-        background-clip:text; letter-spacing:3px; font-weight:900;
-        position:relative; z-index:1;
-    }
-    .page-header .subtitle{
-        color:var(--text-secondary); margin-top:.8rem; font-size:1rem;
-        letter-spacing:2px; text-transform:uppercase; position:relative; z-index:1;
-    }
-    .user-info{
-        margin-top:1.2rem; display:inline-block;
-        background:rgba(255,215,0,.1); border:1px solid rgba(255,215,0,.3);
-        padding:.6rem 1.6rem; border-radius:20px; color:var(--gold);
-        font-weight:600; font-size:.9rem; position:relative; z-index:1;
-    }
-    .toolbar{
-        display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;
-        justify-content:space-between; align-items:center;
-    }
-    .toolbar-left, .toolbar-right { display:flex; gap:.8rem; flex-wrap:wrap; }
-    .btn-main{
-        display:inline-flex; align-items:center; gap:.6rem;
-        padding:.9rem 1.6rem; border-radius:12px;
-        background:linear-gradient(135deg,var(--gold),#ff8c00);
-        color:#0a0505; font-weight:700; border:none;
-        cursor:pointer; transition:all .3s ease;
-        font-family:'Orbitron',sans-serif; letter-spacing:1px; font-size:.85rem;
-        text-transform:uppercase;
-    }
-    .btn-main:hover{transform:translateY(-3px); box-shadow:0 10px 30px rgba(255,215,0,.5);}
-    .btn-ghost{
-        display:inline-flex; align-items:center; gap:.6rem;
-        padding:.9rem 1.6rem; border-radius:12px;
-        background:rgba(255,215,0,.08); color:var(--gold);
-        border:1px solid rgba(255,215,0,.4); font-weight:700;
-        cursor:pointer; transition:all .3s ease;
-        font-family:'Orbitron',sans-serif; letter-spacing:1px; font-size:.85rem;
-        text-transform:uppercase;
-    }
-    .btn-ghost:hover{background:rgba(255,215,0,.18);}
-    .btn-mic{
-        display:inline-flex; align-items:center; gap:.6rem;
-        padding:.9rem 1.6rem; border-radius:12px;
-        background:rgba(0,255,136,.08); color:var(--neon-green);
-        border:1px solid var(--neon-green); font-weight:700;
-        cursor:pointer; transition:all .3s ease;
-        font-family:'Orbitron',sans-serif; letter-spacing:1px; font-size:.85rem;
-        text-transform:uppercase;
-    }
-    .btn-mic:hover{background:rgba(0,255,136,.18);}
-    .btn-mic.active{background:rgba(0,255,136,.3); box-shadow:0 0 25px rgba(0,255,136,.5);}
-    .section-title{
-        font-family:'Orbitron',sans-serif; font-size:1.4rem; color:var(--gold);
-        margin-bottom:1.4rem; display:flex; align-items:center; gap:.8rem;
-        letter-spacing:2px;
-    }
-    .section-title i{color:var(--neon-green);}
-    .grid-redactions{
-        display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-        gap:1.5rem; margin-bottom:2.5rem;
-    }
-    .card-redaction{
-        background:linear-gradient(135deg, rgba(255,215,0,.04), rgba(123,44,191,.04));
-        backdrop-filter:blur(15px);
-        border:1px solid rgba(255,215,0,.2);
-        border-radius:20px; padding:1.8rem;
-        transition:all .3s ease; cursor:pointer; position:relative;
-        overflow:hidden;
-    }
-    .card-redaction::before{
-        content:''; position:absolute; top:0; left:-100%;
-        width:100%; height:100%;
-        background:linear-gradient(90deg, transparent, rgba(255,215,0,.08), transparent);
-        transition:.6s;
-    }
-    .card-redaction:hover{
-        transform:translateY(-6px); border-color:var(--gold);
-        box-shadow:0 20px 50px rgba(0,0,0,.6), 0 0 40px rgba(255,215,0,.3);
-    }
-    .card-redaction:hover::before{left:100%;}
-    .card-redaction .badge-source{
-        display:inline-block; padding:.2rem .8rem;
-        background:rgba(0,240,255,.12); border:1px solid var(--neon-blue);
-        border-radius:10px; font-size:.7rem; color:var(--neon-blue);
-        letter-spacing:1.5px; margin-bottom:1rem;
-        font-family:'Orbitron',sans-serif;
-    }
-    .card-redaction .badge-statut{
-        display:inline-block; padding:.2rem .8rem;
-        background:rgba(0,255,136,.12); border:1px solid var(--neon-green);
-        border-radius:10px; font-size:.7rem; color:var(--neon-green);
-        letter-spacing:1.5px; margin-bottom:1rem; margin-left:.4rem;
-        font-family:'Orbitron',sans-serif;
-    }
-    .card-redaction h3{
-        font-family:'Orbitron',sans-serif; color:var(--gold);
-        font-size:1.2rem; margin-bottom:.6rem; letter-spacing:1px;
-    }
-    .card-redaction p{
-        color:var(--text-secondary); font-size:.9rem;
-        line-height:1.5; margin-bottom:1rem;
-    }
-    .card-redaction .meta{
-        color:var(--text-secondary); font-size:.75rem;
-        border-top:1px solid rgba(255,255,255,.08);
-        padding-top:.7rem; display:flex; justify-content:space-between;
-    }
-    .empty-state{
-        text-align:center; padding:3rem 1.5rem;
-        border:1px dashed rgba(255,215,0,.3); border-radius:20px;
-        color:var(--text-secondary); margin-bottom:2rem;
-    }
-    .empty-state i{
-        font-size:3rem; color:var(--gold); margin-bottom:1rem;
-        display:block; opacity:.6;
-    }
-    #formSection{display:none;}
-    .form-card{
-        background:linear-gradient(135deg, rgba(255,215,0,.03), rgba(123,44,191,.03));
-        backdrop-filter:blur(15px);
-        border:1px solid rgba(255,215,0,.25);
-        border-radius:20px; padding:2rem; margin-bottom:1.5rem;
-    }
-    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;}
-    .form-group{margin-bottom:1.2rem;}
-    .form-group label{
-        display:block; color:var(--gold); font-weight:600;
-        font-size:.85rem; margin-bottom:.5rem;
-        font-family:'Orbitron',sans-serif; letter-spacing:1px;
-    }
-    .form-group label .req{color:#ff4757; margin-left:.3rem;}
-    .form-group input[type="text"],
-    .form-group textarea,
-    .form-group select{
-        width:100%; padding:.9rem 1rem;
-        background:rgba(255,255,255,.05);
-        border:1px solid rgba(255,215,0,.25);
-        border-radius:10px; color:var(--text-primary);
-        font-family:'Exo 2',sans-serif; font-size:.95rem;
-        outline:none; transition:all .3s ease;
-        resize:vertical;
-    }
-    .form-group textarea{min-height:90px; line-height:1.6;}
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus{
-        border-color:var(--gold);
-        box-shadow:0 0 20px rgba(255,215,0,.3);
-        background:rgba(255,215,0,.05);
-    }
-    .form-group .hint{
-        color:var(--text-secondary); font-size:.75rem;
-        margin-top:.4rem; font-style:italic;
-    }
-    .form-actions{
-        display:flex; flex-wrap:wrap; gap:1rem;
-        justify-content:space-between; margin-top:1.5rem;
-        padding-top:1.5rem;
-        border-top:1px solid rgba(255,255,255,.08);
-    }
-    .voice-status{
-        position:fixed; bottom:1.5rem; right:1.5rem;
-        background:linear-gradient(135deg, #0a0a12, #050510);
-        border:2px solid var(--neon-green);
-        border-radius:15px; padding:1rem 1.4rem;
-        color:var(--neon-green); font-weight:600;
-        font-size:.85rem; max-width:320px;
-        box-shadow:0 0 40px rgba(0,255,136,.4);
-        z-index:9998; display:none;
-    }
-    .voice-status.show{display:block; animation:voiceAppear .3s ease;}
-    @keyframes voiceAppear{from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:translateY(0);}}
-
-    /* ============================================================
-       DOCUMENT PDF — rendu dédié pour impression parfaite
-       ============================================================ */
-    #pdfDocument { display:none; }
-
-    @media print {
-        body > * { display:none !important; }
-        #pdfDocument { display:block !important; }
-        body{
-            background:#fff !important; color:#000 !important;
-            padding:0 !important; margin:0 !important;
-            font-family:'Exo 2','Segoe UI',sans-serif !important;
-        }
-        @page { size:A4; margin:18mm 16mm 18mm 16mm; }
-    }
-
-    #pdfDocument{
-        color:#1a1a1a;
-        font-family:'Exo 2','Segoe UI',sans-serif;
-        font-size:11.5pt;
-        line-height:1.65;
-    }
-    #pdfDocument .pdf-cover{
-        text-align:center;
-        padding:40mm 15mm 30mm 15mm;
-        border-bottom:3px solid #6a0dad;
-        margin-bottom:14mm;
-        page-break-after:always;
-    }
-    #pdfDocument .pdf-cover .logo{
-        font-family:'Orbitron',sans-serif;
-        font-size:22pt; font-weight:900;
-        letter-spacing:4px;
-        color:#6a0dad;
-        margin-bottom:6mm;
-    }
-    #pdfDocument .pdf-cover .logo small{
-        display:block; font-size:10pt;
-        letter-spacing:8px; color:#999; margin-top:2mm;
-        font-weight:400;
-    }
-    #pdfDocument .pdf-cover h1{
-        font-family:'Orbitron',sans-serif;
-        font-size:24pt;
-        color:#0a0a12;
-        margin:18mm 0 6mm;
-        line-height:1.3;
-    }
-    #pdfDocument .pdf-cover .sub{
-        font-size:13pt;
-        color:#6a0dad;
-        font-weight:600;
-        margin-bottom:18mm;
-    }
-    #pdfDocument .pdf-cover .meta-block{
-        display:inline-block;
-        text-align:left;
-        border:1px solid #ddd;
-        border-radius:6px;
-        padding:6mm 10mm;
-        font-size:10.5pt;
-        color:#333;
-        line-height:1.9;
-    }
-    #pdfDocument .pdf-cover .meta-block strong{ color:#6a0dad; }
-    #pdfDocument .pdf-cover .footer-cover{
-        margin-top:22mm;
-        font-size:9pt;
-        color:#888;
-        letter-spacing:2px;
-        text-transform:uppercase;
-    }
-
-    #pdfDocument .pdf-section{
-        margin-bottom:9mm;
-        page-break-inside:auto;
-    }
-    #pdfDocument .pdf-section-title{
-        font-family:'Orbitron',sans-serif;
-        font-size:14pt;
-        color:#6a0dad;
-        border-left:5px solid #ffd700;
-        padding:1mm 0 1mm 4mm;
-        margin:8mm 0 4mm;
-        letter-spacing:1.5px;
-        page-break-after:avoid;
-        page-break-inside:avoid;
-    }
-    #pdfDocument .pdf-section-num{
-        display:inline-block;
-        background:#6a0dad;
-        color:#fff;
-        font-size:10pt;
-        padding:.5mm 2.5mm;
-        border-radius:3px;
-        margin-right:3mm;
-        letter-spacing:1px;
-    }
-    #pdfDocument .pdf-text{
-        text-align:justify;
-        white-space:pre-wrap;
-        word-wrap:break-word;
-        overflow-wrap:break-word;
-        color:#222;
-        font-size:11.5pt;
-        line-height:1.7;
-    }
-    #pdfDocument .pdf-empty{
-        color:#999;
-        font-style:italic;
-        font-size:10.5pt;
-        padding:2mm 0;
-        border-bottom:1px dashed #ccc;
-    }
-    #pdfDocument .pdf-footer{
-        margin-top:12mm;
-        padding-top:6mm;
-        border-top:2px solid #6a0dad;
-        display:flex;
-        justify-content:space-between;
-        font-size:9pt;
-        color:#666;
-    }
-    #pdfDocument .pdf-footer .page-num{
-        font-weight:700;
-        color:#6a0dad;
-    }
-    #pdfDocument .pdf-signature-block{
-        margin-top:14mm;
-        display:flex;
-        justify-content:space-between;
-        gap:8mm;
-        page-break-inside:avoid;
-    }
-    #pdfDocument .pdf-signature{
-        flex:1;
-        text-align:center;
-        border:1px solid #ddd;
-        border-radius:6px;
-        padding:6mm 4mm;
-    }
-    #pdfDocument .pdf-signature .role{
-        font-family:'Orbitron',sans-serif;
-        font-size:9pt;
-        color:#6a0dad;
-        letter-spacing:1.5px;
-        margin-bottom:3mm;
-    }
-    #pdfDocument .pdf-signature .name{
-        font-size:11pt;
-        font-weight:700;
-        color:#0a0a12;
-        margin-bottom:8mm;
-    }
-    #pdfDocument .pdf-signature .line{
-        border-bottom:1px solid #999;
-        margin:0 auto 2mm;
-        width:80%;
-        height:10mm;
-    }
-    #pdfDocument .pdf-signature .label{
-        font-size:8pt;
-        color:#888;
-        font-style:italic;
-    }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Exo 2','Segoe UI',sans-serif}
+:root{--go:#ffd700;--gd:#ff8c00;--gr:#00ff88;--bl:#00f0ff;--vi:#9d5cff;--rd:#ff4757;--t2:#a8aec8;--bd:rgba(255,215,0,.24);--pn:rgba(18,16,34,.82)}
+body{background:radial-gradient(circle at 12% 8%,rgba(255,215,0,.09),transparent 42%),radial-gradient(circle at 90% 92%,rgba(123,44,191,.18),transparent 45%),linear-gradient(135deg,#050510,#0a0a12 50%,#0f0f1f);background-attachment:fixed;color:#fff;min-height:100vh;padding:1.4rem}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,215,0,.025) 1px,transparent 1px),linear-gradient(rgba(255,215,0,.025) 1px,transparent 1px);background-size:60px 60px;animation:gs 25s linear infinite}
+@keyframes gs{to{background-position:60px 60px}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1250px;margin:0 auto}
+.back{display:inline-block;margin-bottom:1rem;color:var(--go);text-decoration:none;font-weight:600}
+.hero{position:relative;overflow:hidden;text-align:center;padding:2.6rem 1.5rem;margin-bottom:1.8rem;border-radius:28px;background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(123,44,191,.12));border:1px solid var(--bd);box-shadow:0 0 60px rgba(255,215,0,.12)}
+.hero:before{content:'';position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent,rgba(255,215,0,.08),transparent 40%,rgba(157,92,255,.12),transparent);animation:sp 28s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hero>*{position:relative}
+.hero h1{font:900 2.4rem Orbitron;letter-spacing:3px;background:linear-gradient(45deg,var(--go),#fff,var(--go));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--t2);margin:.7rem auto 0;max-width:640px;line-height:1.6}
+.who{display:inline-block;margin-top:1rem;padding:.4rem 1.2rem;border-radius:99px;background:rgba(255,215,0,.1);border:1px solid var(--bd);color:var(--go);font-weight:600;font-size:.85rem}
+.st{font:700 1.15rem Orbitron;color:var(--go);letter-spacing:1.5px;margin:1.6rem 0 1rem}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.src{--c:var(--go);position:relative;overflow:hidden;padding:1.4rem 1.2rem;border-radius:20px;cursor:pointer;text-align:left;color:#fff;background:var(--pn);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:.3s;animation:rise .5s ease backwards}
+.src:hover,.src:focus-visible{transform:translateY(-6px);border-color:var(--c);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 32px color-mix(in srgb,var(--c) 40%,transparent);outline:none}
+.src .ic{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--c);margin-bottom:.9rem;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.src h3{font:700 .92rem Orbitron;margin-bottom:.4rem;line-height:1.35}.src p{color:var(--t2);font-size:.82rem;line-height:1.5;min-height:3.6em}
+.src .go{display:inline-block;margin-top:.8rem;font-size:.78rem;font-weight:700;color:var(--c)}
+.gl{display:flex;flex-direction:column;gap:.8rem}
+.rd{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;border-radius:16px;background:var(--pn);border:1px solid var(--bd);animation:rise .4s ease}
+.rd .tx{flex:1;min-width:210px;cursor:pointer}.rd b{display:block;font-size:1rem}.rd small{color:var(--t2);font-size:.78rem}
+.rg{width:130px}.rg i{display:block;height:7px;border-radius:7px;background:linear-gradient(90deg,var(--gd),var(--go))}.rg div{height:7px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden}.rg small{display:block;margin-top:.2rem}
+.tag{padding:.2rem .7rem;border-radius:99px;font-size:.68rem;font-weight:700;border:1px solid;letter-spacing:.8px}.t-b{color:var(--go);border-color:var(--go)}.t-f{color:var(--gr);border-color:var(--gr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.3rem;border:none;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.25s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.go{background:linear-gradient(135deg,var(--go),var(--gd));color:#1a0f00}.gh{background:rgba(255,215,0,.08);color:var(--go);border:1px solid var(--bd)}.gh:hover:not(:disabled){background:rgba(255,215,0,.18)}.dg{background:rgba(255,71,87,.1);color:var(--rd);border:1px solid rgba(255,71,87,.4)}.sm{padding:.45rem .85rem;font-size:.78rem;border-radius:9px}
+.empty{text-align:center;padding:2.2rem;border:1px dashed var(--bd);border-radius:18px;color:var(--t2)}
+.bar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}.bar .bs{margin-left:auto;display:flex;gap:.6rem;flex-wrap:wrap}
+.sv{color:var(--t2);font-size:.82rem}.sv.ok{color:var(--gr)}
+.card{background:var(--pn);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:20px;padding:1.4rem;margin-bottom:1rem}
+.card label{display:block;font:700 .8rem Orbitron;letter-spacing:1px;color:var(--go);margin-bottom:.5rem}
+input,textarea{width:100%;padding:.9rem 1.1rem;background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:12px;color:#fff;font-size:1rem;outline:none;transition:.25s;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--go);box-shadow:0 0 0 3px rgba(255,215,0,.18)}
+#eT{font-size:1.15rem;font-weight:600}
+.prog{height:8px;border-radius:8px;background:rgba(255,255,255,.1);margin:1rem 0 .3rem;overflow:hidden}.prog i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--gd),var(--go),var(--gr));transition:width .5s}
+.ed{display:grid;grid-template-columns:260px 1fr;gap:1rem;align-items:start}
+.steps{position:sticky;top:1rem;display:flex;flex-direction:column;gap:.4rem;padding:.8rem;border-radius:20px;background:var(--pn);border:1px solid var(--bd)}
+.stp{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:12px;border:1px solid transparent;background:none;color:var(--t2);cursor:pointer;text-align:left;font-weight:600;font-size:.88rem}
+.stp:hover{background:rgba(255,255,255,.06);color:#fff}.stp.on{color:#fff;background:rgba(255,215,0,.14);border-color:var(--go)}
+.stp i{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font:700 .72rem Orbitron;font-style:normal;background:rgba(255,255,255,.08)}
+.stp.done i{background:var(--gr);color:#031a0a}.stp.req i{border:1px solid var(--rd);color:var(--rd)}
+.sh{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}.sh h2{font:700 1.2rem Orbitron;color:var(--go)}.sh em{margin-left:.6rem;font:600 .68rem 'Exo 2';color:var(--rd);border:1px solid var(--rd);padding:.1rem .5rem;border-radius:99px;vertical-align:middle}
+.sn{padding:.25rem .7rem;border-radius:99px;background:rgba(255,215,0,.12);color:var(--go);font:700 .75rem Orbitron}
+.hint{color:var(--t2);line-height:1.6;margin-bottom:.9rem;font-size:.92rem}
+#tx{min-height:300px;resize:none;line-height:1.75;font-size:1.02rem}
+.tl{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 1.2rem;color:var(--t2);font-size:.8rem}.tl div{display:flex;gap:.5rem}
+.rec{background:rgba(255,71,87,.2)!important;color:#fff!important;border-color:var(--rd)!important}
+.nv{display:flex;justify-content:space-between;gap:.8rem}
+.md{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);padding:1rem;overflow:auto}.md.on{display:block}
+.md .top{max-width:860px;margin:0 auto .8rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.toast{position:fixed;bottom:1.3rem;left:50%;transform:translateX(-50%);padding:.85rem 1.6rem;border-radius:12px;font-weight:700;z-index:10001;background:rgba(255,215,0,.96);color:#1a0f00;animation:rise .3s;max-width:90vw;text-align:center}.toast.err{background:rgba(255,71,87,.96);color:#fff}.toast.ok{background:rgba(0,255,136,.96);color:#031a0a}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+/* ===== DOCUMENT (aperçu + PDF) ===== */
+.doc{background:#fff;color:#1a1a1a;max-width:860px;margin:0 auto;padding:16mm 15mm;font-size:11.5pt;line-height:1.7;border-radius:6px}
+.doc .cv{text-align:center;padding:30mm 10mm 22mm;border-bottom:3px solid #6a0dad;margin-bottom:12mm;page-break-after:always}
+.doc .lg{font:900 22pt Orbitron;letter-spacing:4px;color:#6a0dad}.doc .lg small{display:block;font:400 9pt 'Exo 2';letter-spacing:6px;color:#999;margin-top:2mm}
+.doc h1{font:700 23pt Orbitron;color:#0a0a12;margin:16mm 0 5mm;line-height:1.3}.doc .sb{font-size:13pt;color:#6a0dad;font-weight:600;margin-bottom:14mm}
+.doc .mb{display:inline-block;text-align:left;border:1px solid #ddd;border-radius:6px;padding:5mm 9mm;font-size:10.5pt;line-height:1.9}.doc .mb b{color:#6a0dad}
+.doc .fc{margin-top:18mm;font-size:9pt;color:#888;letter-spacing:2px;text-transform:uppercase}
+.doc .sc{margin-bottom:8mm}.doc .stt{font:700 13.5pt Orbitron;color:#6a0dad;border-left:5px solid #ffd700;padding:1mm 0 1mm 4mm;margin:7mm 0 3mm;page-break-after:avoid}
+.doc .stt span{display:inline-block;background:#6a0dad;color:#fff;font-size:10pt;padding:.5mm 2.5mm;border-radius:3px;margin-right:3mm}
+.doc .tx2{text-align:justify;white-space:pre-wrap;overflow-wrap:anywhere;color:#222}.doc .em{color:#999;font-style:italic;border-bottom:1px dashed #ccc;padding:2mm 0}
+.doc .sg{margin-top:12mm;display:flex;gap:8mm;page-break-inside:avoid}.doc .sg div{flex:1;text-align:center;border:1px solid #ddd;border-radius:6px;padding:5mm 4mm}
+.doc .sg em{display:block;font:700 9pt Orbitron;font-style:normal;color:#6a0dad;letter-spacing:1.5px;margin-bottom:2mm}.doc .sg b{display:block;margin-bottom:9mm}.doc .sg hr{width:80%;margin:0 auto 2mm;border:0;border-bottom:1px solid #999}.doc .sg small{font-size:8pt;color:#888;font-style:italic}
+.doc .ft{margin-top:10mm;padding-top:5mm;border-top:2px solid #6a0dad;display:flex;justify-content:space-between;font-size:9pt;color:#666;gap:1rem}
+#pdf{display:none}
+@media print{body{background:#fff!important;padding:0!important}body:before{display:none}body>*:not(#pdf){display:none!important}#pdf{display:block!important}#pdf .doc{padding:0;max-width:none;border-radius:0}@page{size:A4;margin:18mm 16mm}}
+@media(max-width:860px){.ed{grid-template-columns:1fr}.steps{position:static;flex-direction:row;overflow-x:auto}.stp{flex-shrink:0}.stp span{display:none}.hero h1{font-size:1.6rem}.bar .bs{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="hologram-grid"></div>
+<div class="wrap">
+  <a class="back" href="espace-direction.html"><i class="fas fa-arrow-left"></i> Retour Espace Direction</a>
+  <header class="hero"><h1>RÉDACTION PROJET</h1><p>Transformez un projet en dossier prêt pour les financeurs, en 8 étapes guidées. Votre travail est enregistré automatiquement.</p><span class="who" id="who"></span></header>
 
-<div class="page-container">
-    <a href="espace-direction.html" class="back-btn">
-        <i class="fas fa-arrow-left"></i> RETOUR ESPACE DIRECTION
-    </a>
+  <div id="home">
+    <h2 class="st">1 · Choisissez un point de départ</h2><div class="gs" id="gs"></div>
+    <h2 class="st">2 · Mes rédactions</h2><div class="gl" id="gl"></div>
+  </div>
 
-    <header class="page-header">
-        <h1>RÉDACTION PROJET</h1>
-        <p class="subtitle">Centre de rédaction des projets pour financeurs</p>
-        <div class="user-info" id="userInfo">
-            <i class="fas fa-user-shield"></i> Chargement...
-        </div>
-    </header>
-
-    <div class="toolbar">
-        <div class="toolbar-left">
-            <button class="btn-main" onclick="nouveauProjet()">
-                <i class="fas fa-plus-circle"></i> Nouveau projet
-            </button>
-            <button class="btn-ghost" onclick="ajouterSourcePersonnalisee()">
-                <i class="fas fa-file-import"></i> Ajouter un projet source
-            </button>
-        </div>
-        <div class="toolbar-right">
-            <button class="btn-mic" id="btnVoice" onclick="toggleVoice()">
-                <i class="fas fa-microphone"></i> Commande vocale
-            </button>
-        </div>
-    </div>
-
-    <div id="listSection">
-        <h2 class="section-title"><i class="fas fa-folder-open"></i> MES RÉDACTIONS</h2>
-        <div class="grid-redactions" id="gridRedactions">
-            <div class="empty-state">
-                <i class="fas fa-spinner fa-spin"></i>
-                Chargement des rédactions...
-            </div>
-        </div>
-
-        <h2 class="section-title" style="margin-top:2rem;"><i class="fas fa-cubes"></i> PROJETS SOURCES DISPONIBLES</h2>
-        <div class="grid-redactions" id="gridSources"></div>
-    </div>
-
-    <div id="formSection">
-        <div class="form-card">
-            <h2 class="section-title">
-                <i class="fas fa-edit"></i>
-                <span id="formTitle">Nouvelle rédaction</span>
-            </h2>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>PROJET SOURCE</label>
-                    <select id="fProjetSource" onchange="onSourceChange()">
-                        <option value="">— Rédaction libre —</option>
-                    </select>
-                    <div class="hint">Sélectionnez un projet existant pour pré-remplir automatiquement.</div>
-                </div>
-                <div class="form-group">
-                    <label>TITRE DU PROJET <span class="req">*</span></label>
-                    <input type="text" id="fTitre" placeholder="Ex : IRRITECH — Système d'arrosage automatique">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>CONTEXTE <span class="req">*</span></label>
-                <textarea id="fContexte" placeholder="Contexte général, situation actuelle, problème sociétal..."></textarea>
-            </div>
-
-            <div class="form-group">
-                <label>ÉTUDE DU PROBLÈME <span class="req">*</span></label>
-                <textarea id="fProbleme" placeholder="Décrivez le problème : causes, conséquences, populations affectées..."></textarea>
-            </div>
-
-            <div class="form-group">
-                <label>OBJECTIFS (SMART) <span class="req">*</span></label>
-                <textarea id="fObjectifs" placeholder="Objectif général + objectifs spécifiques, mesurables..."></textarea>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>BÉNÉFICIAIRES</label>
-                    <textarea id="fBeneficiaires"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>RÉALISATIONS / ACTIVITÉS</label>
-                    <textarea id="fRealisations"></textarea>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>PARTENAIRES</label>
-                    <textarea id="fPartenaires"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>BUDGET / FINANCEMENT</label>
-                    <textarea id="fBudget" placeholder="Laissé vide si non disponible — à compléter par le responsable finance."></textarea>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>BÉNÉFICE POUR LE FINANCEUR</label>
-                <textarea id="fBeneficeFinanceur"></textarea>
-            </div>
-
-            <div class="form-actions">
-                <div style="display:flex; gap:.8rem; flex-wrap:wrap;">
-                    <button class="btn-main" onclick="sauvegarderProjet()">
-                        <i class="fas fa-save"></i> Enregistrer
-                    </button>
-                    <button class="btn-mic" onclick="verifierDocument()">
-                        <i class="fas fa-check-circle"></i> Vérifier
-                    </button>
-                    <button class="btn-main" onclick="telechargerPDF()">
-                        <i class="fas fa-file-pdf"></i> Télécharger PDF
-                    </button>
-                </div>
-                <div>
-                    <button class="btn-ghost" onclick="retourListe()">
-                        <i class="fas fa-times"></i> Retour liste
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+  <div id="edit" hidden>
+    <div class="bar"><button class="btn gh" id="eBack"><i class="fas fa-arrow-left"></i> Mes rédactions</button><span class="sv" id="sv"></span><div class="bs"><button class="btn gh" id="ePrev"><i class="fas fa-eye"></i> Aperçu</button><button class="btn go" id="ePdf"><i class="fas fa-file-pdf"></i> Télécharger le PDF</button></div></div>
+    <div class="card"><label for="eT">TITRE DU PROJET</label><input id="eT" placeholder="Ex : IRRITECH — Système d'arrosage automatique"><div class="prog"><i id="pg"></i></div><small id="pgT" style="color:var(--t2)"></small></div>
+    <div class="ed"><nav class="steps" id="steps" aria-label="Étapes"></nav><section class="card" id="sec"></section></div>
+  </div>
 </div>
 
-<div id="pdfDocument"></div>
-
-<div class="voice-status" id="voiceStatus"></div>
+<div class="md" id="md"><div class="top"><b style="font:700 1rem Orbitron;color:var(--go)">APERÇU DU DOCUMENT</b><div style="display:flex;gap:.6rem"><button class="btn go sm" id="mPdf">📄 PDF</button><button class="btn gh sm" id="mClose">Fermer</button></div></div><div id="mDoc"></div></div>
+<div id="pdf"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="projets-sources.js"></script>
 <script>
-// ============ SUPABASE ============
-const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+(function(){'use strict';
+const SB='https://olgrpycxudzuxtzjxoma.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+const ALLOWED=['AT21_006','AT21_ZAM68','AT21_0036','AT21_DH001'];
+const mid=localStorage.getItem('directionMemberId');
+if(!mid||!ALLOWED.includes(mid)){alert('⛔ Accès refusé.');location.href='espace-direction.html';return}
+if(!window.supabase){document.body.innerHTML='<p style="padding:2rem">Connexion impossible : Supabase non chargé.</p>';return}
+const sb=window.supabase.createClient(SB,KEY);
+const who=((localStorage.getItem('directionMemberPrenom')||'')+' '+(localStorage.getItem('directionMemberNom')||'')).trim();
+const FINANCE={nom:'Adja Fama Wade'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('who').innerHTML='<i class="fas fa-user-shield"></i> '+esc(who||'Direction');
+function toast(m,t){const o=document.querySelector('.toast');if(o)o.remove();const e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}
 
-// ============ ACCÈS ============
-const ACCES_AUTORISES = ['AT21_006', 'AT21_ZAM68', 'AT21_0036', 'AT21_DH001'];
-const memberId = localStorage.getItem('directionMemberId');
-if (!memberId || !ACCES_AUTORISES.includes(memberId)) {
-    alert('⛔ Accès refusé.');
-    window.location.href = 'espace-direction.html';
+// ============ DONNÉES ============
+// Les projets sources sont lus dans projets-sources.js (const PROJETS_SOURCES=[…]), puis complétés par vos ajouts.
+const BASE=typeof PROJETS_SOURCES!=='undefined'&&Array.isArray(PROJETS_SOURCES)?PROJETS_SOURCES:[];
+let custom=[];try{custom=JSON.parse(localStorage.getItem('customSources')||'[]')}catch(e){}
+const sources=()=>BASE.concat(custom);
+const SECTIONS=[['contexte','Contexte','Décrivez la situation générale et le problème de société que le projet veut résoudre.',1],['probleme','Étude du problème','Causes, conséquences et populations touchées. Appuyez-vous sur des faits et des chiffres si possible.',1],['objectifs','Objectifs','Un objectif général, puis des objectifs précis, mesurables et datés.',1],['beneficiaires','Bénéficiaires','Qui profite du projet ? Séparez bénéficiaires directs et indirects.',0],['realisations','Réalisations et activités','Ce qui est déjà fait, et ce qui reste à faire.',0],['partenaires','Partenaires','Partenaires techniques actuels et financeurs recherchés.',0],['budget','Budget et financement','Laissez vide si non disponible : la responsable finance le complétera.',0],['benefice_financeur','Bénéfice pour le financeur','Pourquoi financer ce projet ? Impact, objectifs de développement durable, visibilité.',0]];
+const FIELDS=['titre'].concat(SECTIONS.map(s=>s[0]));
+const ICONS={irritech:['fa-droplet','#00f0ff'],mk40:['fa-egg','#ffd700'],oxy:['fa-wind','#00ff88'],qualiwash:['fa-soap','#9d5cff'],rga:['fa-robot','#ff8c00'],rsma:['fa-water','#00a2ff'],sagaf:['fa-triangle-exclamation','#ff4757'],binv:['fa-eye-slash','#c0c0ff']};
+let cur=null,step=0,saving=false,again=false,timer=null,rows=[];
+const filled=r=>SECTIONS.filter(s=>String(r[s[0]]||'').trim()).length;
+
+// ============ ACCUEIL ============
+function homeRender(){
+ $('gs').innerHTML=sources().map((p,i)=>{const ic=ICONS[p.id]||['fa-lightbulb','#ffd700'],d=String(p.contexte||'').split('.')[0].slice(0,130);return `<button class="src" data-s="${esc(p.id)}" style="--c:${ic[1]};animation-delay:${i*40}ms"><div class="ic"><i class="fas ${ic[0]}"></i></div><h3>${esc(p.titre)}</h3><p>${esc(d)||'Source ajoutée manuellement.'}${d?'…':''}</p><span class="go">Commencer la rédaction →</span></button>`}).join('')
+  +`<button class="src" data-s="" style="--c:#ffffff"><div class="ic"><i class="fas fa-pen-fancy"></i></div><h3>Rédaction libre</h3><p>Partez d'une page blanche pour un nouveau projet.</p><span class="go">Commencer →</span></button><button class="src" data-s="__add" style="--c:#00ff88"><div class="ic"><i class="fas fa-plus"></i></div><h3>Ajouter un projet source</h3><p>Enregistrez un titre pour le retrouver dans cette liste.</p><span class="go">Ajouter →</span></button>`;
+ listRender();
 }
-const memberNom = localStorage.getItem('directionMemberNom') || '';
-const memberPrenom = localStorage.getItem('directionMemberPrenom') || '';
-document.getElementById('userInfo').innerHTML =
-    `<i class="fas fa-user-shield"></i> ${memberPrenom} ${memberNom}`;
-
-// ============ SIGNATURES FIXES ============
-const RESPONSABLE_FINANCE = { nom: 'Adja Fama Wade', fonction: 'Responsable Finance' };
-
-// ============================================================
-// PROJETS SOURCES — CONTENU PRÉ-RÉDIGÉ
-// ============================================================
-const PROJETS_SOURCES = [
-{
-    id:'irritech',
-    titre:'IRRITECH — Système d\'arrosage automatique intelligent',
-    contexte:"L'agriculture africaine fait face à un défi majeur : l'arrosage manuel des cultures est chronophage, inefficace en eau et difficile à maintenir sur de grandes surfaces. Les petits et moyens exploitants perdent régulièrement des récoltes à cause d'un arrosage insuffisant ou mal dosé. IRRITECH propose un système d'arrosage automatique intelligent capable de décider quand et combien arroser, en s'adaptant à l'humidité réelle du sol et aux besoins spécifiques des plantes. Une première version à petite échelle a déjà été conçue par AFRICA.TECH21 ; cette nouvelle version doit être adaptée aux grandes surfaces agricoles.",
-    probleme:"Les agriculteurs africains, en particulier les petits exploitants, font face à plusieurs problèmes structurels liés à l'irrigation : (1) la dépendance à l'arrosage manuel entraîne une consommation excessive ou insuffisante d'eau ; (2) les sécheresses récurrentes et le changement climatique rendent l'eau plus rare et plus coûteuse ; (3) les pertes de récoltes dues à un arrosage inadapté (sur-arrosage ou sous-arrosage) réduisent les rendements et les revenus ; (4) l'absence d'outils intelligents accessibles empêche les agriculteurs de piloter finement l'humidité du sol ; (5) les solutions importées sont chères, non adaptées aux réalités locales (variabilité climatique, sols, variétés cultivées) et difficiles à réparer. Conséquences : baisse des rendements, gaspillage d'eau, exode rural, insécurité alimentaire. Population affectée : petits et moyens agriculteurs, coopératives, communautés rurales.",
-    objectifs:"Objectif général : concevoir et déployer un système d'arrosage automatique intelligent, autonome et accessible aux exploitations agricoles africaines. Objectifs spécifiques (SMART) : (1) mettre au point un système piloté par ESP32 lisant 4 capteurs d'humidité du sol (Soil Moisture V1.2) et déclenchant l'arrosage selon un seuil calibré, dès la fin du prototype ; (2) adapter le système aux grandes surfaces en structurant les capteurs par blocs de 4 sur des modules de 1,70 m × 1,20 m, d'ici la version 2 ; (3) étudier les besoins en eau et en température d'au moins 6 variétés (carotte, pomme de terre, oignon, salade, tomate, etc.) et les traduire en algorithmes ; (4) obtenir une autonomie énergétique minimale de 24h via pompe 12-24V DC et alimentation solaire envisagée ; (5) réduire la consommation d'eau d'au moins 30% par rapport à l'arrosage manuel sur les parcelles pilotes.",
-    beneficiaires:"Bénéficiaires directs : petits et moyens agriculteurs, coopératives agricoles, maraîchers, jardins communautaires. Bénéficiaires indirects : familles rurales (sécurité alimentaire), consommateurs urbains (prix), collectivités locales (développement économique), étudiants et techniciens formés au projet.",
-    realisations:"Étapes déjà réalisées : (1) conception d'une version réduite d'IRRITECH par l'équipe AFRICA.TECH21 ; (2) choix de la carte ESP32 (15-18 ADC, résolution 12 bits, contrôle jusqu'à 4 blocs) ; (3) sélection des capteurs Soil Moisture V1.2 avec revêtement résine et gaine d'isolation ; (4) définition du capteur DHT22 en complémentarité ; (5) rédaction du code MicroPython sous Thonny (moyenne pondérée des 4 capteurs, condition d'arrosage sous seuil 1500) ; (6) identification des contraintes terrain (protection contre l'humidité, stabilité du sol, poussière, sable, températures extrêmes). À venir : prototypage terrain, calibration par variété, industrialisation.",
-    partenaires:"Partenaires techniques envisagés : coopératives agricoles locales, écoles d'agronomie, laboratoires d'électronique, ONG de développement rural. Partenaires financiers recherchés : fonds d'investissement agricole, bailleurs sensibles à la souveraineté alimentaire, programmes climat.",
-    budget:"",
-    benefice_financeur:"Pour le financeur : (1) impact direct sur la sécurité alimentaire et la souveraineté agricole africaine ; (2) projet aligné sur les ODD 2 (faim zéro), 6 (eau propre) et 13 (climat) ; (3) potentiel de scalabilité vers des centaines d'exploitations ; (4) visibilité forte sur un projet technologique innovant made in Africa ; (5) économies d'eau mesurables, argument RSE puissant ; (6) création d'emplois locaux (techniciens d'installation et de maintenance)."
-},
-{
-    id:'mk40',
-    titre:'MK-40 — Couveuse automatique intelligente',
-    contexte:"L'élevage de volaille est une activité économique majeure en Afrique de l'Ouest. La couvaison naturelle est lente, aléatoire et dépend fortement des conditions climatiques. Les éleveurs ont besoin d'outils fiables pour automatiser la couvaison et améliorer les taux d'éclosion. MK-40, successeur de la MK08 conçue par AFRICA.TECH21, est une couveuse automatique intelligente qui recrée les conditions de couvaison naturelle (température, humidité, retournement) avec un haut niveau de précision. Elle s'adresse aux éleveurs professionnels, aux coopératives et aux projets d'insertion.",
-    probleme:"Les éleveurs de volaille africains font face à : (1) des taux d'éclosion faibles (souvent < 50%) dus à un contrôle imprécis de la température et de l'humidité ; (2) des pertes importantes d'œufs par méconnaissance du bon moment du mirage ; (3) des couveuses importées chères, peu fiables et impossibles à réparer localement ; (4) l'absence de mécanismes de retournement automatique, ce qui oblige à une surveillance humaine constante ; (5) un climat chaud qui complique la régulation thermique (surtout au Sénégal) ; (6) le manque de traçabilité du nombre de jours d'incubation. Conséquences : pertes économiques pour les éleveurs, dépendance aux importations, faible productivité du secteur avicole. Population affectée : éleveurs de volaille, coopératives, jeunes en insertion, ménages ruraux.",
-    objectifs:"Objectif général : fournir une couveuse automatique intelligente, fiable et locale, capable d'améliorer significativement les taux d'éclosion. Objectifs spécifiques (SMART) : (1) intégrer un capteur TMP117 pour une mesure de température ultra-précise ; (2) doubler la mesure d'humidité avec SHT30 + BME280 pour une redondance et une moyenne arithmétique ; (3) automatiser le retournement des œufs (3 à 5 fois/jour du 3e au 18e/19e jour) via moteur pas-à-pas ; (4) intégrer un module RTC DS3231 pour afficher le nombre de jours d'incubation ; (5) intégrer une ESP32-CAM pour le mirage automatisé et le suivi photo ; (6) offrir une interface tactile 3,5 pouces pour modifier les paramètres en temps réel ; (7) atteindre un taux d'éclosion ≥ 80% sur les œufs fécondés en conditions pilotes.",
-    beneficiaires:"Bénéficiaires directs : éleveurs de volaille (poules, cailles, canards, oies), coopératives avicoles, jeunes entrepreneurs agricoles. Bénéficiaires indirects : ménages ruraux et urbains (accès à la protéine animale), vétérinaires, techniciens formés, filière avicole nationale.",
-    realisations:"Étapes déjà réalisées : (1) retour d'expérience MK08 et identification des points faibles (DHT22 remplacé par TMP117) ; (2) sélection complète des composants (TMP117, SHT30, BME280, ESP32-CAM, RTC DS3231, écran TFT 3,5\", minuterie T3230, thermostat, lampe 12V, ventilateur 220V, moteur pas-à-pas, alvéoles modulables) ; (3) conception du schéma de fonctionnement autour d'ARDUINO UNO ; (4) plan de la couveuse conçu par le MAJOR DIAO ; (5) définition des cycles de retournement. À venir : prototypage, tests d'éclosion, validation terrain.",
-    partenaires:"Partenaires techniques : écoles vétérinaires, coopératives avicoles, laboratoires d'électronique. Partenaires financiers recherchés : bailleurs du secteur agricole, programmes d'insertion des jeunes, fonds d'innovation technologique.",
-    budget:"",
-    benefice_financeur:"Pour le financeur : (1) impact direct sur la souveraineté alimentaire (protéine animale) ; (2) ODD 1 (pauvreté), 2 (faim zéro), 8 (travail décent) ; (3) potentiel de déploiement rapide auprès de milliers d'éleveurs ; (4) visibilité sur un produit technologique made in Africa ; (5) création d'emplois locaux dans la fabrication et la maintenance ; (6) modèle économique viable (vente + maintenance + consommables)."
-},
-{
-    id:'oxy',
-    titre:'Projet OXY — Système d\'assistance respiratoire automatique',
-    contexte:"Dans de nombreux hôpitaux africains, les ventilateurs mécaniques sont rares, coûteux et dépendent de pièces importées. Lors de crises sanitaires (COVID-19, grippe sévère, SDRA), les services de réanimation sont saturés et les patients décèdent faute d'assistance respiratoire. Le Projet OXY vise à concevoir un système d'assistance respiratoire automatique, robuste et réparable localement, à partir d'un ballon Ambu compressé par un bras motorisé. Il est destiné aux hôpitaux, cliniques, centres de santé et situations d'urgence.",
-    probleme:"Les systèmes de santé africains font face à : (1) une pénurie critique de ventilateurs mécaniques dans les services de réanimation ; (2) des équipements importés coûteux (plusieurs millions FCFA), souvent hors service faute de pièces ; (3) une dépendance totale aux chaînes d'approvisionnement internationales, rompues en période de crise ; (4) l'absence de solutions adaptées aux réalités locales (coupures électriques, poussière, température, personnel peu formé) ; (5) une mortalité élevée des patients atteints d'insuffisance respiratoire aiguë (SDRA, AVC, SLA, Guillain-Barré, traumatismes, prématurés, pneumonies sévères). Conséquences : décès évitables, saturation des services, inégalités d'accès aux soins. Population affectée : patients en détresse respiratoire, personnel soignant, hôpitaux publics et privés.",
-    objectifs:"Objectif général : concevoir un système d'assistance respiratoire automatique, sûr, fiable et réparable localement, couvrant un large spectre de pathologies. Objectifs spécifiques (SMART) : (1) automatiser la compression d'un ballon Ambu via moteur NEMA23 + driver TB6600 piloté par ESP32 ; (2) intégrer une base de données médicale sur carte MicroSD avec paramètres par maladie (volume courant, fréquence, PEP) ; (3) offrir une interface tactile 3,5\" ILI9488 compatible gants médicaux ; (4) assurer une redondance mécanique via boutons industriels IP67 et un E-STOP ; (5) intégrer monitoring temps réel (MPXV7002DP pression, SFM3000 débit, MAX30102 SpO2, DS18B20 température, INA219 courant) ; (6) garantir une autonomie de 4h via batterie Li-ion + basculement automatique secteur/batterie ; (7) valider le dispositif en conditions simulées avec un comité médical.",
-    beneficiaires:"Bénéficiaires directs : patients en détresse respiratoire (SDRA, AVC, SLA, Guillain-Barré, myasthénie, traumatismes, prématurés, bronchiolites, pneumonies, sepsis), hôpitaux, cliniques, centres de santé. Bénéficiaires indirects : personnel soignant (moins de charge), familles, système de santé national, ingénieurs biomédicaux formés.",
-    realisations:"Étapes déjà réalisées : (1) étude médicale complète des pathologies prises en charge (7 familles documentées) ; (2) sélection des composants (NEMA23, TB6600, ESP32, écran TFT ILI9488, MPXV7002DP, MAX30102, SFM3000, DS3231, TPL5110, LM2596, INA219, DS18B20, filtre HEPA, ballon Ambu ISO 10651-4, circuit 22mm) ; (3) architecture système (base de données médicale sur MicroSD, interface tactile, redondance mécanique, E-STOP, watchdog) ; (4) définition des paramètres ventilatoires par pathologie ; (5) conception mécanique préliminaire (boîtier plexiglas transparent, accès maintenance). À venir : prototypage, tests avec comité médical, certification.",
-    partenaires:"Partenaires techniques : hôpitaux universitaires, écoles de médecine, ingénierie biomédicale, laboratoires d'électronique. Partenaires financiers recherchés : ministères de la Santé, OMS, UNICEF, fonds d'innovation médicale, ONG santé.",
-    budget:"",
-    benefice_financeur:"Pour le financeur : (1) impact sanitaire direct et mesurable (vies sauvées) ; (2) ODD 3 (santé et bien-être) ; (3) souveraineté sanitaire africaine (production locale de dispositifs médicaux) ; (4) visibilité forte sur un projet à fort impact social ; (5) potentiel d'exportation vers d'autres pays africains ; (6) alignement avec les politiques nationales de santé."
-},
-{
-    id:'qualiwash',
-    titre:'QUALIWASH — Mini machines à laver locales',
-    contexte:"Le marché africain des machines à laver est dominé par des produits importés, souvent de qualité douteuse et à des prix prohibitifs. De nombreux foyers n'ont pas accès à des équipements fiables, et les arnaques sur la qualité des appareils sont fréquentes. AFRICA.TECH21 propose QUALIWASH : une mini machine à laver conçue et fabriquée localement, avec un design sphérique innovant, des ailettes en silicone et un rapport qualité/prix transparent. Le projet s'inscrit dans une démarche de souveraineté technologique africaine.",
-    probleme:"Le marché africain du lavage domestique fait face à : (1) des machines importées chères, souvent de qualité médiocre, avec des pannes fréquentes et des pièces introuvables ; (2) des arnaques récurrentes sur la qualité réelle des appareils (puissance, capacité, durabilité) ; (3) l'absence de production locale, ce qui empêche toute maîtrise technologique et toute réparation abordable ; (4) un design inadapté aux réalités locales (volumes, formes, habitudes) ; (5) un coût total de possession élevé pour les ménages modestes. Conséquences : dépenses inutiles, dépendance aux importations, frustration des consommateurs, perte de devises. Population affectée : ménages urbains et périurbains, jeunes actifs, petites structures (salons de coiffure, restaurants, cliniques).",
-    objectifs:"Objectif général : concevoir et produire localement une mini machine à laver fiable, performante et abordable, adaptée aux besoins réels des foyers africains. Objectifs spécifiques (SMART) : (1) analyser la machine existante et établir un benchmark complet (dimensions, volumes, consommation) ; (2) dimensionner un design sphérique avec ailettes en silicone ; (3) respecter les normes des machines à laver (sécurité, étanchéité, bruit) ; (4) atteindre un coût de production ≤ 50 000 FCFA maximum ; (5) garantir une transparence totale sur le rapport qualité/prix (fin des arnaques) ; (6) industrialiser une première série pilote d'au moins 20 unités.",
-    beneficiaires:"Bénéficiaires directs : ménages urbains et périurbains, jeunes actifs, petites structures professionnelles (salons de coiffure, restaurants, cliniques, hôtels). Bénéficiaires indirects : réparateurs locaux, distributeurs, filière de fabrication locale, économie nationale (réduction des importations).",
-    realisations:"Étapes déjà réalisées : (1) analyse de la machine existante ; (2) décision d'un design sphérique avec ailettes en silicone (flexibilité, durabilité, résistance à l'eau) ; (3) définition du budget cible (≤ 50 000 FCFA) ; (4) identification des priorités (composants essentiels d'abord) ; (5) vision de souveraineté technologique. À venir : dimensionnement complet, prototypage, tests de durabilité, série pilote.",
-    partenaires:"Partenaires techniques : ateliers de fabrication mécanique, laboratoires matériaux, écoles d'ingénieurs. Partenaires financiers recherchés : fonds d'innovation industrielle, bailleurs PME, programmes d'appui à l'artisanat et à l'industrie locale.",
-    budget:"Budget cible : 50 000 FCFA maximum (à affiner par le responsable finance).",
-    benefice_financeur:"Pour le financeur : (1) souveraineté technologique africaine ; (2) ODD 8 (travail décent), 9 (industrie), 12 (consommation responsable) ; (3) impact social fort (fin des arnaques, accès à un produit fiable) ; (4) création d'emplois locaux (fabrication, distribution, maintenance) ; (5) potentiel de réplication dans plusieurs pays africains ; (6) visibilité sur un produit innovant au design unique."
-},
-{
-    id:'rga',
-    titre:'RGA — Robot de guide et assistance',
-    contexte:"Les universités, hôpitaux et grandes infrastructures africaines accueillent chaque jour des milliers de visiteurs qui peinent à s'orienter. Les agents d'accueil sont en nombre insuffisant, et les panneaux d'information ne suffisent pas. AFRICA.TECH21 propose RGA : un robot autonome intelligent capable d'accueillir, de reconnaître et de guider les visiteurs. Ce projet pionnier vise à développer les compétences locales en robotique et à créer une solution adaptée aux besoins spécifiques des infrastructures africaines.",
-    probleme:"Les grandes infrastructures africaines (universités, hôpitaux, administrations) font face à : (1) un déficit d'accueil humain (files d'attente, orientation difficile, visiteurs perdus) ; (2) l'absence de solutions robotiques locales, ce qui oblige à importer des systèmes étrangers inadaptés et coûteux ; (3) un manque de compétences locales en robotique, IA et systèmes embarqués ; (4) une expérience visiteur dégradée (stress, perte de temps, mauvaise image de l'institution) ; (5) un besoin croissant d'automatisation dans un contexte de pression budgétaire. Conséquences : perte de temps, insatisfaction des usagers, image dégradée, retard technologique. Population affectée : étudiants, patients, visiteurs, personnel administratif.",
-    objectifs:"Objectif général : développer un robot autonome intelligent d'accueil et de guidage, adapté aux infrastructures africaines. Objectifs spécifiques (SMART) : (1) intégrer une reconnaissance faciale via Pi Camera Module 3 et Deep Learning pour distinguer étudiants / personnel / visiteurs ; (2) assurer une navigation autonome avec évitement d'obstacles ; (3) offrir une interface vocale interactive ; (4) embarquer un écran HDMI pour l'affichage d'informations ; (5) utiliser un Raspberry Pi 5 8GB comme cerveau ; (6) garantir une autonomie minimale de 4h via batterie LiPo 12-24V ; (7) valider le prototype dans au moins 2 environnements réels (université + hôpital).",
-    beneficiaires:"Bénéficiaires directs : étudiants, patients, visiteurs, personnel administratif et d'accueil. Bénéficiaires indirects : institutions (image modernisée), étudiants en robotique et IA (formation), écosystème tech local (sous-traitance, fournisseurs).",
-    realisations:"Étapes déjà réalisées : (1) définition des fonctionnalités (reconnaissance faciale, navigation autonome, interface vocale, IA) ; (2) sélection des composants (Raspberry Pi 5 8GB, Pi Camera Module 3, moteurs RS-550 12V, driver TB6612FNG, batterie LiPo 12-24V, roues caoutchouc, écran HDMI, haut-parleurs USB, refroidissement, châssis bois/fer + forex) ; (3) architecture électronique validée (choix du TB6612FNG pour son rendement >90% et sa faible chauffe) ; (4) conception mécanique (2 roues motrices + 2 directrices) ; (5) feuille de route logicielle (Python, TensorFlow, OpenCV, TTS, algorithmes de navigation). À venir : prototypage, entraînement IA, tests terrain.",
-    partenaires:"Partenaires techniques : universités, hôpitaux pilotes, laboratoires de robotique, écoles d'ingénieurs. Partenaires financiers recherchés : ministères de l'Enseignement supérieur et de la Santé, fonds d'innovation, bailleurs tech.",
-    budget:"",
-    benefice_financeur:"Pour le financeur : (1) projet emblématique de robotique africaine ; (2) ODD 4 (éducation), 9 (industrie et innovation), 11 (villes durables) ; (3) visibilité médiatique forte (premier robot guide africain) ; (4) création d'une filière robotique locale ; (5) impact direct sur l'expérience des usagers ; (6) potentiel d'exportation."
-},
-{
-    id:'rsma',
-    titre:'RSMA — Robot sous-marin autonome',
-    contexte:"L'Afrique dispose d'immenses ressources maritimes encore très peu explorées. La recherche marine, la surveillance des fonds, la cartographie et l'exploration pétrolière/gazière nécessitent des équipements sophistiqués que les pays africains importent à des coûts très élevés. AFRICA.TECH21 propose RSMA : un robot sous-marin autonome conçu localement pour l'exploration et la recherche marine. Le projet vise à créer une plateforme technologique open-source accessible aux chercheurs, étudiants et innovateurs africains.",
-    probleme:"L'exploration marine africaine est freinée par : (1) l'absence de robots sous-marins locaux, ce qui oblige à importer des systèmes coûteux ; (2) le manque de compétences locales en robotique sous-marine ; (3) une méconnaissance des fonds marins et de la biodiversité ; (4) des enjeux de sécurité (surveillance des infrastructures sous-marines, pêche illégale) ; (5) la dépendance technologique vis-à-vis de l'étranger pour des missions stratégiques. Conséquences : perte de souveraineté sur les ressources maritimes, retard dans la recherche, dépendance économique. Population affectée : chercheurs, étudiants, industries maritimes, autorités portuaires, communautés de pêcheurs.",
-    objectifs:"Objectif général : développer un robot sous-marin autonome pour l'exploration et la recherche marine, accessible et réparable localement. Objectifs spécifiques (SMART) : (1) concevoir un robot étanche IP68 avec structure PVC et boîtier protecteur ; (2) intégrer 3 à 6 thrusters pour avancer, plonger et tourner ; (3) embarquer une caméra ESP32-CAM pour photos et vidéos HD ; (4) intégrer un IMU MPU6050 pour la stabilisation ; (5) ajouter un capteur barométrique étanche pour la profondeur ; (6) assurer une autonomie minimale de 1h via batterie Li-ion 11,1V 2200mAh ; (7) permettre une communication WiFi/Radio temps réel.",
-    beneficiaires:"Bénéficiaires directs : chercheurs marins, étudiants en océanographie et robotique, industries maritimes, autorités portuaires et de surveillance. Bénéficiaires indirects : communautés de pêcheurs, écosystème académique, industries pétrolières et gazières, ONG environnementales.",
-    realisations:"Étapes déjà réalisées : (1) définition des fonctionnalités (capture multimedia, cartographie, autonomie, communication) ; (2) sélection des composants (Arduino Uno/Mega, ESP32, 3-6 thrusters, MPU6050, capteur barométrique, capteur de température, ESP32-CAM, batterie Li-ion 11,1V 2200mAh, structure PVC, détecteur d'incendie) ; (3) architecture système ; (4) identification des contraintes d'étanchéité (résine époxy, IP68) ; (5) design 3D hydrodynamique. À venir : prototypage, tests en bassin, tests en mer.",
-    partenaires:"Partenaires techniques : instituts de recherche marine, universités, écoles d'ingénieurs, autorités portuaires. Partenaires financiers recherchés : ministères de la Pêche et de l'Environnement, fonds maritimes, bailleurs scientifiques.",
-    budget:"",
-    benefice_financeur:"Pour le financeur : (1) souveraineté maritime africaine ; (2) ODD 14 (vie aquatique), 9 (innovation) ; (3) impact scientifique et économique fort ; (4) création d'une filière robotique sous-marine locale ; (5) applications multiples (recherche, surveillance, pêche, énergie) ; (6) visibilité internationale."
-},
-{
-    id:'sagaf',
-    titre:'SAGAF — Système d\'alerte pour fuite de gaz',
-    contexte:"Les explosions de gaz domestique causent chaque année des centaines de victimes et des dégâts matériels considérables en Afrique. De par l'imprudence des individus et l'absence de dispositifs de sécurité accessibles, des catastrophes surviennent régulièrement dans les foyers, les restaurants et les petits commerces. AFRICA.TECH21 propose SAGAF : un système d'alerte pour fuite de gaz, compact, abordable et facile à installer, destiné à protéger les foyers et les lieux à risque.",
-    probleme:"La sécurité gaz domestique en Afrique est un enjeu majeur de santé publique : (1) les fuites de gaz ne sont pas détectées à temps, ce qui entraîne des explosions parfois mortelles ; (2) les détecteurs disponibles sur le marché sont chers, importés et peu fiables ; (3) les utilisateurs n'ont aucune alerte précoce, et l'odeur seule ne suffit pas à prévenir un drame ; (4) les foyers, restaurants, petits commerces et écoles sont exposés sans protection ; (5) il n'existe pas de solution locale, adaptée et réparable. Conséquences : pertes en vies humaines, brûlures graves, dégâts matériels, traumatismes. Population affectée : ménages, restaurants, petits commerces, écoles, lieux publics.",
-    objectifs:"Objectif général : concevoir un système d'alerte précoce pour fuite de gaz, compact, fiable et abordable, destiné aux foyers et lieux à risque. Objectifs spécifiques (SMART) : (1) détecter les fuites via capteur MQ-2 (GPL, propane, méthane, fumée) ; (2) doubler la détection avec MQ-4 ou MQ-5 pour le butane ; (3) alerter via buzzer (80-95 dB) et LEDS bleues ; (4) intégrer un microcontrôleur ESP32 (WiFi + Bluetooth) ; (5) compacter le système dans un boîtier type smartphone avec batterie rechargeable 5V ; (6) préparer une version avec envoi de SMS via module GSM SIM800L ; (7) valider la fiabilité sur au moins 50 foyers pilotes.",
-    beneficiaires:"Bénéficiaires directs : ménages, restaurants, petits commerces, écoles, lieux publics, cuisines collectives. Bénéficiaires indirects : pompiers, assureurs, collectivités, système de santé (moins de brûlés), familles.",
-    realisations:"Étapes déjà réalisées : (1) définition du problème et du contexte (société où les explosions sont fréquentes) ; (2) architecture système (ESP32 + MQ-2/MQ-4/MQ-5 + buzzer + LEDs + batterie rechargeable) ; (3) logique de fonctionnement (détection → lecture ADC → analyse → alerte sonore et visuelle → réinitialisation) ; (4) identification du format cible (boîtier type smartphone) ; (5) feuille de route évolutive (SMS, WiFi, notifications mobiles, autonomie solaire). À venir : prototypage, tests de calibration, validation terrain.",
-    partenaires:"Partenaires techniques : laboratoires d'électronique, écoles d'ingénieurs, associations de consommateurs. Partenaires financiers recherchés : ministères de l'Énergie et de la Sécurité civile, assureurs, fonds santé publique, ONG.",
-    budget:"",
-    benefice_financeur:"Pour le financeur : (1) impact direct sur la sécurité des familles ; (2) ODD 3 (santé), 11 (villes durables) ; (3) faible coût unitaire → fort effet de levier ; (4) potentiel de déploiement massif (millions de foyers) ; (5) visibilité sur un projet de prévention concret ; (6) alignement avec les politiques de sécurité civile."
-},
-{
-    id:'binv',
-    titre:'BINV — Bâton intelligent pour les non-voyants',
-    contexte:"Les personnes non-voyantes et malvoyantes rencontrent d'énormes difficultés dans leurs déplacements quotidiens : obstacles, trous, murs, roches, véhicules. Les cannes blanches traditionnelles n'offrent qu'une détection tactile limitée. AFRICA.TECH21 propose BINV (version améliorée V360) : un bâton intelligent qui détecte les obstacles, analyse l'environnement grâce à l'intelligence artificielle et alerte l'utilisateur par un message vocal dans plusieurs langues (français, wolof, anglais, etc.). L'objectif est de faciliter la vie des personnes non-voyantes et de favoriser leur autonomie.",
-    probleme:"Les personnes non-voyantes africaines font face à : (1) un manque d'outils technologiques abordables adaptés à leurs besoins ; (2) une détection limitée avec la canne blanche traditionnelle (uniquement tactile, à courte distance) ; (3) des risques élevés d'accidents (chutes, collisions, traversées dangereuses) ; (4) l'absence de messages vocaux en langues locales (wolof, etc.) ; (5) une faible autonomie dans les déplacements, ce qui réduit l'accès à l'éducation, à l'emploi et aux soins. Conséquences : isolement, dépendance, accidents évitables. Population affectée : personnes non-voyantes et malvoyantes, familles, associations d'insertion.",
-    objectifs:"Objectif général : concevoir un bâton intelligent qui améliore l'autonomie et la sécurité des personnes non-voyantes. Objectifs spécifiques (SMART) : (1) capturer l'environnement en temps réel via ESP32-CAM ; (2) analyser les images par IA pour détecter les obstacles (murs, trous, roches, sol libre) ; (3) restituer des alertes vocales en français, wolof et anglais via DFPlayer Mini + haut-parleur/écouteur ; (4) stocker les fichiers audio sur microSD ; (5) assurer une alimentation portable via batterie Li-ion 7,4V ; (6) préparer une version Bluetooth et une version GPS + recharge solaire ; (7) valider le prototype avec au moins 10 utilisateurs non-voyants.",
-    beneficiaires:"Bénéficiaires directs : personnes non-voyantes et malvoyantes, enfants et adultes, associations d'insertion. Bénéficiaires indirects : familles, aidants, écoles spécialisées, système de santé (moins d'accidents), société (inclusion).",
-    realisations:"Étapes déjà réalisées : (1) définition du fonctionnement (capture → IA → décision → alerte vocale) ; (2) sélection des composants (ESP32-CAM, DFPlayer Mini, haut-parleur, microSD, batterie Li-ion 7,4V) ; (3) architecture système ; (4) rôle central de l'IA (voir à la place de la personne non-voyante) ; (5) feuille de route évolutive (Bluetooth, reconnaissance avancée, GPS, recharge solaire). À venir : prototypage, entraînement IA sur obstacles réels, tests utilisateurs.",
-    partenaires:"Partenaires techniques : associations de non-voyants, écoles spécialisées, laboratoires d'IA, écoles d'ingénieurs. Partenaires financiers recherchés : ministères de la Solidarité et de la Santé, fonds d'inclusion, ONG, bailleurs sociaux.",
-    budget:"",
-    benefice_financeur:"Pour le financeur : (1) impact social direct et profond (autonomie des personnes handicapées) ; (2) ODD 3 (santé), 10 (réduction des inégalités) ; (3) projet innovant à forte charge émotionnelle ; (4) visibilité médiatique et RSE forte ; (5) potentiel de déploiement à grande échelle ; (6) alignement avec les politiques d'inclusion."
+async function listRender(){
+ const {data,error}=await sb.from('redaction_projets').select('*').order('updated_at',{ascending:false});
+ if(error){$('gl').innerHTML=`<div class="empty">Erreur de chargement : ${esc(error.message)}</div>`;return}
+ rows=data||[];
+ $('gl').innerHTML=rows.length?rows.map(r=>{const p=Math.round(filled(r)/SECTIONS.length*100);return `<div class="rd"><div class="tx" data-o="${r.id}"><b>${esc(r.titre||'(sans titre)')}</b><small>${esc(r.projet_source||'rédaction libre')} · ${new Date(r.updated_at||r.created_at).toLocaleDateString('fr-FR')} · ${esc(r.created_by||'')}</small></div><div class="rg"><div><i style="width:${p}%"></i></div><small>${p} % complet</small></div><span class="tag ${r.statut==='final'?'t-f':'t-b'}">${r.statut==='final'?'FINALISÉ':'BROUILLON'}</span><button class="btn gh sm" data-o="${r.id}">Ouvrir</button><button class="btn gh sm" data-d="${r.id}">Dupliquer</button><button class="btn dg sm" data-x="${r.id}">Supprimer</button></div>`}).join(''):'<div class="empty"><i class="fas fa-file-alt" style="font-size:2rem;display:block;margin-bottom:.6rem;color:var(--go)"></i>Aucune rédaction pour le moment. Choisissez un projet ci-dessus pour commencer.</div>';
 }
-];
+$('gs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;
+ if(id==='__add'){const t=prompt('Titre du nouveau projet source :');if(!t||!t.trim())return;custom.push({id:'custom_'+Date.now(),titre:t.trim()});localStorage.setItem('customSources',JSON.stringify(custom));homeRender();toast('Projet source ajouté','ok');return}
+ openNew(id)};
+$('gl').onclick=async e=>{const b=e.target.closest('[data-o],[data-d],[data-x]');if(!b)return;
+ if(b.dataset.o)return openRed(rows.find(r=>String(r.id)===b.dataset.o));
+ const r=rows.find(x=>String(x.id)===(b.dataset.d||b.dataset.x));if(!r)return;
+ if(b.dataset.x){if(!confirm('Supprimer « '+(r.titre||'sans titre')+' » ? Cette action est définitive.'))return;const{error}=await sb.from('redaction_projets').delete().eq('id',r.id);if(error)return toast('Erreur : '+error.message,'err');toast('Supprimé');return listRender()}
+ const c={...r};delete c.id;delete c.created_at;delete c.updated_at;c.titre=(r.titre||'')+' (copie)';c.statut='brouillon';c.created_by=who;
+ const{error}=await sb.from('redaction_projets').insert(c);if(error)return toast('Erreur : '+error.message,'err');toast('Dupliqué','ok');listRender()};
 
-// ============ ÉTAT ============
-let redactionEnCours = null;
-let recListening = false;
-let recognition = null;
-
-// ============ VOIX ============
-const synth = window.speechSynthesis;
-let chosenVoice = null;
-
-function pickVoice(){
-    const voices = synth.getVoices();
-    if (!voices || !voices.length) return;
-    const fr = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
-    if (!fr.length) return;
-    const priority = ['natural','neural','google','microsoft','amelie','amélie','thomas','audrey','marie','julie'];
-    let best = fr[0], bestScore = -1;
-    for (const v of fr){
-        const n = (v.name||'').toLowerCase();
-        let s = 0;
-        priority.forEach((k,i)=>{ if(n.includes(k)) s += (priority.length-i)*10; });
-        if ((v.lang||'').toLowerCase()==='fr-fr') s += 5;
-        if (n.includes('compact')||n.includes('espeak')) s -= 20;
-        if (s > bestScore){ bestScore = s; best = v; }
-    }
-    chosenVoice = best;
+// ============ ÉDITEUR ============
+function show(edit){$('home').hidden=edit;$('edit').hidden=!edit;scrollTo({top:0,behavior:'smooth'})}
+function openNew(id){const p=sources().find(x=>x.id===id)||{};cur={id:null,projet_source:id||'',statut:'brouillon'};FIELDS.forEach(k=>cur[k]=p[k]||'');begin('Brouillon prérempli à partir du projet source. Relisez chaque étape.')}
+function openRed(r){cur={...r};begin('')}
+function begin(msg){step=0;$('eT').value=cur.titre||'';setSv(cur.id?'Enregistré':'Pas encore enregistré');stepsRender();secRender();show(true);if(msg&&cur.titre)toast(msg)}
+function setSv(t,ok){const e=$('sv');e.textContent=t;e.className='sv'+(ok?' ok':'')}
+function stepsRender(){
+ $('steps').innerHTML=SECTIONS.map((s,i)=>{const f=String(cur[s[0]]||'').trim();return `<button class="stp${i===step?' on':''}${f?' done':s[3]?' req':''}" data-i="${i}"><i>${f?'✓':i+1}</i><span>${s[1]}</span></button>`}).join('');
+ const n=filled(cur),p=Math.round(n/SECTIONS.length*100);$('pg').style.width=p+'%';$('pgT').textContent=`${n} section${n>1?'s':''} sur ${SECTIONS.length} remplie${n>1?'s':''} (${p} %)`;
 }
-if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = pickVoice;
-pickVoice();
-
-function speak(text){
-    if (!text) return;
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    if (chosenVoice){ u.voice = chosenVoice; u.lang = chosenVoice.lang; }
-    else u.lang = 'fr-FR';
-    u.rate = 1; u.pitch = 1; u.volume = 1;
-    synth.speak(u);
-    showVoiceStatus(text);
+function secRender(){
+ const[k,t,h,r]=SECTIONS[step],last=step===SECTIONS.length-1;
+ $('sec').innerHTML=`<div class="sh"><span class="sn">${step+1}/${SECTIONS.length}</span><h2>${t}${r?'<em>obligatoire</em>':''}</h2></div><p class="hint">💡 ${h}</p><textarea id="tx" placeholder="Écrivez ici…" aria-label="${t}">${esc(cur[k])}</textarea><div class="tl"><small id="wc"></small><div><button class="btn gh sm" id="bMic">🎤 Dicter</button><button class="btn gh sm" id="bRead">🔊 Écouter</button></div></div><div class="nv"><button class="btn gh" id="bP"${step?'':' disabled'}>← Précédent</button><button class="btn go" id="bN">${last?'✔ Terminer le dossier':'Suivant →'}</button></div>`;
+ const tx=$('tx'),fit=()=>{tx.style.height='auto';tx.style.height=Math.max(300,tx.scrollHeight+4)+'px';const w=tx.value.trim()?tx.value.trim().split(/\s+/).length:0;$('wc').textContent=w+' mot'+(w>1?'s':'')};
+ tx.oninput=()=>{cur[k]=tx.value;fit();stepsRender();plan()};fit();
+ $('bP').onclick=()=>go(step-1);$('bN').onclick=()=>last?finish():go(step+1);$('bMic').onclick=dictate;$('bRead').onclick=()=>read(tx.value);
 }
-function showVoiceStatus(text){
-    const el = document.getElementById('voiceStatus');
-    el.textContent = text;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(()=>el.classList.remove('show'), 5000);
+function go(i){stopRec();speechSynthesis&&speechSynthesis.cancel();step=Math.max(0,Math.min(SECTIONS.length-1,i));stepsRender();secRender();$('sec').scrollIntoView({behavior:'smooth',block:'start'})}
+$('steps').onclick=e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)};
+$('eT').oninput=e=>{cur.titre=e.target.value;plan()};
+$('eBack').onclick=async()=>{clearTimeout(timer);if(cur&&cur.titre.trim())await save();stopRec();speechSynthesis&&speechSynthesis.cancel();cur=null;show(false);listRender()};
+
+// ============ ENREGISTREMENT AUTOMATIQUE ============
+function plan(){setSv('Modifications en cours…');clearTimeout(timer);timer=setTimeout(save,1500)}
+async function save(){
+ if(!cur)return false;if(!cur.titre.trim()){setSv('Donnez un titre pour activer l\'enregistrement');return false}
+ if(saving){again=true;return false}saving=true;
+ const p={projet_source:cur.projet_source||null,statut:cur.statut||'brouillon'};FIELDS.forEach(k=>p[k]=String(cur[k]||'').trim());
+ if(!cur.id)p.created_by=who;
+ const q=cur.id?sb.from('redaction_projets').update(p).eq('id',cur.id):sb.from('redaction_projets').insert(p);
+ const{data,error}=await q.select().single();saving=false;
+ if(error){setSv('Échec de l\'enregistrement',false);toast('Erreur : '+error.message,'err');return false}
+ cur.id=data.id;setSv('Enregistré à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),true);
+ if(again){again=false;plan()}return true;
+}
+async function finish(){
+ const miss=SECTIONS.findIndex(s=>s[3]&&!String(cur[s[0]]||'').trim());
+ if(!cur.titre.trim()){$('eT').focus();return toast('Donnez un titre au projet.','err')}
+ if(miss>=0){go(miss);return toast('Section obligatoire à remplir : '+SECTIONS[miss][1],'err')}
+ cur.statut='final';clearTimeout(timer);if(await save())toast('✅ Dossier finalisé. Vous pouvez télécharger le PDF.','ok')
 }
 
-// ============ RECONNAISSANCE ============
-function initRecognition(){
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR){ alert('Reconnaissance vocale non supportée par ce navigateur.'); return false; }
-    recognition = new SR();
-    recognition.lang = 'fr-FR';
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.onresult = (e)=>{
-        const txt = e.results[0][0].transcript.toLowerCase().trim();
-        showVoiceStatus('🎤 « ' + txt + ' »');
-        traiterCommande(txt);
-    };
-    recognition.onerror = (e)=>{
-        recListening = false;
-        document.getElementById('btnVoice').classList.remove('active');
-        if (e.error !== 'no-speech') showVoiceStatus('❌ Erreur micro : ' + e.error);
-    };
-    recognition.onend = ()=>{
-        recListening = false;
-        document.getElementById('btnVoice').classList.remove('active');
-    };
-    return true;
+// ============ DICTÉE + LECTURE ============
+let rec=null;
+function stopRec(){if(rec){try{rec.stop()}catch(e){}rec=null}const b=$('bMic');if(b){b.classList.remove('rec');b.textContent='🎤 Dicter'}}
+function dictate(){
+ if(rec)return stopRec();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Dictée non supportée. Utilisez Chrome ou Edge.','err');
+ rec=new SR();rec.lang='fr-FR';rec.continuous=true;rec.interimResults=false;
+ rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)t+=e.results[i][0].transcript;
+  t=t.replace(/\s+virgule\b/gi,',').replace(/\s+point d'interrogation\b/gi,'?').replace(/\s+point\b/gi,'.').replace(/(à|a) la ligne/gi,'\n');
+  const x=$('tx');x.value+=(x.value&&!/\s$/.test(x.value)?' ':'')+t.trim();x.dispatchEvent(new Event('input'))};
+ rec.onend=()=>{if(rec)try{rec.start()}catch(e){stopRec()}};rec.onerror=ev=>{if(ev.error==='not-allowed'){toast('Micro refusé par le navigateur.','err');stopRec()}};
+ try{rec.start();const b=$('bMic');b.classList.add('rec');b.textContent='⏹ Arrêter la dictée';toast('Parlez : dites « virgule », « point », « à la ligne »')}catch(e){rec=null}
 }
-function toggleVoice(){
-    if (!recognition && !initRecognition()) return;
-    const btn = document.getElementById('btnVoice');
-    if (recListening){
-        recognition.stop(); recListening = false;
-        btn.classList.remove('active');
-        speak('Commande vocale arrêtée.');
-    } else {
-        try { recognition.start(); recListening = true; btn.classList.add('active'); speak('Je vous écoute.'); }
-        catch(e){ console.warn(e); }
-    }
+function read(t){if(!window.speechSynthesis||!t.trim())return;speechSynthesis.cancel();const v=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)).sort((a,b)=>/natural|neural|online|google/i.test(b.name)-/natural|neural|online|google/i.test(a.name))[0];
+ (t.match(/[^.!?\n]+[.!?]?/g)||[t]).forEach(s=>{s=s.trim();if(!s)return;const u=new SpeechSynthesisUtterance(s);if(v){u.voice=v;u.lang=v.lang}else u.lang='fr-FR';u.rate=.97;speechSynthesis.speak(u)})}
+
+// ============ DOCUMENT : APERÇU + PDF ============
+function docHtml(){
+ const titre=(cur.titre||'').trim()||'(sans titre)',date=new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}),auteur=cur.created_by||who||'Direction AFRICA.TECH21';
+ return `<div class="doc"><div class="cv"><div class="lg">AFRICA.TECH21<small>COMMUNAUTÉ TECHNOLOGIQUE AFRICAINE</small></div><h1>${esc(titre)}</h1><div class="sb">Dossier de projet — destiné aux financeurs</div><div class="mb"><div><b>Projet source :</b> ${esc((cur.projet_source||'libre').toUpperCase())}</div><div><b>Rédacteur :</b> ${esc(auteur)}</div><div><b>Date :</b> ${esc(date)}</div><div><b>Référence :</b> AFRICA.TECH21 / RP-${String(Date.now()).slice(-6)}</div><div><b>Statut :</b> ${cur.statut==='final'?'Version finale':'Brouillon'}</div></div><div class="fc">Document confidentiel — AFRICA.TECH21 © ${new Date().getFullYear()}</div></div>`
+ +SECTIONS.map((s,i)=>{const t=String(cur[s[0]]||'').trim();return `<div class="sc"><div class="stt"><span>${String(i+1).padStart(2,'0')}</span>${esc(s[1].toUpperCase())}</div>${t?`<div class="tx2">${esc(t)}</div>`:'<div class="em">Section non renseignée — à compléter.</div>'}</div>`}).join('')
+ +`<div class="sg"><div><em>LE RÉDACTEUR</em><b>${esc(auteur)}</b><hr><small>Signature</small></div><div><em>LA RESPONSABLE FINANCE</em><b>${esc(FINANCE.nom)}</b><hr><small>Signature</small></div></div><div class="ft"><span>AFRICA.TECH21 — ${esc(titre)}</span><span>Rédigé par ${esc(auteur)} — ${esc(date)}</span></div></div>`;
 }
-function traiterCommande(cmd){
-    if (cmd.includes('nouveau projet') || cmd.includes('créer') || cmd.includes('nouvelle rédaction')){ nouveauProjet(); }
-    else if (cmd.includes('enregistrer') || cmd.includes('sauvegarder')){ sauvegarderProjet(); }
-    else if (cmd.includes('vérifier') || cmd.includes('verifier')){ verifierDocument(); }
-    else if (cmd.includes('pdf') || cmd.includes('télécharger')){ telechargerPDF(); }
-    else if (cmd.includes('retour') || cmd.includes('liste')){ retourListe(); }
-    else if (cmd.includes('lire') || cmd.includes('lis')){ lireDocument(); }
-    else { speak('Commande non reconnue. Dites : nouveau projet, enregistrer, vérifier, PDF, retour, lire.'); }
-}
-
-// ============ CHARGEMENT LISTE ============
-async function chargerListe(){
-    const grid = document.getElementById('gridRedactions');
-    try {
-        const { data, error } = await supabaseClient
-            .from('redaction_projets')
-            .select('*')
-            .order('updated_at', { ascending: false });
-        if (error) throw error;
-        if (!data || data.length === 0){
-            grid.innerHTML = `<div class="empty-state"><i class="fas fa-file-alt"></i>Aucune rédaction encore. Cliquez sur « Nouveau projet » ou sur un projet source ci-dessous.</div>`;
-            return;
-        }
-        grid.innerHTML = '';
-        data.forEach(r => {
-            const div = document.createElement('div');
-            div.className = 'card-redaction';
-            div.onclick = () => ouvrirRedaction(r);
-            const dt = new Date(r.updated_at || r.created_at).toLocaleDateString('fr-FR');
-            div.innerHTML = `
-                <span class="badge-source">${escapeHtml(r.projet_source || 'LIBRE')}</span>
-                <span class="badge-statut">${escapeHtml((r.statut || 'brouillon').toUpperCase())}</span>
-                <h3>${escapeHtml(r.titre || '(sans titre)')}</h3>
-                <p>${escapeHtml((r.contexte || '').slice(0,110))}${(r.contexte||'').length>110?'…':''}</p>
-                <div class="meta">
-                    <span><i class="fas fa-user"></i> ${escapeHtml(r.created_by||'')}</span>
-                    <span><i class="fas fa-clock"></i> ${dt}</span>
-                </div>`;
-            grid.appendChild(div);
-        });
-    } catch (e){
-        grid.innerHTML = `<div class="empty-state" style="color:#ff4757;"><i class="fas fa-exclamation-triangle"></i>Erreur chargement : ${escapeHtml(e.message)}</div>`;
-    }
-}
-
-function chargerSources(){
-    const grid = document.getElementById('gridSources');
-    const select = document.getElementById('fProjetSource');
-    grid.innerHTML = '';
-    select.innerHTML = '<option value="">— Rédaction libre —</option>';
-    PROJETS_SOURCES.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.id; opt.textContent = p.titre;
-        select.appendChild(opt);
-
-        const div = document.createElement('div');
-        div.className = 'card-redaction';
-        div.onclick = () => nouveauProjet(p.id);
-        div.innerHTML = `
-            <span class="badge-source">SOURCE</span>
-            <h3>${escapeHtml(p.titre)}</h3>
-            <p>Cliquez pour ouvrir une rédaction pré-remplie à partir de ce projet.</p>
-            <div class="meta"><span><i class="fas fa-plus-circle"></i> Nouvelle rédaction</span></div>`;
-        grid.appendChild(div);
-    });
-}
-
-function ajouterSourcePersonnalisee(){
-    const titre = prompt('Titre du nouveau projet source :');
-    if (!titre || !titre.trim()) return;
-    const id = 'custom_' + Date.now();
-    PROJETS_SOURCES.push({
-        id, titre: titre.trim(),
-        contexte:'', probleme:'', objectifs:'', beneficiaires:'',
-        realisations:'', partenaires:'', budget:'', benefice_financeur:''
-    });
-    const select = document.getElementById('fProjetSource');
-    const opt = document.createElement('option'); opt.value = id; opt.textContent = titre.trim();
-    select.appendChild(opt);
-
-    const grid = document.getElementById('gridSources');
-    const div = document.createElement('div');
-    div.className = 'card-redaction';
-    div.onclick = () => nouveauProjet(id);
-    div.innerHTML = `
-        <span class="badge-source">SOURCE</span>
-        <h3>${escapeHtml(titre.trim())}</h3>
-        <p>Projet source ajouté manuellement.</p>
-        <div class="meta"><span><i class="fas fa-plus-circle"></i> Nouvelle rédaction</span></div>`;
-    grid.appendChild(div);
-    speak('Projet source ajouté : ' + titre.trim());
-}
-
-// ============ FORMULAIRE ============
-function nouveauProjet(sourceId){
-    const source = sourceId ? PROJETS_SOURCES.find(x => x.id === sourceId) : null;
-
-    redactionEnCours = {
-        id: null,
-        projet_source: sourceId || '',
-        titre: source ? source.titre : '',
-        contexte: source ? source.contexte : '',
-        probleme: source ? source.probleme : '',
-        objectifs: source ? source.objectifs : '',
-        beneficiaires: source ? source.beneficiaires : '',
-        realisations: source ? source.realisations : '',
-        partenaires: source ? source.partenaires : '',
-        budget: source ? source.budget : '',
-        benefice_financeur: source ? source.benefice_financeur : '',
-        statut: 'brouillon'
-    };
-
-    document.getElementById('formTitle').textContent =
-        source ? 'Édition : ' + source.titre : 'Nouvelle rédaction';
-
-    remplirFormulaire(redactionEnCours);
-    document.getElementById('listSection').style.display = 'none';
-    document.getElementById('formSection').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    speak(source
-        ? 'Formulaire pré-rempli à partir du projet ' + source.titre + '. Vérifiez les sections puis enregistrez.'
-        : 'Formulaire vide. Remplissez les sections obligatoires : contexte, problème, objectifs.');
-}
-
-function ouvrirRedaction(r){
-    redactionEnCours = { ...r };
-    document.getElementById('formTitle').textContent = 'Édition : ' + (r.titre || '');
-    remplirFormulaire(r);
-    document.getElementById('listSection').style.display = 'none';
-    document.getElementById('formSection').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    speak('Rédactions ouverte.');
-}
-
-function remplirFormulaire(r){
-    document.getElementById('fProjetSource').value = r.projet_source || '';
-    document.getElementById('fTitre').value = r.titre || '';
-    document.getElementById('fContexte').value = r.contexte || '';
-    document.getElementById('fProbleme').value = r.probleme || '';
-    document.getElementById('fObjectifs').value = r.objectifs || '';
-    document.getElementById('fBeneficiaires').value = r.beneficiaires || '';
-    document.getElementById('fRealisations').value = r.realisations || '';
-    document.getElementById('fPartenaires').value = r.partenaires || '';
-    document.getElementById('fBudget').value = r.budget || '';
-    document.getElementById('fBeneficeFinanceur').value = r.benefice_financeur || '';
-}
-
-function onSourceChange(){
-    const sid = document.getElementById('fProjetSource').value;
-    if (!sid) return;
-    const p = PROJETS_SOURCES.find(x => x.id === sid);
-    if (!p) return;
-    const mapping = {
-        titre:'fTitre', contexte:'fContexte', probleme:'fProbleme', objectifs:'fObjectifs',
-        beneficiaires:'fBeneficiaires', realisations:'fRealisations', partenaires:'fPartenaires',
-        budget:'fBudget', benefice_financeur:'fBeneficeFinanceur'
-    };
-    Object.keys(mapping).forEach(k => {
-        const el = document.getElementById(mapping[k]);
-        if (el && !el.value.trim() && p[k]) el.value = p[k];
-    });
-    speak('Pré-remplissage effectué à partir du projet sélectionné.');
-}
-
-function retourListe(){
-    document.getElementById('formSection').style.display = 'none';
-    document.getElementById('listSection').style.display = 'block';
-    redactionEnCours = null;
-    chargerListe();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-async function sauvegarderProjet(){
-    if (!redactionEnCours) return;
-    const titre = document.getElementById('fTitre').value.trim();
-    if (!titre){
-        alert('Le titre est obligatoire.'); speak('Attention, le titre est obligatoire.'); return;
-    }
-    const payload = {
-        projet_source: document.getElementById('fProjetSource').value || null,
-        titre: titre,
-        contexte: document.getElementById('fContexte').value.trim(),
-        probleme: document.getElementById('fProbleme').value.trim(),
-        objectifs: document.getElementById('fObjectifs').value.trim(),
-        beneficiaires: document.getElementById('fBeneficiaires').value.trim(),
-        realisations: document.getElementById('fRealisations').value.trim(),
-        partenaires: document.getElementById('fPartenaires').value.trim(),
-        budget: document.getElementById('fBudget').value.trim(),
-        benefice_financeur: document.getElementById('fBeneficeFinanceur').value.trim(),
-        statut: 'brouillon',
-        created_by: (memberPrenom + ' ' + memberNom).trim()
-    };
-    try {
-        let result;
-        if (redactionEnCours.id){
-            result = await supabaseClient.from('redaction_projets').update(payload).eq('id', redactionEnCours.id).select().single();
-        } else {
-            result = await supabaseClient.from('redaction_projets').insert(payload).select().single();
-        }
-        if (result.error) throw result.error;
-        redactionEnCours = { ...result.data };
-        speak('Rédactions enregistrée avec succès.');
-        showVoiceStatus('✅ Enregistré');
-    } catch (e){
-        alert('Erreur sauvegarde : ' + e.message);
-        speak('Erreur lors de l\'enregistrement.');
-    }
-}
-
-function verifierDocument(){
-    const checks = [
-        { id:'fTitre', label:'Titre', required:true },
-        { id:'fContexte', label:'Contexte', required:true },
-        { id:'fProbleme', label:'Étude du problème', required:true },
-        { id:'fObjectifs', label:'Objectifs', required:true },
-        { id:'fBeneficiaires', label:'Bénéficiaires', required:false },
-        { id:'fRealisations', label:'Réalisations', required:false },
-        { id:'fPartenaires', label:'Partenaires', required:false },
-        { id:'fBudget', label:'Budget', required:false },
-        { id:'fBeneficeFinanceur', label:'Bénéfice pour le financeur', required:false }
-    ];
-    const manquants = [];
-    checks.forEach(c => {
-        const v = (document.getElementById(c.id).value || '').trim();
-        if (!v) manquants.push({ label: c.label, required: c.required });
-    });
-    if (manquants.length === 0){
-        const msg = 'Toutes les sections sont remplies. Le document semble complet.';
-        speak(msg); showVoiceStatus('✅ ' + msg); return;
-    }
-    const req = manquants.filter(m => m.required).map(m => m.label);
-    const opt = manquants.filter(m => !m.required).map(m => m.label);
-    let phrase = '';
-    if (req.length) phrase += 'Sections obligatoires manquantes : ' + req.join(', ') + '. ';
-    if (opt.length) phrase += 'Sections optionnelles non remplies : ' + opt.join(', ') + '.';
-    speak(phrase); showVoiceStatus('⚠️ ' + phrase);
-}
-
-function lireDocument(){
-    if (!redactionEnCours) return;
-    const parts = [
-        document.getElementById('fTitre').value,
-        document.getElementById('fContexte').value,
-        document.getElementById('fProbleme').value,
-        document.getElementById('fObjectifs').value,
-        document.getElementById('fBeneficiaires').value,
-        document.getElementById('fRealisations').value,
-        document.getElementById('fPartenaires').value,
-        document.getElementById('fBudget').value,
-        document.getElementById('fBeneficeFinanceur').value
-    ].filter(Boolean);
-    synth.cancel();
-    speak(parts.join('. '));
-}
-
-// ============================================================
-// PDF : génération d'un document A4 propre, texte intégral,
-// pagination automatique, pas de page vide.
-// ============================================================
-function telechargerPDF(){
-    if (!redactionEnCours){
-        alert('Aucune rédaction ouverte.');
-        return;
-    }
-    const titre = document.getElementById('fTitre').value.trim() || '(sans titre)';
-    const source = document.getElementById('fProjetSource').value || 'libre';
-    const sections = [
-        { num:'01', title:'CONTEXTE',               text: document.getElementById('fContexte').value },
-        { num:'02', title:'ÉTUDE DU PROBLÈME',      text: document.getElementById('fProbleme').value },
-        { num:'03', title:'OBJECTIFS (SMART)',      text: document.getElementById('fObjectifs').value },
-        { num:'04', title:'BÉNÉFICIAIRES',          text: document.getElementById('fBeneficiaires').value },
-        { num:'05', title:'RÉALISATIONS / ACTIVITÉS',text: document.getElementById('fRealisations').value },
-        { num:'06', title:'PARTENAIRES',             text: document.getElementById('fPartenaires').value },
-        { num:'07', title:'BUDGET / FINANCEMENT',   text: document.getElementById('fBudget').value },
-        { num:'08', title:'BÉNÉFICE POUR LE FINANCEUR', text: document.getElementById('fBeneficeFinanceur').value }
-    ];
-
-    const auteur = (memberPrenom + ' ' + memberNom).trim() || 'Direction AFRICA.TECH21';
-    const dateStr = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
-
-    let html = '';
-
-    // --- COUVERTURE ---
-    html += `
-    <div class="pdf-cover">
-        <div class="logo">AFRICA.TECH21<small>COMMUNAUTÉ TECHNOLOGIQUE AFRICAINE</small></div>
-        <h1>${escapeHtml(titre)}</h1>
-        <div class="sub">Dossier de projet — Document destiné aux financeurs</div>
-        <div class="meta-block">
-            <div><strong>Projet source :</strong> ${escapeHtml(source.toUpperCase())}</div>
-            <div><strong>Rédacteur :</strong> ${escapeHtml(auteur)}</div>
-            <div><strong>Date :</strong> ${escapeHtml(dateStr)}</div>
-            <div><strong>Référence :</strong> AFRICA.TECH21 / RP-${Date.now().toString().slice(-6)}</div>
-            <div><strong>Statut :</strong>VALIDE</div>
-        </div>
-        <div class="footer-cover">Document confidentiel — AFRICA.TECH21 © ${new Date().getFullYear()}</div>
-    </div>`;
-
-    // --- SECTIONS ---
-    sections.forEach(s => {
-        const txt = (s.text || '').trim();
-        html += `
-        <div class="pdf-section">
-            <div class="pdf-section-title">
-                <span class="pdf-section-num">${s.num}</span>${escapeHtml(s.title)}
-            </div>
-            ${txt
-                ? `<div class="pdf-text">${escapeHtml(txt)}</div>`
-                : `<div class="pdf-empty">Section non renseignée — à compléter.</div>`}
-        </div>`;
-    });
-
-    // --- SIGNATURES ---
-    html += `
-    <div class="pdf-signature-block">
-        <div class="pdf-signature">
-            <div class="role">LE RÉDACTEUR</div>
-            <div class="name">${escapeHtml(auteur)}</div>
-            <div class="line"></div>
-            <div class="label">Signature</div>
-        </div>
-        <div class="pdf-signature">
-            <div class="role">LA RESPONSABLE FINANCE</div>
-            <div class="name">${escapeHtml(RESPONSABLE_FINANCE.nom)}</div>
-            <div class="line"></div>
-            <div class="label">Signature</div>
-        </div>
-    </div>
-
-    <div class="pdf-footer">
-        <div>AFRICA.TECH21 — ${escapeHtml(titre)}</div>
-        <div class="page-num">Rédigé par ${escapeHtml(auteur)} — ${escapeHtml(dateStr)}</div>
-    </div>`;
-
-    const pdfEl = document.getElementById('pdfDocument');
-    pdfEl.innerHTML = html;
-
-    setTimeout(() => {
-        window.print();
-    }, 250);
-}
-
-function escapeHtml(s){
-    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-window.addEventListener('load', () => {
-    chargerListe();
-    chargerSources();
-    setTimeout(()=>{
-        speak('Bienvenue dans l\'espace rédaction projet. Cliquez sur un projet source pour ouvrir une rédaction pré-remplie.');
-    }, 800);
-});
-window.addEventListener('beforeunload', ()=> synth.cancel());
+function pdf(){if(!cur)return;if(!cur.titre.trim()){$('eT').focus();return toast('Donnez un titre au projet.','err')}$('pdf').innerHTML=docHtml();setTimeout(()=>print(),250)}
+$('ePdf').onclick=pdf;$('mPdf').onclick=()=>{$('md').classList.remove('on');pdf()};
+$('ePrev').onclick=()=>{$('mDoc').innerHTML=docHtml();$('md').classList.add('on')};
+$('mClose').onclick=()=>$('md').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('on')});
+addEventListener('beforeunload',()=>{if(timer&&cur&&cur.titre&&cur.titre.trim())save()});
+if(!BASE.length)setTimeout(()=>toast('Aucun projet source chargé : ajoutez le fichier projets-sources.js (voir les instructions).'),600);
+homeRender();
+})();
 </script>
 </body>
 </html>
