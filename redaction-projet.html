@@ -234,9 +234,7 @@
     #pdfDocument { display:none; }
 
     @media print {
-        /* On cache TOUT */
         body > * { display:none !important; }
-        /* On affiche uniquement le document PDF */
         #pdfDocument { display:block !important; }
         body{
             background:#fff !important; color:#000 !important;
@@ -246,7 +244,6 @@
         @page { size:A4; margin:18mm 16mm 18mm 16mm; }
     }
 
-    /* Styles du document PDF (écran + impression) */
     #pdfDocument{
         color:#1a1a1a;
         font-family:'Exo 2','Segoe UI',sans-serif;
@@ -528,9 +525,6 @@
     </div>
 </div>
 
-<!-- ============================================================
-     DOCUMENT PDF — masqué à l'écran, visible seulement à l'impression
-     ============================================================ -->
 <div id="pdfDocument"></div>
 
 <div class="voice-status" id="voiceStatus"></div>
@@ -543,7 +537,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ============ ACCÈS ============
-const ACCES_AUTORISES = ['AT21_006', 'AT21_ZAM68','AT21_0036'];
+const ACCES_AUTORISES = ['AT21_006', 'AT21_ZAM68', 'AT21_0036', 'AT21_DH001'];
 const memberId = localStorage.getItem('directionMemberId');
 if (!memberId || !ACCES_AUTORISES.includes(memberId)) {
     alert('⛔ Accès refusé.');
@@ -553,6 +547,9 @@ const memberNom = localStorage.getItem('directionMemberNom') || '';
 const memberPrenom = localStorage.getItem('directionMemberPrenom') || '';
 document.getElementById('userInfo').innerHTML =
     `<i class="fas fa-user-shield"></i> ${memberPrenom} ${memberNom}`;
+
+// ============ SIGNATURES FIXES ============
+const RESPONSABLE_FINANCE = { nom: 'Adja Fama Wade', fonction: 'Responsable Finance' };
 
 // ============================================================
 // PROJETS SOURCES — CONTENU PRÉ-RÉDIGÉ
@@ -1003,7 +1000,6 @@ function telechargerPDF(){
         alert('Aucune rédaction ouverte.');
         return;
     }
-    // Récupérer les valeurs actuelles
     const titre = document.getElementById('fTitre').value.trim() || '(sans titre)';
     const source = document.getElementById('fProjetSource').value || 'libre';
     const sections = [
@@ -1020,7 +1016,6 @@ function telechargerPDF(){
     const auteur = (memberPrenom + ' ' + memberNom).trim() || 'Direction AFRICA.TECH21';
     const dateStr = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
 
-    // Construction du HTML du PDF
     let html = '';
 
     // --- COUVERTURE ---
@@ -1034,7 +1029,7 @@ function telechargerPDF(){
             <div><strong>Rédacteur :</strong> ${escapeHtml(auteur)}</div>
             <div><strong>Date :</strong> ${escapeHtml(dateStr)}</div>
             <div><strong>Référence :</strong> AFRICA.TECH21 / RP-${Date.now().toString().slice(-6)}</div>
-            <div><strong>Statut :</strong> BROUILLON</div>
+            <div><strong>Statut :</strong> EN COURS DE RÉDACTION</div>
         </div>
         <div class="footer-cover">Document confidentiel — AFRICA.TECH21 © ${new Date().getFullYear()}</div>
     </div>`;
@@ -1063,8 +1058,8 @@ function telechargerPDF(){
             <div class="label">Signature</div>
         </div>
         <div class="pdf-signature">
-            <div class="role">LE RESPONSABLE FINANCE</div>
-            <div class="name">&nbsp;</div>
+            <div class="role">LA RESPONSABLE FINANCE</div>
+            <div class="name">${escapeHtml(RESPONSABLE_FINANCE.nom)}</div>
             <div class="line"></div>
             <div class="label">Signature</div>
         </div>
@@ -1075,11 +1070,9 @@ function telechargerPDF(){
         <div class="page-num">Rédigé par ${escapeHtml(auteur)} — ${escapeHtml(dateStr)}</div>
     </div>`;
 
-    // Injecter dans le conteneur PDF et déclencher impression
     const pdfEl = document.getElementById('pdfDocument');
     pdfEl.innerHTML = html;
 
-    // Attendre le rendu puis lancer l'impression
     setTimeout(() => {
         window.print();
     }, 250);
