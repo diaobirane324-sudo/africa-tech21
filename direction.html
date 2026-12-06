@@ -530,9 +530,15 @@
         }
         .btn-secondary:hover { background: rgba(255, 215, 0, 0.18); }
 
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+            z-index: 1;
+        }
+
         .admin-input {
             width: 100%;
-            padding: 1rem 1.2rem;
+            padding: 1rem 3.5rem 1rem 1.2rem;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 215, 0, 0.3);
             border-radius: 12px;
@@ -542,15 +548,31 @@
             font-family: 'Courier New', monospace;
             letter-spacing: 2px;
             outline: none;
-            margin-bottom: 1rem;
             transition: all 0.3s ease;
-            position: relative;
-            z-index: 1;
         }
         .admin-input:focus {
             border-color: var(--gold);
             box-shadow: 0 0 30px rgba(255, 215, 0, 0.45);
             background: rgba(255, 215, 0, 0.05);
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.4rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .toggle-eye:hover {
+            color: var(--cyber-emerald);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .error-msg {
@@ -696,7 +718,12 @@
                 <div class="status-text" id="statusTextID">
                     <i class="fas fa-id-card"></i> Entrez votre ID membre
                 </div>
-                <input type="text" class="admin-input" id="inputMemberId" placeholder="AT21_DOF" autocomplete="off">
+                <div class="input-wrapper">
+                    <input type="password" class="admin-input" id="inputMemberId" placeholder="AT21_DOF" autocomplete="off" spellcheck="false">
+                    <button type="button" class="toggle-eye" id="toggleEye" aria-label="Afficher l'ID">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
                 <button class="btn-access" onclick="verifierIdMembre()">
                     <i class="fas fa-unlock"></i> VALIDER
                 </button>
@@ -796,6 +823,33 @@ const CARTES = {
 let membreActuel = null;
 let scanning = false, stream = null, canvas, ctx;
 
+// ==================== SYNTHÈSE VOCALE ====================
+const synth = window.speechSynthesis;
+let chosenVoice = null;
+
+function pickVoice() {
+    const vs = synth.getVoices();
+    if (!vs || !vs.length) return;
+    const fr = vs.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+    if (!fr.length) return;
+    chosenVoice = fr.find(v => /natural|neural|google|microsoft|amelie|amélie/i.test(v.name)) || fr[0];
+}
+if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = pickVoice;
+pickVoice();
+
+function speak(text) {
+    if (!text) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (chosenVoice) { u.voice = chosenVoice; u.lang = chosenVoice.lang; }
+    else u.lang = 'fr-FR';
+    u.rate = 1;
+    u.pitch = 1;
+    u.volume = 1;
+    synth.speak(u);
+}
+
+// ==================== UTILITAIRES ====================
 function createParticles() {
     const container = document.getElementById('particles');
     if (!container) return;
@@ -943,11 +997,13 @@ function verifierIdMembre() {
     const membre = MEMBRES_DIRECTION[id];
     if (!membre) {
         errEl.textContent = '❌ ID non reconnu. Vérifiez votre identifiant.';
+        speak('Accès non autorisé.');
         input.value = '';
         return;
     }
 
     setStatusID('✅ BIENVENUE ' + membre.prenom + ' ' + membre.nom, 'success');
+    speak('Accès autorisé. Bienvenue ' + membre.prenom + ' ' + membre.nom);
     membreActuel = membre;
 
     try {
@@ -961,7 +1017,7 @@ function verifierIdMembre() {
         document.getElementById('accessModal').classList.add('hidden');
         document.getElementById('mainContent').style.display = 'block';
         afficherPostes();
-    }, 800);
+    }, 1500);
 }
 
 function afficherPostes() {
@@ -991,6 +1047,20 @@ function afficherPostes() {
             <div class="feature-status"><i class="fas fa-shield-alt"></i> ${carte.status}</div>
         `;
         grid.appendChild(div);
+    });
+}
+
+// ==================== BOUTON ŒIL ====================
+const toggleEye = document.getElementById('toggleEye');
+const inputMemberIdEl = document.getElementById('inputMemberId');
+let isVisible = false;
+if (toggleEye && inputMemberIdEl) {
+    toggleEye.addEventListener('click', () => {
+        isVisible = !isVisible;
+        inputMemberIdEl.type = isVisible ? 'text' : 'password';
+        toggleEye.innerHTML = isVisible ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        toggleEye.setAttribute('aria-label', isVisible ? 'Masquer l\'ID' : 'Afficher l\'ID');
+        inputMemberIdEl.focus();
     });
 }
 
