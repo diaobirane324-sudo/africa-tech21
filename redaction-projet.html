@@ -120,7 +120,6 @@ $('who').innerHTML='<i class="fas fa-user-shield"></i> '+esc(who||'Direction');
 function toast(m,t){const o=document.querySelector('.toast');if(o)o.remove();const e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}
 
 // ============ DONNÉES ============
-// Les projets sources sont lus dans projets-sources.js (const PROJETS_SOURCES=[…]), puis complétés par vos ajouts.
 const BASE=typeof PROJETS_SOURCES!=='undefined'&&Array.isArray(PROJETS_SOURCES)?PROJETS_SOURCES:[];
 let custom=[];try{custom=JSON.parse(localStorage.getItem('customSources')||'[]')}catch(e){}
 const sources=()=>BASE.concat(custom);
@@ -212,7 +211,7 @@ function read(t){if(!window.speechSynthesis||!t.trim())return;speechSynthesis.ca
 // ============ DOCUMENT : APERÇU + PDF ============
 function docHtml(){
  const titre=(cur.titre||'').trim()||'(sans titre)',date=new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}),auteur=cur.created_by||who||'Direction AFRICA.TECH21';
- return `<div class="doc"><div class="cv"><div class="lg">AFRICA.TECH21<small>COMMUNAUTÉ TECHNOLOGIQUE AFRICAINE</small></div><h1>${esc(titre)}</h1><div class="sb">Dossier de projet — destiné aux financeurs</div><div class="mb"><div><b>Projet source :</b> ${esc((cur.projet_source||'libre').toUpperCase())}</div><div><b>Rédacteur :</b> ${esc(auteur)}</div><div><b>Date :</b> ${esc(date)}</div><div><b>Référence :</b> AFRICA.TECH21 / RP-${String(Date.now()).slice(-6)}</div><div><b>Statut :</b> ${cur.statut==='final'?'Version finale':'Brouillon'}</div></div><div class="fc">Document confidentiel — AFRICA.TECH21 © ${new Date().getFullYear()}</div></div>`
+ return `<div class="doc"><div class="cv"><div class="lg">AFRICA.TECH21<small>COMMUNAUTÉ TECHNOLOGIQUE AFRICAINE</small></div><h1>${esc(titre)}</h1><div class="sb">Dossier de projet — destiné aux financeurs</div><div class="mb"><div><b>Projet source :</b> ${esc((cur.projet_source||'libre').toUpperCase())}</div><div><b>Rédacteur :</b> ${esc(auteur)}</div><div><b>Date :</b> ${esc(date)}</div><div><b>Référence :</b> AFRICA.TECH21 / RP-${String(Date.now()).slice(-6)}</div><div><b>Statut :</b> ${cur.statut==='final'?'Version finale':'En cours de rédaction'}</div></div><div class="fc">Document confidentiel — AFRICA.TECH21 © ${new Date().getFullYear()}</div></div>`
  +SECTIONS.map((s,i)=>{const t=String(cur[s[0]]||'').trim();return `<div class="sc"><div class="stt"><span>${String(i+1).padStart(2,'0')}</span>${esc(s[1].toUpperCase())}</div>${t?`<div class="tx2">${esc(t)}</div>`:'<div class="em">Section non renseignée — à compléter.</div>'}</div>`}).join('')
  +`<div class="sg"><div><em>LE RÉDACTEUR</em><b>${esc(auteur)}</b><hr><small>Signature</small></div><div><em>LA RESPONSABLE FINANCE</em><b>${esc(FINANCE.nom)}</b><hr><small>Signature</small></div></div><div class="ft"><span>AFRICA.TECH21 — ${esc(titre)}</span><span>Rédigé par ${esc(auteur)} — ${esc(date)}</span></div></div>`;
 }
