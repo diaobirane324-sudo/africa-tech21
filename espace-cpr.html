@@ -84,6 +84,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--go);outline-offset:
 .item:hover{border-color:var(--cy);background:rgba(0,229,255,.05);transform:translateX(3px)}
 .ic{width:44px;height:44px;flex-shrink:0;border-radius:13px;display:flex;align-items:center;justify-content:center;color:var(--cy);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.4)}
 .ic.go{color:var(--go);background:rgba(230,192,104,.1);border-color:rgba(230,192,104,.4)}.ic.gr{color:var(--gr);background:rgba(0,255,136,.1);border-color:rgba(0,255,136,.4)}
+.ic.rd{color:var(--rd);background:rgba(255,51,85,.1);border-color:rgba(255,51,85,.4)}
 .bd{flex:1;min-width:0}.ti{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ex{color:var(--t3);font-size:.83rem;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mt{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.4rem;font-size:.76rem;color:var(--t2)}.mt i{color:var(--cy);margin-right:.3rem}
@@ -123,6 +124,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--go);outline-offset:
 .vh button{margin-left:auto;background:none;border:none;color:var(--t2);cursor:pointer;font-size:1rem}
 .vt{margin:.7rem 0;font-size:.88rem;line-height:1.5;color:#e6efff;min-height:2.6rem}
 .vc{display:flex;flex-wrap:wrap;gap:.35rem}.vc button{padding:.3rem .7rem;border-radius:99px;border:1px solid var(--bd);background:rgba(0,229,255,.08);color:var(--t2);font-size:.72rem;cursor:pointer}.vc button:hover{color:var(--cy);border-color:var(--cy)}
+.pbar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.35rem}
+.pbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gr),var(--cy));transition:width .4s}
+.pbar.warn i{background:linear-gradient(90deg,var(--or),#ff8c00)}
+.pbar.danger i{background:linear-gradient(90deg,var(--rd),#8b0000)}
+.subtabs{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.subtab{padding:.55rem 1.2rem;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--t2);cursor:pointer;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;transition:.25s}
+.subtab:hover{color:var(--cy);border-color:var(--cy)}
+.subtab.on{background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(75,0,130,.2));color:#fff;border-color:var(--cy)}
+.subview{display:none}.subview.on{display:block}
 @media(max-width:1100px){.g2{grid-template-columns:1fr}}
 @media(max-width:960px){body{padding:.8rem}.shell{grid-template-columns:1fr}.side{position:fixed;top:0;left:0;bottom:0;width:290px;max-height:none;border-radius:0 24px 24px 0;z-index:950;transform:translateX(-110%);transition:transform .3s}.side.on{transform:none}.scrim.on{display:block}.menu{display:inline-flex;align-items:center;justify-content:center}.hero{flex-direction:column;text-align:center;padding:1.6rem 1rem}.ht h2{font-size:1.8rem;letter-spacing:4px}}
 @media(max-width:600px){.item{flex-wrap:wrap}.ia{width:100%;justify-content:flex-end}}
@@ -180,7 +190,7 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 function toast(m,t){const e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;$('toasts').appendChild(e);setTimeout(()=>{e.style.opacity='0';e.style.transition='opacity .5s';setTimeout(()=>e.remove(),500)},3500)}
 
 // ============ CONFIG ============
-const TABS=[['overview','fa-chart-line',"Vue d'ensemble","Pilotez la pédagogie, la recherche et le contrôle CSIV"],['cours','fa-book-open','Cours','Créez et gérez les cours'],['recherches','fa-flask','Recherches','Laboratoire de recherche CPR'],['analyse','fa-microscope','Analyse CSIV','Évaluez les propositions CSIV'],['cahiers','fa-file-contract','Cahiers des charges','Spécifications techniques'],['comm','fa-bullhorn','Communications','Annonces de la CPR'],['rapports','fa-file-lines','Rapports','Rédigez et transmettez vos rapports'],['equipe','fa-users','Équipe CPR','Membres de la cellule'],['cand','fa-user-plus','Candidatures',"Demandes d'adhésion"]];
+const TABS=[['overview','fa-chart-line',"Vue d'ensemble","Pilotez la pédagogie, la recherche et le contrôle CSIV"],['cours','fa-book-open','Cours','Créez et gérez les cours'],['recherches','fa-flask','Recherches','Laboratoire de recherche CPR'],['analyse','fa-microscope','Analyse CSIV','Évaluez les propositions CSIV'],['cahiers','fa-file-contract','Cahiers des charges','Spécifications techniques'],['eleves','fa-user-graduate','Élèves','Tests d\'aptitude et formation'],['comm','fa-bullhorn','Communications','Annonces de la CPR'],['rapports','fa-file-lines','Rapports','Rédigez et transmettez vos rapports'],['equipe','fa-users','Équipe CPR','Membres de la cellule'],['cand','fa-user-plus','Candidatures',"Demandes d'adhésion"]];
 const SIMPLE={
  cours:{tb:'cpr_cours',ic:'fa-book-open',by:'created_by',req:1,ti:'titre',ex:'description',meta:['matiere','niveau'],f:[['titre','Titre','text'],['matiere','Matière',['Informatique','Robotique','Physique','Autre']],['niveau','Niveau',['Débutant','Intermédiaire','Avancé']],['description','Description / contenu','area']]},
  recherches:{tb:'cpr_recherches',ic:'fa-flask',cl:'go',by:'created_by',req:1,ti:'titre',ex:'problematique',meta:['statut'],f:[['titre','Titre','text'],['statut','Statut',['en_cours','terminee','publiee']],['problematique','Problématique','area'],['methodologie','Méthodologie','area'],['resultats','Résultats préliminaires','area']]},
@@ -188,7 +198,7 @@ const SIMPLE={
  equipe:{tb:'cpr_equipe',ic:'fa-user',by:'added_by',req:2,ti:'nom',ex:'role',meta:['membre_id'],f:[['membre_id','ID du membre','text'],['nom','Nom complet','text'],['role','Rôle dans la CPR','text']]}
 };
 const TABLE={comm:'cpr_communications',rapports:'cpr_rapports',...Object.fromEntries(Object.entries(SIMPLE).map(([k,v])=>[k,v.tb]))};
-const editing={};let cur='overview',stats={},curAn=null;
+const editing={};let cur='overview',stats={},curAn=null,subEl='test';
 
 // ============ CONSTRUCTION DES VUES ============
 $('nav').innerHTML=TABS.map(t=>`<button class="ni${t[0]==='overview'?' on':''}" data-go="${t[0]}"><i class="fas ${t[1]}"></i>${t[2]}<span class="cnt" id="c-${t[0]}" hidden>0</span></button>`).join('');
@@ -196,9 +206,13 @@ const fieldHtml=(k,[n,l,t])=>`<div class="fl${t==='area'?' w':''}"><label>${l}</
 const simpleView=k=>{const c=SIMPLE[k];return `<div class="panel"><h2 class="ph"><i class="fas ${c.ic}"></i><span id="ft-${k}">Nouveau</span></h2><div class="fg">${c.f.map(f=>fieldHtml(k,f)).join('')}</div><div class="acts"><button class="btn b-cy" data-a="save" data-k="${k}"><i class="fas fa-save"></i> Enregistrer</button><button class="btn b-gh" data-a="cancel" data-k="${k}" id="cx-${k}" hidden>Annuler</button></div></div><div class="panel"><h2 class="ph"><i class="fas fa-list"></i> Liste</h2><div class="list" id="ls-${k}"></div></div>`};
 const richView=k=>{const r=k==='rapports';return `<div class="panel"><h2 class="ph"><i class="fas ${r?'fa-file-lines':'fa-bullhorn'}"></i>${r?'Nouveau rapport':'Nouvelle communication'}</h2><div class="fg"><div class="fl"><label>Titre</label><input id="${k}-titre"></div>${r?`<div class="fl"><label>Type</label><select id="rapports-type"><option value="mensuel">Mensuel</option><option value="recherche">Recherche</option><option value="incident">Incident</option><option value="autre">Autre</option></select></div>`:''}</div><div class="tbar" id="tb-${k}"></div><div class="paper ed is-empty" id="ed-${k}" contenteditable="true" data-ph="Rédigez ici…"></div><div class="stat"><b id="wc-${k}">0</b> mots · <b id="cc-${k}">0</b> caractères</div><div class="acts">${r?`<button class="btn b-cy" data-a="rapSave"><i class="fas fa-save"></i> Brouillon</button><button class="btn b-gr" data-a="rapSend"><i class="fas fa-paper-plane"></i> Transmettre</button><button class="btn b-go" data-a="rapPdf"><i class="fas fa-file-pdf"></i> PDF</button>`:`<button class="btn b-cy" data-a="commPub"><i class="fas fa-paper-plane"></i> Publier</button>`}<button class="btn b-gh" data-a="clear" data-k="${k}"><i class="fas fa-eraser"></i> Effacer</button></div></div><div class="panel"><h2 class="ph"><i class="fas fa-clock-rotate-left"></i> Historique</h2><div class="list" id="ls-${k}"></div></div>`};
 const plainView=(k,t)=>`<div class="panel"><h2 class="ph"><i class="fas ${TABS.find(x=>x[0]===k)[1]}"></i>${t}</h2><div class="list" id="ls-${k}"></div></div>`;
+const elevesView=()=>`<div class="subtabs"><button class="subtab on" data-sub="test">📝 Test d'aptitude</button><button class="subtab" data-sub="formation">🎓 Formation</button></div><div class="subview on" id="sub-test"><div class="panel"><h2 class="ph"><i class="fas fa-clipboard-check"></i><span id="ft-elevesTest">Nouvel élève — Test</span></h2><div class="fg"><div class="fl"><label>Nom</label><input id="test-nom"></div><div class="fl"><label>Prénom</label><input id="test-prenom"></div><div class="fl"><label>Classe</label><input id="test-classe"></div><div class="fl"><label>École</label><input id="test-ecole"></div><div class="fl"><label>Note de test (0-20)</label><input type="number" id="test-note" min="0" max="20"></div></div><div class="acts"><button class="btn b-cy" data-a="saveTest"><i class="fas fa-save"></i> Enregistrer</button><button class="btn b-gh" data-a="cancelTest" id="cx-elevesTest" hidden>Annuler</button></div></div><div class="panel"><h2 class="ph"><i class="fas fa-list"></i> Élèves en test</h2><div class="list" id="ls-test"></div></div></div><div class="subview" id="sub-formation"><div class="panel"><h2 class="ph"><i class="fas fa-user-graduate"></i> Élèves en formation</h2><div class="list" id="ls-formation"></div></div></div>`;
 $('views').innerHTML=`<section class="view on" id="v-overview"><div class="hero"><div class="emb"><i class="fas fa-graduation-cap"></i><img src="logo-cpr.png" alt="Logo CPR" onerror="this.style.display='none'"></div><div class="ht"><h2>CPR</h2><p>Cellule Pédagogique &amp; de Recherche</p><span class="tag"><i class="fas fa-bolt"></i> AFRICA.TECH21 — Excellence &amp; Innovation</span></div></div><div class="kpis" id="kpis"></div><div class="g2"><div class="panel"><h2 class="ph"><i class="fas fa-bell"></i> À traiter en priorité</h2><div class="list" id="ovTodo"></div></div><div class="panel"><h2 class="ph"><i class="fas fa-clock-rotate-left"></i> Activité récente</h2><div class="list" id="ovFeed"></div></div></div></section>`+
  ['cours','recherches'].map(k=>`<section class="view" id="v-${k}">${simpleView(k)}</section>`).join('')+
- `<section class="view" id="v-analyse">${plainView('analyse','Propositions reçues de la CSIV')}</section><section class="view" id="v-cahiers">${simpleView('cahiers')}</section><section class="view" id="v-comm">${richView('comm')}</section><section class="view" id="v-rapports">${richView('rapports')}</section><section class="view" id="v-equipe">${simpleView('equipe')}</section><section class="view" id="v-cand">${plainView('cand','Candidatures reçues')}</section>`;
+ `<section class="view" id="v-analyse">${plainView('analyse','Propositions reçues de la CSIV')}</section><section class="view" id="v-cahiers">${simpleView('cahiers')}</section><section class="view" id="v-eleves">${elevesView()}</section><section class="view" id="v-comm">${richView('comm')}</section><section class="view" id="v-rapports">${richView('rapports')}</section><section class="view" id="v-equipe">${simpleView('equipe')}</section><section class="view" id="v-cand">${plainView('cand','Candidatures reçues')}</section>`;
+
+// ============ SOUS-ONGLETS ÉLÈVES ============
+document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;subEl=b.dataset.sub;document.querySelectorAll('.subtab').forEach(t=>t.classList.toggle('on',t.dataset.sub===subEl));document.querySelectorAll('.subview').forEach(v=>v.classList.toggle('on',v.id==='sub-'+subEl));if(subEl==='test')loadTest();else loadFormation()});
 
 // ============ ÉDITEURS RICHES ============
 const TB=[['bold','fa-bold'],['italic','fa-italic'],['underline','fa-underline'],['h2','fa-heading'],['insertUnorderedList','fa-list-ul'],['insertOrderedList','fa-list-ol'],['quote','fa-quote-right'],['justifyLeft','fa-align-left'],['justifyCenter','fa-align-center'],['undo','fa-rotate-left'],['redo','fa-rotate-right'],['removeFormat','fa-eraser']];
@@ -239,16 +253,40 @@ const RCH={transmis:['go','Transmis'],valide:['ok','Validé'],rejete:['ba','Reje
 async function loadRap(){const d=await get('cpr_rapports');if(!d)return;$('ls-rapports').innerHTML=d.length?d.map(r=>{const s=RCH[r.statut]||RCH.brouillon;return item('fa-file-lines','gr',esc(r.titre)+`<span class="chip ${s[0]}">${s[1]}</span>`,plain(r.contenu).slice(0,130),`<span><i class="fas fa-tag"></i>${esc(r.type)}</span><span><i class="fas fa-clock"></i>${dt(r.created_at)}</span>`,bt('open','rapports',r.id,'fa-eye','','Ouvrir dans l\'éditeur')+bt('del','rapports',r.id,'fa-trash','d'))}).join(''):empty('fa-file-lines','Aucun rapport','Rédigez votre premier rapport.')}
 async function loadAnalyse(){const d=await get('cpr_projets_analyses');if(!d)return;$('ls-analyse').innerHTML=d.length?d.map(a=>{const s=a.decision==='accepte'?`<span class="chip ok">Accepté ${a.note||0}/10</span>`:a.decision==='rejete'?'<span class="chip ba">Rejeté</span>':'<span class="chip wa">En attente</span>';return item('fa-microscope','',esc(a.projet_titre)+s,plain(a.contenu).slice(0,140),`<span><i class="fas fa-tag"></i>${esc(a.projet_source||'CSIV')}</span><span><i class="fas fa-clock"></i>${dt(a.created_at)}</span>`,bt('analyser','analyse',a.id,'fa-eye','','Analyser'))}).join(''):empty('fa-microscope','Aucune proposition','Les propositions CSIV apparaîtront ici.')}
 async function loadCand(){const d=await get('cpr_candidatures');if(!d)return;$('ls-cand').innerHTML=d.length?d.map(c=>{const s=c.statut==='acceptee'?'<span class="chip ok">Acceptée</span>':c.statut==='refusee'?'<span class="chip ba">Refusée</span>':'<span class="chip wa">En attente</span>';return item('fa-user-plus','',esc(c.nom_complet)+s,esc(String(c.motivation||'').slice(0,140)),`<span><i class="fas fa-id-badge"></i>${esc(c.membre_id)}</span><span><i class="fas fa-tag"></i>${esc(c.domaine||'—')}</span>`,c.statut==='en_attente'?bt('cand','acceptee',c.id,'fa-check','g','Accepter')+bt('cand','refusee',c.id,'fa-xmark','d','Refuser'):'')}).join(''):empty('fa-user-plus','Aucune candidature','Elles apparaîtront ici.')}
-const LOAD={overview:()=>{kpis();overview()},cours:()=>loadSimple('cours'),recherches:()=>loadSimple('recherches'),cahiers:()=>loadSimple('cahiers'),equipe:()=>loadSimple('equipe'),comm:loadComm,rapports:loadRap,analyse:loadAnalyse,cand:loadCand};
+
+// ============ ÉLÈVES ============
+let editingTest=null;
+function pbar(p){const cls=p>50?'':p>25?' warn':' danger';return `<div class="pbar${cls}"><i style="width:${p}%"></i></div>`}
+async function loadTest(){
+ const d=await get('cpr_eleves_test');if(!d)return;
+ $('ls-test').innerHTML=d.length?d.map(e=>{
+  const s=e.statut_test==='reussi'?'<span class="chip ok">Réussi</span>':e.statut_test==='echoue'?'<span class="chip ba">Échoué</span>':'<span class="chip wa">En attente</span>';
+  const note=e.note_test!=null?`<span><i class="fas fa-star"></i>Note : ${e.note_test}/20</span>`:'<span><i class="fas fa-star"></i>Non noté</span>';
+  return item('fa-user-graduate','',esc(e.prenom+' '+e.nom)+s,`${esc(e.classe||'—')} · ${esc(e.ecole||'—')}`,note+`<span><i class="fas fa-clock"></i>${dt(e.created_at)}</span>`,bt('editTest','test',e.id,'fa-pen','','Modifier')+bt('delTest','test',e.id,'fa-trash','d','Supprimer'))
+ }).join(''):empty('fa-user-graduate','Aucun élève en test','Ajoutez un élève avec sa note (0-20).');
+}
+async function loadFormation(){
+ const d=await get('cpr_eleves_formation');if(!d)return;
+ $('ls-formation').innerHTML=d.length?d.map(e=>{
+  const s=e.statut==='actif'?'<span class="chip ok">Actif</span>':e.statut==='exclu'?'<span class="chip ba">Exclu</span>':e.statut==='remplace'?'<span class="chip go">Remplacé</span>':'<span class="chip wa">'+esc(e.statut)+'</span>';
+  const pts=e.points??100;const pb=pbar(pts);
+  return item('fa-user-graduate',pts<=10?'rd':'gr',esc(e.prenom+' '+e.nom)+s,`${esc(e.classe||'—')} · ${esc(e.ecole||'—')}`,
+   `<span><i class="fas fa-star"></i>Admission : ${e.note_admission??'—'}/20</span><span><i class="fas fa-coins"></i>${pts} points</span><span><i class="fas fa-clock"></i>${dt(e.created_at)}</span>${pb}`,
+   (e.statut==='actif'?bt('removePoints','formation',e.id,'fa-minus','','Retirer des points'):'')+bt('delFormation','formation',e.id,'fa-trash','d','Supprimer'))
+ }).join(''):empty('fa-user-graduate','Aucun élève en formation','Les élèves réussissant le test (≥10/20) apparaîtront ici automatiquement.');
+}
+async function loadEleves(){if(subEl==='test')await loadTest();else await loadFormation();kpis()}
+
+const LOAD={overview:()=>{kpis();overview()},cours:()=>loadSimple('cours'),recherches:()=>loadSimple('recherches'),cahiers:()=>loadSimple('cahiers'),equipe:()=>loadSimple('equipe'),comm:loadComm,rapports:loadRap,analyse:loadAnalyse,cand:loadCand,eleves:loadEleves};
 
 // ============ VUE D'ENSEMBLE ============
 const cnt=async(t,f)=>{let q=sb.from(t).select('id',{count:'exact',head:true});if(f)q=q.eq(f[0],f[1]);const{count}=await q;return count||0};
 async function kpis(){
- const[a,b,c,d,e,f,g]=await Promise.all([cnt('cpr_cours'),cnt('cpr_recherches',['statut','en_cours']),cnt('cpr_projets_analyses',['decision','en_attente']),cnt('cpr_rapports'),cnt('cpr_equipe'),cnt('cpr_candidatures',['statut','en_attente']),cnt('cpr_cahiers')]);
- stats={cours:a,recherches:b,analyse:c,rapports:d,equipe:e,cand:f,cahiers:g};
- const K=[['fa-book-open',a,'Cours','var(--cy)','cours'],['fa-flask',b,'Recherches en cours','var(--go)','recherches'],['fa-microscope',c,'Analyses en attente','var(--or)','analyse'],['fa-file-lines',d,'Rapports','var(--gr)','rapports'],['fa-users',e,"Membres de l'équipe",'var(--cy)','equipe'],['fa-user-plus',f,'Candidatures en attente','var(--rd)','cand']];
+ const[a,b,c,d,e,f,g,h]=await Promise.all([cnt('cpr_cours'),cnt('cpr_recherches',['statut','en_cours']),cnt('cpr_projets_analyses',['decision','en_attente']),cnt('cpr_rapports'),cnt('cpr_equipe'),cnt('cpr_candidatures',['statut','en_attente']),cnt('cpr_cahiers'),cnt('cpr_eleves_formation',['statut','actif'])]);
+ stats={cours:a,recherches:b,analyse:c,rapports:d,equipe:e,cand:f,cahiers:g,eleves:h};
+ const K=[['fa-book-open',a,'Cours','var(--cy)','cours'],['fa-flask',b,'Recherches en cours','var(--go)','recherches'],['fa-microscope',c,'Analyses en attente','var(--or)','analyse'],['fa-file-lines',d,'Rapports','var(--gr)','rapports'],['fa-users',e,"Membres de l'équipe",'var(--cy)','equipe'],['fa-user-plus',f,'Candidatures en attente','var(--rd)','cand'],['fa-user-graduate',h,'Élèves en formation','var(--gr)','eleves']];
  $('kpis').innerHTML=K.map(k=>`<button class="kpi" style="--a:${k[3]}" data-go="${k[4]}"><i class="fas ${k[0]}"></i><div><b>${k[1]}</b><span>${k[2]}</span></div></button>`).join('');
- Object.entries({cours:a,recherches:b,cahiers:g,rapports:d,equipe:e,analyse:c,cand:f}).forEach(([k,v])=>{const el=$('c-'+k);el.textContent=v;el.hidden=!v;el.classList.toggle('al',(k==='analyse'||k==='cand')&&v>0)});
+ Object.entries({cours:a,recherches:b,cahiers:g,rapports:d,equipe:e,analyse:c,cand:f,eleves:h}).forEach(([k,v])=>{const el=$('c-'+k);el.textContent=v;el.hidden=!v;el.classList.toggle('al',(k==='analyse'||k==='cand')&&v>0)});
 }
 async function overview(){
  const[an,ca]=await Promise.all([sb.from('cpr_projets_analyses').select('id,projet_titre,created_at').eq('decision','en_attente').limit(4),sb.from('cpr_candidatures').select('id,nom_complet,created_at').eq('statut','en_attente').limit(4)]);
@@ -286,7 +324,32 @@ const ACT={
  async decide(dec,_,b){if(!curAn)return;const note=Math.min(10,Math.max(0,parseInt($('mNote').value)||0));
   await busy(b,async()=>{const{error}=await sb.from('cpr_projets_analyses').update({note,decision:dec,commentaire:val('mCom'),analyse_par:mid}).eq('id',curAn.id);if(error)return toast('Erreur : '+error.message,'error');toast(dec==='accepte'?'Projet accepté':'Projet rejeté','success');say(dec==='accepte'?`Projet accepté avec la note ${note} sur 10.`:'Projet rejeté.');ACT.mClose();loadAnalyse();kpis()})},
  async cand(st,id){const{error}=await sb.from('cpr_candidatures').update({statut:st,traite_par:mid}).eq('id',id);if(error)return toast('Erreur : '+error.message,'error');toast(st==='acceptee'?'Candidature acceptée':'Candidature refusée','success');say(st==='acceptee'?'Candidature acceptée.':'Candidature refusée.');loadCand();kpis()},
- goto(k){go(k)}
+ goto(k){go(k)},
+
+ // ---- ÉLÈVES ----
+ async saveTest(_,__,b){const p={nom:val('test-nom'),prenom:val('test-prenom'),classe:val('test-classe'),ecole:val('test-ecole'),note_test:val('test-note')===''?null:parseInt(val('test-note'))};
+  if(!p.nom||!p.prenom)return toast('Nom et prénom obligatoires','warn');
+  if(p.note_test!=null&&(p.note_test<0||p.note_test>20))return toast('La note doit être entre 0 et 20','warn');
+  p.created_by=mid;
+  await busy(b,async()=>{const{error}=editingTest?await sb.from('cpr_eleves_test').update(p).eq('id',editingTest):await sb.from('cpr_eleves_test').insert(p);
+   if(error)return toast('Erreur : '+error.message,'error');
+   toast(editingTest?'Élève modifié':'Élève enregistré','success');
+   if(p.note_test!=null&&p.note_test>=10)say(`Élève ${p.prenom} ${p.nom} admis en formation avec ${p.note_test} sur 20.`);
+   else if(p.note_test!=null)say(`Élève ${p.prenom} ${p.nom} noté ${p.note_test} sur 20. Échec au test.`);
+   ACT.cancelTest();loadTest();kpis()})},
+ cancelTest(){editingTest=null;['nom','prenom','classe','ecole','note'].forEach(n=>$('test-'+n).value='');$('ft-elevesTest').textContent='Nouvel élève — Test';$('cx-elevesTest').hidden=true},
+ async editTest(_,id){const{data}=await sb.from('cpr_eleves_test').select('*').eq('id',id).single();if(!data)return;editingTest=id;['nom','prenom','classe','ecole','note'].forEach(n=>$('test-'+n).value=data[n==='note'?'note_test':n]??'');$('ft-elevesTest').textContent='Modifier — Test';$('cx-elevesTest').hidden=false;window.scrollTo({top:0,behavior:'smooth'})},
+ async delTest(_,id){if(!confirm('Supprimer cet élève du test ?'))return;const{error}=await sb.from('cpr_eleves_test').delete().eq('id',id);if(error)return toast('Erreur : '+error.message,'error');toast('Supprimé','success');loadTest();kpis()},
+ async removePoints(_,id){const{data}=await sb.from('cpr_eleves_formation').select('*').eq('id',id).single();if(!data)return;
+  const input=prompt(`Combien de points retirer à ${data.prenom} ${data.nom} ?\n(points actuels : ${data.points}/100)`,'10');
+  if(input===null)return;const n=parseInt(input);if(isNaN(n)||n<=0)return toast('Nombre invalide','warn');
+  const newPts=Math.max(0,data.points-n);const st=newPts<=10?'exclu':'actif';
+  const{error}=await sb.from('cpr_eleves_formation').update({points:newPts,statut:st,motif_exclusion:st==='exclu'?'Points insuffisants (≤10)':null}).eq('id',id);
+  if(error)return toast('Erreur : '+error.message,'error');
+  toast(`${n} points retirés. Nouveau total : ${newPts}/100`,'success');
+  if(st==='exclu')say(`${data.prenom} ${data.nom} est exclu. Il ne lui reste que ${newPts} points.`);
+  loadFormation();kpis()},
+ async delFormation(_,id){if(!confirm('Supprimer cet élève de la formation ?'))return;const{error}=await sb.from('cpr_eleves_formation').delete().eq('id',id);if(error)return toast('Erreur : '+error.message,'error');toast('Supprimé','success');loadFormation();kpis()}
 };
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const b=e.target.closest('[data-a]');if(!b||!ACT[b.dataset.a])return;const{a,k,id}=b.dataset;ACT[a](k,id,b)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ACT.mClose()});
@@ -301,7 +364,7 @@ function say(t){if(!t)return;vp(t,active?'pa':null);if(!synth)return;synth.cance
  setTimeout(()=>{const parts=(t.match(/[^.!?]+[.!?]?/g)||[t]).map(s=>s.trim()).filter(Boolean);speaking=true;
   parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='fr-FR';u.rate=.95+Math.random()*.05;u.pitch=1+(Math.random()*.06-.03);
    const end=()=>{if(i===parts.length-1){speaking=false;if(active)vp(null,'ec')}};u.onend=end;u.onerror=end;synth.speak(u)})},60)}
-const CHIPS=['Ouvre les rapports','Combien de candidatures','Lis le dernier rapport','Qu\'est-ce que je dois traiter','Dicte','Aide'];
+const CHIPS=['Ouvre les élèves','Résumé des élèves','Combien de candidatures','Lis le dernier rapport','Qu\'est-ce que je dois traiter','Dicte','Aide'];
 $('vC').innerHTML=CHIPS.map(c=>`<button>${c}</button>`).join('');
 $('vC').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')cmd(norm(e.target.textContent))});
 function startVoice(){
@@ -317,8 +380,8 @@ function stopVoice(msg){active=false;dict=null;try{rec&&rec.stop()}catch(x){}if(
 $('orb').onclick=()=>active?stopVoice('À bientôt.'):startVoice();
 $('vX').onclick=()=>stopVoice();
 
-const SYN={overview:['vue','accueil','ensemble','tableau de bord'],cours:['cours'],recherches:['recherche'],analyse:['analyse','csiv'],cahiers:['cahier'],comm:['communication'],rapports:['rapport'],equipe:['equipe'],cand:['candidature']};
-const NAMES={cours:'cours',recherches:'recherches en cours',analyse:'analyses en attente',rapports:'rapports',equipe:"membres dans l'équipe",cand:'candidatures en attente',cahiers:'cahiers des charges'};
+const SYN={overview:['vue','accueil','ensemble','tableau de bord'],cours:['cours'],recherches:['recherche'],analyse:['analyse','csiv'],cahiers:['cahier'],eleves:['eleve','etudiant','formation'],comm:['communication'],rapports:['rapport'],equipe:['equipe'],cand:['candidature']};
+const NAMES={cours:'cours',recherches:'recherches en cours',analyse:'analyses en attente',rapports:'rapports',equipe:"membres dans l'équipe",cand:'candidatures en attente',cahiers:'cahiers des charges',eleves:'élèves en formation'};
 const plural=(n,w)=>`${n} ${w}`;
 function handle(raw){const n=norm(raw);if(dict){if(/(fin de dictee|termine la dictee|arrete la dictee|fin de la dictee)/.test(n)){dict=null;return say('Dictée terminée.')}return insert(raw)}cmd(n)}
 function insert(raw){let t=' '+raw.replace(/\s+(virgule)\b/gi,',').replace(/\s+(point d'interrogation)\b/gi,'?').replace(/\s+(point)\b/gi,'.').replace(/(à|a) la ligne/gi,'\n');dict.focus();
@@ -330,13 +393,16 @@ function cmd(n){
  const has=(...w)=>w.some(x=>n.includes(x));
  if(has('silence','tais toi','arrete de parler')){synth.cancel();speaking=false;return vp('Silence.','ec')}
  if(has('au revoir','desactive','eteins','merci beaucoup'))return stopVoice('À bientôt.');
- if(has('aide','que peux tu faire','quelles commandes'))return say("Je peux ouvrir une section, vous donner les chiffres, lire le dernier rapport, dicter un texte, enregistrer ou publier. Dites par exemple : ouvre les rapports, combien de candidatures, ou dicte.");
+ if(has('aide','que peux tu faire','quelles commandes'))return say("Je peux ouvrir une section, vous donner les chiffres, lire le dernier rapport, dicter un texte, faire un résumé des élèves. Dites par exemple : ouvre les élèves, résumé des élèves, combien de candidatures, ou dicte.");
  if(has('dicte','dictee'))return startDict();
+ if(has('resume des eleves','etat des eleves','bilan eleves'))return readEleves();
+ if(has('eleves en danger','eleves faibles','proches exclusion'))return readDanger();
  if(!$('mod').classList.contains('on')===false&&has('accepte','rejette','refuse')){return ACT.decide(has('rejette','refuse')?'rejete':'accepte')}
  if(has('enregistre','sauvegarde','publie','transmets','transmettre')){
   if(SIMPLE[cur])return $('v-'+cur).querySelector('[data-a=save]').click();
   if(cur==='comm')return ACT.commPub();
   if(cur==='rapports')return has('transmets','transmettre')?ACT.rapSend():ACT.rapSave();
+  if(cur==='eleves')return $('v-eleves').querySelector('[data-a=saveTest]').click();
   return say("Il n'y a rien à enregistrer dans cette section.")}
  if(has('dernier rapport','lis le rapport'))return readReport();
  if(has('a traiter','en attente','que dois je','priorite','urgent'))return readTodo();
@@ -348,6 +414,18 @@ function cmd(n){
 }
 async function readReport(){const{data}=await sb.from('cpr_rapports').select('titre,contenu').order('created_at',{ascending:false}).limit(1);if(!data||!data.length)return say('Aucun rapport disponible.');say(`Dernier rapport : ${data[0].titre}. ${String(data[0].contenu||'').replace(/<[^>]*>?/g,' ').replace(/\s+/g,' ').slice(0,450)}`)}
 async function readTodo(){await kpis();const a=stats.analyse,c=stats.cand;if(!a&&!c)return say('Tout est à jour, rien en attente.');say(`Vous avez ${a} analyse${a>1?'s':''} CSIV et ${c} candidature${c>1?'s':''} en attente.`)}
+async function readEleves(){
+ const[test,form]=await Promise.all([sb.from('cpr_eleves_test').select('id',{count:'exact',head:true}),sb.from('cpr_eleves_formation').select('id,statut',{count:'exact'})]);
+ const t=test.count||0;const all=form.data||[];const act=all.filter(e=>e.statut==='actif').length;const ex=all.filter(e=>e.statut==='exclu').length;
+ const rep=all.filter(e=>e.statut==='remplace').length;
+ say(`Résumé des élèves. ${t} élève${t>1?'s':''} en test d'aptitude. ${act} élève${act>1?'s':''} actif${act>1?'s':''} en formation. ${ex} exclu${ex>1?'s':''}. ${rep} remplacé${rep>1?'s':''}.`);
+}
+async function readDanger(){
+ const{data}=await sb.from('cpr_eleves_formation').select('nom,prenom,points').eq('statut','actif').lte('points',30).order('points',{ascending:true});
+ if(!data||!data.length)return say('Aucun élève en danger. Tous ont plus de 30 points.');
+ const list=data.map(e=>`${e.prenom} ${e.nom} avec ${e.points} points`).join(', ');
+ say(`Attention, ${data.length} élève${data.length>1?'s':''} en danger : ${list}.`);
+}
 
 kpis().then(overview);
 })();
