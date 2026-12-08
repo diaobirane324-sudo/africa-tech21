@@ -467,7 +467,7 @@ function cmd(n){
   return say("Il n'y a rien à enregistrer dans cette section.")}
  if(has('dernier rapport','lis le rapport'))return readReport();
  if(has('a traiter','en attente','que dois je','priorite','urgent'))return readTodo();
- if(has('combien','statistique','bilan','chiffres','etat de la'))){
+ if(has('combien','statistique','bilan','chiffres','etat de la')){
   for(const[k,v]of Object.entries(SYN)){if(k!=='overview'&&stats[k]!==undefined&&v.some(w=>n.includes(w)))return say(`Il y a ${plural(stats[k],NAMES[k])}.`)}
   return say(`Voici l'état de la CPR. ${Object.entries(NAMES).map(([k,l])=>plural(stats[k]||0,l)).join('. ')}.`)}
  for(const[k,v]of Object.entries(SYN)){if(v.some(w=>n.includes(w))){go(k);return say(`Section ${TABS.find(t=>t[0]===k)[2]}.`)}}
