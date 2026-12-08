@@ -19,6 +19,9 @@
             --text-secondary: #a0c0d8;
             --glass: rgba(135, 206, 235, 0.05);
             --glass-border: rgba(135, 206, 235, 0.2);
+            --green: #00ff88;
+            --gold: #ffd700;
+            --red: #ff4560;
         }
         body {
             background: 
@@ -185,6 +188,44 @@
             height: 100%; background: linear-gradient(90deg, var(--sky-blue-deep), var(--sky-blue));
             width: 0%; transition: width 0.3s ease;
         }
+        /* Rémunération */
+        .solde-box {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .solde-card {
+            background: rgba(0, 255, 136, 0.06); border: 1px solid rgba(0, 255, 136, 0.35);
+            border-radius: 16px; padding: 1.3rem;
+        }
+        .solde-card.gold { background: rgba(255, 215, 0, 0.06); border-color: rgba(255, 215, 0, 0.4); }
+        .solde-card.blue { background: rgba(135, 206, 235, 0.08); border-color: rgba(135, 206, 235, 0.35); }
+        .solde-card .lbl { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); }
+        .solde-card .val { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; margin-top: 0.4rem; color: var(--green); }
+        .solde-card.gold .val { color: var(--gold); }
+        .solde-card.blue .val { color: var(--sky-blue); }
+        .histo-item {
+            display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1rem;
+            background: rgba(0, 0, 0, 0.25); border: 1px solid var(--glass-border);
+            border-radius: 12px; margin-bottom: 0.6rem; flex-wrap: wrap;
+        }
+        .histo-item .t { flex: 1; min-width: 160px; }
+        .histo-item .t b { display: block; font-size: 0.95rem; }
+        .histo-item .t small { color: var(--text-secondary); font-size: 0.8rem; }
+        .histo-item .amt { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--green); }
+        .msg-card {
+            background: rgba(255, 215, 0, 0.06); border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 16px; padding: 1.4rem; margin-bottom: 1rem;
+        }
+        .msg-card.coti { background: rgba(0, 255, 136, 0.05); border-color: rgba(0, 255, 136, 0.35); }
+        .msg-card .type { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+        .msg-card.coti .type { color: var(--green); }
+        .msg-card .question { color: #fff; font-size: 1.02rem; line-height: 1.6; margin-bottom: 1rem; }
+        .msg-card .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .btn-oui { background: linear-gradient(135deg, #008844, var(--green)); color: #031a0a; padding: 0.7rem 1.4rem; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; }
+        .btn-non { background: rgba(255, 71, 87, 0.2); border: 1px solid var(--red); color: var(--red); padding: 0.7rem 1.4rem; border-radius: 10px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; }
+        .btn-oui:hover, .btn-non:hover { transform: translateY(-2px); }
+        .answered { color: var(--text-secondary); font-size: 0.88rem; }
+        .answered b { color: var(--green); }
         @media (max-width: 768px) {
             body { padding: 1rem; }
             .page-header h1 { font-size: 1.8rem; }
@@ -203,10 +244,21 @@
 
         <header class="page-header">
             <h1><i class="fas fa-cloud-upload-alt"></i> DÉPOSER MON TRAVAIL</h1>
-            <p class="subtitle">Déposez votre travail PDF — il sera corrigé par le Responsable des Projets</p>
+            <p class="subtitle">Déposez votre travail PDF — il sera corrigé par la Cellule Pédagogique et de Recherche (CPR)</p>
         </header>
 
-        <!-- ZONE DÉPÔT -->
+        <div class="section">
+            <h2><i class="fas fa-coins"></i> MA RÉMUNÉRATION</h2>
+            <div class="solde-box" id="soldeBox">
+                <div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>
+            </div>
+        </div>
+
+        <div class="section" id="msgSection" style="display:none;">
+            <h2><i class="fas fa-envelope-open-text"></i> MESSAGES DE LA FINANCE</h2>
+            <div id="msgBox"></div>
+        </div>
+
         <div class="section" id="depotSection">
             <h2><i class="fas fa-file-upload"></i> NOUVEAU DÉPÔT</h2>
             <div id="depotContenu">
@@ -214,7 +266,13 @@
             </div>
         </div>
 
-        <!-- MES DÉPÔTS -->
+        <div class="section">
+            <h2><i class="fas fa-clock-rotate-left"></i> HISTORIQUE DE MES GAINS</h2>
+            <div id="histoRemu">
+                <div class="loading-text"><div class="loading-spinner"></div> Chargement...</div>
+            </div>
+        </div>
+
         <div class="section">
             <h2><i class="fas fa-folder-open"></i> MES DÉPÔTS</h2>
             <div id="mesTravaux">
@@ -236,6 +294,11 @@
         const memberId = localStorage.getItem('memberId') || '';
         const memberNom = localStorage.getItem('memberNom') || '';
         const memberPrenom = localStorage.getItem('memberPrenom') || '';
+
+        // Échappe tout HTML pour éviter les injections XSS
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
 
         function showToast(msg, type='') {
             const old = document.querySelector('.toast'); if (old) old.remove();
@@ -262,7 +325,6 @@
                 if (error) throw error;
 
                 mesTravauxCache = data || [];
-
                 const enAttente = mesTravauxCache.find(t => t.statut === 'en_attente');
 
                 if (enAttente) {
@@ -271,11 +333,11 @@
                             <i class="fas fa-hourglass-half"></i>
                             <h3>DÉPÔT BLOQUÉ</h3>
                             <p>Vous avez un travail en attente de correction.</p>
-                            <p style="margin-top:0.8rem;">Veuillez attendre la correction du <strong>Responsable des Projets</strong> avant de déposer un nouveau travail.</p>
+                            <p style="margin-top:0.8rem;">Veuillez attendre la correction de la <strong>CPR</strong> avant de déposer un nouveau travail.</p>
                         </div>
                         <div class="travail-item">
-                            <div class="title"><i class="fas fa-file-pdf" style="color:#87ceeb;"></i> ${enAttente.fichier_nom}</div>
-                            <div class="meta">📅 Déposé le ${enAttente.date_depot}</div>
+                            <div class="title"><i class="fas fa-file-pdf" style="color:#87ceeb;"></i> ${esc(enAttente.fichier_nom)}</div>
+                            <div class="meta">📅 Déposé le ${esc(enAttente.date_depot)}</div>
                             <div class="status-badge status-en_attente" style="margin-top:0.8rem;">
                                 <i class="fas fa-clock"></i> EN ATTENTE DE CORRECTION
                             </div>
@@ -307,7 +369,7 @@
                     });
                 }
             } catch (e) {
-                c.innerHTML = '<div class="empty-state">❌ ' + e.message + '</div>';
+                c.innerHTML = '<div class="empty-state">❌ ' + esc(e.message) + '</div>';
             }
         }
 
@@ -402,32 +464,188 @@
                         correctionBlock = `
                             <div class="correction-box">
                                 <div class="label">Note</div>
-                                <div class="note-value">${t.note || '--'}/20</div>
+                                <div class="note-value">${t.note != null ? esc(t.note) : '--'}/20</div>
                                 <div class="label" style="margin-top:1rem;">Correction</div>
-                                <div class="content">${t.correction || 'Aucun commentaire.'}</div>
-                                ${t.date_correction ? `<div class="meta" style="margin-top:0.8rem;">Corrigé le ${t.date_correction} par ${t.correcteur || 'Responsable'}</div>` : ''}
+                                <div class="content">${esc(t.correction || 'Aucun commentaire.')}</div>
+                                ${t.date_correction ? `<div class="meta" style="margin-top:0.8rem;">Corrigé le ${esc(t.date_correction)} par ${esc(t.correcteur || 'Responsable')}</div>` : ''}
+                                <div class="meta" style="margin-top:0.4rem;color:#00ff88;font-weight:700;">
+                                    💰 Rémunération : ${(t.note != null && t.note >= 11) ? 50 : 0} FCFA
+                                </div>
                             </div>
                         `;
                     }
 
                     return `
                         <div class="travail-item">
-                            <div class="title"><i class="fas fa-file-pdf" style="color:#87ceeb;"></i> ${t.fichier_nom}</div>
-                            <div class="meta">📅 Déposé le ${t.date_depot}</div>
-                            ${t.commentaire ? `<div class="meta" style="margin-top:0.4rem;">💬 ${t.commentaire}</div>` : ''}
+                            <div class="title"><i class="fas fa-file-pdf" style="color:#87ceeb;"></i> ${esc(t.fichier_nom)}</div>
+                            <div class="meta">📅 Déposé le ${esc(t.date_depot)}</div>
+                            ${t.commentaire ? `<div class="meta" style="margin-top:0.4rem;">💬 ${esc(t.commentaire)}</div>` : ''}
                             <div style="margin-top:0.8rem;">${statutBadge}</div>
                             ${correctionBlock}
                         </div>
                     `;
                 }).join('');
             } catch (e) {
-                c.innerHTML = '<div class="empty-state">❌ ' + e.message + '</div>';
+                c.innerHTML = '<div class="empty-state">❌ ' + esc(e.message) + '</div>';
+            }
+        }
+
+        async function chargerSolde() {
+            const box = document.getElementById('soldeBox');
+            try {
+                const { data, error } = await supabaseClient
+                    .from('remuneration_soldes')
+                    .select('*')
+                    .eq('membre_id', memberId)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                if (!data) {
+                    box.innerHTML = `
+                        <div class="solde-card blue"><div class="lbl">Solde actuel</div><div class="val">0 FCFA</div></div>
+                        <div class="solde-card gold"><div class="lbl">Total gagné</div><div class="val">0 FCFA</div></div>
+                        <div class="solde-card"><div class="lbl">Total débloqué</div><div class="val">0 FCFA</div></div>
+                    `;
+                    return;
+                }
+
+                box.innerHTML = `
+                    <div class="solde-card blue"><div class="lbl">Solde actuel</div><div class="val">${esc(data.solde_actuel || 0)} FCFA</div></div>
+                    <div class="solde-card gold"><div class="lbl">Total gagné</div><div class="val">${esc(data.total_gagne || 0)} FCFA</div></div>
+                    <div class="solde-card"><div class="lbl">Total débloqué</div><div class="val">${esc(data.total_debloque || 0)} FCFA</div></div>
+                `;
+            } catch (e) {
+                box.innerHTML = '<div class="empty-state">❌ ' + esc(e.message) + '</div>';
+            }
+        }
+
+        async function chargerHistoriqueRemu() {
+            const c = document.getElementById('histoRemu');
+            try {
+                const { data, error } = await supabaseClient
+                    .from('remuneration_credits')
+                    .select('*')
+                    .eq('membre_id', memberId)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    c.innerHTML = '<div class="empty-state"><i class="fas fa-coins"></i><p>Aucun gain pour le moment. Déposez un travail pour commencer à gagner.</p></div>';
+                    return;
+                }
+
+                c.innerHTML = data.map(r => `
+                    <div class="histo-item">
+                        <div class="t">
+                            <b>Travail #${esc(String(r.travail_id).slice(0, 8))}</b>
+                            <small>Note : ${r.note != null ? esc(r.note) : '--'}/20 · ${new Date(r.created_at).toLocaleDateString('fr-FR')}</small>
+                        </div>
+                        <div class="amt">+${esc(r.montant || 0)} FCFA</div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                c.innerHTML = '<div class="empty-state">❌ ' + esc(e.message) + '</div>';
+            }
+        }
+
+        async function chargerMessages() {
+            const sec = document.getElementById('msgSection');
+            const box = document.getElementById('msgBox');
+            try {
+                const { data, error } = await supabaseClient
+                    .from('remuneration_messages')
+                    .select('*')
+                    .eq('membre_id', memberId)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    sec.style.display = 'none';
+                    return;
+                }
+
+                sec.style.display = 'block';
+
+                box.innerHTML = data.map(m => {
+                    const isWave = m.type === 'wave';
+                    const answered = m.reponse != null && m.reponse !== '';
+                    return `
+                        <div class="msg-card ${isWave ? '' : 'coti'}">
+                            <div class="type">${isWave ? '💸 Paiement Wave' : '🤝 Cotisation'}</div>
+                            <div class="question">${esc(m.message || (isWave ? "Est-ce que vous voulez qu'on vous envoie l'argent par Wave ?" : "Souhaitez-vous côtiser pour le mois prochain ?"))}</div>
+                            ${answered
+                                ? `<div class="answered">Votre réponse : <b>${m.reponse === 'oui' ? 'Oui' : 'Non'}</b></div>`
+                                : `<div class="actions">
+                                    <button class="btn-oui" onclick="repondreMessage('${esc(m.id)}', 'oui')">✓ Oui</button>
+                                    <button class="btn-non" onclick="repondreMessage('${esc(m.id)}', 'non')">✗ Non</button>
+                                  </div>`
+                            }
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                box.innerHTML = '<div class="empty-state">❌ ' + esc(e.message) + '</div>';
+            }
+        }
+
+        async function repondreMessage(msgId, reponse) {
+            try {
+                // Empêche de répondre deux fois : vérifie que reponse est encore NULL
+                const { data: current, error: readErr } = await supabaseClient
+                    .from('remuneration_messages')
+                    .select('reponse')
+                    .eq('id', msgId)
+                    .single();
+
+                if (readErr) throw readErr;
+                if (current && current.reponse != null && current.reponse !== '') {
+                    showToast('⚠️ Vous avez déjà répondu à ce message.', 'error');
+                    chargerMessages();
+                    return;
+                }
+
+                const { error } = await supabaseClient
+                    .from('remuneration_messages')
+                    .update({ reponse, statut: 'repondu' })
+                    .eq('id', msgId)
+                    .is('reponse', null);
+
+                if (error) throw error;
+
+                const { data: msg } = await supabaseClient
+                    .from('remuneration_messages')
+                    .select('deblocage_id, type')
+                    .eq('id', msgId)
+                    .single();
+
+                if (msg && msg.deblocage_id) {
+                    if (msg.type === 'wave') {
+                        await supabaseClient.from('remuneration_deblocages')
+                            .update({ wave_envoye: reponse === 'oui' })
+                            .eq('id', msg.deblocage_id);
+                    } else if (msg.type === 'cotisation') {
+                        await supabaseClient.from('remuneration_deblocages')
+                            .update({ cotisation_repondue: true, cotisation_choisie: reponse === 'oui' })
+                            .eq('id', msg.deblocage_id);
+                    }
+                }
+
+                showToast('✅ Réponse enregistrée');
+                chargerMessages();
+            } catch (e) {
+                showToast('❌ ' + e.message, 'error');
             }
         }
 
         chargerEtatDepot();
         chargerMesTravaux();
-        <script src="tracker.js"></script>
+        chargerSolde();
+        chargerHistoriqueRemu();
+        chargerMessages();
     </script>
+    <script src="tracker.js"></script>
 </body>
 </html>
