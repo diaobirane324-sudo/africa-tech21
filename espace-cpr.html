@@ -167,6 +167,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--go);outline-offset:
   <div class="fl" style="margin-top:1rem"><label>Commentaire</label><textarea id="mCom" rows="4" placeholder="Votre analyse…"></textarea></div>
   <div class="acts" style="justify-content:flex-end"><button class="btn b-gh" data-a="mClose">Fermer</button><button class="btn b-rd" data-a="decide" data-k="rejete">Rejeter</button><button class="btn b-gr" data-a="decide" data-k="accepte">Accepter</button></div>
 </div></div>
+
+<div class="modal" id="corrMod"><div class="mc">
+  <h2 id="cTi">Corriger le travail</h2><p class="sub" id="cMe"></p>
+  <div class="fl"><label>Note (0-20)</label><input type="number" id="cNote" min="0" max="20" value="10"></div>
+  <div class="fl" style="margin-top:1rem"><label>Correction / commentaire</label><textarea id="cCom" rows="5" placeholder="Votre correction détaillée…"></textarea></div>
+  <div style="margin-top:1rem;padding:.9rem 1rem;border-radius:12px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.35);font-size:.88rem;color:var(--t2)">
+    <i class="fas fa-coins" style="color:var(--gr)"></i> Rémunération : <b id="cRemu" style="color:var(--gr)">0 FCFA</b> <span style="color:var(--t3)">(50 FCFA si note ≥ 11)</span>
+  </div>
+  <div class="acts" style="justify-content:flex-end"><button class="btn b-gh" data-a="cClose">Fermer</button><button class="btn b-gr" data-a="saveCorr"><i class="fas fa-check"></i> Valider la correction</button></div>
+</div></div>
+
 <div class="toasts" id="toasts"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -190,7 +201,7 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 function toast(m,t){const e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;$('toasts').appendChild(e);setTimeout(()=>{e.style.opacity='0';e.style.transition='opacity .5s';setTimeout(()=>e.remove(),500)},3500)}
 
 // ============ CONFIG ============
-const TABS=[['overview','fa-chart-line',"Vue d'ensemble","Pilotez la pédagogie, la recherche et le contrôle CSIV"],['cours','fa-book-open','Cours','Créez et gérez les cours'],['recherches','fa-flask','Recherches','Laboratoire de recherche CPR'],['analyse','fa-microscope','Analyse CSIV','Évaluez les propositions CSIV'],['cahiers','fa-file-contract','Cahiers des charges','Spécifications techniques'],['eleves','fa-user-graduate','Élèves','Tests d\'aptitude et formation'],['comm','fa-bullhorn','Communications','Annonces de la CPR'],['rapports','fa-file-lines','Rapports','Rédigez et transmettez vos rapports'],['equipe','fa-users','Équipe CPR','Membres de la cellule'],['cand','fa-user-plus','Candidatures',"Demandes d'adhésion"]];
+const TABS=[['overview','fa-chart-line',"Vue d'ensemble","Pilotez la pédagogie, la recherche et le contrôle CSIV"],['travaux','fa-file-circle-check','Travaux à corriger',"Corrigez les travaux déposés par les membres et attribuez les notes"],['cours','fa-book-open','Cours','Créez et gérez les cours'],['recherches','fa-flask','Recherches','Laboratoire de recherche CPR'],['analyse','fa-microscope','Analyse CSIV','Évaluez les propositions CSIV'],['cahiers','fa-file-contract','Cahiers des charges','Spécifications techniques'],['eleves','fa-user-graduate','Élèves','Tests d\'aptitude et formation'],['comm','fa-bullhorn','Communications','Annonces de la CPR'],['rapports','fa-file-lines','Rapports','Rédigez et transmettez vos rapports'],['equipe','fa-users','Équipe CPR','Membres de la cellule'],['cand','fa-user-plus','Candidatures',"Demandes d'adhésion"]];
 const SIMPLE={
  cours:{tb:'cpr_cours',ic:'fa-book-open',by:'created_by',req:1,ti:'titre',ex:'description',meta:['matiere','niveau'],f:[['titre','Titre','text'],['matiere','Matière',['Informatique','Robotique','Physique','Autre']],['niveau','Niveau',['Débutant','Intermédiaire','Avancé']],['description','Description / contenu','area']]},
  recherches:{tb:'cpr_recherches',ic:'fa-flask',cl:'go',by:'created_by',req:1,ti:'titre',ex:'problematique',meta:['statut'],f:[['titre','Titre','text'],['statut','Statut',['en_cours','terminee','publiee']],['problematique','Problématique','area'],['methodologie','Méthodologie','area'],['resultats','Résultats préliminaires','area']]},
@@ -198,7 +209,7 @@ const SIMPLE={
  equipe:{tb:'cpr_equipe',ic:'fa-user',by:'added_by',req:2,ti:'nom',ex:'role',meta:['membre_id'],f:[['membre_id','ID du membre','text'],['nom','Nom complet','text'],['role','Rôle dans la CPR','text']]}
 };
 const TABLE={comm:'cpr_communications',rapports:'cpr_rapports',...Object.fromEntries(Object.entries(SIMPLE).map(([k,v])=>[k,v.tb]))};
-const editing={};let cur='overview',stats={},curAn=null,subEl='test';
+const editing={};let cur='overview',stats={},curAn=null,subEl='test',curTrav=null;
 
 // ============ CONSTRUCTION DES VUES ============
 $('nav').innerHTML=TABS.map(t=>`<button class="ni${t[0]==='overview'?' on':''}" data-go="${t[0]}"><i class="fas ${t[1]}"></i>${t[2]}<span class="cnt" id="c-${t[0]}" hidden>0</span></button>`).join('');
@@ -207,7 +218,10 @@ const simpleView=k=>{const c=SIMPLE[k];return `<div class="panel"><h2 class="ph"
 const richView=k=>{const r=k==='rapports';return `<div class="panel"><h2 class="ph"><i class="fas ${r?'fa-file-lines':'fa-bullhorn'}"></i>${r?'Nouveau rapport':'Nouvelle communication'}</h2><div class="fg"><div class="fl"><label>Titre</label><input id="${k}-titre"></div>${r?`<div class="fl"><label>Type</label><select id="rapports-type"><option value="mensuel">Mensuel</option><option value="recherche">Recherche</option><option value="incident">Incident</option><option value="autre">Autre</option></select></div>`:''}</div><div class="tbar" id="tb-${k}"></div><div class="paper ed is-empty" id="ed-${k}" contenteditable="true" data-ph="Rédigez ici…"></div><div class="stat"><b id="wc-${k}">0</b> mots · <b id="cc-${k}">0</b> caractères</div><div class="acts">${r?`<button class="btn b-cy" data-a="rapSave"><i class="fas fa-save"></i> Brouillon</button><button class="btn b-gr" data-a="rapSend"><i class="fas fa-paper-plane"></i> Transmettre</button><button class="btn b-go" data-a="rapPdf"><i class="fas fa-file-pdf"></i> PDF</button>`:`<button class="btn b-cy" data-a="commPub"><i class="fas fa-paper-plane"></i> Publier</button>`}<button class="btn b-gh" data-a="clear" data-k="${k}"><i class="fas fa-eraser"></i> Effacer</button></div></div><div class="panel"><h2 class="ph"><i class="fas fa-clock-rotate-left"></i> Historique</h2><div class="list" id="ls-${k}"></div></div>`};
 const plainView=(k,t)=>`<div class="panel"><h2 class="ph"><i class="fas ${TABS.find(x=>x[0]===k)[1]}"></i>${t}</h2><div class="list" id="ls-${k}"></div></div>`;
 const elevesView=()=>`<div class="subtabs"><button class="subtab on" data-sub="test">📝 Test d'aptitude</button><button class="subtab" data-sub="formation">🎓 Formation</button></div><div class="subview on" id="sub-test"><div class="panel"><h2 class="ph"><i class="fas fa-clipboard-check"></i><span id="ft-elevesTest">Nouvel élève — Test</span></h2><div class="fg"><div class="fl"><label>Nom</label><input id="test-nom"></div><div class="fl"><label>Prénom</label><input id="test-prenom"></div><div class="fl"><label>Classe</label><input id="test-classe"></div><div class="fl"><label>École</label><input id="test-ecole"></div><div class="fl"><label>Note de test (0-20)</label><input type="number" id="test-note" min="0" max="20"></div></div><div class="acts"><button class="btn b-cy" data-a="saveTest"><i class="fas fa-save"></i> Enregistrer</button><button class="btn b-gh" data-a="cancelTest" id="cx-elevesTest" hidden>Annuler</button></div></div><div class="panel"><h2 class="ph"><i class="fas fa-list"></i> Élèves en test</h2><div class="list" id="ls-test"></div></div></div><div class="subview" id="sub-formation"><div class="panel"><h2 class="ph"><i class="fas fa-user-graduate"></i> Élèves en formation</h2><div class="list" id="ls-formation"></div></div></div>`;
+const travauxView=()=>`<div class="panel"><h2 class="ph"><i class="fas fa-file-circle-check"></i> Travaux en attente de correction</h2><div class="list" id="ls-travauxAttente"></div></div><div class="panel"><h2 class="ph"><i class="fas fa-clock-rotate-left"></i> Travaux déjà corrigés</h2><div class="list" id="ls-travauxCorriges"></div></div>`;
+
 $('views').innerHTML=`<section class="view on" id="v-overview"><div class="hero"><div class="emb"><i class="fas fa-graduation-cap"></i><img src="logo-cpr.png" alt="Logo CPR" onerror="this.style.display='none'"></div><div class="ht"><h2>CPR</h2><p>Cellule Pédagogique &amp; de Recherche</p><span class="tag"><i class="fas fa-bolt"></i> AFRICA.TECH21 — Excellence &amp; Innovation</span></div></div><div class="kpis" id="kpis"></div><div class="g2"><div class="panel"><h2 class="ph"><i class="fas fa-bell"></i> À traiter en priorité</h2><div class="list" id="ovTodo"></div></div><div class="panel"><h2 class="ph"><i class="fas fa-clock-rotate-left"></i> Activité récente</h2><div class="list" id="ovFeed"></div></div></div></section>`+
+ `<section class="view" id="v-travaux">${travauxView()}</section>`+
  ['cours','recherches'].map(k=>`<section class="view" id="v-${k}">${simpleView(k)}</section>`).join('')+
  `<section class="view" id="v-analyse">${plainView('analyse','Propositions reçues de la CSIV')}</section><section class="view" id="v-cahiers">${simpleView('cahiers')}</section><section class="view" id="v-eleves">${elevesView()}</section><section class="view" id="v-comm">${richView('comm')}</section><section class="view" id="v-rapports">${richView('rapports')}</section><section class="view" id="v-equipe">${simpleView('equipe')}</section><section class="view" id="v-cand">${plainView('cand','Candidatures reçues')}</section>`;
 
@@ -254,6 +268,47 @@ async function loadRap(){const d=await get('cpr_rapports');if(!d)return;$('ls-ra
 async function loadAnalyse(){const d=await get('cpr_projets_analyses');if(!d)return;$('ls-analyse').innerHTML=d.length?d.map(a=>{const s=a.decision==='accepte'?`<span class="chip ok">Accepté ${a.note||0}/10</span>`:a.decision==='rejete'?'<span class="chip ba">Rejeté</span>':'<span class="chip wa">En attente</span>';return item('fa-microscope','',esc(a.projet_titre)+s,plain(a.contenu).slice(0,140),`<span><i class="fas fa-tag"></i>${esc(a.projet_source||'CSIV')}</span><span><i class="fas fa-clock"></i>${dt(a.created_at)}</span>`,bt('analyser','analyse',a.id,'fa-eye','','Analyser'))}).join(''):empty('fa-microscope','Aucune proposition','Les propositions CSIV apparaîtront ici.')}
 async function loadCand(){const d=await get('cpr_candidatures');if(!d)return;$('ls-cand').innerHTML=d.length?d.map(c=>{const s=c.statut==='acceptee'?'<span class="chip ok">Acceptée</span>':c.statut==='refusee'?'<span class="chip ba">Refusée</span>':'<span class="chip wa">En attente</span>';return item('fa-user-plus','',esc(c.nom_complet)+s,esc(String(c.motivation||'').slice(0,140)),`<span><i class="fas fa-id-badge"></i>${esc(c.membre_id)}</span><span><i class="fas fa-tag"></i>${esc(c.domaine||'—')}</span>`,c.statut==='en_attente'?bt('cand','acceptee',c.id,'fa-check','g','Accepter')+bt('cand','refusee',c.id,'fa-xmark','d','Refuser'):'')}).join(''):empty('fa-user-plus','Aucune candidature','Elles apparaîtront ici.')}
 
+// ============ TRAVAUX MEMBRES (NOUVEAU) ============
+async function loadTravaux(){
+ const enAttente=await sb.from('travaux_membres').select('*').eq('statut','en_attente').order('timestamp',{ascending:false});
+ const corriges=await sb.from('travaux_membres').select('*').eq('statut','corrige').order('timestamp',{ascending:false}).limit(30);
+ const vus=await sb.from('remuneration_credits').select('travail_id,montant,note');
+ const mapCred={};(vus.data||[]).forEach(c=>mapCred[c.travail_id]=c);
+ if(enAttente.error||corriges.error){toast('Erreur : '+((enAttente.error||corriges.error).message),'error');return}
+ const lst=(enAttente.data||[]).map(t=>item('fa-file-pdf','',esc(t.fichier_nom),'Déposé par '+esc(t.membre_nom||t.membre_id)+' · '+esc(t.date_depot||''),`<span><i class="fas fa-id-badge"></i>${esc(t.membre_id)}</span><span><i class="fas fa-clock"></i>${dt(t.timestamp||t.created_at)}</span>`+(t.fichier_url?`<a class="act" href="${esc(t.fichier_url)}" target="_blank" rel="noopener" title="Voir le PDF"><i class="fas fa-eye"></i></a>`:'')+bt('corriger','travaux',t.id,'fa-check','g','Corriger')));
+ $('ls-travauxAttente').innerHTML=lst.length?lst.join(''):empty('fa-check-circle','Aucun travail en attente','Tous les travaux sont corrigés.');
+ const lc=(corriges.data||[]).map(t=>{const c=mapCred[t.id];const montant=c?c.montant:(t.note>=11?50:0);return item('fa-file-circle-check','gr',esc(t.fichier_nom)+`<span class="chip ok">${t.note||'—'}/20</span>`,esc(t.membre_nom||t.membre_id)+' · '+esc(t.date_correction||''),`<span><i class="fas fa-coins"></i>${montant} FCFA</span><span><i class="fas fa-clock"></i>${dt(t.timestamp||t.created_at)}</span>`,bt('corriger','travaux',t.id,'fa-pen','','Modifier la note'))});
+ $('ls-travauxCorriges').innerHTML=lc.length?lc.join(''):empty('fa-clock-rotate-left','Aucune correction','Les travaux corrigés apparaîtront ici.');
+}
+function updRemu(){const n=parseInt($('cNote').value)||0;$('cRemu').textContent=(n>=11?50:0)+' FCFA'}
+$('cNote').addEventListener('input',updRemu);
+async function openCorriger(id){
+ const{data,error}=await sb.from('travaux_membres').select('*').eq('id',id).single();
+ if(error||!data)return toast('Erreur : '+((error||{}).message||'introuvable'),'error');
+ curTrav=data;
+ $('cTi').textContent='Corriger : '+data.fichier_nom;
+ $('cMe').textContent='Déposé par '+(data.membre_nom||data.membre_id)+' le '+(data.date_depot||'—');
+ $('cNote').value=data.note||10;$('cCom').value=data.correction||'';updRemu();
+ $('corrMod').classList.add('on');
+}
+async function saveCorr(){
+ if(!curTrav)return;
+ const note=Math.min(20,Math.max(0,parseInt($('cNote').value)||0));
+ const corr=$('cCom').value.trim();
+ const now=new Date();
+ const dateCorr=now.toLocaleDateString('fr-FR')+' '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ const{error}=await sb.from('travaux_membres').update({
+   note, correction:corr, statut:'corrige', date_correction:dateCorr,
+   correcteur:full||'Responsable CPR'
+ }).eq('id',curTrav.id);
+ if(error)return toast('Erreur : '+error.message,'error');
+ toast(`Travail corrigé — Note ${note}/20 · ${note>=11?50:0} FCFA crédités`,'success');
+ $('corrMod').classList.remove('on');
+ curTrav=null;
+ loadTravaux();kpis();
+}
+$('corrMod').addEventListener('click',e=>{if(e.target===$('corrMod')||e.target.closest('[data-a=cClose]')){curTrav=null;$('corrMod').classList.remove('on')}});
+
 // ============ ÉLÈVES ============
 let editingTest=null;
 function pbar(p){const cls=p>50?'':p>25?' warn':' danger';return `<div class="pbar${cls}"><i style="width:${p}%"></i></div>`}
@@ -277,20 +332,20 @@ async function loadFormation(){
 }
 async function loadEleves(){if(subEl==='test')await loadTest();else await loadFormation();kpis()}
 
-const LOAD={overview:()=>{kpis();overview()},cours:()=>loadSimple('cours'),recherches:()=>loadSimple('recherches'),cahiers:()=>loadSimple('cahiers'),equipe:()=>loadSimple('equipe'),comm:loadComm,rapports:loadRap,analyse:loadAnalyse,cand:loadCand,eleves:loadEleves};
+const LOAD={overview:()=>{kpis();overview()},travaux:loadTravaux,cours:()=>loadSimple('cours'),recherches:()=>loadSimple('recherches'),cahiers:()=>loadSimple('cahiers'),equipe:()=>loadSimple('equipe'),comm:loadComm,rapports:loadRap,analyse:loadAnalyse,cand:loadCand,eleves:loadEleves};
 
 // ============ VUE D'ENSEMBLE ============
 const cnt=async(t,f)=>{let q=sb.from(t).select('id',{count:'exact',head:true});if(f)q=q.eq(f[0],f[1]);const{count}=await q;return count||0};
 async function kpis(){
- const[a,b,c,d,e,f,g,h]=await Promise.all([cnt('cpr_cours'),cnt('cpr_recherches',['statut','en_cours']),cnt('cpr_projets_analyses',['decision','en_attente']),cnt('cpr_rapports'),cnt('cpr_equipe'),cnt('cpr_candidatures',['statut','en_attente']),cnt('cpr_cahiers'),cnt('cpr_eleves_formation',['statut','actif'])]);
- stats={cours:a,recherches:b,analyse:c,rapports:d,equipe:e,cand:f,cahiers:g,eleves:h};
- const K=[['fa-book-open',a,'Cours','var(--cy)','cours'],['fa-flask',b,'Recherches en cours','var(--go)','recherches'],['fa-microscope',c,'Analyses en attente','var(--or)','analyse'],['fa-file-lines',d,'Rapports','var(--gr)','rapports'],['fa-users',e,"Membres de l'équipe",'var(--cy)','equipe'],['fa-user-plus',f,'Candidatures en attente','var(--rd)','cand'],['fa-user-graduate',h,'Élèves en formation','var(--gr)','eleves']];
+ const[a,b,c,d,e,f,g,h,i]=await Promise.all([cnt('cpr_cours'),cnt('cpr_recherches',['statut','en_cours']),cnt('cpr_projets_analyses',['decision','en_attente']),cnt('cpr_rapports'),cnt('cpr_equipe'),cnt('cpr_candidatures',['statut','en_attente']),cnt('cpr_cahiers'),cnt('cpr_eleves_formation',['statut','actif']),cnt('travaux_membres',['statut','en_attente'])]);
+ stats={cours:a,recherches:b,analyse:c,rapports:d,equipe:e,cand:f,cahiers:g,eleves:h,travaux:i};
+ const K=[['fa-book-open',a,'Cours','var(--cy)','cours'],['fa-flask',b,'Recherches en cours','var(--go)','recherches'],['fa-file-circle-check',i,'Travaux à corriger','var(--or)','travaux'],['fa-microscope',c,'Analyses en attente','var(--or)','analyse'],['fa-file-lines',d,'Rapports','var(--gr)','rapports'],['fa-users',e,"Membres de l'équipe",'var(--cy)','equipe'],['fa-user-plus',f,'Candidatures en attente','var(--rd)','cand'],['fa-user-graduate',h,'Élèves en formation','var(--gr)','eleves']];
  $('kpis').innerHTML=K.map(k=>`<button class="kpi" style="--a:${k[3]}" data-go="${k[4]}"><i class="fas ${k[0]}"></i><div><b>${k[1]}</b><span>${k[2]}</span></div></button>`).join('');
- Object.entries({cours:a,recherches:b,cahiers:g,rapports:d,equipe:e,analyse:c,cand:f,eleves:h}).forEach(([k,v])=>{const el=$('c-'+k);el.textContent=v;el.hidden=!v;el.classList.toggle('al',(k==='analyse'||k==='cand')&&v>0)});
+ Object.entries({cours:a,recherches:b,cahiers:g,rapports:d,equipe:e,analyse:c,cand:f,eleves:h,travaux:i}).forEach(([k,v])=>{const el=$('c-'+k);if(el){el.textContent=v;el.hidden=!v;el.classList.toggle('al',(k==='analyse'||k==='cand'||k==='travaux')&&v>0)}});
 }
 async function overview(){
- const[an,ca]=await Promise.all([sb.from('cpr_projets_analyses').select('id,projet_titre,created_at').eq('decision','en_attente').limit(4),sb.from('cpr_candidatures').select('id,nom_complet,created_at').eq('statut','en_attente').limit(4)]);
- const todo=[...(an.data||[]).map(x=>item('fa-microscope','',esc(x.projet_titre),'Proposition CSIV à analyser',`<span><i class="fas fa-clock"></i>${dt(x.created_at)}</span>`,bt('goto','analyse','x','fa-arrow-right'))),...(ca.data||[]).map(x=>item('fa-user-plus','',esc(x.nom_complet),"Candidature à traiter",`<span><i class="fas fa-clock"></i>${dt(x.created_at)}</span>`,bt('goto','cand','x','fa-arrow-right')))];
+ const[an,ca,tv]=await Promise.all([sb.from('cpr_projets_analyses').select('id,projet_titre,created_at').eq('decision','en_attente').limit(4),sb.from('cpr_candidatures').select('id,nom_complet,created_at').eq('statut','en_attente').limit(4),sb.from('travaux_membres').select('id,fichier_nom,membre_nom,timestamp').eq('statut','en_attente').limit(4)]);
+ const todo=[...(tv.data||[]).map(x=>item('fa-file-pdf','',esc(x.fichier_nom),'Travail de '+esc(x.membre_nom||'membre'),`<span><i class="fas fa-clock"></i>${dt(x.timestamp)}</span>`,bt('goto','travaux','x','fa-arrow-right'))),...(an.data||[]).map(x=>item('fa-microscope','',esc(x.projet_titre),'Proposition CSIV à analyser',`<span><i class="fas fa-clock"></i>${dt(x.created_at)}</span>`,bt('goto','analyse','x','fa-arrow-right'))),...(ca.data||[]).map(x=>item('fa-user-plus','',esc(x.nom_complet),"Candidature à traiter",`<span><i class="fas fa-clock"></i>${dt(x.created_at)}</span>`,bt('goto','cand','x','fa-arrow-right')))];
  $('ovTodo').innerHTML=todo.length?todo.join(''):empty('fa-circle-check','Tout est à jour','Rien en attente pour le moment.');
  const src=[['cpr_cours','fa-book-open','Cours'],['cpr_recherches','fa-flask','Recherche'],['cpr_rapports','fa-file-lines','Rapport'],['cpr_communications','fa-bullhorn','Communication']];
  const res=await Promise.all(src.map(s=>sb.from(s[0]).select('titre,created_at').order('created_at',{ascending:false}).limit(3)));
@@ -326,6 +381,11 @@ const ACT={
  async cand(st,id){const{error}=await sb.from('cpr_candidatures').update({statut:st,traite_par:mid}).eq('id',id);if(error)return toast('Erreur : '+error.message,'error');toast(st==='acceptee'?'Candidature acceptée':'Candidature refusée','success');say(st==='acceptee'?'Candidature acceptée.':'Candidature refusée.');loadCand();kpis()},
  goto(k){go(k)},
 
+ // ---- TRAVAUX MEMBRES ----
+ corriger(k,id){return openCorriger(id)},
+ saveCorr(){return saveCorr()},
+ cClose(){curTrav=null;$('corrMod').classList.remove('on')},
+
  // ---- ÉLÈVES ----
  async saveTest(_,__,b){const p={nom:val('test-nom'),prenom:val('test-prenom'),classe:val('test-classe'),ecole:val('test-ecole'),note_test:val('test-note')===''?null:parseInt(val('test-note'))};
   if(!p.nom||!p.prenom)return toast('Nom et prénom obligatoires','warn');
@@ -352,7 +412,7 @@ const ACT={
  async delFormation(_,id){if(!confirm('Supprimer cet élève de la formation ?'))return;const{error}=await sb.from('cpr_eleves_formation').delete().eq('id',id);if(error)return toast('Erreur : '+error.message,'error');toast('Supprimé','success');loadFormation();kpis()}
 };
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const b=e.target.closest('[data-a]');if(!b||!ACT[b.dataset.a])return;const{a,k,id}=b.dataset;ACT[a](k,id,b)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')ACT.mClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ACT.mClose();ACT.cClose()}});
 $('mod').addEventListener('click',e=>{if(e.target===$('mod'))ACT.mClose()});
 
 // ============ ASSISTANT VOCAL ============
@@ -364,7 +424,7 @@ function say(t){if(!t)return;vp(t,active?'pa':null);if(!synth)return;synth.cance
  setTimeout(()=>{const parts=(t.match(/[^.!?]+[.!?]?/g)||[t]).map(s=>s.trim()).filter(Boolean);speaking=true;
   parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='fr-FR';u.rate=.95+Math.random()*.05;u.pitch=1+(Math.random()*.06-.03);
    const end=()=>{if(i===parts.length-1){speaking=false;if(active)vp(null,'ec')}};u.onend=end;u.onerror=end;synth.speak(u)})},60)}
-const CHIPS=['Ouvre les élèves','Résumé des élèves','Combien de candidatures','Lis le dernier rapport','Qu\'est-ce que je dois traiter','Dicte','Aide'];
+const CHIPS=['Ouvre les travaux','Travaux en attente','Résumé des élèves','Combien de candidatures','Lis le dernier rapport','Qu\'est-ce que je dois traiter','Dicte','Aide'];
 $('vC').innerHTML=CHIPS.map(c=>`<button>${c}</button>`).join('');
 $('vC').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')cmd(norm(e.target.textContent))});
 function startVoice(){
@@ -380,8 +440,8 @@ function stopVoice(msg){active=false;dict=null;try{rec&&rec.stop()}catch(x){}if(
 $('orb').onclick=()=>active?stopVoice('À bientôt.'):startVoice();
 $('vX').onclick=()=>stopVoice();
 
-const SYN={overview:['vue','accueil','ensemble','tableau de bord'],cours:['cours'],recherches:['recherche'],analyse:['analyse','csiv'],cahiers:['cahier'],eleves:['eleve','etudiant','formation'],comm:['communication'],rapports:['rapport'],equipe:['equipe'],cand:['candidature']};
-const NAMES={cours:'cours',recherches:'recherches en cours',analyse:'analyses en attente',rapports:'rapports',equipe:"membres dans l'équipe",cand:'candidatures en attente',cahiers:'cahiers des charges',eleves:'élèves en formation'};
+const SYN={overview:['vue','accueil','ensemble','tableau de bord'],travaux:['travail','travaux','correction','corriger'],cours:['cours'],recherches:['recherche'],analyse:['analyse','csiv'],cahiers:['cahier'],eleves:['eleve','etudiant','formation'],comm:['communication'],rapports:['rapport'],equipe:['equipe'],cand:['candidature']};
+const NAMES={cours:'cours',recherches:'recherches en cours',travaux:'travaux à corriger',analyse:'analyses en attente',rapports:'rapports',equipe:"membres dans l'équipe",cand:'candidatures en attente',cahiers:'cahiers des charges',eleves:'élèves en formation'};
 const plural=(n,w)=>`${n} ${w}`;
 function handle(raw){const n=norm(raw);if(dict){if(/(fin de dictee|termine la dictee|arrete la dictee|fin de la dictee)/.test(n)){dict=null;return say('Dictée terminée.')}return insert(raw)}cmd(n)}
 function insert(raw){let t=' '+raw.replace(/\s+(virgule)\b/gi,',').replace(/\s+(point d'interrogation)\b/gi,'?').replace(/\s+(point)\b/gi,'.').replace(/(à|a) la ligne/gi,'\n');dict.focus();
@@ -393,9 +453,10 @@ function cmd(n){
  const has=(...w)=>w.some(x=>n.includes(x));
  if(has('silence','tais toi','arrete de parler')){synth.cancel();speaking=false;return vp('Silence.','ec')}
  if(has('au revoir','desactive','eteins','merci beaucoup'))return stopVoice('À bientôt.');
- if(has('aide','que peux tu faire','quelles commandes'))return say("Je peux ouvrir une section, vous donner les chiffres, lire le dernier rapport, dicter un texte, faire un résumé des élèves. Dites par exemple : ouvre les élèves, résumé des élèves, combien de candidatures, ou dicte.");
+ if(has('aide','que peux tu faire','quelles commandes'))return say("Je peux ouvrir une section, vous donner les chiffres, lire le dernier rapport, dicter un texte, faire un résumé des élèves ou des travaux à corriger. Dites par exemple : ouvre les travaux, travaux en attente, résumé des élèves, combien de candidatures, ou dicte.");
  if(has('dicte','dictee'))return startDict();
  if(has('resume des eleves','etat des eleves','bilan eleves'))return readEleves();
+ if(has('travaux en attente','travaux a corriger','corrections en attente')){go('travaux');return say(`Il y a ${stats.travaux||0} travail${(stats.travaux||0)>1?'x':''} en attente de correction.`)}
  if(has('eleves en danger','eleves faibles','proches exclusion'))return readDanger();
  if(!$('mod').classList.contains('on')===false&&has('accepte','rejette','refuse')){return ACT.decide(has('rejette','refuse')?'rejete':'accepte')}
  if(has('enregistre','sauvegarde','publie','transmets','transmettre')){
@@ -406,14 +467,14 @@ function cmd(n){
   return say("Il n'y a rien à enregistrer dans cette section.")}
  if(has('dernier rapport','lis le rapport'))return readReport();
  if(has('a traiter','en attente','que dois je','priorite','urgent'))return readTodo();
- if(has('combien','statistique','bilan','chiffres','etat de la')){
+ if(has('combien','statistique','bilan','chiffres','etat de la'))){
   for(const[k,v]of Object.entries(SYN)){if(k!=='overview'&&stats[k]!==undefined&&v.some(w=>n.includes(w)))return say(`Il y a ${plural(stats[k],NAMES[k])}.`)}
   return say(`Voici l'état de la CPR. ${Object.entries(NAMES).map(([k,l])=>plural(stats[k]||0,l)).join('. ')}.`)}
  for(const[k,v]of Object.entries(SYN)){if(v.some(w=>n.includes(w))){go(k);return say(`Section ${TABS.find(t=>t[0]===k)[2]}.`)}}
  say("Je n'ai pas compris. Dites aide pour connaître mes commandes.");
 }
 async function readReport(){const{data}=await sb.from('cpr_rapports').select('titre,contenu').order('created_at',{ascending:false}).limit(1);if(!data||!data.length)return say('Aucun rapport disponible.');say(`Dernier rapport : ${data[0].titre}. ${String(data[0].contenu||'').replace(/<[^>]*>?/g,' ').replace(/\s+/g,' ').slice(0,450)}`)}
-async function readTodo(){await kpis();const a=stats.analyse,c=stats.cand;if(!a&&!c)return say('Tout est à jour, rien en attente.');say(`Vous avez ${a} analyse${a>1?'s':''} CSIV et ${c} candidature${c>1?'s':''} en attente.`)}
+async function readTodo(){await kpis();const a=stats.analyse,c=stats.cand,t=stats.travaux;if(!a&&!c&&!t)return say('Tout est à jour, rien en attente.');say(`Vous avez ${t} travail${t>1?'x':''} à corriger, ${a} analyse${a>1?'s':''} CSIV et ${c} candidature${c>1?'s':''} en attente.`)}
 async function readEleves(){
  const[test,form]=await Promise.all([sb.from('cpr_eleves_test').select('id',{count:'exact',head:true}),sb.from('cpr_eleves_formation').select('id,statut',{count:'exact'})]);
  const t=test.count||0;const all=form.data||[];const act=all.filter(e=>e.statut==='actif').length;const ex=all.filter(e=>e.statut==='exclu').length;
