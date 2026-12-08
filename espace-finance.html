@@ -107,6 +107,28 @@ canvas{display:block;width:100%}.leg{display:flex;flex-wrap:wrap;gap:.8rem;margi
       <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn gold" id="dSave">💾 Enregistrer</button><button class="btn ghost" id="dClear">Effacer</button></div></div>
     <div class="card"><h2>Documents enregistrés</h2><div id="lDocs"></div></div>
   </section>
+
+  <!-- NOUVEAU : RÉMUNÉRATION -->
+  <section class="sec" id="t-remu">
+    <div class="kpis" id="kRemu"></div>
+    <div class="card">
+      <div class="ch">
+        <h2>Déblocage mensuel — Rémunération des membres</h2>
+        <div class="mn">
+          <button id="rPrev" aria-label="Mois précédent">‹</button>
+          <span id="rLbl" style="font:700 .95rem Orbitron;color:var(--go);min-width:120px;text-align:center"></span>
+          <button id="rNext" aria-label="Mois suivant">›</button>
+        </div>
+      </div>
+      <p class="help">Membres ayant un solde ≥ 500 FCFA. Le déblocage envoie automatiquement le solde vers la caisse Finance puis permet d'envoyer les 2 messages (Wave / cotisation).</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
+        <button class="btn gold" id="rRun">🚀 Lancer le déblocage du mois</button>
+        <button class="btn ghost" id="rRefresh">🔄 Rafraîchir</button>
+      </div>
+      <div id="lRemu"></div>
+    </div>
+    <div class="card"><h2>Messages envoyés aux membres</h2><div id="lMsgs"></div></div>
+  </section>
 </div>
 <div class="tip" id="tip"></div>
 <div class="md" id="md"><div class="mc" id="mc"></div></div>
@@ -130,8 +152,13 @@ $('who').textContent='👤 '+full;
 const MEMBRES=[{id:'AT21_006',nom:'DIAO BIRANE',o:'direction'},{id:'AT21_0016',nom:'DRAMÉ AICHA',o:'direction'},{id:'AT21-001',nom:'DIAKHATE ABDOU',o:'direction'},{id:'AT21_0011',nom:'DIALLO MOUHAMED',o:'direction'},{id:'AT21_0036',nom:'NDIAYE MARIE ANGÉLIQUE',o:'direction'},{id:'AT21_0031',nom:'WADE ADJA FAMA',o:'direction'},{id:'AT21_0057',nom:'SY MOUHAMED',o:'TITULAIRE'},{id:'AT21_0087',nom:'NDIAYE SAHID',o:'TITULAIRE'},{id:'AT21_0041',nom:'FALLE SEYDINA MOUHAMED',o:'titulaire'}];
 const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const MONTANT=500,ATTENDU=MEMBRES.length*MONTANT;
+const SEUIL_DEBLOCAGE=500; // FCFA
+const REMU_PAR_TRAVAIL=50; // FCFA si note >= 11
+// Membres qui ne cotisent PAS (exceptions) — ils reçoivent quand même leur rémunération
+const EXEMPTES_COTISATION=['AT21_006','AT21_0016','AT21-001','AT21_0011','AT21_0036','AT21_0031','AT21_0057','AT21_0087','AT21_0041'];
 const now=new Date();let Y=now.getFullYear(),M=now.getMonth();
-let coti=[],mouv=[],docs=[],tab='home';
+let RY=now.getFullYear(),RM=now.getMonth(); // mois de déblocage en cours
+let coti=[],mouv=[],docs=[],tab='home',remu=[],msgs=[];
 const nameOf=id=>(MEMBRES.find(m=>m.id===id)||{}).nom||id;
 
 // ============ DONNÉES ============
@@ -152,7 +179,7 @@ const entrees=()=>sum(mouv.filter(m=>m.type==='ajout'),m=>m.montant||0),sorties=
 const caisse=()=>cotiTotal()+entrees()-sorties();
 
 // ============ NAVIGATION ============
-const TABS=[['home','🏠 Accueil'],['coti','📋 Cotisations'],['caisse','💼 Caisse'],['graph','📊 Graphiques'],['docs','📝 Documents']];
+const TABS=[['home','🏠 Accueil'],['coti','📋 Cotisations'],['caisse','💼 Caisse'],['graph','📊 Graphiques'],['docs','📝 Documents'],['remu','💎 Rémunération']];
 $('tabs').innerHTML=TABS.map(t=>`<button class="tab${t[0]==='home'?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
 function go(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));render()}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
@@ -165,7 +192,7 @@ $('fMo').innerHTML='<option value="">Tous les mois</option>'+MOIS.map(m=>`<optio
 $('fM').onchange=$('fMo').onchange=()=>renderCoti();
 
 // ============ RENDU ============
-function render(){renderHome();if(tab==='coti')renderCoti();if(tab==='caisse')renderCaisse();if(tab==='graph')renderGraphs();if(tab==='docs')renderDocs()}
+function render(){renderHome();if(tab==='coti')renderCoti();if(tab==='caisse')renderCaisse();if(tab==='graph')renderGraphs();if(tab==='docs')renderDocs();if(tab==='remu')renderRemu()}
 function renderHome(){
  const mo=MOIS[M];$('mLbl').textContent=mo+' '+Y;
  const rows=MEMBRES.map(m=>({m,e:etat(m.id,mo,Y),p:paid(m.id,mo,Y)}));
@@ -196,6 +223,110 @@ function renderCaisse(){
 }
 function renderDocs(){$('lDocs').innerHTML=docs.length?docs.map(d=>`<div class="li"><div class="tx"><b>${esc(d.titre)}</b><small>${esc(d.date_creation)} · ${esc(d.membre_nom)}</small></div><button class="btn ghost sm" data-a="viewD" data-id="${d.id}">👁 Voir</button><button class="btn ghost sm" data-a="editD" data-id="${d.id}">✏️ Modifier</button><button class="btn red sm" data-a="delD" data-id="${d.id}">🗑</button></div>`).join(''):'<div class="empty">Aucun document.</div>'}
 
+// ============ RÉMUNÉRATION (NOUVEAU) ============
+async function loadRemu(){
+ const[a,b]=await Promise.all([
+   sb.from('remuneration_soldes').select('*'),
+   sb.from('remuneration_deblocages').select('*').eq('mois',MOIS[RM]).eq('annee',RY)
+ ]);
+ if(a.error||b.error){toast('Erreur : '+((a.error||b.error).message),'error');return}
+ const soldes=a.data||[];
+ const debl=b.data||[];
+ // enrichir les soldes avec les infos membre (nom)
+ const rows=soldes.filter(s=>(s.solde_actuel||0)>=SEUIL_DEBLOCAGE);
+ const ms=await sb.from('remuneration_messages').select('*').order('created_at',{ascending:false}).limit(50);
+ msgs=ms.data||[];
+ // KPIs
+ const totalDu=rows.reduce((s,r)=>s+(r.solde_actuel||0),0);
+ const dejaDebloques=debl.filter(d=>d.statut!=='en_attente').reduce((s,d)=>s+(d.montant||0),0);
+ const enAttente=debl.filter(d=>d.statut==='en_attente').reduce((s,d)=>s+(d.montant||0),0);
+ $('kRemu').innerHTML=`
+  <div class="kpi"><small>Membres éligibles (≥ ${SEUIL_DEBLOCAGE} FCFA)</small><b>${rows.length}</b><span>sur ${soldes.length} membres actifs</span></div>
+  <div class="kpi"><small>Total à débloquer</small><b style="--c:var(--go)">${fmt(totalDu)}</b><span>FCFA</span></div>
+  <div class="kpi"><small>Déjà débloqué ce mois</small><b style="--c:var(--gr)">${fmt(dejaDebloques)}</b><span>FCFA</span></div>
+  <div class="kpi"><small>En attente de réponse membre</small><b style="--c:var(--or)">${fmt(enAttente)}</b><span>FCFA</span></div>`;
+ $('rLbl').textContent=MOIS[RM]+' '+RY;
+ $('lRemu').innerHTML=rows.length?rows.map(r=>{
+   const d=debl.find(x=>x.membre_id===r.membre_id);
+   const statut=d?(d.statut==='en_attente'?'<span class="pill p-att">⏳ En attente</span>':d.statut==='envoye_wave'?'<span class="pill p-ok">💸 Envoyé Wave</span>':d.statut==='cotisation'?'<span class="pill p-ok">🤝 Cotisation</span>':'<span class="pill p-ok">✅ Traité</span>'):'<span class="pill p-todo">À débloquer</span>';
+   const exempt=EXEMPTES_COTISATION.includes(r.membre_id);
+   return `<div class="li"><div class="tx"><b>${esc(r.membre_nom||nameOf(r.membre_id))}</b><small>Solde : <b style="color:var(--gr)">${fmt(r.solde_actuel)} FCFA</b> · Total gagné : ${fmt(r.total_gagne)} FCFA · ${exempt?'<i style="color:var(--or)">Exempté de cotisation</i>':'Cotisant'}</small></div>${statut}${!d?`<button class="btn gold sm" data-a="debloquer" data-id="${esc(r.membre_id)}" data-nom="${esc(r.membre_nom||'')}" data-mt="${r.solde_actuel}">💎 Débloquer</button>`:''}${d&&d.statut==='en_attente'?`<button class="btn ghost sm" data-a="sendMsg" data-id="${esc(d.id)}" data-mid="${esc(r.membre_id)}" data-wave="1">📩 Message Wave</button><button class="btn ghost sm" data-a="sendMsg" data-id="${esc(d.id)}" data-mid="${esc(r.membre_id)}" data-wave="0" ${exempt?'disabled title="Membre exempté de cotisation"':''}>📩 Message cotisation</button>`:''}</div>`;
+ }).join(''):'<div class="empty">Aucun membre éligible pour '+MOIS[RM]+' '+RY+'. Seuil : '+SEUIL_DEBLOCAGE+' FCFA.</div>';
+ $('lMsgs').innerHTML=msgs.length?msgs.map(m=>{
+   const d=debl.find(x=>x.id===m.deblocage_id);
+   const typeLbl=m.type==='wave'?'💸 Wave':'🤝 Cotisation';
+   const st=m.reponse?'Répondu : <b style="color:var(--gr)">'+(m.reponse==='oui'?'Oui':'Non')+'</b>':'<span style="color:var(--or)">En attente</span>';
+   return `<div class="li"><div class="tx"><b>${typeLbl} — ${esc(nameOf(m.membre_id))}</b><small>${esc(m.message||'')}<br>Envoyé le ${new Date(m.created_at).toLocaleDateString('fr-FR')} · ${st}</small></div></div>`;
+ }).join(''):'<div class="empty">Aucun message envoyé.</div>';
+}
+function renderRemu(){loadRemu()}
+$('rPrev').onclick=()=>{RM--;if(RM<0){RM=11;RY--}renderRemu()};
+$('rNext').onclick=()=>{RM++;if(RM>11){RM=0;RY++}renderRemu()};
+$('rRefresh').onclick=()=>{loadRemu();toast('Rafraîchi','success')};
+$('rRun').onclick=async()=>{
+ if(!confirm('Lancer le déblocage de '+MOIS[RM]+' '+RY+' pour tous les membres ayant ≥ '+SEUIL_DEBLOCAGE+' FCFA ?\nChaque solde sera enregistré dans la caisse Finance et les membres pourront recevoir leurs messages.'))return;
+ const{data:soldes,error}=await sb.from('remuneration_soldes').select('*');
+ if(error)return toast('Erreur : '+error.message,'error');
+ const elig=(soldes||[]).filter(s=>(s.solde_actuel||0)>=SEUIL_DEBLOCAGE);
+ if(!elig.length)return toast('Aucun membre éligible ce mois.','warn');
+ let ok=0;
+ for(const s of elig){
+   const{error:e}=await sb.from('remuneration_deblocages').insert([{
+     membre_id:s.membre_id, membre_nom:s.membre_nom||nameOf(s.membre_id),
+     montant:s.solde_actuel, mois:MOIS[RM], annee:RY, statut:'en_attente',
+     wave_envoye:false, cotisation_repondue:false, cotisation_choisie:null,
+     created_by:me
+   }]);
+   if(e){toast('Erreur pour '+s.membre_id+' : '+e.message,'error');continue}
+   // enregistrer dans finance_mouvements (comme une sortie vers la caisse -> crédit du membre)
+   await sb.from('finance_mouvements').insert([{
+     type:'ajout', montant:s.solde_actuel,
+     motif:'Déblocage rémunération '+MOIS[RM]+' '+RY+' — '+(s.membre_nom||s.membre_id),
+     justificatif_texte:'Déblocage automatique remuneration',
+     justificatif_fichier_url:'', justificatif_fichier_nom:'', storage_path:'',
+     enregistre_par:full, date_mouvement:stamp(), timestamp:Date.now()
+   }]);
+   ok++;
+ }
+ toast(`✅ ${ok} membre${ok>1?'s':''} débloqué${ok>1?'s':''} (${fmt(elig.reduce((a,b)=>a+(b.solde_actuel||0),0))} FCFA)`,'success');
+ loadRemu();
+};
+
+// Action : enregistrer un déblocage
+async function debloquer(id,nomM,mt){
+ const{error}=await sb.from('remuneration_deblocages').insert([{
+   membre_id:id, membre_nom:nomM||nameOf(id), montant:+mt,
+   mois:MOIS[RM], annee:RY, statut:'en_attente',
+   wave_envoye:false, cotisation_repondue:false, cotisation_choisie:null,
+   created_by:me
+ }]);
+ if(error)return toast('Erreur : '+error.message,'error');
+ await sb.from('finance_mouvements').insert([{
+   type:'ajout', montant:+mt,
+   motif:'Déblocage rémunération '+MOIS[RM]+' '+RY+' — '+(nomM||nameOf(id)),
+   justificatif_texte:'Déblocage remuneration',
+   justificatif_fichier_url:'', justificatif_fichier_nom:'', storage_path:'',
+   enregistre_par:full, date_mouvement:stamp(), timestamp:Date.now()
+ }]);
+ toast(`✅ ${nomM||nameOf(id)} — ${fmt(+mt)} FCFA débloqués`,'success');
+ loadRemu();
+}
+
+// Action : envoyer un message (wave ou cotisation)
+async function sendMsg(deblocageId,mid,isWave){
+ const type=isWave==='1'?'wave':'cotisation';
+ const text=isWave==='1'
+   ?"Est-ce que vous voulez qu'on vous envoie l'argent par Wave ?"
+   :"Souhaitez-vous côtiser pour le mois prochain ?";
+ const{error}=await sb.from('remuneration_messages').insert([{
+   membre_id:mid, deblocage_id:deblocageId, type, message:text,
+   reponse:null, statut:'envoye', created_by:me
+ }]);
+ if(error)return toast('Erreur : '+error.message,'error');
+ toast('📩 Message '+(isWave==='1'?'Wave':'cotisation')+' envoyé','success');
+ loadRemu();
+}
+
 // ============ GRAPHIQUES ============
 function setup(id,h){const c=$(id),w=Math.max(260,c.parentElement.clientWidth-(id==='gDonut'?0:2)),d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
 function tip(c,hits){const f=e=>{const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,k=hits.find(k=>px>=k.x&&px<=k.x+k.w&&py>=k.y&&py<=k.y+k.h),t=$('tip');if(!k){t.style.display='none';return}t.style.display='block';t.textContent=k.t;t.style.left=Math.min(e.clientX+12,innerWidth-230)+'px';t.style.top=e.clientY+14+'px'};c.onpointermove=f;c.onpointerdown=f;c.onpointerleave=()=>$('tip').style.display='none'}
@@ -218,7 +349,7 @@ function renderGraphs(){
  MOIS.forEach((m,i)=>{g.x.fillStyle='#c8b48c';g.x.font='600 11px "Exo 2"';g.x.textAlign='center';g.x.fillText(m.slice(0,3),sx(i),g.h-12)});
  g.x.fillStyle='#fff';g.x.font='700 13px "Exo 2"';g.x.textAlign='right';g.x.fillText(fmt(pts[pts.length-1])+' FCFA',sx(pts.length-1)+(pts.length>10?0:60),Y2(pts[pts.length-1])-12);tip(g.c,h2);
 }
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{renderHome();if(tab==='graph')renderGraphs()},200)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{renderHome();if(tab==='graph')renderGraphs();if(tab==='remu')loadRemu()},200)});
 
 // ============ FORMULAIRES ============
 const modal=h=>{$('mc').innerHTML=h;$('md').classList.add('on')},closeM=()=>$('md').classList.remove('on');
@@ -280,9 +411,11 @@ const ACT={
  async delM(id,b){if(!confirm('Supprimer ce mouvement ?'))return;const{error}=await sb.from('finance_mouvements').delete().eq('id',id);if(error)return toast('❌ '+error.message,'error');if(b.dataset.p)await sb.storage.from('documents').remove([b.dataset.p]);toast('🗑 Supprimé','success');load()},
  viewD(id){const d=docs.find(x=>String(x.id)===id);if(!d)return;const w=window.open('','_blank');if(!w)return;w.document.write(`<html><head><title>${esc(d.titre)}</title><style>body{font-family:Arial,sans-serif;padding:3rem;max-width:900px;margin:0 auto;line-height:1.8}h1,h2{color:#8a6508}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:.5rem}</style></head><body><h1>${esc(d.titre)}</h1><p><em>${esc(d.date_creation)} — ${esc(d.membre_nom)}</em></p><hr>${d.contenu}</body></html>`);w.document.close()},
  editD(id){const d=docs.find(x=>String(x.id)===id);if(!d)return;$('dT').value=d.titre;$('ed').innerHTML=d.contenu;$('dSave').dataset.id=d.id;scrollTo({top:0,behavior:'smooth'});toast('Document chargé : modifiez puis enregistrez')},
- async delD(id){if(!confirm('Supprimer ce document ?'))return;const{error}=await sb.from('finance_docs').delete().eq('id',id);if(error)return toast('❌ '+error.message,'error');toast('🗑 Supprimé','success');load()}
+ async delD(id){if(!confirm('Supprimer ce document ?'))return;const{error}=await sb.from('finance_docs').delete().eq('id',id);if(error)return toast('❌ '+error.message,'error');toast('🗑 Supprimé','success');load()},
+ debloquer(id,nomM,mt){return debloquer(id,nomM,mt)},
+ sendMsg(id,mid,wave){return sendMsg(id,mid,wave)}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!ACT[b.dataset.a])return;const a=b.dataset.a;if(a==='quick'||a==='saveMove'||a==='delM')ACT[a](b.dataset.id,b);else if(a==='savePay')ACT[a](b.dataset.id,b);else ACT[a](b.dataset.id,b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!ACT[b.dataset.a])return;const a=b.dataset.a;if(a==='quick'||a==='saveMove'||a==='delM')ACT[a](b.dataset.id,b);else if(a==='savePay')ACT[a](b.dataset.id,b);else if(a==='debloquer')ACT[a](b.dataset.id,b.dataset.nom,b.dataset.mt);else if(a==='sendMsg')ACT[a](b.dataset.id,b.dataset.mid,b.dataset.wave);else ACT[a](b.dataset.id,b)});
 
 // ============ DOCUMENTS ============
 document.querySelector('.tbar').addEventListener('mousedown',e=>e.preventDefault());
