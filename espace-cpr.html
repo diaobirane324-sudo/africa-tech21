@@ -268,16 +268,16 @@ async function loadRap(){const d=await get('cpr_rapports');if(!d)return;$('ls-ra
 async function loadAnalyse(){const d=await get('cpr_projets_analyses');if(!d)return;$('ls-analyse').innerHTML=d.length?d.map(a=>{const s=a.decision==='accepte'?`<span class="chip ok">Accepté ${a.note||0}/10</span>`:a.decision==='rejete'?'<span class="chip ba">Rejeté</span>':'<span class="chip wa">En attente</span>';return item('fa-microscope','',esc(a.projet_titre)+s,plain(a.contenu).slice(0,140),`<span><i class="fas fa-tag"></i>${esc(a.projet_source||'CSIV')}</span><span><i class="fas fa-clock"></i>${dt(a.created_at)}</span>`,bt('analyser','analyse',a.id,'fa-eye','','Analyser'))}).join(''):empty('fa-microscope','Aucune proposition','Les propositions CSIV apparaîtront ici.')}
 async function loadCand(){const d=await get('cpr_candidatures');if(!d)return;$('ls-cand').innerHTML=d.length?d.map(c=>{const s=c.statut==='acceptee'?'<span class="chip ok">Acceptée</span>':c.statut==='refusee'?'<span class="chip ba">Refusée</span>':'<span class="chip wa">En attente</span>';return item('fa-user-plus','',esc(c.nom_complet)+s,esc(String(c.motivation||'').slice(0,140)),`<span><i class="fas fa-id-badge"></i>${esc(c.membre_id)}</span><span><i class="fas fa-tag"></i>${esc(c.domaine||'—')}</span>`,c.statut==='en_attente'?bt('cand','acceptee',c.id,'fa-check','g','Accepter')+bt('cand','refusee',c.id,'fa-xmark','d','Refuser'):'')}).join(''):empty('fa-user-plus','Aucune candidature','Elles apparaîtront ici.')}
 
-// ============ TRAVAUX MEMBRES (NOUVEAU) ============
+// ============ TRAVAUX MEMBRES (AVEC SUPPRESSION) ============
 async function loadTravaux(){
  const enAttente=await sb.from('travaux_membres').select('*').eq('statut','en_attente').order('timestamp',{ascending:false});
  const corriges=await sb.from('travaux_membres').select('*').eq('statut','corrige').order('timestamp',{ascending:false}).limit(30);
  const vus=await sb.from('remuneration_credits').select('travail_id,montant,note');
  const mapCred={};(vus.data||[]).forEach(c=>mapCred[c.travail_id]=c);
  if(enAttente.error||corriges.error){toast('Erreur : '+((enAttente.error||corriges.error).message),'error');return}
- const lst=(enAttente.data||[]).map(t=>item('fa-file-pdf','',esc(t.fichier_nom),'Déposé par '+esc(t.membre_nom||t.membre_id)+' · '+esc(t.date_depot||''),`<span><i class="fas fa-id-badge"></i>${esc(t.membre_id)}</span><span><i class="fas fa-clock"></i>${dt(t.timestamp||t.created_at)}</span>`+(t.fichier_url?`<a class="act" href="${esc(t.fichier_url)}" target="_blank" rel="noopener" title="Voir le PDF"><i class="fas fa-eye"></i></a>`:'')+bt('corriger','travaux',t.id,'fa-check','g','Corriger')));
+ const lst=(enAttente.data||[]).map(t=>item('fa-file-pdf','',esc(t.fichier_nom),'Déposé par '+esc(t.membre_nom||t.membre_id)+' · '+esc(t.date_depot||''),`<span><i class="fas fa-id-badge"></i>${esc(t.membre_id)}</span><span><i class="fas fa-clock"></i>${dt(t.timestamp||t.created_at)}</span>`+(t.fichier_url&&t.fichier_url.startsWith('http')?`<a class="act" href="${esc(t.fichier_url)}" target="_blank" rel="noopener" title="Voir le PDF"><i class="fas fa-eye"></i></a>`:'<span class="act" style="opacity:.4" title="Fichier indisponible"><i class="fas fa-eye-slash"></i></span>')+bt('corriger','travaux',t.id,'fa-check','g','Corriger')+bt('delTrav','travaux',t.id,'fa-trash','d','Supprimer')));
  $('ls-travauxAttente').innerHTML=lst.length?lst.join(''):empty('fa-check-circle','Aucun travail en attente','Tous les travaux sont corrigés.');
- const lc=(corriges.data||[]).map(t=>{const c=mapCred[t.id];const montant=c?c.montant:(t.note>=11?50:0);return item('fa-file-circle-check','gr',esc(t.fichier_nom)+`<span class="chip ok">${t.note||'—'}/20</span>`,esc(t.membre_nom||t.membre_id)+' · '+esc(t.date_correction||''),`<span><i class="fas fa-coins"></i>${montant} FCFA</span><span><i class="fas fa-clock"></i>${dt(t.timestamp||t.created_at)}</span>`,bt('corriger','travaux',t.id,'fa-pen','','Modifier la note'))});
+ const lc=(corriges.data||[]).map(t=>{const c=mapCred[t.id];const montant=c?c.montant:(t.note>=11?50:0);return item('fa-file-circle-check','gr',esc(t.fichier_nom)+`<span class="chip ok">${t.note||'—'}/20</span>`,esc(t.membre_nom||t.membre_id)+' · '+esc(t.date_correction||''),`<span><i class="fas fa-coins"></i>${montant} FCFA</span><span><i class="fas fa-clock"></i>${dt(t.timestamp||t.created_at)}</span>`,bt('corriger','travaux',t.id,'fa-pen','','Modifier la note')+bt('delTrav','travaux',t.id,'fa-trash','d','Supprimer'))});
  $('ls-travauxCorriges').innerHTML=lc.length?lc.join(''):empty('fa-clock-rotate-left','Aucune correction','Les travaux corrigés apparaîtront ici.');
 }
 function updRemu(){const n=parseInt($('cNote').value)||0;$('cRemu').textContent=(n>=11?50:0)+' FCFA'}
@@ -308,6 +308,26 @@ async function saveCorr(){
  loadTravaux();kpis();
 }
 $('corrMod').addEventListener('click',e=>{if(e.target===$('corrMod')||e.target.closest('[data-a=cClose]')){curTrav=null;$('corrMod').classList.remove('on')}});
+
+// ============ SUPPRESSION D'UN TRAVAIL (nouveau) ============
+async function supprimerTravail(id){
+ if(!confirm('Supprimer ce travail ?\nLe fichier sera également supprimé du stockage.'))return;
+ // 1. Récupérer l'URL du fichier pour le supprimer du bucket
+ const{data:tr}=await sb.from('travaux_membres').select('fichier_url').eq('id',id).single();
+ // 2. Supprimer le fichier Storage si URL valide
+ if(tr&&tr.fichier_url&&tr.fichier_url.startsWith('http')){
+   const match=tr.fichier_url.match(/\/documents\/(.+)$/);
+   if(match&&match[1]){
+     const{error:se}=await sb.storage.from('documents').remove([match[1]]);
+     if(se)console.warn('Erreur suppression storage :',se.message);
+   }
+ }
+ // 3. Supprimer la ligne en base
+ const{error}=await sb.from('travaux_membres').delete().eq('id',id);
+ if(error)return toast('Erreur : '+error.message,'error');
+ toast('Travail supprimé','success');
+ loadTravaux();kpis();
+}
 
 // ============ ÉLÈVES ============
 let editingTest=null;
@@ -385,6 +405,7 @@ const ACT={
  corriger(k,id){return openCorriger(id)},
  saveCorr(){return saveCorr()},
  cClose(){curTrav=null;$('corrMod').classList.remove('on')},
+ async delTrav(k,id){return supprimerTravail(id)},
 
  // ---- ÉLÈVES ----
  async saveTest(_,__,b){const p={nom:val('test-nom'),prenom:val('test-prenom'),classe:val('test-classe'),ecole:val('test-ecole'),note_test:val('test-note')===''?null:parseInt(val('test-note'))};
