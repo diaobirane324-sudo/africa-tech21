@@ -136,6 +136,8 @@
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .btn-primary { background: linear-gradient(135deg, var(--med-green), var(--med-green-dark)); color: #050510; }
         .btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 255, 136, 0.5); }
+        .btn-green { background: linear-gradient(135deg, var(--med-green), var(--med-green-dark)); color: #050510; }
+        .btn-green:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 255, 136, 0.5); }
         .btn-blue { background: linear-gradient(135deg, var(--med-blue), var(--med-blue-dark)); color: #050510; }
         .btn-blue:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5); }
         .btn-red { background: linear-gradient(135deg, var(--med-red), #aa0022); color: #fff; }
@@ -227,6 +229,7 @@
             padding: 1rem 2rem; border-radius: 12px; font-weight: 700;
             z-index: 100001; animation: fadeInUp 0.3s ease;
             font-family: 'Orbitron', sans-serif; letter-spacing: 1px; font-size: 0.85rem;
+            max-width: 90vw; text-align: center;
         }
         .toast.success { background: rgba(0, 255, 136, 0.95); color: #050510; }
         .toast.error { background: rgba(255, 0, 51, 0.95); color: #fff; }
@@ -298,6 +301,7 @@
         .cmd-item.executee { border-left-color: var(--med-green); }
         .cmd-item.echouee { border-left-color: var(--med-red); }
         .cmd-item.en_attente { border-left-color: var(--med-yellow); animation: pulseCmd 1.5s infinite; }
+        .cmd-item.en_cours { border-left-color: var(--med-blue); animation: pulseCmd 1.5s infinite; }
         @keyframes pulseCmd { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
         .cmd-item-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
         .cmd-status-badge {
@@ -305,6 +309,7 @@
             font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
         }
         .status-en_attente { background: rgba(255, 204, 0, 0.15); color: var(--med-yellow); }
+        .status-en_cours { background: rgba(0, 212, 255, 0.15); color: var(--med-blue); }
         .status-executee { background: rgba(0, 255, 136, 0.15); color: var(--med-green); }
         .status-echouee { background: rgba(255, 0, 51, 0.15); color: var(--med-red); }
         .bilan-section {
@@ -344,6 +349,15 @@
         .scan-bar { height: 10px; background: rgba(0, 255, 136, 0.1); border-radius: 5px; overflow: hidden; margin: 0.8rem 0; }
         .scan-bar-fill { height: 100%; background: linear-gradient(90deg, var(--med-green), var(--med-blue)); transition: width 0.5s ease; border-radius: 5px; }
         .scan-status-text { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--med-green); }
+        .access-denied {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; flex-direction: column; gap: 1rem;
+            background: #050510; color: #fff; padding: 2rem; text-align: center;
+        }
+        .access-denied i { font-size: 4rem; color: #00ff88; }
+        .access-denied h1 { color: #00ff88; font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+        .access-denied p { color: #a0a8c0; max-width: 500px; line-height: 1.7; }
+        .access-denied a { color: #00d4ff; text-decoration: none; padding: 0.8rem 2rem; border: 1px solid #00d4ff; border-radius: 10px; margin-top: 1rem; }
         @media (max-width: 768px) {
             body { padding: 1rem; }
             .page-header { padding: 2rem 1.5rem; }
@@ -447,6 +461,7 @@
         </div>
     </div>
 
+    <!-- MODAL DÉTAILS -->
     <div class="modal-overlay" id="detailModal">
         <div class="modal-content modal-large">
             <div class="modal-header">
@@ -454,81 +469,63 @@
                 <h2 id="detailTitle">DÉTAILS DU PC</h2>
             </div>
             <div class="tabs-modal">
-                <div class="tab-modal active" onclick="switchModalTab('info', event)">
+                <div class="tab-modal active" data-tab="info" onclick="switchModalTab('info', event)">
                     <i class="fas fa-info-circle"></i> Informations
                 </div>
-                <div class="tab-modal" onclick="switchModalTab('securite', event)">
+                <div class="tab-modal" data-tab="securite" onclick="switchModalTab('securite', event)">
                     <i class="fas fa-shield-alt"></i> Sécurité
                 </div>
-                <div class="tab-modal" onclick="switchModalTab('maintenance', event)">
+                <div class="tab-modal" data-tab="maintenance" onclick="switchModalTab('maintenance', event)">
                     <i class="fas fa-tools"></i> Maintenance
                 </div>
-                <div class="tab-modal" onclick="switchModalTab('bilan', event)">
+                <div class="tab-modal" data-tab="bilan" onclick="switchModalTab('bilan', event)">
                     <i class="fas fa-clipboard-check"></i> Bilan Client
                 </div>
-                <div class="tab-modal" onclick="switchModalTab('historique', event)">
+                <div class="tab-modal" data-tab="historique" onclick="switchModalTab('historique', event)">
                     <i class="fas fa-history"></i> Historique
                 </div>
             </div>
 
-            <div class="tab-content active" id="tabInfo">
-                <div class="modal-body" id="detailBody"></div>
-            </div>
+            <div class="tab-content active" id="tabInfo"><div class="modal-body" id="detailBody"></div></div>
 
             <div class="tab-content" id="tabSecurite">
                 <div class="modal-body">
                     <p style="margin-bottom:1rem;color:var(--text-secondary);">
                         <strong style="color:var(--med-green);">Centre de Sécurité</strong> — Lancez des scans de sécurité complets sur le PC distant. Les résultats s'affichent en temps réel.
                     </p>
-
                     <div class="cmd-grid">
                         <div class="cmd-card" onclick="lancerScan('scan_antivirus')">
-                            <i class="fas fa-shield-virus"></i>
-                            <div class="cmd-name">ANTIVIRUS</div>
+                            <i class="fas fa-shield-virus"></i><div class="cmd-name">ANTIVIRUS</div>
                             <div class="cmd-desc">Lance l'antivirus installé (Defender, etc.)</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('scan_malware')">
-                            <i class="fas fa-skull-crossbones"></i>
-                            <div class="cmd-name">MALWARES</div>
+                            <i class="fas fa-skull-crossbones"></i><div class="cmd-name">MALWARES</div>
                             <div class="cmd-desc">Détecte processus suspects et menaces</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('scan_vulnerabilites')">
-                            <i class="fas fa-bug"></i>
-                            <div class="cmd-name">VULNÉRABILITÉS</div>
+                            <i class="fas fa-bug"></i><div class="cmd-name">VULNÉRABILITÉS</div>
                             <div class="cmd-desc">Failles système et ports ouverts</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('scan_pirates')">
-                            <i class="fas fa-user-secret"></i>
-                            <div class="cmd-name">ANTI-PIRATE</div>
+                            <i class="fas fa-user-secret"></i><div class="cmd-name">ANTI-PIRATE</div>
                             <div class="cmd-desc">Détecte connexions suspectes</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('scan_fichiers_suspects')">
-                            <i class="fas fa-file-excel"></i>
-                            <div class="cmd-name">FICHIERS</div>
+                            <i class="fas fa-file-excel"></i><div class="cmd-name">FICHIERS</div>
                             <div class="cmd-desc">Fichiers suspects (Temp, Startup)</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('scan_integrite')">
-                            <i class="fas fa-check-double"></i>
-                            <div class="cmd-name">INTÉGRITÉ</div>
+                            <i class="fas fa-check-double"></i><div class="cmd-name">INTÉGRITÉ</div>
                             <div class="cmd-desc">Vérifie fichiers système (sfc)</div>
                         </div>
                     </div>
-
                     <div class="scan-progress" id="scanProgress">
                         <div class="scan-status-text" id="scanStatusText">Initialisation du scan...</div>
                         <div class="scan-bar"><div class="scan-bar-fill" id="scanBarFill" style="width:0%"></div></div>
                         <div class="scan-status-text" id="scanResultText"></div>
                     </div>
-
-                    <h3 style="color:var(--med-green);margin:1.5rem 0 1rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">
-                        📋 DERNIERS RÉSULTATS DE SÉCURITÉ
-                    </h3>
-                    <div id="securiteResults">
-                        <div class="empty-state" style="padding:2rem;">
-                            <i class="fas fa-shield-alt"></i>
-                            <p style="color:var(--text-muted);font-size:0.85rem;">Aucun scan de sécurité effectué</p>
-                        </div>
-                    </div>
+                    <h3 style="color:var(--med-green);margin:1.5rem 0 1rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">📋 DERNIERS RÉSULTATS DE SÉCURITÉ</h3>
+                    <div id="securiteResults"></div>
                 </div>
             </div>
 
@@ -537,73 +534,48 @@
                     <p style="margin-bottom:1rem;color:var(--text-secondary);">
                         <strong style="color:var(--med-blue);">Maintenance système</strong> — Mises à jour, nettoyage, doublons.
                     </p>
-
                     <div class="cmd-grid">
                         <div class="cmd-card" onclick="lancerScan('maj_windows')">
-                            <i class="fab fa-windows"></i>
-                            <div class="cmd-name">MAJ WINDOWS</div>
+                            <i class="fab fa-windows"></i><div class="cmd-name">MAJ WINDOWS</div>
                             <div class="cmd-desc">Vérifie et liste les MAJ disponibles</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('maj_pilotes')">
-                            <i class="fas fa-microchip"></i>
-                            <div class="cmd-name">PILOTES</div>
+                            <i class="fas fa-microchip"></i><div class="cmd-name">PILOTES</div>
                             <div class="cmd-desc">Vérifie les pilotes obsolètes</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('nettoyage_disque')">
-                            <i class="fas fa-broom"></i>
-                            <div class="cmd-name">NETTOYAGE</div>
+                            <i class="fas fa-broom"></i><div class="cmd-name">NETTOYAGE</div>
                             <div class="cmd-desc">Fichiers temporaires et cache</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('detecter_doublons')">
-                            <i class="fas fa-clone"></i>
-                            <div class="cmd-name">DOUBLONS</div>
+                            <i class="fas fa-clone"></i><div class="cmd-name">DOUBLONS</div>
                             <div class="cmd-desc">Détecte fichiers identiques (hash)</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('vider_cache_dns')">
-                            <i class="fas fa-network-wired"></i>
-                            <div class="cmd-name">CACHE DNS</div>
+                            <i class="fas fa-network-wired"></i><div class="cmd-name">CACHE DNS</div>
                             <div class="cmd-desc">Vide le cache réseau</div>
                         </div>
                         <div class="cmd-card" onclick="lancerScan('defrag')">
-                            <i class="fas fa-compress"></i>
-                            <div class="cmd-name">DÉFRAGMENTATION</div>
+                            <i class="fas fa-compress"></i><div class="cmd-name">DÉFRAGMENTATION</div>
                             <div class="cmd-desc">Optimise le disque (TRIM/defrag)</div>
                         </div>
                     </div>
-
                     <div class="scan-progress" id="scanProgressMaint">
                         <div class="scan-status-text" id="scanStatusTextMaint">Initialisation...</div>
                         <div class="scan-bar"><div class="scan-bar-fill" id="scanBarFillMaint" style="width:0%"></div></div>
                         <div class="scan-status-text" id="scanResultTextMaint"></div>
                     </div>
-
-                    <h3 style="color:var(--med-blue);margin:1.5rem 0 1rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">
-                        📋 DERNIERS RÉSULTATS DE MAINTENANCE
-                    </h3>
-                    <div id="maintResults">
-                        <div class="empty-state" style="padding:2rem;">
-                            <i class="fas fa-tools"></i>
-                            <p style="color:var(--text-muted);font-size:0.85rem;">Aucune opération de maintenance effectuée</p>
-                        </div>
-                    </div>
+                    <h3 style="color:var(--med-blue);margin:1.5rem 0 1rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">📋 DERNIERS RÉSULTATS DE MAINTENANCE</h3>
+                    <div id="maintResults"></div>
                 </div>
             </div>
 
-            <div class="tab-content" id="tabBilan">
-                <div class="modal-body" id="bilanBody"></div>
-            </div>
+            <div class="tab-content" id="tabBilan"><div class="modal-body" id="bilanBody"></div></div>
 
             <div class="tab-content" id="tabHistorique">
                 <div class="modal-body">
-                    <h3 style="color:var(--med-green);margin:0 0 1rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">
-                        📋 HISTORIQUE COMPLET DES COMMANDES
-                    </h3>
-                    <div class="cmd-history" id="cmdHistory">
-                        <div class="empty-state" style="padding:2rem;">
-                            <i class="fas fa-inbox"></i>
-                            <p style="color:var(--text-muted);font-size:0.85rem;">Aucune commande envoyée pour l'instant</p>
-                        </div>
-                    </div>
+                    <h3 style="color:var(--med-green);margin:0 0 1rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">📋 HISTORIQUE COMPLET DES COMMANDES</h3>
+                    <div class="cmd-history" id="cmdHistory"></div>
                 </div>
             </div>
 
@@ -618,6 +590,7 @@
         </div>
     </div>
 
+    <!-- MODAL TÉLÉCHARGEMENT -->
     <div class="modal-overlay" id="downloadModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -650,478 +623,529 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // ============================================================
+    // CONFIG
+    // ============================================================
+    const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
+    // ⚠️ Clé anon : sécurité assurée par les RLS (voir SQL)
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false }
+    });
 
-        const ALLOWED_IDS = ['AT21_006', 'Birane186@00'];
+    // ============================================================
+    // SÉCURITÉ : échappement HTML (anti-XSS)
+    // ============================================================
+    function esc(s) {
+        if (s === null || s === undefined) return '';
+        return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
-        function afficherAccesRefuse(raison) {
-            document.body.innerHTML = `
-                <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;gap:1rem;background:#050510;color:#fff;font-family:'Exo 2',sans-serif;padding:2rem;text-align:center;">
-                    <i class="fas fa-lock" style="font-size:4rem;color:#00ff88;"></i>
-                    <h1 style="color:#00ff88;font-family:'Orbitron',sans-serif;letter-spacing:2px;">ACCÈS REFUSÉ</h1>
-                    <p style="color:#a0a8c0;max-width:500px;line-height:1.7;">${raison}</p>
-                    <a href="direction.html" style="color:#00d4ff;text-decoration:none;padding:0.8rem 2rem;border:1px solid #00d4ff;border-radius:10px;margin-top:1rem;">← Retour à l'Espace Direction</a>
-                </div>
-            `;
+    // ============================================================
+    // CONSTANTES
+    // ============================================================
+    const NOMS_COMMANDES = {
+        'scan_antivirus': 'Scan antivirus',
+        'scan_malware': 'Scan malwares',
+        'scan_vulnerabilites': 'Scan vulnérabilités',
+        'scan_pirates': 'Scan anti-pirate',
+        'scan_fichiers_suspects': 'Scan fichiers suspects',
+        'scan_integrite': 'Vérification intégrité',
+        'maj_windows': 'Mise à jour Windows',
+        'maj_pilotes': 'Mise à jour pilotes',
+        'nettoyage_disque': 'Nettoyage disque',
+        'detecter_doublons': 'Détection doublons',
+        'vider_cache_dns': 'Vidage cache DNS',
+        'defrag': 'Défragmentation',
+        'redemarrer': 'Redémarrage'
+    };
+    const COMMANDES_SECURITE = ['scan_antivirus','scan_malware','scan_vulnerabilites','scan_pirates','scan_fichiers_suspects','scan_integrite'];
+    const COMMANDES_MAINTENANCE = ['maj_windows','maj_pilotes','nettoyage_disque','detecter_doublons','vider_cache_dns','defrag'];
+
+    // ============================================================
+    // ÉTAT
+    // ============================================================
+    let pcsData = [];
+    let refreshInterval = null;
+    let pcSelectionne = null;
+    let voixActive = false;
+    let derniereAnnonce = 0;
+    let scanInterval = null;
+    let audioCtx = null;
+
+    // ============================================================
+    // ACCÈS REFUSÉ
+    // ============================================================
+    function afficherAccesRefuse(raison) {
+        document.body.innerHTML = `
+            <div class="access-denied">
+                <i class="fas fa-lock"></i>
+                <h1>ACCÈS REFUSÉ</h1>
+                <p>${raison}</p>
+                <a href="direction.html">← Retour à l'Espace Direction</a>
+            </div>`;
+    }
+
+    // ============================================================
+    // AUTH : validation via RPC sécurisée (whitelist serveur)
+    // ============================================================
+    async function verifierAcces() {
+        const memberId = localStorage.getItem('directionMemberId')
+                       || sessionStorage.getItem('directionMemberId') || '';
+        if (!memberId) {
+            afficherAccesRefuse('Session expirée ou inexistante. Veuillez vous reconnecter via l\'Espace Direction.');
+            return false;
         }
-
-        const directionMembre = localStorage.getItem('directionMemberId') || sessionStorage.getItem('directionMemberId') || '';
-        if (!ALLOWED_IDS.includes(directionMembre)) {
-            afficherAccesRefuse('Cette page est réservée au Président. Veuillez vous connecter via l\'Espace Direction avec votre ID <strong>AT21_006</strong>.');
-            throw new Error('Accès refusé');
+        const { data, error } = await supabaseClient
+            .rpc('is_direction_admin', { p_member_id: memberId });
+        if (error) {
+            console.error(error);
+            afficherAccesRefuse('Erreur de vérification d\'accès. Réessayez plus tard.');
+            return false;
         }
-
-        const directionNom = localStorage.getItem('directionMemberNom') || '';
-        const directionPrenom = localStorage.getItem('directionMemberPrenom') || '';
-        const directionFonction = localStorage.getItem('directionMemberFonction') || '';
-        document.getElementById('userInfo').innerHTML = `<i class="fas fa-user-shield"></i> ${directionPrenom} ${directionNom} — ${directionFonction}`;
-
-        let pcsData = [];
-        let refreshInterval = null;
-        let pcSelectionne = null;
-        let voixActive = false;
-        let derniereAnnonce = 0;
-        let scanEnCours = null;
-
-        const NOMS_COMMANDES = {
-            'scan_antivirus': 'Scan antivirus',
-            'scan_malware': 'Scan malwares',
-            'scan_vulnerabilites': 'Scan vulnérabilités',
-            'scan_pirates': 'Scan anti-pirate',
-            'scan_fichiers_suspects': 'Scan fichiers suspects',
-            'scan_integrite': 'Vérification intégrité',
-            'maj_windows': 'Mise à jour Windows',
-            'maj_pilotes': 'Mise à jour pilotes',
-            'nettoyage_disque': 'Nettoyage disque',
-            'detecter_doublons': 'Détection doublons',
-            'vider_cache_dns': 'Vidage cache DNS',
-            'defrag': 'Défragmentation',
-            'redemarrer': 'Redémarrage'
-        };
-
-        const COMMANDES_SECURITE = ['scan_antivirus','scan_malware','scan_vulnerabilites','scan_pirates','scan_fichiers_suspects','scan_integrite'];
-        const COMMANDES_MAINTENANCE = ['maj_windows','maj_pilotes','nettoyage_disque','detecter_doublons','vider_cache_dns','defrag'];
-
-        function showToast(msg, type='info') {
-            const old = document.querySelector('.toast'); if (old) old.remove();
-            const t = document.createElement('div');
-            t.className = 'toast ' + type;
-            t.innerHTML = msg;
-            document.body.appendChild(t);
-            setTimeout(() => t.remove(), 4000);
+        if (!data) {
+            afficherAccesRefuse('Cette page est réservée au Président. Veuillez vous connecter avec votre ID <strong>AT21_006</strong>.');
+            return false;
         }
+        return true;
+    }
 
-        function createParticles() {
-            const container = document.getElementById('particlesLayer');
-            const colors = ['#00ff88', '#00d4ff', '#ffd700'];
-            for (let i = 0; i < 40; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                p.style.left = Math.random() * 100 + 'vw';
-                p.style.animationDelay = Math.random() * 15 + 's';
-                p.style.animationDuration = (10 + Math.random() * 10) + 's';
-                const c = colors[Math.floor(Math.random() * colors.length)];
-                p.style.background = c;
-                p.style.boxShadow = `0 0 8px ${c}`;
-                container.appendChild(p);
-            }
+    // ============================================================
+    // TOAST
+    // ============================================================
+    function showToast(msg, type = 'info') {
+        const old = document.querySelector('.toast');
+        if (old) old.remove();
+        const t = document.createElement('div');
+        t.className = 'toast ' + type;
+        t.innerHTML = esc(msg);
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 4000);
+    }
+
+    // ============================================================
+    // PARTICULES
+    // ============================================================
+    function createParticles() {
+        const c = document.getElementById('particlesLayer');
+        const colors = ['#00ff88', '#00d4ff', '#ffd700'];
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDelay = Math.random() * 15 + 's';
+            p.style.animationDuration = (10 + Math.random() * 10) + 's';
+            const col = colors[Math.floor(Math.random() * colors.length)];
+            p.style.background = col;
+            p.style.boxShadow = `0 0 8px ${col}`;
+            c.appendChild(p);
         }
+    }
 
-        // ==================== CONTRÔLE VOCAL (annonce RÉSULTATS, pas seulement requêtes) ====================
-        function toggleVoix() {
-            voixActive = !voixActive;
-            const btn = document.getElementById('btnVoix');
-            const label = document.getElementById('voixLabel');
-            const status = document.getElementById('voiceStatus');
-
-            if (voixActive) {
-                btn.classList.remove('btn-purple');
-                btn.classList.add('btn-green');
-                label.textContent = 'VOIX ACTIVÉE';
-                btn.querySelector('i').className = 'fas fa-volume-up';
-                status.textContent = 'La voix annonce l\'état ET les résultats des scans en temps réel.';
-                annoncerEtatGlobal();
-            } else {
-                btn.classList.remove('btn-green');
-                btn.classList.add('btn-purple');
-                label.textContent = 'ACTIVER LA VOIX';
-                btn.querySelector('i').className = 'fas fa-volume-mute';
-                status.textContent = 'Voix désactivée. Cliquez sur "ACTIVER LA VOIX" pour relancer.';
-                if (window.speechSynthesis) window.speechSynthesis.cancel();
-            }
-        }
-
-        function parler(texte, priorite = false) {
-            if (!voixActive || !window.speechSynthesis) return;
-            if (!priorite) {
-                const now = Date.now();
-                if (now - derniereAnnonce < 20000) return;
-                derniereAnnonce = now;
-            }
+    // ============================================================
+    // VOIX
+    // ============================================================
+    function toggleVoix() {
+        voixActive = !voixActive;
+        localStorage.setItem('diag_voix', voixActive ? '1' : '0');
+        majBoutonVoix();
+        if (voixActive) {
+            annoncerEtatGlobal();
+        } else if (window.speechSynthesis) {
             window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(texte);
-            utterance.lang = 'fr-FR';
-            utterance.rate = 1.1;
-            utterance.pitch = 1;
-            utterance.volume = 1;
-            window.speechSynthesis.speak(utterance);
         }
+    }
+    function majBoutonVoix() {
+        const btn = document.getElementById('btnVoix');
+        const label = document.getElementById('voixLabel');
+        const status = document.getElementById('voiceStatus');
+        const icon = btn.querySelector('i');
+        if (voixActive) {
+            btn.classList.remove('btn-purple'); btn.classList.add('btn-green');
+            label.textContent = 'VOIX ACTIVÉE';
+            icon.className = 'fas fa-volume-up';
+            status.textContent = 'La voix annonce l\'état ET les résultats des scans en temps réel.';
+        } else {
+            btn.classList.remove('btn-green'); btn.classList.add('btn-purple');
+            label.textContent = 'ACTIVER LA VOIX';
+            icon.className = 'fas fa-volume-mute';
+            status.textContent = 'Voix désactivée. Cliquez sur "ACTIVER LA VOIX" pour relancer.';
+        }
+    }
+    function parler(texte, priorite = false) {
+        if (!voixActive || !window.speechSynthesis) return;
+        if (!priorite) {
+            const now = Date.now();
+            if (now - derniereAnnonce < 20000) return;
+            derniereAnnonce = now;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(texte));
+        u.lang = 'fr-FR'; u.rate = 1.1; u.pitch = 1; u.volume = 1;
+        window.speechSynthesis.speak(u);
+    }
+    function annoncerEtatGlobal() {
+        if (!voixActive) return;
+        const total = pcsData.length;
+        const online = pcsData.filter(p => p._enLigne).length;
+        if (total === 0) { parler('Aucun ordinateur connecté pour le moment.'); return; }
+        const critiques = pcsData.filter(p => p._enLigne && (
+            (parseFloat(p.cpu_utilisation_pct) || 0) > 80 ||
+            (parseFloat(p.ram_utilisation_pct) || 0) > 85 ||
+            (parseFloat(p.cpu_temperature_c) || 0) > 80 ||
+            !p.antivirus_actif
+        )).length;
+        let msg = `${online} ordinateur${online > 1 ? 's' : ''} en ligne sur ${total}.`;
+        msg += critiques > 0
+            ? ` Attention, ${critiques} ordinateur${critiques > 1 ? 's présentent' : ' présente'} des problèmes critiques.`
+            : ' Tous les systèmes sont normaux.';
+        parler(msg);
+    }
+    function annoncerResultat(commande, resultat, statut) {
+        if (!voixActive) return;
+        const nom = NOMS_COMMANDES[commande] || commande;
+        const prefixe = statut === 'executee' ? 'Résultat de' : 'Échec de';
+        parler(`${prefixe} ${nom}. ${resultat || ''}`.slice(0, 300), true);
+    }
 
-        function annoncerEtatGlobal() {
-            if (!voixActive) return;
-            const total = pcsData.length;
-            const online = pcsData.filter(p => p._enLigne).length;
-            if (total === 0) {
-                parler("Aucun ordinateur connecté pour le moment.");
-                return;
+    // ============================================================
+    // CHARGEMENT DES PCs
+    // ============================================================
+    async function chargerPCs() {
+        try {
+            const { data, error } = await supabaseClient
+                .from('diagnostics_pc')
+                .select('*')
+                .order('derniere_maj', { ascending: false });
+            if (error) throw error;
+            pcsData = data || [];
+            const now = Date.now();
+            pcsData.forEach(pc => {
+                pc._enLigne = pc.derniere_maj
+                    ? (now - new Date(pc.derniere_maj).getTime()) < 30000
+                    : false;
+            });
+            afficherPCs();
+            majStats();
+            // Mise à jour du modal si ouvert
+            if (pcSelectionne) {
+                const maj = pcsData.find(p => p.id === pcSelectionne.id);
+                if (maj) pcSelectionne = maj;
             }
-            const critiques = pcsData.filter(p => p._enLigne && (
+        } catch (e) {
+            console.error(e);
+            document.getElementById('pcListContainer').innerHTML =
+                '<div class="empty-state"><i class="fas fa-exclamation-triangle" style="color:var(--med-red);"></i><h3 style="color:var(--med-red);">Erreur de connexion</h3><p>' + esc(e.message) + '</p></div>';
+        }
+    }
+
+    function afficherPCs() {
+        const container = document.getElementById('pcListContainer');
+        if (pcsData.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>Aucun PC connecté</h3>
+                    <p>Téléchargez l'agent ci-dessus et lancez-le sur un PC pour commencer le diagnostic.</p>
+                </div>`;
+            return;
+        }
+        container.innerHTML = '<div class="pc-list">' + pcsData.map(pc => {
+            const online = pc._enLigne;
+            const cpuPct = parseFloat(pc.cpu_utilisation_pct) || 0;
+            const ramPct = parseFloat(pc.ram_utilisation_pct) || 0;
+            const temp = parseFloat(pc.cpu_temperature_c) || 0;
+            let cpuClass = 'bar-green';
+            if (cpuPct > 70) cpuClass = 'bar-red'; else if (cpuPct > 50) cpuClass = 'bar-orange';
+            let ramClass = 'bar-blue';
+            if (ramPct > 80) ramClass = 'bar-red'; else if (ramPct > 60) ramClass = 'bar-orange';
+            let tempStyle = 'color:var(--med-green);';
+            if (temp > 80) tempStyle = 'color:var(--med-red);'; else if (temp > 65) tempStyle = 'color:var(--med-orange);';
+            return `
+                <div class="pc-card ${online ? 'online' : 'offline'}">
+                    <div class="pc-header">
+                        <div class="pc-name"><i class="fas fa-desktop"></i> ${esc(pc.hostname || 'PC sans nom')}</div>
+                        <span class="pc-status-badge ${online ? 'badge-online' : 'badge-offline'}">
+                            ${online ? '● EN LIGNE' : '○ HORS LIGNE'}
+                        </span>
+                    </div>
+                    <div class="pc-info">
+                        <div><i class="fas fa-user"></i> ${esc(pc.utilisateur || 'Inconnu')} — ${esc(pc.os_name || 'OS inconnu')}</div>
+                        <div><i class="fas fa-network-wired"></i> ${esc(pc.ip_locale || 'IP inconnue')}</div>
+                    </div>
+                    <div class="pc-metrics">
+                        <div class="metric">
+                            <div class="metric-label">CPU</div>
+                            <div class="metric-value" style="color:var(--med-green);">${cpuPct.toFixed(1)}%</div>
+                            <div class="metric-bar"><div class="metric-bar-fill ${cpuClass}" style="width:${Math.min(100, cpuPct)}%"></div></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">RAM</div>
+                            <div class="metric-value" style="color:var(--med-blue);">${ramPct.toFixed(1)}%</div>
+                            <div class="metric-bar"><div class="metric-bar-fill ${ramClass}" style="width:${Math.min(100, ramPct)}%"></div></div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">TEMP</div>
+                            <div class="metric-value" style="${tempStyle}">${temp ? temp.toFixed(0) + '°C' : 'N/A'}</div>
+                        </div>
+                    </div>
+                    <div class="pc-info" style="margin-bottom:0.6rem;">
+                        <div style="display:flex;justify-content:space-between;">
+                            <span><i class="fas fa-shield-virus"></i> Antivirus</span>
+                            <strong style="color:${pc.antivirus_actif ? 'var(--med-green)' : 'var(--med-red)'};">
+                                ${pc.antivirus_actif ? '✓ ' + esc(pc.antivirus_nom || 'Actif') : '✗ Inactif'}
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="pc-actions">
+                        <button class="btn btn-primary" onclick="voirDetails(${pc.id})">
+                            <i class="fas fa-eye"></i> Détails
+                        </button>
+                        <button class="btn btn-red" onclick="supprimerPC(${pc.id})">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </button>
+                    </div>
+                </div>`;
+        }).join('') + '</div>';
+    }
+
+    function majStats() {
+        const total = pcsData.length;
+        const online = pcsData.filter(p => p._enLigne).length;
+        let maxTemp = 0, alertes = 0;
+        pcsData.forEach(p => {
+            const t = parseFloat(p.cpu_temperature_c) || 0;
+            if (t > maxTemp) maxTemp = t;
+            if (p._enLigne && (
                 (parseFloat(p.cpu_utilisation_pct) || 0) > 80 ||
                 (parseFloat(p.ram_utilisation_pct) || 0) > 85 ||
-                (parseFloat(p.cpu_temperature_c) || 0) > 80 ||
-                !p.antivirus_actif
-            )).length;
+                t > 80 || !p.antivirus_actif
+            )) alertes++;
+        });
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statOnline').textContent = online;
+        document.getElementById('statOffline').textContent = total - online;
+        document.getElementById('statTemp').textContent = maxTemp ? maxTemp.toFixed(0) + '°C' : '—';
+        document.getElementById('statAlertes').textContent = alertes;
+    }
 
-            let msg = `${online} ordinateur${online > 1 ? 's' : ''} en ligne sur ${total}.`;
-            if (critiques > 0) {
-                msg += ` Attention, ${critiques} ordinateur${critiques > 1 ? 's présentent' : ' présente'} des problèmes critiques.`;
-            } else {
-                msg += ` Tous les systèmes sont normaux.`;
+    // ============================================================
+    // MODAL DÉTAILS
+    // ============================================================
+    function switchModalTab(tab, event) {
+        document.querySelectorAll('.tab-modal').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        const target = event.currentTarget || event.target.closest('.tab-modal');
+        if (target) target.classList.add('active');
+        const map = { info: 'tabInfo', securite: 'tabSecurite', maintenance: 'tabMaintenance', bilan: 'tabBilan', historique: 'tabHistorique' };
+        const el = document.getElementById(map[tab]);
+        if (el) el.classList.add('active');
+        if (tab === 'bilan') afficherBilan();
+        if (tab === 'historique') chargerCommandes();
+        if (tab === 'securite') chargerResultats('securite');
+        if (tab === 'maintenance') chargerResultats('maintenance');
+    }
+
+    function voirDetails(pcId) {
+        const pc = pcsData.find(p => p.id === pcId);
+        if (!pc) return;
+        pcSelectionne = pc;
+        const online = pc._enLigne;
+        document.getElementById('detailTitle').textContent = (pc.hostname || 'PC').toUpperCase();
+
+        let disquesHtml = '';
+        try {
+            const disques = typeof pc.disques === 'string' ? JSON.parse(pc.disques) : (pc.disques || []);
+            if (Array.isArray(disques) && disques.length > 0) {
+                disquesHtml = `
+                    <h3 style="color:var(--med-green);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">💾 DISQUES</h3>
+                    <table class="disks-table">
+                        <thead><tr><th>Nom</th><th>Total</th><th>Libre</th><th>Utilisation</th></tr></thead>
+                        <tbody>${disques.map(d => `
+                            <tr>
+                                <td><strong>${esc(d.nom || 'Disque')}</strong></td>
+                                <td>${(parseFloat(d.total_go) || 0).toFixed(1)} Go</td>
+                                <td>${(parseFloat(d.libre_go) || 0).toFixed(1)} Go</td>
+                                <td>${(parseFloat(d.pct) || 0).toFixed(1)}%</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>`;
             }
-            parler(msg);
-        }
+        } catch (e) { /* ignore */ }
 
-        function annoncerResultat(commande, resultat, statut) {
-            if (!voixActive) return;
-            const nom = NOMS_COMMANDES[commande] || commande;
-            const prefixe = statut === 'executee' ? 'Résultat de' : 'Échec de';
-            parler(`${prefixe} ${nom}. ${resultat}`, true);
-        }
-
-        // ==================== CHARGEMENT PCs ====================
-        async function chargerPCs() {
-            try {
-                const { data, error } = await supabaseClient
-                    .from('diagnostics_pc')
-                    .select('*')
-                    .order('derniere_maj', { ascending: false });
-
-                if (error) throw error;
-                pcsData = data || [];
-
-                const now = Date.now();
-                pcsData.forEach(pc => {
-                    if (pc.derniere_maj) {
-                        const diff = now - new Date(pc.derniere_maj).getTime();
-                        pc._enLigne = diff < 15000;
-                    } else {
-                        pc._enLigne = false;
-                    }
-                });
-
-                afficherPCs();
-                majStats();
-            } catch (e) {
-                console.error(e);
-                document.getElementById('pcListContainer').innerHTML =
-                    '<div class="empty-state"><i class="fas fa-exclamation-triangle" style="color:var(--med-red);"></i><h3 style="color:var(--med-red);">Erreur de connexion</h3><p>' + e.message + '</p></div>';
-            }
-        }
-
-        function afficherPCs() {
-            const container = document.getElementById('pcListContainer');
-            if (pcsData.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-search"></i>
-                        <h3>Aucun PC connecté</h3>
-                        <p>Téléchargez l'agent ci-dessus et lancez-le sur un PC pour commencer le diagnostic.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = '<div class="pc-list">' + pcsData.map(pc => {
-                const online = pc._enLigne;
-                const cpuPct = parseFloat(pc.cpu_utilisation_pct) || 0;
-                const ramPct = parseFloat(pc.ram_utilisation_pct) || 0;
-                const temp = parseFloat(pc.cpu_temperature_c) || 0;
-
-                let cpuClass = 'bar-green';
-                if (cpuPct > 70) cpuClass = 'bar-red';
-                else if (cpuPct > 50) cpuClass = 'bar-orange';
-
-                let ramClass = 'bar-blue';
-                if (ramPct > 80) ramClass = 'bar-red';
-                else if (ramPct > 60) ramClass = 'bar-orange';
-
-                let tempStyle = 'color:var(--med-green);';
-                if (temp > 80) tempStyle = 'color:var(--med-red);';
-                else if (temp > 65) tempStyle = 'color:var(--med-orange);';
-
-                return `
-                    <div class="pc-card ${online ? 'online' : 'offline'}">
-                        <div class="pc-header">
-                            <div class="pc-name"><i class="fas fa-desktop"></i> ${pc.hostname || 'PC sans nom'}</div>
-                            <span class="pc-status-badge ${online ? 'badge-online' : 'badge-offline'}">
-                                ${online ? '● EN LIGNE' : '○ HORS LIGNE'}
-                            </span>
-                        </div>
-                        <div class="pc-info">
-                            <div><i class="fas fa-user"></i> ${pc.utilisateur || 'Inconnu'} — ${pc.os_name || 'OS inconnu'}</div>
-                            <div><i class="fas fa-network-wired"></i> ${pc.ip_locale || 'IP inconnue'}</div>
-                        </div>
-                        <div class="pc-metrics">
-                            <div class="metric">
-                                <div class="metric-label">CPU</div>
-                                <div class="metric-value" style="color:var(--med-green);">${cpuPct.toFixed(1)}%</div>
-                                <div class="metric-bar"><div class="metric-bar-fill ${cpuClass}" style="width:${cpuPct}%"></div></div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-label">RAM</div>
-                                <div class="metric-value" style="color:var(--med-blue);">${ramPct.toFixed(1)}%</div>
-                                <div class="metric-bar"><div class="metric-bar-fill ${ramClass}" style="width:${ramPct}%"></div></div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-label">TEMP</div>
-                                <div class="metric-value" style="${tempStyle}">${temp ? temp.toFixed(0) + '°C' : 'N/A'}</div>
-                            </div>
-                        </div>
-                        <div class="pc-info" style="margin-bottom:0.6rem;">
-                            <div style="display:flex;justify-content:space-between;">
-                                <span><i class="fas fa-shield-virus"></i> Antivirus</span>
-                                <strong style="color:${pc.antivirus_actif ? 'var(--med-green)' : 'var(--med-red)'};">
-                                    ${pc.antivirus_actif ? '✓ ' + (pc.antivirus_nom || 'Actif') : '✗ Inactif'}
-                                </strong>
-                            </div>
-                        </div>
-                        <div class="pc-actions">
-                            <button class="btn btn-primary" onclick="voirDetails('${pc.id}')">
-                                <i class="fas fa-eye"></i> Détails
-                            </button>
-                            <button class="btn btn-red" onclick="supprimerPC('${pc.id}')">
-                                <i class="fas fa-trash"></i> Supprimer
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('') + '</div>';
-        }
-
-        function majStats() {
-            const total = pcsData.length;
-            const online = pcsData.filter(p => p._enLigne).length;
-            const offline = total - online;
-            let maxTemp = 0;
-            let alertes = 0;
-            pcsData.forEach(p => {
-                const t = parseFloat(p.cpu_temperature_c) || 0;
-                if (t > maxTemp) maxTemp = t;
-                if (p._enLigne && (
-                    (parseFloat(p.cpu_utilisation_pct) || 0) > 80 ||
-                    (parseFloat(p.ram_utilisation_pct) || 0) > 85 ||
-                    t > 80 ||
-                    !p.antivirus_actif
-                )) alertes++;
-            });
-            document.getElementById('statTotal').textContent = total;
-            document.getElementById('statOnline').textContent = online;
-            document.getElementById('statOffline').textContent = offline;
-            document.getElementById('statTemp').textContent = maxTemp ? maxTemp.toFixed(0) + '°C' : '—';
-            document.getElementById('statAlertes').textContent = alertes;
-        }
-
-        function switchModalTab(tab, event) {
-            document.querySelectorAll('.tab-modal').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            event.target.closest('.tab-modal').classList.add('active');
-            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
-            if (tab === 'bilan') afficherBilan();
-            if (tab === 'historique' || tab === 'securite' || tab === 'maintenance') chargerCommandes();
-            if (tab === 'securite') chargerResultats('securite');
-            if (tab === 'maintenance') chargerResultats('maintenance');
-        }
-
-        function voirDetails(pcId) {
-            const pc = pcsData.find(p => p.id === pcId);
-            if (!pc) return;
-            pcSelectionne = pc;
-            const online = pc._enLigne;
-            document.getElementById('detailTitle').textContent = (pc.hostname || 'PC').toUpperCase();
-
-            let disquesHtml = '';
-            try {
-                const disques = typeof pc.disques === 'string' ? JSON.parse(pc.disques) : (pc.disques || []);
-                if (disques.length > 0) {
-                    disquesHtml = `
-                        <h3 style="color:var(--med-green);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">💾 DISQUES</h3>
-                        <table class="disks-table">
-                            <thead><tr><th>Nom</th><th>Total</th><th>Libre</th><th>Utilisation</th></tr></thead>
-                            <tbody>
-                                ${disques.map(d => `
-                                    <tr>
-                                        <td><strong>${d.nom || 'Disque'}</strong></td>
-                                        <td>${(d.total_go || 0).toFixed(1)} Go</td>
-                                        <td>${(d.libre_go || 0).toFixed(1)} Go</td>
-                                        <td>${(d.pct || 0).toFixed(1)}%</td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    `;
-                }
-            } catch (e) {}
-
-            document.getElementById('detailBody').innerHTML = `
-                <div class="detail-grid">
-                    <div class="detail-item ${online ? 'ok' : 'danger'}">
-                        <div class="detail-label">Statut</div>
-                        <div class="detail-value" style="color:${online ? 'var(--med-green)' : 'var(--med-red)'};">
-                            ${online ? '● EN LIGNE' : '○ HORS LIGNE'}
-                        </div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Système</div>
-                        <div class="detail-value">${pc.os_name || '?'} ${pc.os_arch || ''}</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Utilisateur</div>
-                        <div class="detail-value">${pc.utilisateur || '?'}</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">IP locale</div>
-                        <div class="detail-value">${pc.ip_locale || '?'}</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">MAC</div>
-                        <div class="detail-value">${pc.mac_address || '?'}</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Résolution</div>
-                        <div class="detail-value">${pc.resolution || '?'}</div>
+        document.getElementById('detailBody').innerHTML = `
+            <div class="detail-grid">
+                <div class="detail-item ${online ? 'ok' : 'danger'}">
+                    <div class="detail-label">Statut</div>
+                    <div class="detail-value" style="color:${online ? 'var(--med-green)' : 'var(--med-red)'};">
+                        ${online ? '● EN LIGNE' : '○ HORS LIGNE'}
                     </div>
                 </div>
-
-                <h3 style="color:var(--med-green);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">🔥 CPU</h3>
-                <div class="detail-grid">
-                    <div class="detail-item">
-                        <div class="detail-label">Modèle</div>
-                        <div class="detail-value">${pc.cpu_modele || '?'}</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Cœurs</div>
-                        <div class="detail-value">${pc.cpu_coeurs || 0}</div>
-                    </div>
-                    <div class="detail-item ${parseFloat(pc.cpu_utilisation_pct) > 70 ? 'danger' : 'ok'}">
-                        <div class="detail-label">Utilisation</div>
-                        <div class="detail-value">${(parseFloat(pc.cpu_utilisation_pct) || 0).toFixed(1)}%</div>
-                    </div>
-                    <div class="detail-item ${parseFloat(pc.cpu_temperature_c) > 75 ? 'danger' : 'ok'}">
-                        <div class="detail-label">Température</div>
-                        <div class="detail-value">${pc.cpu_temperature_c ? pc.cpu_temperature_c + '°C' : 'N/A'}</div>
-                    </div>
+                <div class="detail-item">
+                    <div class="detail-label">Système</div>
+                    <div class="detail-value">${esc(pc.os_name || '?')} ${esc(pc.os_arch || '')}</div>
                 </div>
-
-                <h3 style="color:var(--med-blue);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">🧠 RAM</h3>
-                <div class="detail-grid">
-                    <div class="detail-item">
-                        <div class="detail-label">Totale</div>
-                        <div class="detail-value">${(parseFloat(pc.ram_totale_go) || 0).toFixed(2)} Go</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Utilisée</div>
-                        <div class="detail-value">${(parseFloat(pc.ram_utilisee_go) || 0).toFixed(2)} Go</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Libre</div>
-                        <div class="detail-value">${(parseFloat(pc.ram_libre_go) || 0).toFixed(2)} Go</div>
-                    </div>
-                    <div class="detail-item ${parseFloat(pc.ram_utilisation_pct) > 80 ? 'danger' : 'ok'}">
-                        <div class="detail-label">Utilisation</div>
-                        <div class="detail-value">${(parseFloat(pc.ram_utilisation_pct) || 0).toFixed(1)}%</div>
-                    </div>
+                <div class="detail-item">
+                    <div class="detail-label">Utilisateur</div>
+                    <div class="detail-value">${esc(pc.utilisateur || '?')}</div>
                 </div>
-
-                <h3 style="color:var(--med-green);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">🛡️ SÉCURITÉ</h3>
-                <div class="detail-grid">
-                    <div class="detail-item ${pc.antivirus_actif ? 'ok' : 'danger'}">
-                        <div class="detail-label">Antivirus</div>
-                        <div class="detail-value">${pc.antivirus_actif ? '✓ ' + (pc.antivirus_nom || 'Actif') : '✗ Aucun'}</div>
-                    </div>
-                    <div class="detail-item ${pc.pare_feu_actif ? 'ok' : 'warn'}">
-                        <div class="detail-label">Pare-feu</div>
-                        <div class="detail-value">${pc.pare_feu_actif ? '✓ Actif' : '⚠ Inactif'}</div>
-                    </div>
+                <div class="detail-item">
+                    <div class="detail-label">IP locale</div>
+                    <div class="detail-value">${esc(pc.ip_locale || '?')}</div>
                 </div>
+                <div class="detail-item">
+                    <div class="detail-label">MAC</div>
+                    <div class="detail-value">${esc(pc.mac_address || '?')}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Résolution</div>
+                    <div class="detail-value">${esc(pc.resolution || '?')}</div>
+                </div>
+            </div>
 
-                ${disquesHtml}
-            `;
-            document.getElementById('detailModal').classList.add('active');
+            <h3 style="color:var(--med-green);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">🔥 CPU</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Modèle</div>
+                    <div class="detail-value">${esc(pc.cpu_modele || '?')}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Cœurs</div>
+                    <div class="detail-value">${parseInt(pc.cpu_coeurs) || 0}</div>
+                </div>
+                <div class="detail-item ${parseFloat(pc.cpu_utilisation_pct) > 70 ? 'danger' : 'ok'}">
+                    <div class="detail-label">Utilisation</div>
+                    <div class="detail-value">${(parseFloat(pc.cpu_utilisation_pct) || 0).toFixed(1)}%</div>
+                </div>
+                <div class="detail-item ${parseFloat(pc.cpu_temperature_c) > 75 ? 'danger' : 'ok'}">
+                    <div class="detail-label">Température</div>
+                    <div class="detail-value">${pc.cpu_temperature_c != null ? parseFloat(pc.cpu_temperature_c).toFixed(1) + '°C' : 'N/A'}</div>
+                </div>
+            </div>
+
+            <h3 style="color:var(--med-blue);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">🧠 RAM</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Totale</div>
+                    <div class="detail-value">${(parseFloat(pc.ram_totale_go) || 0).toFixed(2)} Go</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Utilisée</div>
+                    <div class="detail-value">${(parseFloat(pc.ram_utilisee_go) || 0).toFixed(2)} Go</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Libre</div>
+                    <div class="detail-value">${(parseFloat(pc.ram_libre_go) || 0).toFixed(2)} Go</div>
+                </div>
+                <div class="detail-item ${parseFloat(pc.ram_utilisation_pct) > 80 ? 'danger' : 'ok'}">
+                    <div class="detail-label">Utilisation</div>
+                    <div class="detail-value">${(parseFloat(pc.ram_utilisation_pct) || 0).toFixed(1)}%</div>
+                </div>
+            </div>
+
+            <h3 style="color:var(--med-green);margin:1.5rem 0 0.8rem;font-family:Orbitron;font-size:1rem;letter-spacing:1.5px;">🛡️ SÉCURITÉ</h3>
+            <div class="detail-grid">
+                <div class="detail-item ${pc.antivirus_actif ? 'ok' : 'danger'}">
+                    <div class="detail-label">Antivirus</div>
+                    <div class="detail-value">${pc.antivirus_actif ? '✓ ' + esc(pc.antivirus_nom || 'Actif') : '✗ Aucun'}</div>
+                </div>
+                <div class="detail-item ${pc.pare_feu_actif ? 'ok' : 'warn'}">
+                    <div class="detail-label">Pare-feu</div>
+                    <div class="detail-value">${pc.pare_feu_actif ? '✓ Actif' : '⚠ Inactif'}</div>
+                </div>
+            </div>
+
+            ${disquesHtml}
+        `;
+        document.getElementById('detailModal').classList.add('active');
+    }
+
+    function fermerDetailModal() {
+        document.getElementById('detailModal').classList.remove('active');
+        if (scanInterval) { clearInterval(scanInterval); scanInterval = null; }
+        pcSelectionne = null;
+    }
+
+    function ouvrirModalTelechargement() { document.getElementById('downloadModal').classList.add('active'); }
+    function fermerModalTelechargement() { document.getElementById('downloadModal').classList.remove('active'); }
+
+    // ============================================================
+    // SUPPRESSION PC (RPC sécurisée ou delete direct)
+    // ============================================================
+    async function supprimerPC(pcId) {
+        const pc = pcsData.find(p => p.id === pcId);
+        if (!pc) return;
+        if (!confirm(`Supprimer définitivement "${pc.hostname}" de la liste ?\n\nL'agent continuera à tourner mais n'apparaîtra plus ici.`)) return;
+        try {
+            // Supprime aussi les commandes associées
+            await supabaseClient.from('diagnostic_commandes').delete().eq('agent_id', pc.agent_id);
+            const { error } = await supabaseClient.from('diagnostics_pc').delete().eq('id', pcId);
+            if (error) throw error;
+            showToast('✓ PC supprimé', 'success');
+            await chargerPCs();
+        } catch (e) {
+            showToast('❌ ' + e.message, 'error');
         }
+    }
 
-        function fermerDetailModal() {
-            document.getElementById('detailModal').classList.remove('active');
-            pcSelectionne = null;
+    // ============================================================
+    // LANCER UN SCAN (polling sécurisé, pas de fuite)
+    // ============================================================
+    async function lancerScan(type) {
+        if (!pcSelectionne) return;
+        if (!pcSelectionne._enLigne) {
+            showToast('⚠️ Le PC doit être en ligne', 'error');
+            return;
         }
+        const nom = NOMS_COMMANDES[type] || type;
+        if (!confirm(`Lancer "${nom}" sur ${pcSelectionne.hostname} ?\n\nL'agent exécutera la commande dans les 5 secondes.`)) return;
 
-        function ouvrirModalTelechargement() { document.getElementById('downloadModal').classList.add('active'); }
-        function fermerModalTelechargement() { document.getElementById('downloadModal').classList.remove('active'); }
+        const isSecurite = COMMANDES_SECURITE.includes(type);
+        const progressEl = document.getElementById(isSecurite ? 'scanProgress' : 'scanProgressMaint');
+        const statusEl = document.getElementById(isSecurite ? 'scanStatusText' : 'scanStatusTextMaint');
+        const barEl = document.getElementById(isSecurite ? 'scanBarFill' : 'scanBarFillMaint');
+        const resultEl = document.getElementById(isSecurite ? 'scanResultText' : 'scanResultTextMaint');
 
-        // ==================== LANCER UN SCAN ====================
-        async function lancerScan(type) {
-            if (!pcSelectionne) return;
-            if (!pcSelectionne._enLigne) {
-                showToast('⚠️ Le PC doit être en ligne', 'error');
-                return;
-            }
+        progressEl.classList.add('active');
+        statusEl.textContent = `Envoi de la commande "${nom}"...`;
+        barEl.style.width = '10%';
+        resultEl.textContent = '';
 
-            const nom = NOMS_COMMANDES[type] || type;
-            if (!confirm(`Lancer "${nom}" sur ${pcSelectionne.hostname} ?\n\nL'agent exécutera la commande dans les 5 secondes.`)) return;
+        try {
+            const { data, error } = await supabaseClient.from('diagnostic_commandes').insert([{
+                agent_id: pcSelectionne.agent_id,
+                commande: type,
+                statut: 'en_attente',
+                date_creation: new Date().toISOString()
+            }]).select();
+            if (error) throw error;
+            if (!data || !data[0]) throw new Error('Insertion échouée');
+            const cmdId = data[0].id;
 
-            const isSecurite = COMMANDES_SECURITE.includes(type);
-            const progressEl = document.getElementById(isSecurite ? 'scanProgress' : 'scanProgressMaint');
-            const statusEl = document.getElementById(isSecurite ? 'scanStatusText' : 'scanStatusTextMaint');
-            const barEl = document.getElementById(isSecurite ? 'scanBarFill' : 'scanBarFillMaint');
-            const resultEl = document.getElementById(isSecurite ? 'scanResultText' : 'scanResultTextMaint');
+            showToast('✓ Commande envoyée : ' + nom, 'success');
+            if (voixActive) parler(`Commande ${nom} envoyée à ${pcSelectionne.hostname}.`, true);
+            statusEl.textContent = `Commande envoyée. En attente d'exécution par l'agent...`;
+            barEl.style.width = '30%';
 
-            progressEl.classList.add('active');
-            statusEl.textContent = `Envoi de la commande "${nom}"...`;
-            barEl.style.width = '10%';
-            resultEl.textContent = '';
-
-            try {
-                const { data, error } = await supabaseClient.from('diagnostic_commandes').insert([{
-                    agent_id: pcSelectionne.agent_id,
-                    commande: type,
-                    statut: 'en_attente',
-                    date_creation: new Date().toISOString()
-                }]).select();
-
-                if (error) throw error;
-                const cmdId = data[0].id;
-                scanEnCours = cmdId;
-
-                showToast('✓ Commande envoyée : ' + nom, 'success');
-                if (voixActive) parler(`Commande ${nom} envoyée à ${pcSelectionne.hostname}.`, true);
-
-                statusEl.textContent = `Commande envoyée. En attente d'exécution par l'agent...`;
-                barEl.style.width = '30%';
-
-                let tentatives = 0;
-                const interval = setInterval(async () => {
-                    tentatives++;
+            if (scanInterval) clearInterval(scanInterval);
+            let tentatives = 0;
+            scanInterval = setInterval(async () => {
+                tentatives++;
+                try {
                     const { data: cmd } = await supabaseClient
                         .from('diagnostic_commandes')
                         .select('*')
                         .eq('id', cmdId)
                         .single();
-
                     if (!cmd) return;
 
                     if (cmd.statut === 'executee') {
-                        clearInterval(interval);
+                        clearInterval(scanInterval); scanInterval = null;
                         barEl.style.width = '100%';
                         statusEl.textContent = `✅ ${nom} terminé avec succès`;
                         resultEl.textContent = cmd.resultat || 'Aucun détail retourné';
@@ -1129,10 +1153,8 @@
                         showToast(`✅ ${nom} terminé`, 'success');
                         annoncerResultat(type, cmd.resultat || 'terminé avec succès', 'executee');
                         chargerResultats(isSecurite ? 'securite' : 'maintenance');
-                        chargerCommandes();
-                        scanEnCours = null;
                     } else if (cmd.statut === 'echouee') {
-                        clearInterval(interval);
+                        clearInterval(scanInterval); scanInterval = null;
                         barEl.style.width = '100%';
                         statusEl.textContent = `❌ ${nom} a échoué`;
                         resultEl.textContent = cmd.resultat || 'Erreur inconnue';
@@ -1140,237 +1162,230 @@
                         showToast(`❌ ${nom} échoué`, 'error');
                         annoncerResultat(type, cmd.resultat || 'échoué', 'echouee');
                         chargerResultats(isSecurite ? 'securite' : 'maintenance');
-                        chargerCommandes();
-                        scanEnCours = null;
-                    } else if (tentatives > 100) {
-                        clearInterval(interval);
+                    } else if (tentatives > 150) { // 5 minutes
+                        clearInterval(scanInterval); scanInterval = null;
                         statusEl.textContent = `⏱️ Délai dépassé (agent probablement hors ligne)`;
                         resultEl.textContent = 'Aucune réponse reçue.';
-                        scanEnCours = null;
                     } else {
-                        barEl.style.width = Math.min(90, 30 + tentatives * 2) + '%';
+                        barEl.style.width = Math.min(90, 30 + tentatives * 1.5) + '%';
                     }
-                }, 2000);
-
-            } catch (e) {
-                showToast('❌ ' + e.message, 'error');
-                progressEl.classList.remove('active');
-            }
-        }
-
-        // ==================== CHARGER RÉSULTATS ====================
-        async function chargerResultats(categorie) {
-            if (!pcSelectionne) return;
-            const commandes = categorie === 'securite' ? COMMANDES_SECURITE : COMMANDES_MAINTENANCE;
-            const container = document.getElementById(categorie === 'securite' ? 'securiteResults' : 'maintResults');
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from('diagnostic_commandes')
-                    .select('*')
-                    .eq('agent_id', pcSelectionne.agent_id)
-                    .in('commande', commandes)
-                    .order('date_creation', { ascending: false })
-                    .limit(10);
-
-                if (error) throw error;
-
-                if (!data || data.length === 0) {
-                    container.innerHTML = `
-                        <div class="empty-state" style="padding:2rem;">
-                            <i class="fas fa-${categorie === 'securite' ? 'shield-alt' : 'tools'}"></i>
-                            <p style="color:var(--text-muted);font-size:0.85rem;">Aucun résultat pour l'instant</p>
-                        </div>
-                    `;
-                    return;
+                } catch (err) {
+                    console.warn(err);
                 }
-
-                container.innerHTML = data.map(cmd => {
-                    const date = new Date(cmd.date_creation).toLocaleString('fr-FR');
-                    const nom = NOMS_COMMANDES[cmd.commande] || cmd.commande;
-                    const color = cmd.statut === 'executee' ? 'var(--med-green)' : cmd.statut === 'echouee' ? 'var(--med-red)' : 'var(--med-yellow)';
-                    return `
-                        <div class="cmd-item ${cmd.statut}">
-                            <div class="cmd-item-header">
-                                <strong style="color:var(--text-primary);">${nom}</strong>
-                                <span class="cmd-status-badge status-${cmd.statut}">${cmd.statut.toUpperCase()}</span>
-                            </div>
-                            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">${date}</div>
-                            <div style="font-size:0.88rem;color:${color};font-family:JetBrains Mono,monospace;white-space:pre-wrap;">${cmd.resultat || 'En attente de résultat...'}</div>
-                        </div>
-                    `;
-                }).join('');
-            } catch (e) {
-                container.innerHTML = '<div class="empty-state">❌ ' + e.message + '</div>';
-            }
+            }, 2000);
+        } catch (e) {
+            showToast('❌ ' + e.message, 'error');
+            progressEl.classList.remove('active');
         }
+    }
 
-        async function chargerCommandes() {
-            if (!pcSelectionne) return;
-            const container = document.getElementById('cmdHistory');
-            try {
-                const { data, error } = await supabaseClient
-                    .from('diagnostic_commandes')
-                    .select('*')
-                    .eq('agent_id', pcSelectionne.agent_id)
-                    .order('date_creation', { ascending: false })
-                    .limit(50);
+    // ============================================================
+    // CHARGER RÉSULTATS
+    // ============================================================
+    async function chargerResultats(categorie) {
+        if (!pcSelectionne) return;
+        const commandes = categorie === 'securite' ? COMMANDES_SECURITE : COMMANDES_MAINTENANCE;
+        const container = document.getElementById(categorie === 'securite' ? 'securiteResults' : 'maintResults');
+        container.innerHTML = '<div class="loading-text"><div class="loading-spinner"></div></div>';
+        try {
+            const { data, error } = await supabaseClient
+                .from('diagnostic_commandes')
+                .select('*')
+                .eq('agent_id', pcSelectionne.agent_id)
+                .in('commande', commandes)
+                .order('date_creation', { ascending: false })
+                .limit(10);
+            if (error) throw error;
 
-                if (error) throw error;
-
-                if (!data || data.length === 0) {
-                    container.innerHTML = `
-                        <div class="empty-state" style="padding:2rem;">
-                            <i class="fas fa-inbox"></i>
-                            <p style="color:var(--text-muted);font-size:0.85rem;">Aucune commande envoyée pour l'instant</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                container.innerHTML = data.map(cmd => {
-                    const date = new Date(cmd.date_creation).toLocaleString('fr-FR');
-                    const nom = NOMS_COMMANDES[cmd.commande] || cmd.commande;
-                    const color = cmd.statut === 'executee' ? 'var(--med-green)' : cmd.statut === 'echouee' ? 'var(--med-red)' : 'var(--med-yellow)';
-                    return `
-                        <div class="cmd-item ${cmd.statut}">
-                            <div class="cmd-item-header">
-                                <strong style="color:var(--text-primary);">${nom}</strong>
-                                <span class="cmd-status-badge status-${cmd.statut}">${cmd.statut.toUpperCase()}</span>
-                            </div>
-                            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">${date}</div>
-                            ${cmd.resultat ? `<div style="font-size:0.85rem;color:${color};font-family:JetBrains Mono,monospace;white-space:pre-wrap;">${cmd.resultat}</div>` : ''}
-                        </div>
-                    `;
-                }).join('');
-            } catch (e) {
-                container.innerHTML = '<div class="empty-state">❌ ' + e.message + '</div>';
+            if (!data || data.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding:2rem;">
+                        <i class="fas fa-${categorie === 'securite' ? 'shield-alt' : 'tools'}"></i>
+                        <p style="color:var(--text-muted);font-size:0.85rem;">Aucun résultat pour l'instant</p>
+                    </div>`;
+                return;
             }
+            container.innerHTML = data.map(cmd => {
+                const date = new Date(cmd.date_creation).toLocaleString('fr-FR');
+                const nom = NOMS_COMMANDES[cmd.commande] || cmd.commande;
+                const color = cmd.statut === 'executee' ? 'var(--med-green)'
+                            : cmd.statut === 'echouee' ? 'var(--med-red)' : 'var(--med-yellow)';
+                return `
+                    <div class="cmd-item ${esc(cmd.statut)}">
+                        <div class="cmd-item-header">
+                            <strong style="color:var(--text-primary);">${esc(nom)}</strong>
+                            <span class="cmd-status-badge status-${esc(cmd.statut)}">${esc(cmd.statut).toUpperCase()}</span>
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">${esc(date)}</div>
+                        <div style="font-size:0.88rem;color:${color};font-family:JetBrains Mono,monospace;white-space:pre-wrap;">${esc(cmd.resultat || 'En attente de résultat...')}</div>
+                    </div>`;
+            }).join('');
+        } catch (e) {
+            container.innerHTML = '<div class="empty-state">❌ ' + esc(e.message) + '</div>';
         }
+    }
 
-        // ==================== BILAN CLIENT ====================
-        function afficherBilan() {
-            if (!pcSelectionne) return;
-            const pc = pcSelectionne;
-            const cpu = parseFloat(pc.cpu_utilisation_pct) || 0;
-            const ram = parseFloat(pc.ram_utilisation_pct) || 0;
-            const temp = parseFloat(pc.cpu_temperature_c) || 0;
+    async function chargerCommandes() {
+        if (!pcSelectionne) return;
+        const container = document.getElementById('cmdHistory');
+        container.innerHTML = '<div class="loading-text"><div class="loading-spinner"></div></div>';
+        try {
+            const { data, error } = await supabaseClient
+                .from('diagnostic_commandes')
+                .select('*')
+                .eq('agent_id', pcSelectionne.agent_id)
+                .order('date_creation', { ascending: false })
+                .limit(50);
+            if (error) throw error;
+            if (!data || data.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding:2rem;">
+                        <i class="fas fa-inbox"></i>
+                        <p style="color:var(--text-muted);font-size:0.85rem;">Aucune commande envoyée pour l'instant</p>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = data.map(cmd => {
+                const date = new Date(cmd.date_creation).toLocaleString('fr-FR');
+                const nom = NOMS_COMMANDES[cmd.commande] || cmd.commande;
+                const color = cmd.statut === 'executee' ? 'var(--med-green)'
+                            : cmd.statut === 'echouee' ? 'var(--med-red)' : 'var(--med-yellow)';
+                return `
+                    <div class="cmd-item ${esc(cmd.statut)}">
+                        <div class="cmd-item-header">
+                            <strong style="color:var(--text-primary);">${esc(nom)}</strong>
+                            <span class="cmd-status-badge status-${esc(cmd.statut)}">${esc(cmd.statut).toUpperCase()}</span>
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;">${esc(date)}</div>
+                        ${cmd.resultat ? `<div style="font-size:0.85rem;color:${color};font-family:JetBrains Mono,monospace;white-space:pre-wrap;">${esc(cmd.resultat)}</div>` : ''}
+                    </div>`;
+            }).join('');
+        } catch (e) {
+            container.innerHTML = '<div class="empty-state">❌ ' + esc(e.message) + '</div>';
+        }
+    }
 
-            let disquesOk = true;
-            let espaceTotal = 0, espaceLibre = 0;
-            try {
-                const disques = typeof pc.disques === 'string' ? JSON.parse(pc.disques) : (pc.disques || []);
+    // ============================================================
+    // BILAN
+    // ============================================================
+    function calculerScores(pc) {
+        const cpu = parseFloat(pc.cpu_utilisation_pct) || 0;
+        const ram = parseFloat(pc.ram_utilisation_pct) || 0;
+        const temp = parseFloat(pc.cpu_temperature_c) || 0;
+        let disquesOk = true, espaceTotal = 0, espaceLibre = 0;
+        try {
+            const disques = typeof pc.disques === 'string' ? JSON.parse(pc.disques) : (pc.disques || []);
+            if (Array.isArray(disques)) {
                 disques.forEach(d => {
-                    espaceTotal += (d.total_go || 0);
-                    espaceLibre += (d.libre_go || 0);
-                    if ((d.pct || 0) > 90) disquesOk = false;
+                    espaceTotal += parseFloat(d.total_go) || 0;
+                    espaceLibre += parseFloat(d.libre_go) || 0;
+                    if ((parseFloat(d.pct) || 0) > 90) disquesOk = false;
                 });
-            } catch (e) {}
+            }
+        } catch (e) {}
+        const menaces = Number(pc.menaces_detectees) || 0;
+        const scoreSecurite = (pc.antivirus_actif ? 25 : 0)
+                            + (pc.pare_feu_actif ? 25 : 0)
+                            + (menaces === 0 ? 25 : 0)
+                            + ((espaceLibre / Math.max(espaceTotal, 1)) > 0.15 ? 25 : 0);
+        const scorePerformance = Math.max(0, Math.min(100,
+            Math.round(100 - Math.max(0, cpu - 30) - Math.max(0, ram - 50) - Math.max(0, (temp - 60) * 1.5))
+        ));
+        const scoreGlobal = Math.round((scoreSecurite + scorePerformance) / 2);
+        return { cpu, ram, temp, disquesOk, espaceTotal, espaceLibre, menaces, scoreSecurite, scorePerformance, scoreGlobal };
+    }
 
-            const scoreSecurite = (pc.antivirus_actif ? 25 : 0) + (pc.pare_feu_actif ? 25 : 0) + (pc.menaces_detectees === 0 ? 25 : 0) + ((espaceLibre / Math.max(espaceTotal, 1)) > 0.15 ? 25 : 0);
-            const scorePerformance = Math.round(100 - Math.max(0, cpu - 30) - Math.max(0, ram - 50) - Math.max(0, (temp - 60) * 1.5));
-            const scoreGlobal = Math.round((scoreSecurite + Math.max(0, Math.min(100, scorePerformance))) / 2);
+    function afficherBilan() {
+        if (!pcSelectionne) return;
+        const pc = pcSelectionne;
+        const s = calculerScores(pc);
+        let noteGlobale = 'EXCELLENT';
+        if (s.scoreGlobal < 50) noteGlobale = 'CRITIQUE';
+        else if (s.scoreGlobal < 70) noteGlobale = 'À AMÉLIORER';
+        else if (s.scoreGlobal < 85) noteGlobale = 'BON';
 
-            let noteGlobale = 'EXCELLENT';
-            if (scoreGlobal < 50) noteGlobale = 'CRITIQUE';
-            else if (scoreGlobal < 70) noteGlobale = 'À AMÉLIORER';
-            else if (scoreGlobal < 85) noteGlobale = 'BON';
+        const problemes = [];
+        if (s.cpu > 70) problemes.push('Utilisation CPU élevée (' + s.cpu.toFixed(1) + '%)');
+        if (s.ram > 80) problemes.push('Mémoire saturée (' + s.ram.toFixed(1) + '%)');
+        if (s.temp > 75) problemes.push('Température CPU critique (' + s.temp.toFixed(0) + '°C)');
+        if (!pc.antivirus_actif) problemes.push('Antivirus inactif ou absent');
+        if (!pc.pare_feu_actif) problemes.push('Pare-feu désactivé');
+        if (!s.disquesOk) problemes.push('Espace disque faible');
+        if (s.menaces > 0) problemes.push(s.menaces + ' menace(s) détectée(s)');
 
-            const problemes = [];
-            if (cpu > 70) problemes.push('Utilisation CPU élevée (' + cpu.toFixed(1) + '%)');
-            if (ram > 80) problemes.push('Mémoire saturée (' + ram.toFixed(1) + '%)');
-            if (temp > 75) problemes.push('Température CPU critique (' + temp.toFixed(0) + '°C)');
-            if (!pc.antivirus_actif) problemes.push('Antivirus inactif ou absent');
-            if (!pc.pare_feu_actif) problemes.push('Pare-feu désactivé');
-            if (!disquesOk) problemes.push('Espace disque faible');
-            if (pc.menaces_detectees > 0) problemes.push(pc.menaces_detectees + ' menace(s) détectée(s)');
+        const reco = [];
+        if (s.cpu > 70) reco.push('Fermer les applications gourmandes en CPU');
+        if (s.ram > 80) reco.push('Ajouter de la RAM ou fermer des applications');
+        if (s.temp > 75) reco.push('Nettoyer les ventilateurs et vérifier la ventilation');
+        if (!pc.antivirus_actif) reco.push('Installer ou activer un antivirus');
+        if (!pc.pare_feu_actif) reco.push('Activer le pare-feu Windows');
+        if (!s.disquesOk) reco.push('Libérer de l\'espace disque');
+        if (s.menaces > 0) reco.push('Lancer un scan antivirus complet');
+        if (reco.length === 0) reco.push('Aucune action requise — système sain');
 
-            const recommandations = [];
-            if (cpu > 70) recommandations.push('Fermer les applications gourmandes en CPU');
-            if (ram > 80) recommandations.push('Ajouter de la RAM ou fermer des applications');
-            if (temp > 75) recommandations.push('Nettoyer les ventilateurs et vérifier la ventilation');
-            if (!pc.antivirus_actif) recommandations.push('Installer ou activer un antivirus');
-            if (!pc.pare_feu_actif) recommandations.push('Activer le pare-feu Windows');
-            if (!disquesOk) recommandations.push('Libérer de l\'espace disque');
-            if (pc.menaces_detectees > 0) recommandations.push('Lancer un scan antivirus complet');
-            if (recommandations.length === 0) recommandations.push('Aucune action requise — système sain');
-
-            document.getElementById('bilanBody').innerHTML = `
-                <div class="bilan-section">
-                    <h3><i class="fas fa-award"></i> SCORE GLOBAL DU SYSTÈME</h3>
-                    <div style="text-align:center;padding:1rem 0;">
-                        <div style="font-family:Orbitron;font-size:4rem;font-weight:900;color:${scoreGlobal >= 85 ? 'var(--med-green)' : scoreGlobal >= 70 ? 'var(--med-yellow)' : scoreGlobal >= 50 ? 'var(--med-orange)' : 'var(--med-red)'};text-shadow:0 0 30px currentColor;">
-                            ${scoreGlobal}/100
-                        </div>
-                        <div style="font-family:Orbitron;letter-spacing:2px;color:var(--text-primary);margin-top:0.5rem;">
-                            ${noteGlobale}
-                        </div>
+        document.getElementById('bilanBody').innerHTML = `
+            <div class="bilan-section">
+                <h3><i class="fas fa-award"></i> SCORE GLOBAL DU SYSTÈME</h3>
+                <div style="text-align:center;padding:1rem 0;">
+                    <div style="font-family:Orbitron;font-size:4rem;font-weight:900;color:${s.scoreGlobal >= 85 ? 'var(--med-green)' : s.scoreGlobal >= 70 ? 'var(--med-yellow)' : s.scoreGlobal >= 50 ? 'var(--med-orange)' : 'var(--med-red)'};text-shadow:0 0 30px currentColor;">
+                        ${s.scoreGlobal}/100
                     </div>
+                    <div style="font-family:Orbitron;letter-spacing:2px;color:var(--text-primary);margin-top:0.5rem;">${noteGlobale}</div>
                 </div>
+            </div>
+            <div class="bilan-section">
+                <h3><i class="fas fa-chart-pie"></i> DÉTAIL DES SCORES</h3>
+                <div class="bilan-row"><span class="bilan-label">Sécurité</span>
+                    <span class="bilan-value" style="color:${s.scoreSecurite >= 75 ? 'var(--med-green)' : s.scoreSecurite >= 50 ? 'var(--med-orange)' : 'var(--med-red)'};">${s.scoreSecurite}/100</span></div>
+                <div class="bilan-row"><span class="bilan-label">Performance</span>
+                    <span class="bilan-value" style="color:${s.scorePerformance >= 75 ? 'var(--med-green)' : s.scorePerformance >= 50 ? 'var(--med-orange)' : 'var(--med-red)'};">${s.scorePerformance}/100</span></div>
+                <div class="bilan-row"><span class="bilan-label">Espace disque</span>
+                    <span class="bilan-value" style="color:${s.disquesOk ? 'var(--med-green)' : 'var(--med-red)'};">${s.espaceLibre.toFixed(1)} Go libre / ${s.espaceTotal.toFixed(1)} Go</span></div>
+            </div>
+            <div class="bilan-section" style="${problemes.length > 0 ? 'border-color:var(--med-red);' : 'border-color:var(--med-green);'}">
+                <h3 style="${problemes.length > 0 ? 'color:var(--med-red);' : 'color:var(--med-green);'}">
+                    <i class="fas ${problemes.length > 0 ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i>
+                    ${problemes.length > 0 ? 'PROBLÈMES DÉTECTÉS (' + problemes.length + ')' : 'AUCUN PROBLÈME DÉTECTÉ'}
+                </h3>
+                ${problemes.length > 0
+                    ? '<ul style="list-style:none;padding:0;">' + problemes.map(p => `<li style="padding:0.5rem 0;color:var(--med-red);border-bottom:1px solid rgba(255,0,51,0.1);"><i class="fas fa-times-circle" style="margin-right:0.5rem;"></i>${esc(p)}</li>`).join('') + '</ul>'
+                    : '<p style="color:var(--med-green);">✓ Système sain, aucun problème critique détecté.</p>'}
+            </div>
+            <div class="bilan-section" style="border-color:var(--med-blue);">
+                <h3 style="color:var(--med-blue);"><i class="fas fa-lightbulb"></i> RECOMMANDATIONS</h3>
+                <ul style="list-style:none;padding:0;">
+                    ${reco.map(r => `<li style="padding:0.5rem 0;color:var(--med-blue);border-bottom:1px solid rgba(0,212,255,0.1);"><i class="fas fa-arrow-right" style="margin-right:0.5rem;"></i>${esc(r)}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+    }
 
-                <div class="bilan-section">
-                    <h3><i class="fas fa-chart-pie"></i> DÉTAIL DES SCORES</h3>
-                    <div class="bilan-row">
-                        <span class="bilan-label">Sécurité</span>
-                        <span class="bilan-value" style="color:${scoreSecurite >= 75 ? 'var(--med-green)' : scoreSecurite >= 50 ? 'var(--med-orange)' : 'var(--med-red)'};">${scoreSecurite}/100</span>
-                    </div>
-                    <div class="bilan-row">
-                        <span class="bilan-label">Performance</span>
-                        <span class="bilan-value" style="color:${scorePerformance >= 75 ? 'var(--med-green)' : scorePerformance >= 50 ? 'var(--med-orange)' : 'var(--med-red)'};">${Math.max(0, Math.min(100, scorePerformance))}/100</span>
-                    </div>
-                    <div class="bilan-row">
-                        <span class="bilan-label">Espace disque</span>
-                        <span class="bilan-value" style="color:${disquesOk ? 'var(--med-green)' : 'var(--med-red)'};">${espaceLibre.toFixed(1)} Go libre / ${espaceTotal.toFixed(1)} Go</span>
-                    </div>
-                </div>
+    // ============================================================
+    // EXPORT PDF
+    // ============================================================
+    function exporterBilanPDF() {
+        if (!pcSelectionne) return;
+        const pc = pcSelectionne;
+        const s = calculerScores(pc);
+        const disques = (() => {
+            try {
+                const d = typeof pc.disques === 'string' ? JSON.parse(pc.disques) : (pc.disques || []);
+                return Array.isArray(d) ? d : [];
+            } catch (e) { return []; }
+        })();
 
-                <div class="bilan-section" style="${problemes.length > 0 ? 'border-color:var(--med-red);' : 'border-color:var(--med-green);'}">
-                    <h3 style="${problemes.length > 0 ? 'color:var(--med-red);' : 'color:var(--med-green);'}">
-                        <i class="fas ${problemes.length > 0 ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i>
-                        ${problemes.length > 0 ? 'PROBLÈMES DÉTECTÉS (' + problemes.length + ')' : 'AUCUN PROBLÈME DÉTECTÉ'}
-                    </h3>
-                    ${problemes.length > 0
-                        ? '<ul style="list-style:none;padding:0;">' + problemes.map(p => `<li style="padding:0.5rem 0;color:var(--med-red);border-bottom:1px solid rgba(255,0,51,0.1);"><i class="fas fa-times-circle" style="margin-right:0.5rem;"></i>${p}</li>`).join('') + '</ul>'
-                        : '<p style="color:var(--med-green);">✓ Système sain, aucun problème critique détecté.</p>'
-                    }
-                </div>
+        const problemes = [];
+        if (s.cpu > 70) problemes.push('Utilisation CPU élevée (' + s.cpu.toFixed(1) + '%)');
+        if (s.ram > 80) problemes.push('Mémoire saturée (' + s.ram.toFixed(1) + '%)');
+        if (s.temp > 75) problemes.push('Température CPU critique (' + s.temp.toFixed(0) + '°C)');
+        if (!pc.antivirus_actif) problemes.push('Antivirus inactif ou absent');
+        if (!pc.pare_feu_actif) problemes.push('Pare-feu désactivé');
+        if (s.menaces > 0) problemes.push(s.menaces + ' menace(s) détectée(s)');
 
-                <div class="bilan-section" style="border-color:var(--med-blue);">
-                    <h3 style="color:var(--med-blue);"><i class="fas fa-lightbulb"></i> RECOMMANDATIONS</h3>
-                    <ul style="list-style:none;padding:0;">
-                        ${recommandations.map(r => `<li style="padding:0.5rem 0;color:var(--med-blue);border-bottom:1px solid rgba(0,212,255,0.1);"><i class="fas fa-arrow-right" style="margin-right:0.5rem;"></i>${r}</li>`).join('')}
-                    </ul>
-                </div>
-            `;
-        }
+        const w = window.open('', '_blank', 'width=900,height=700');
+        if (!w) { showToast('❌ Popup bloquée — autorisez les popups', 'error'); return; }
 
-        function exporterBilanPDF() {
-            if (!pcSelectionne) return;
-            const pc = pcSelectionne;
-            const cpu = parseFloat(pc.cpu_utilisation_pct) || 0;
-            const ram = parseFloat(pc.ram_utilisation_pct) || 0;
-            const temp = parseFloat(pc.cpu_temperature_c) || 0;
-
-            let disques = [];
-            try { disques = typeof pc.disques === 'string' ? JSON.parse(pc.disques) : (pc.disques || []); } catch(e) {}
-
-            const scoreSecurite = (pc.antivirus_actif ? 25 : 0) + (pc.pare_feu_actif ? 25 : 0) + (pc.menaces_detectees === 0 ? 25 : 0) + 25;
-            const scorePerformance = Math.round(100 - Math.max(0, cpu - 30) - Math.max(0, ram - 50) - Math.max(0, (temp - 60) * 1.5));
-            const scoreGlobal = Math.round((scoreSecurite + Math.max(0, Math.min(100, scorePerformance))) / 2);
-
-            const problemes = [];
-            if (cpu > 70) problemes.push('Utilisation CPU élevée (' + cpu.toFixed(1) + '%)');
-            if (ram > 80) problemes.push('Mémoire saturée (' + ram.toFixed(1) + '%)');
-            if (temp > 75) problemes.push('Température CPU critique (' + temp.toFixed(0) + '°C)');
-            if (!pc.antivirus_actif) problemes.push('Antivirus inactif ou absent');
-            if (!pc.pare_feu_actif) problemes.push('Pare-feu désactivé');
-            if (pc.menaces_detectees > 0) problemes.push(pc.menaces_detectees + ' menace(s) détectée(s)');
-
-            const w = window.open('', '_blank', 'width=900,height=700');
-            if (!w) { showToast('❌ Popup bloquée', 'error'); return; }
-
-            w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Bilan Client - ${pc.hostname || 'PC'}</title>
-<style>@page{size:A4;margin:1.5cm}body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a2e;line-height:1.6;padding:0;margin:0}
+        const style = `@page{size:A4;margin:1.5cm}body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a2e;line-height:1.6;padding:0;margin:0}
 .header{text-align:center;border-bottom:3px solid #00b894;padding-bottom:1.2rem;margin-bottom:2rem}
 .logo{font-size:2.2rem;font-weight:900;color:#00b894;letter-spacing:4px}
 .sub{font-size:0.9rem;color:#00b894;letter-spacing:2px;text-transform:uppercase;margin-top:0.3rem}
@@ -1385,101 +1400,148 @@ td{border:1px solid #ddd;padding:0.7rem;font-size:0.9rem}
 .problem{background:#ffe6e6;border-left:4px solid #dc3545;padding:0.8rem;margin:0.5rem 0;border-radius:5px;color:#721c24}
 .ok{background:#d4f4dd;border-left:4px solid #28a745;padding:0.8rem;margin:0.5rem 0;border-radius:5px;color:#155724}
 .rec{background:#e6f4ff;border-left:4px solid #0066cc;padding:0.8rem;margin:0.5rem 0;border-radius:5px;color:#003d7a}
-.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ccc;font-size:0.8rem;color:#666;text-align:center;line-height:1.6}
-</style></head><body>
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ccc;font-size:0.8rem;color:#666;text-align:center;line-height:1.6}`;
+
+        const disquesHtml = disques.length > 0
+            ? `<h2>Disques</h2><table><tr><th>Disque</th><th>Total</th><th>Libre</th><th>Utilisation</th></tr>${
+                disques.map(d => `<tr><td>${esc(d.nom || '—')}</td><td>${(parseFloat(d.total_go) || 0).toFixed(1)} Go</td><td>${(parseFloat(d.libre_go) || 0).toFixed(1)} Go</td><td>${(parseFloat(d.pct) || 0).toFixed(1)}%</td></tr>`).join('')
+            }</table>` : '';
+
+        const dateStr = new Date().toLocaleString('fr-FR');
+        const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Bilan Client - ${esc(pc.hostname || 'PC')}</title><style>${style}</style></head><body>
 <div class="header"><div class="logo">AFRICA.TECH21</div><div class="sub">Bilan de Diagnostic Client</div></div>
-<h1>Rapport : ${pc.hostname || 'PC'}</h1>
-<p><strong>Date :</strong> ${new Date().toLocaleString('fr-FR')}</p>
-<p><strong>Client :</strong> ${pc.utilisateur || '—'} — <strong>IP :</strong> ${pc.ip_locale || '—'}</p>
+<h1>Rapport : ${esc(pc.hostname || 'PC')}</h1>
+<p><strong>Date :</strong> ${esc(dateStr)}</p>
+<p><strong>Client :</strong> ${esc(pc.utilisateur || '—')} — <strong>IP :</strong> ${esc(pc.ip_locale || '—')}</p>
 <div class="score-box">
-<div class="score-value">${scoreGlobal}/100</div>
+<div class="score-value">${s.scoreGlobal}/100</div>
 <div class="score-label">Score Global du Système</div>
 </div>
 <h2>Informations générales</h2>
 <table>
 <tr><th>Propriété</th><th>Valeur</th></tr>
-<tr><td>Nom de l'ordinateur</td><td>${pc.hostname || '—'}</td></tr>
-<tr><td>Système d'exploitation</td><td>${pc.os_name || '—'} ${pc.os_arch || ''}</td></tr>
-<tr><td>Utilisateur</td><td>${pc.utilisateur || '—'}</td></tr>
-<tr><td>Adresse IP</td><td>${pc.ip_locale || '—'}</td></tr>
-<tr><td>Adresse MAC</td><td>${pc.mac_address || '—'}</td></tr>
+<tr><td>Nom de l'ordinateur</td><td>${esc(pc.hostname || '—')}</td></tr>
+<tr><td>Système d'exploitation</td><td>${esc(pc.os_name || '—')} ${esc(pc.os_arch || '')}</td></tr>
+<tr><td>Utilisateur</td><td>${esc(pc.utilisateur || '—')}</td></tr>
+<tr><td>Adresse IP</td><td>${esc(pc.ip_locale || '—')}</td></tr>
+<tr><td>Adresse MAC</td><td>${esc(pc.mac_address || '—')}</td></tr>
 </table>
 <h2>Performance</h2>
 <table>
 <tr><th>Métrique</th><th>Valeur</th><th>Statut</th></tr>
-<tr><td>Processeur (CPU)</td><td>${pc.cpu_modele || '—'}</td><td>${pc.cpu_coeurs || 0} cœurs</td></tr>
-<tr><td>Utilisation CPU</td><td>${cpu.toFixed(1)}%</td><td>${cpu > 70 ? '⚠ Élevé' : '✓ Normal'}</td></tr>
-<tr><td>Mémoire RAM</td><td>${(parseFloat(pc.ram_totale_go) || 0).toFixed(2)} Go</td><td>${ram.toFixed(1)}% utilisée</td></tr>
-<tr><td>Température CPU</td><td>${temp ? temp.toFixed(0) + '°C' : 'N/A'}</td><td>${temp > 75 ? '⚠ Élevée' : '✓ Normale'}</td></tr>
+<tr><td>Processeur (CPU)</td><td>${esc(pc.cpu_modele || '—')}</td><td>${parseInt(pc.cpu_coeurs) || 0} cœurs</td></tr>
+<tr><td>Utilisation CPU</td><td>${s.cpu.toFixed(1)}%</td><td>${s.cpu > 70 ? '⚠ Élevé' : '✓ Normal'}</td></tr>
+<tr><td>Mémoire RAM</td><td>${(parseFloat(pc.ram_totale_go) || 0).toFixed(2)} Go</td><td>${s.ram.toFixed(1)}% utilisée</td></tr>
+<tr><td>Température CPU</td><td>${s.temp ? s.temp.toFixed(0) + '°C' : 'N/A'}</td><td>${s.temp > 75 ? '⚠ Élevée' : '✓ Normale'}</td></tr>
 </table>
-${disques.length > 0 ? `<h2>Disques</h2><table><tr><th>Disque</th><th>Total</th><th>Libre</th><th>Utilisation</th></tr>${disques.map(d => `<tr><td>${d.nom||'—'}</td><td>${(d.total_go||0).toFixed(1)} Go</td><td>${(d.libre_go||0).toFixed(1)} Go</td><td>${(d.pct||0).toFixed(1)}%</td></tr>`).join('')}</table>` : ''}
+${disquesHtml}
 <h2>Sécurité</h2>
 <table>
 <tr><th>Composant</th><th>Statut</th></tr>
-<tr><td>Antivirus</td><td>${pc.antivirus_actif ? '✓ ' + (pc.antivirus_nom || 'Actif') : '✗ Non installé ou inactif'}</td></tr>
+<tr><td>Antivirus</td><td>${pc.antivirus_actif ? '✓ ' + esc(pc.antivirus_nom || 'Actif') : '✗ Non installé ou inactif'}</td></tr>
 <tr><td>Pare-feu</td><td>${pc.pare_feu_actif ? '✓ Actif' : '⚠ Inactif'}</td></tr>
-<tr><td>Menaces détectées</td><td>${pc.menaces_detectees || 0}</td></tr>
+<tr><td>Menaces détectées</td><td>${s.menaces}</td></tr>
 </table>
 <h2>Diagnostic</h2>
-${problemes.length > 0 ? problemes.map(p => `<div class="problem">⚠ ${p}</div>`).join('') : '<div class="ok">✓ Aucun problème critique détecté. Le système est sain.</div>'}
+${problemes.length > 0 ? problemes.map(p => `<div class="problem">⚠ ${esc(p)}</div>`).join('') : '<div class="ok">✓ Aucun problème critique détecté. Le système est sain.</div>'}
 <h2>Recommandations</h2>
-${problemes.length > 0 ? problemes.map((p, i) => `<div class="rec">${i+1}. ${p} — Veuillez contacter notre équipe technique pour résolution.</div>`).join('') : '<div class="rec">✓ Aucune action particulière recommandée. Continuez à maintenir votre système à jour.</div>'}
+${problemes.length > 0 ? problemes.map((p, i) => `<div class="rec">${i+1}. ${esc(p)} — Veuillez contacter notre équipe technique pour résolution.</div>`).join('') : '<div class="rec">✓ Aucune action particulière recommandée. Continuez à maintenir votre système à jour.</div>'}
 <div class="footer">
 <strong>AFRICA.TECH21 — Centre de Diagnostic Professionnel</strong><br>
 Service de diagnostic et maintenance informatique<br>
-Rapport généré le ${new Date().toLocaleString('fr-FR')}<br>
+Rapport généré le ${esc(dateStr)}<br>
 Ce rapport est confidentiel et destiné exclusivement au client mentionné ci-dessus.
 </div>
-<script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script>
-</body></html>`);
-            w.document.close();
-        }
+<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script>
+</body></html>`;
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+    }
 
-        // ==================== TÉLÉCHARGEMENT AGENT ====================
-        function telechargerAgent() {
-            const contenu = `#!/usr/bin/env python3
+    // ============================================================
+    // TÉLÉCHARGEMENT AGENT (Python complet, sécurisé, non tronqué)
+    // ============================================================
+    function telechargerAgent() {
+        const contenu = `#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AGENT DE DIAGNOSTIC AFRICA.TECH21 v2
-Centre de Diagnostic CSIV - Securite & Maintenance
+AGENT DE DIAGNOSTIC AFRICA.TECH21 v3
+Centre de Diagnostic - Securite & Maintenance
+Version robuste : boucle non bloquante, admin auto, nettoyage securise.
 """
-import platform, socket, uuid, time, json, subprocess, os, sys, hashlib, re
+import platform, socket, uuid, time, json, subprocess, os, sys, hashlib
+import threading, ipaddress, tempfile, glob, shutil
 import urllib.request, urllib.error
 
 SUPABASE_URL = "${SUPABASE_URL}"
 SUPABASE_KEY = "${SUPABASE_KEY}"
 
+# ---------- Installation auto de psutil ----------
 try:
     import psutil
 except ImportError:
-    print("Installation de psutil...")
-    subprocess.check_call(['pip', 'install', 'psutil', '--quiet'])
-    import psutil
+    print("Installation de psutil en cours...")
+    try:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "psutil", "--quiet"])
+        import psutil
+    except Exception as e:
+        print("ERREUR : impossible d'installer psutil :", e)
+        print("Installez-le manuellement : pip install psutil")
+        sys.exit(1)
 
 AGENT_ID = str(uuid.uuid4())[:16]
-INTERVALLE = 3
+INTERVALLE = 5
+TIMEOUT_HTTP = 15
+COMMANDES_VALIDES = {
+    'scan_antivirus','scan_malware','scan_vulnerabilites','scan_pirates',
+    'scan_fichiers_suspects','scan_integrite',
+    'maj_windows','maj_pilotes','nettoyage_disque','detecter_doublons',
+    'vider_cache_dns','defrag','redemarrer'
+}
 
+# ==================== UTILITAIRES ====================
 def est_admin():
     try:
         if platform.system() == 'Windows':
             import ctypes
             return ctypes.windll.shell32.IsUserAnAdmin() != 0
         return os.geteuid() == 0
-    except:
+    except Exception:
         return False
+
+def run_cmd(args, timeout=15, shell=False):
+    """Executeur robuste : retourne (code, stdout, stderr)."""
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, shell=shell)
+        return r.returncode, (r.stdout or ''), (r.stderr or '')
+    except subprocess.TimeoutExpired:
+        return -1, '', 'Timeout'
+    except FileNotFoundError:
+        return -2, '', 'Commande introuvable'
+    except Exception as e:
+        return -3, '', str(e)
 
 def get_ip():
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.settimeout(1)
         s.connect(("8.8.8.8", 80))
         ip = s.getsockname()[0]
         s.close()
         return ip
-    except:
+    except Exception:
         return "127.0.0.1"
 
 def get_mac():
-    return ':'.join(['{:02x}'.format((uuid.getnode() >> ele) & 0xff) for ele in range(0, 8*6, 8)][::-1])
+    try:
+        node = uuid.getnode()
+        # Detecte une MAC aleatoire (bit multicast)
+        if (node >> 40) & 0x01:
+            return "00:00:00:00:00:00"
+        return ':'.join(['{:02x}'.format((node >> ele) & 0xff) for ele in range(0, 48, 8)][::-1])
+    except Exception:
+        return "00:00:00:00:00:00"
 
 def get_temp():
     try:
@@ -1487,52 +1549,55 @@ def get_temp():
             temps = psutil.sensors_temperatures()
             if temps:
                 for name, entries in temps.items():
-                    if entries:
-                        return round(entries[0].current, 1)
-    except:
+                    for entry in entries:
+                        if entry.current and entry.current > 0:
+                            return round(float(entry.current), 1)
+    except Exception:
         pass
-    try:
-        if platform.system() == 'Windows':
-            result = subprocess.run(
-                ['powershell', '-Command', '(Get-CimInstance -Namespace root/wmi -ClassName MSAcpi_ThermalZoneTemperature -ErrorAction SilentlyContinue | Measure-Object -Property CurrentTemperature -Minimum).Minimum'],
-                capture_output=True, text=True, timeout=3
-            )
-            if result.returncode == 0 and result.stdout.strip():
-                val = float(result.stdout.strip())
+    if platform.system() == 'Windows':
+        code, out, _ = run_cmd(
+            ['powershell', '-NoProfile', '-Command',
+             '(Get-CimInstance -Namespace root/wmi -ClassName MSAcpi_ThermalZoneTemperature -ErrorAction SilentlyContinue | Measure-Object -Property CurrentTemperature -Minimum).Minimum'],
+            timeout=5
+        )
+        if code == 0 and out.strip():
+            try:
+                val = float(out.strip())
                 if val > 0:
                     return round((val / 10.0) - 273.15, 1)
-    except:
-        pass
+            except Exception:
+                pass
     return None
 
 def get_antivirus():
-    try:
-        if platform.system() == 'Windows':
-            result = subprocess.run(
-                ['powershell', '-Command', 'Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | Select-Object -ExpandProperty displayName'],
-                capture_output=True, text=True, timeout=5
-            )
-            if result.returncode == 0 and result.stdout.strip():
-                return True, result.stdout.strip().split('\\n')[0]
-    except:
-        pass
+    if platform.system() != 'Windows':
+        return False, ""
+    code, out, _ = run_cmd(
+        ['powershell', '-NoProfile', '-Command',
+         'Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | Select-Object -ExpandProperty displayName'],
+        timeout=8
+    )
+    if code == 0 and out.strip():
+        return True, out.strip().split('\\n')[0].strip()
     return False, ""
 
 def get_disks():
     disques = []
     try:
-        for part in psutil.disk_partitions():
+        for part in psutil.disk_partitions(all=False):
             try:
                 usage = psutil.disk_usage(part.mountpoint)
+                if usage.total == 0:
+                    continue
                 disques.append({
                     'nom': part.device,
                     'total_go': round(usage.total / (1024**3), 2),
                     'libre_go': round(usage.free / (1024**3), 2),
                     'pct': round((usage.used / usage.total) * 100, 1)
                 })
-            except:
+            except Exception:
                 pass
-    except:
+    except Exception:
         pass
     return disques
 
@@ -1541,82 +1606,102 @@ def get_processus():
     try:
         for p in psutil.process_iter(['name', 'cpu_percent']):
             try:
-                procs.append({'nom': p.info['name'], 'cpu': p.info['cpu_percent'] or 0})
-            except:
+                procs.append({'nom': p.info.get('name') or '', 'cpu': p.info.get('cpu_percent') or 0})
+            except Exception:
                 pass
         procs.sort(key=lambda x: x['cpu'], reverse=True)
-    except:
+    except Exception:
         pass
     return procs[:10]
 
-def collecter():
-    cpu_pct = psutil.cpu_percent(interval=1)
-    ram = psutil.virtual_memory()
-    temp = get_temp()
-    av_actif, av_nom = get_antivirus()
-    cpu_modele = platform.processor() or "CPU"
+def get_cpu_modele():
     if platform.system() == 'Windows':
-        try:
-            r = subprocess.run(['wmic', 'cpu', 'get', 'name'], capture_output=True, text=True, timeout=3)
-            lines = r.stdout.strip().split('\\n')
+        code, out, _ = run_cmd(['wmic', 'cpu', 'get', 'name'], timeout=5)
+        if code == 0:
+            lines = [l.strip() for l in out.split('\\n') if l.strip()]
             if len(lines) > 1:
-                cpu_modele = lines[1].strip()
-        except:
-            pass
-    return {
-        'agent_id': AGENT_ID,
-        'hostname': socket.gethostname(),
-        'os_name': f"{platform.system()} {platform.release()}",
-        'os_version': platform.version(),
-        'os_arch': platform.machine(),
-        'utilisateur': os.getlogin() if hasattr(os, 'getlogin') else 'user',
-        'uptime_secondes': int(time.time() - psutil.boot_time()),
-        'cpu_modele': cpu_modele,
-        'cpu_coeurs': psutil.cpu_count(logical=True),
-        'cpu_frequence_mhz': int(psutil.cpu_freq().current) if psutil.cpu_freq() else 0,
-        'cpu_utilisation_pct': round(cpu_pct, 2),
-        'cpu_temperature_c': temp,
-        'ram_totale_go': round(ram.total / (1024**3), 2),
-        'ram_utilisee_go': round(ram.used / (1024**3), 2),
-        'ram_libre_go': round(ram.available / (1024**3), 2),
-        'ram_utilisation_pct': round(ram.percent, 2),
-        'disques': get_disks(),
-        'ip_locale': get_ip(),
-        'mac_address': get_mac(),
-        'antivirus_actif': av_actif,
-        'antivirus_nom': av_nom,
-        'pare_feu_actif': True,
-        'menaces_detectees': 0,
-        'top_processus': get_processus(),
-        'resolution': 'N/A',
-        'statut': 'connecte',
-        'derniere_maj': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()),
-        'timestamp': int(time.time() * 1000)
-    }
+                return lines[1]
+    return platform.processor() or "CPU"
 
-def envoyer(data):
-    url = f"{SUPABASE_URL}/rest/v1/diagnostics_pc"
-    headers = {
+def collecter():
+    try:
+        cpu_pct = psutil.cpu_percent(interval=1)
+        ram = psutil.virtual_memory()
+        temp = get_temp()
+        av_actif, av_nom = get_antivirus()
+        cpu_freq = 0
+        try:
+            f = psutil.cpu_freq()
+            if f:
+                cpu_freq = int(f.current)
+        except Exception:
+            pass
+        try:
+            utilisateur = os.getlogin()
+        except Exception:
+            utilisateur = os.environ.get('USERNAME') or os.environ.get('USER') or 'user'
+        return {
+            'agent_id': AGENT_ID,
+            'hostname': socket.gethostname(),
+            'os_name': f"{platform.system()} {platform.release()}",
+            'os_version': platform.version(),
+            'os_arch': platform.machine(),
+            'utilisateur': utilisateur,
+            'uptime_secondes': int(time.time() - psutil.boot_time()),
+            'cpu_modele': get_cpu_modele(),
+            'cpu_coeurs': psutil.cpu_count(logical=True) or 1,
+            'cpu_frequence_mhz': cpu_freq,
+            'cpu_utilisation_pct': round(cpu_pct, 2),
+            'cpu_temperature_c': temp,
+            'ram_totale_go': round(ram.total / (1024**3), 2),
+            'ram_utilisee_go': round(ram.used / (1024**3), 2),
+            'ram_libre_go': round(ram.available / (1024**3), 2),
+            'ram_utilisation_pct': round(ram.percent, 2),
+            'disques': get_disks(),
+            'ip_locale': get_ip(),
+            'mac_address': get_mac(),
+            'antivirus_actif': av_actif,
+            'antivirus_nom': av_nom,
+            'pare_feu_actif': True,
+            'menaces_detectees': 0,
+            'top_processus': get_processus(),
+            'resolution': 'N/A',
+            'statut': 'connecte',
+            'derniere_maj': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()),
+            'timestamp_ms': int(time.time() * 1000)
+        }
+    except Exception as e:
+        print("Erreur collecte:", e)
+        return None
+
+# ==================== SUPABASE ====================
+def _headers():
+    return {
         'apikey': SUPABASE_KEY,
         'Authorization': f'Bearer {SUPABASE_KEY}',
         'Content-Type': 'application/json',
         'Prefer': 'resolution=merge-duplicates,return=minimal'
     }
+
+def envoyer(data):
+    if not data:
+        return False
+    url = f"{SUPABASE_URL}/rest/v1/diagnostics_pc"
     try:
-        req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=headers, method='POST')
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=_headers(), method='POST')
+        with urllib.request.urlopen(req, timeout=TIMEOUT_HTTP) as resp:
             return resp.status in (200, 201, 204)
     except urllib.error.HTTPError as e:
         if e.code == 409:
             try:
                 patch_url = f"{url}?agent_id=eq.{data['agent_id']}"
-                req = urllib.request.Request(patch_url, data=json.dumps(data).encode(), headers=headers, method='PATCH')
-                with urllib.request.urlopen(req, timeout=10) as resp:
+                req = urllib.request.Request(patch_url, data=json.dumps(data).encode(), headers=_headers(), method='PATCH')
+                with urllib.request.urlopen(req, timeout=TIMEOUT_HTTP) as resp:
                     return resp.status in (200, 201, 204)
-            except Exception as e2:
+            except Exception:
                 return False
         return False
-    except:
+    except Exception:
         return False
 
 def get_commandes():
@@ -1624,10 +1709,10 @@ def get_commandes():
         url = f"{SUPABASE_URL}/rest/v1/diagnostic_commandes?agent_id=eq.{AGENT_ID}&statut=eq.en_attente&order=date_creation.asc"
         headers = {'apikey': SUPABASE_KEY, 'Authorization': f'Bearer {SUPABASE_KEY}'}
         req = urllib.request.Request(url, headers=headers, method='GET')
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_HTTP) as resp:
             if resp.status == 200:
                 return json.loads(resp.read().decode())
-    except:
+    except Exception:
         pass
     return []
 
@@ -1640,403 +1725,412 @@ def marquer_commande(cmd_id, statut, resultat):
             'Content-Type': 'application/json',
             'Prefer': 'return=minimal'
         }
-        data = {'statut': statut, 'resultat': resultat, 'date_execution': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}
+        data = {
+            'statut': statut,
+            'resultat': resultat,
+            'date_execution': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())
+        }
         req = urllib.request.Request(url, data=json.dumps(data).encode(), headers=headers, method='PATCH')
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_HTTP) as resp:
             return resp.status in (200, 204)
-    except:
+    except Exception:
         return False
 
-# ==================== COMMANDES SÉCURITÉ ====================
+# ==================== COMMANDES SECURITE ====================
 def scan_antivirus():
     try:
-        if platform.system() == 'Windows':
-            result = subprocess.run(
-                ['powershell', '-Command', 'Get-MpComputerStatus | Select-Object -Property AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion,QuickScanStartTime | Format-List'],
-                capture_output=True, text=True, timeout=10
-            )
-            if result.returncode == 0 and result.stdout.strip():
-                lines = [l.strip() for l in result.stdout.strip().split('\\n') if l.strip()]
-                return "Antivirus Windows Defender :\\n" + "\\n".join(lines)
-            # Fallback: essayer MpCmdRun
-            try:
-                subprocess.Popen(['C:\\\\Program Files\\\\Windows Defender\\\\MpCmdRun.exe', '-Scan', '-ScanType', '1'], shell=True)
-                return "Scan antivirus lance via Windows Defender. Resultat visible dans Windows Security."
-            except:
-                pass
-            av_actif, av_nom = get_antivirus()
-            if av_actif:
-                return f"Antivirus installe : {av_nom}\\nScan lance via l'interface native."
-            return "Aucun antivirus detecte. Installer Windows Defender ou un antivirus tiers."
-        return "Scan antivirus reserve a Windows."
+        if platform.system() != 'Windows':
+            return "Scan antivirus reserve a Windows."
+        code, out, _ = run_cmd(
+            ['powershell', '-NoProfile', '-Command',
+             'Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion,QuickScanStartTime | Format-List'],
+            timeout=15
+        )
+        if code == 0 and out.strip():
+            return "Antivirus Windows Defender :\\n" + out.strip()
+        av_actif, av_nom = get_antivirus()
+        if av_actif:
+            return f"Antivirus installe : {av_nom}\\nLancez un scan depuis l'interface native."
+        return "Aucun antivirus detecte. Installez Windows Defender ou un antivirus tiers."
     except Exception as e:
-        return f"Erreur scan antivirus: {str(e)}"
+        return f"Erreur scan antivirus: {e}"
 
 def scan_malware():
     try:
         suspects = []
-        procs_suspects = ['cryptominer', 'xmrig', 'miner', 'trojan', 'keylogger', 'ransomware', 'backdoor']
-        for proc in psutil.process_iter(['pid', 'name', 'exe']):
+        mots = ['cryptominer','xmrig','miner','trojan','keylogger','ransomware','backdoor']
+        for proc in psutil.process_iter(['pid', 'name']):
             try:
                 name = (proc.info.get('name') or '').lower()
-                for s in procs_suspects:
-                    if s in name:
-                        suspects.append(f"PID {proc.info['pid']}: {proc.info['name']}")
-            except:
+                for m in mots:
+                    if m in name:
+                        suspects.append(f"PID {proc.info.get('pid')}: {proc.info.get('name')}")
+                        break
+            except Exception:
                 pass
-        # Verifier taches planifiees suspectes
-        try:
-            if platform.system() == 'Windows':
-                r = subprocess.run(['schtasks', '/query', '/fo', 'LIST'], capture_output=True, text=True, timeout=10)
-                if r.returncode == 0:
-                    tasks = r.stdout.lower()
-                    for s in ['temp', 'appdata\\\\local\\\\temp', 'users\\\\public']:
-                        if s in tasks:
-                            suspects.append(f"Tache planifiee suspecte (contient {s})")
-        except:
-            pass
+        if platform.system() == 'Windows':
+            code, out, _ = run_cmd(['schtasks', '/query', '/fo', 'LIST'], timeout=15)
+            if code == 0:
+                low = out.lower()
+                for s in ['temp\\\\', 'appdata\\\\local\\\\temp', 'users\\\\public']:
+                    if s in low:
+                        suspects.append(f"Tache planifiee suspecte (contient {s})")
         if suspects:
-            return f"⚠ {len(suspects)} element(s) suspect(s) detecte(s):\\n" + "\\n".join(suspects)
-        return "✓ Aucun processus malveillant detecte. Systeme propre."
+            return f"⚠ {len(suspects)} element(s) suspect(s):\\n" + "\\n".join(suspects)
+        return "✓ Aucun processus malveillant detecte."
     except Exception as e:
-        return f"Erreur scan malware: {str(e)}"
+        return f"Erreur scan malware: {e}"
 
 def scan_vulnerabilites():
     try:
         resultats = []
+        if platform.system() == 'Windows':
+            code, out, _ = run_cmd(
+                ['powershell', '-NoProfile', '-Command',
+                 'Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 5 HotFixID,InstalledOn | Format-Table -AutoSize'],
+                timeout=20
+            )
+            if code == 0 and out.strip():
+                resultats.append("Dernieres mises a jour:\\n" + out.strip())
         try:
-            if platform.system() == 'Windows':
-                r = subprocess.run(
-                    ['powershell', '-Command', 'Get-HotFix | Sort-Object -Property InstalledOn -Descending | Select-Object -First 5 | Format-Table -Property HotFixID,InstalledOn -AutoSize'],
-                    capture_output=True, text=True, timeout=15
-                )
-                if r.returncode == 0 and r.stdout.strip():
-                    resultats.append("Dernieres mises a jour installees:\\n" + r.stdout.strip())
-        except:
-            pass
-        try:
-            conns = psutil.net_connections()
-            ports_ouverts = set()
-            for c in conns:
+            ports = set()
+            for c in psutil.net_connections(kind='inet'):
                 if c.status == 'LISTEN' and c.laddr:
-                    ports_ouverts.add(c.laddr.port)
-            ports_risque = [p for p in ports_ouverts if p in [21, 23, 135, 139, 445, 3389, 5900]]
-            if ports_risque:
-                resultats.append(f"⚠ Ports a risque ouverts: {ports_risque}")
-            else:
-                resultats.append("✓ Aucun port critique ouvert")
-        except:
+                    ports.add(c.laddr.port)
+            critiques = [p for p in ports if p in (21,23,135,139,445,3389,5900)]
+            resultats.append(
+                f"⚠ Ports a risque: {sorted(critiques)}" if critiques else "✓ Aucun port critique ouvert"
+            )
+        except Exception:
             pass
         return "\\n".join(resultats) if resultats else "Analyse terminee."
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def scan_pirates():
     try:
-        resultats = []
-        connexions_suspectes = []
-        try:
-            for c in psutil.net_connections():
-                if c.status == 'ESTABLISHED' and c.raddr:
-                    ip = c.raddr.ip
-                    if not (ip.startswith('127.') or ip.startswith('192.168.') or ip.startswith('10.') or ip.startswith('172.16') or ip.startswith('172.17') or ip.startswith('172.18') or ip.startswith('172.19') or ip.startswith('172.2') or ip.startswith('172.30') or ip.startswith('172.31')):
-                        connexions_suspectes.append(f"{ip}:{c.raddr.port}")
-        except:
-            pass
-        if connexions_suspectes:
-            resultats.append(f"⚠ {len(connexions_suspectes)} connexion(s) externe(s) etablie(s):\\n" + "\\n".join(connexions_suspectes[:10]))
-        else:
-            resultats.append("✓ Aucune connexion externe suspecte")
-        try:
-            if platform.system() == 'Windows':
-                r = subprocess.run(['powershell', '-Command', 'Get-NetTCPConnection -State Established | Where-Object {$_.RemoteAddress -notlike "192.168.*" -and $_.RemoteAddress -notlike "10.*" -and $_.RemoteAddress -ne "127.0.0.1"} | Select-Object -First 5 | Format-Table -AutoSize'], capture_output=True, text=True, timeout=10)
-                if r.returncode == 0 and r.stdout.strip() and len(r.stdout.strip()) > 50:
-                    resultats.append("Connexions actives:\\n" + r.stdout.strip())
-        except:
-            pass
-        return "\\n".join(resultats)
+        connexions = []
+        for c in psutil.net_connections(kind='inet'):
+            if c.status == 'ESTABLISHED' and c.raddr:
+                ip = c.raddr.ip
+                try:
+                    obj = ipaddress.ip_address(ip)
+                    if not (obj.is_private or obj.is_loopback or obj.is_link_local):
+                        connexions.append(f"{ip}:{c.raddr.port}")
+                except Exception:
+                    pass
+        if connexions:
+            return f"⚠ {len(connexions)} connexion(s) externe(s):\\n" + "\\n".join(connexions[:10])
+        return "✓ Aucune connexion externe suspecte"
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def scan_fichiers_suspects():
     try:
-        resultats = []
-        zones = []
         if platform.system() == 'Windows':
-            zones = [os.environ.get('TEMP', 'C:\\\\Windows\\\\Temp'), os.environ.get('APPDATA', ''), 'C:\\\\Users\\\\Public']
+            zones = [os.environ.get('TEMP', ''), os.environ.get('APPDATA', ''), 'C:\\\\Users\\\\Public']
         else:
-            zones = ['/tmp', os.path.expanduser('~')]
+            zones = ['/tmp']
         suspects = []
+        limite = time.time() - 7 * 24 * 3600
         for zone in zones:
             if not zone or not os.path.isdir(zone):
                 continue
-            try:
-                count = 0
-                for root, dirs, files in os.walk(zone):
-                    if count > 500:
-                        break
-                    for f in files:
-                        if f.endswith('.exe') or f.endswith('.scr') or f.endswith('.bat'):
-                            chemin = os.path.join(root, f)
-                            try:
-                                if os.path.getmtime(chemin) > time.time() - 7*24*3600:
-                                    suspects.append(chemin)
-                                    count += 1
-                                    if count >= 10:
-                                        break
-                            except:
-                                pass
-                    if count >= 10:
-                        break
-            except:
-                pass
+            count = 0
+            for root, dirs, files in os.walk(zone):
+                if count >= 10:
+                    break
+                for f in files:
+                    if f.lower().endswith(('.exe', '.scr', '.bat', '.vbs')):
+                        chemin = os.path.join(root, f)
+                        try:
+                            if os.path.getmtime(chemin) > limite:
+                                suspects.append(chemin)
+                                count += 1
+                                if count >= 10:
+                                    break
+                        except Exception:
+                            pass
         if suspects:
-            return f"⚠ {len(suspects)} fichier(s) executable(s) recent(s) detecte(s):\\n" + "\\n".join(suspects[:5])
-        return "✓ Aucun fichier executable suspect dans les zones sensibles"
+            return f"⚠ {len(suspects)} fichier(s) recent(s):\\n" + "\\n".join(suspects[:5])
+        return "✓ Aucun fichier executable suspect."
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def scan_integrite():
     try:
-        if platform.system() == 'Windows':
-            result = subprocess.run(['sfc', '/verifyonly'], capture_output=True, text=True, timeout=120)
-            output = (result.stdout + result.stderr)
-            if 'violation' in output.lower() or 'corrupt' in output.lower():
-                return "⚠ Fichiers systeme corrompus detectes. Lancez 'sfc /scannow' en admin pour reparer."
-            return "✓ Fichiers systeme verifies - aucune corruption detectee"
-        return "Verification integrite reservee a Windows"
+        if platform.system() != 'Windows':
+            return "Verification integrite reservee a Windows."
+        code, out, err = run_cmd(['sfc', '/verifyonly'], timeout=300)
+        txt = (out + err).lower()
+        if 'violation' in txt or 'corrupt' in txt:
+            return "⚠ Fichiers systeme corrompus. Lancez 'sfc /scannow' en admin."
+        return "✓ Fichiers systeme verifies - aucune corruption."
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 # ==================== COMMANDES MAINTENANCE ====================
 def maj_windows():
     try:
-        if platform.system() == 'Windows':
-            r = subprocess.run(['wmic', 'qfe', 'list', 'brief'], capture_output=True, text=True, timeout=15)
-            installed = []
-            if r.returncode == 0 and r.stdout.strip():
-                lines = [l.strip() for l in r.stdout.strip().split('\\n')[1:] if l.strip()]
-                installed = lines[:10]
-            # Verification eligibilite
-            r2 = subprocess.run(
-                ['powershell', '-Command', 'Get-WindowsUpdate -ErrorAction SilentlyContinue | Select-Object -First 10 | Format-Table -Property Title -AutoSize'],
-                capture_output=True, text=True, timeout=20
-            )
-            if r2.returncode == 0 and r2.stdout.strip() and len(r2.stdout.strip()) > 30:
-                return f"Mises a jour disponibles:\\n{r2.stdout.strip()}\\n\\nDernieres MAJ installees:\\n" + "\\n".join(installed[:5])
-            return f"Recherche MAJ terminee.\\nDernieres MAJ installees:\\n" + "\\n".join(installed[:5]) if installed else "Aucune MAJ installee detectee."
-        return "Mises a jour Windows reservees a Windows"
+        if platform.system() != 'Windows':
+            return "Reserve a Windows."
+        code, out, _ = run_cmd(['wmic', 'qfe', 'list', 'brief'], timeout=20)
+        installed = []
+        if code == 0:
+            lines = [l.strip() for l in out.split('\\n')[1:] if l.strip()]
+            installed = lines[:10]
+        code2, out2, _ = run_cmd(
+            ['powershell', '-NoProfile', '-Command',
+             'Get-WindowsUpdate -ErrorAction SilentlyContinue | Select-Object -First 10 Title | Format-Table -AutoSize'],
+            timeout=25
+        )
+        if code2 == 0 and out2.strip() and len(out2.strip()) > 30:
+            return f"MAJ disponibles:\\n{out2.strip()}\\n\\nDernieres MAJ:\\n" + "\\n".join(installed[:5])
+        return ("Dernieres MAJ installees:\\n" + "\\n".join(installed[:5])) if installed else "Aucune MAJ detectee."
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def maj_pilotes():
     try:
-        if platform.system() == 'Windows':
-            r = subprocess.run(
-                ['powershell', '-Command', 'Get-WmiObject Win32_PnPEntity | Where-Object {$_.ConfigManagerErrorCode -ne 0} | Select-Object Name,ConfigManagerErrorCode | Format-Table -AutoSize'],
-                capture_output=True, text=True, timeout=15
-            )
-            if r.returncode == 0 and r.stdout.strip() and len(r.stdout.strip()) > 30:
-                return f"⚠ Pilotes avec problemes:\\n{r.stdout.strip()}"
-            return "✓ Aucun pilote en conflit detecte"
-        return "Verification pilotes reservee a Windows"
+        if platform.system() != 'Windows':
+            return "Reserve a Windows."
+        code, out, _ = run_cmd(
+            ['powershell', '-NoProfile', '-Command',
+             'Get-WmiObject Win32_PnPEntity | Where-Object {$_.ConfigManagerErrorCode -ne 0} | Select-Object Name,ConfigManagerErrorCode | Format-Table -AutoSize'],
+            timeout=20
+        )
+        if code == 0 and out.strip() and len(out.strip()) > 30:
+            return f"⚠ Pilotes avec problemes:\\n{out.strip()}"
+        return "✓ Aucun pilote en conflit detecte"
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def nettoyage_disque():
     try:
-        import tempfile, glob
         cleaned = 0
         freed = 0
-        try:
-            temp = tempfile.gettempdir()
-            for f in glob.glob(os.path.join(temp, '*')):
-                try:
-                    if os.path.isfile(f):
-                        size = os.path.getsize(f)
-                        os.remove(f)
-                        cleaned += 1
-                        freed += size
-                except:
-                    pass
-        except:
-            pass
-        return f"✓ Nettoyage termine: {cleaned} fichiers supprimes, {round(freed/1024/1024, 1)} Mo liberes"
+        limite_age = time.time() - 24 * 3600  # Supprime uniquement les fichiers > 24h
+        tmp = tempfile.gettempdir()
+        for f in glob.glob(os.path.join(tmp, '*')):
+            try:
+                if os.path.isfile(f) and os.path.getmtime(f) < limite_age:
+                    size = os.path.getsize(f)
+                    os.remove(f)
+                    cleaned += 1
+                    freed += size
+            except Exception:
+                pass
+        return f"✓ Nettoyage: {cleaned} fichiers supprimes, {round(freed/1024/1024, 1)} Mo liberes"
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def detecter_doublons():
     try:
-        zones = []
-        if platform.system() == 'Windows':
-            zones = [os.path.expanduser('~\\\\Documents'), os.path.expanduser('~\\\\Downloads'), os.path.expanduser('~\\\\Pictures')]
-        else:
-            zones = [os.path.expanduser('~/Documents'), os.path.expanduser('~/Downloads'), os.path.expanduser('~/Pictures')]
+        home = os.path.expanduser('~')
+        zones = [
+            os.path.join(home, 'Documents'),
+            os.path.join(home, 'Downloads'),
+            os.path.join(home, 'Pictures'),
+        ]
         hashes = {}
         doublons = []
         for zone in zones:
             if not os.path.isdir(zone):
                 continue
-            try:
-                for root, dirs, files in os.walk(zone):
-                    if len(hashes) > 2000:
-                        break
-                    for f in files:
-                        chemin = os.path.join(root, f)
-                        try:
-                            size = os.path.getsize(chemin)
-                            if size < 1024 or size > 100*1024*1024:
-                                continue
-                            h = hashlib.md5()
-                            with open(chemin, 'rb') as fp:
-                                h.update(fp.read(65536))
-                            key = (size, h.hexdigest())
-                            if key in hashes:
-                                doublons.append((chemin, hashes[key]))
-                                if len(doublons) >= 20:
-                                    break
-                            else:
-                                hashes[key] = chemin
-                        except:
-                            pass
-                    if len(doublons) >= 20:
-                        break
-            except:
-                pass
+            for root, dirs, files in os.walk(zone):
+                if len(hashes) > 2000 or len(doublons) >= 20:
+                    break
+                for f in files:
+                    chemin = os.path.join(root, f)
+                    try:
+                        size = os.path.getsize(chemin)
+                        if size < 1024 or size > 100 * 1024 * 1024:
+                            continue
+                        h = hashlib.sha256()
+                        with open(chemin, 'rb') as fp:
+                            for chunk in iter(lambda: fp.read(65536), b''):
+                                h.update(chunk)
+                        key = (size, h.hexdigest())
+                        if key in hashes:
+                            doublons.append((chemin, hashes[key]))
+                            if len(doublons) >= 20:
+                                break
+                        else:
+                            hashes[key] = chemin
+                    except Exception:
+                        pass
         if doublons:
-            result = f"⚠ {len(doublons)} doublon(s) detecte(s):\\n"
-            for d in doublons[:10]:
-                result += f"- {os.path.basename(d[0])} (double de {os.path.basename(d[1])})\\n"
-            return result
-        return "✓ Aucun fichier doublon detecte dans Documents/Downloads/Pictures"
+            res = f"⚠ {len(doublons)} doublon(s):\\n"
+            for a, b in doublons[:10]:
+                res += f"- {os.path.basename(a)} (double de {os.path.basename(b)})\\n"
+            return res
+        return "✓ Aucun doublon detecte."
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def vider_cache_dns():
     try:
-        if platform.system() == 'Windows':
-            subprocess.run(['ipconfig', '/flushdns'], capture_output=True, timeout=10)
-            return "✓ Cache DNS vide avec succes"
-        return "Reserve a Windows"
+        if platform.system() != 'Windows':
+            return "Reserve a Windows."
+        code, out, err = run_cmd(['ipconfig', '/flushdns'], timeout=15)
+        return "✓ Cache DNS vide" if code == 0 else f"Echec: {err}"
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def defrag():
     try:
-        if platform.system() == 'Windows':
-            subprocess.Popen(['defrag', 'C:', '/O'], shell=True)
-            return "Defragmentation lancee en arriere-plan. Peut prendre plusieurs heures."
-        return "Reserve a Windows"
+        if platform.system() != 'Windows':
+            return "Reserve a Windows."
+        subprocess.Popen(['defrag', 'C:', '/O'], shell=False)
+        return "Defragmentation lancee en arriere-plan."
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
 
 def redemarrer():
     try:
+        if not est_admin():
+            return "⚠ Redemarrage necessite les droits administrateur."
         if platform.system() == 'Windows':
             subprocess.Popen(['shutdown', '/r', '/t', '60'])
-            return "Redemarrage programme dans 60 secondes. Annulez avec 'shutdown /a'"
-        else:
-            subprocess.Popen(['shutdown', '-r', '+1'])
-            return "Redemarrage programme dans 1 minute"
+            return "Redemarrage dans 60s. Annulez avec 'shutdown /a'"
+        subprocess.Popen(['shutdown', '-r', '+1'])
+        return "Redemarrage dans 1 minute"
     except Exception as e:
-        return f"Erreur: {str(e)}"
+        return f"Erreur: {e}"
+
+# ==================== EXECUTION ====================
+COMMANDES_MAP = {
+    'scan_antivirus': scan_antivirus,
+    'scan_malware': scan_malware,
+    'scan_vulnerabilites': scan_vulnerabilites,
+    'scan_pirates': scan_pirates,
+    'scan_fichiers_suspects': scan_fichiers_suspects,
+    'scan_integrite': scan_integrite,
+    'maj_windows': maj_windows,
+    'maj_pilotes': maj_pilotes,
+    'nettoyage_disque': nettoyage_disque,
+    'detecter_doublons': detecter_doublons,
+    'vider_cache_dns': vider_cache_dns,
+    'defrag': defrag,
+    'redemarrer': redemarrer,
+}
 
 def executer_commande(cmd):
     commande = cmd.get('commande', '')
     print(f"\\n>>> EXECUTION: {commande}")
-    resultat = ""
     statut = 'executee'
-
+    resultat = ''
     try:
-        if commande == 'scan_antivirus': resultat = scan_antivirus()
-        elif commande == 'scan_malware': resultat = scan_malware()
-        elif commande == 'scan_vulnerabilites': resultat = scan_vulnerabilites()
-        elif commande == 'scan_pirates': resultat = scan_pirates()
-        elif commande == 'scan_fichiers_suspects': resultat = scan_fichiers_suspects()
-        elif commande == 'scan_integrite': resultat = scan_integrite()
-        elif commande == 'maj_windows': resultat = maj_windows()
-        elif commande == 'maj_pilotes': resultat = maj_pilotes()
-        elif commande == 'nettoyage_disque': resultat = nettoyage_disque()
-        elif commande == 'detecter_doublons': resultat = detecter_doublons()
-        elif commande == 'vider_cache_dns': resultat = vider_cache_dns()
-        elif commande == 'defrag': resultat = defrag()
-        elif commande == 'redemarrer': resultat = redemarrer()
-        else:
-            resultat = f"Commande inconnue: {commande}"
+        if commande not in COMMANDES_VALIDES:
+            resultat = f"Commande refusee: {commande}"
             statut = 'echouee'
+        else:
+            fn = COMMANDES_MAP.get(commande)
+            resultat = fn() if fn else f"Commande inconnue: {commande}"
+            if not resultat:
+                statut = 'echouee'
+                resultat = "Aucun resultat retourne"
     except Exception as e:
-        resultat = f"Erreur: {str(e)}"
+        resultat = f"Erreur: {e}"
         statut = 'echouee'
-
     print(f"<<< RESULTAT: {resultat[:200]}")
     marquer_commande(cmd['id'], statut, resultat)
 
+# ==================== THREAD COLLECTE (non bloquant) ====================
+def boucle_collecte():
+    while True:
+        try:
+            data = collecter()
+            if data:
+                ok = envoyer(data)
+                if not ok:
+                    print(f"[{time.strftime('%H:%M:%S')}] Envoi echoue, nouvelle tentative...")
+        except Exception as e:
+            print(f"[{time.strftime('%H:%M:%S')}] Erreur boucle collecte: {e}")
+        time.sleep(INTERVALLE)
+
+# ==================== THREAD COMMANDES ====================
+def boucle_commandes():
+    while True:
+        try:
+            commandes = get_commandes()
+            for cmd in commandes:
+                executer_commande(cmd)
+        except Exception as e:
+            print(f"Erreur boucle commandes: {e}")
+        time.sleep(3)
+
+# ==================== MAIN ====================
 def main():
     print("=" * 60)
-    print("  AGENT AFRICA.TECH21 v2 - SECURITE & MAINTENANCE")
+    print("  AGENT AFRICA.TECH21 v3 - SECURITE & MAINTENANCE")
     print("=" * 60)
     print(f"  Agent ID : {AGENT_ID}")
     print(f"  Hostname : {socket.gethostname()}")
     print(f"  Admin    : {'OUI' if est_admin() else 'NON (certaines commandes limitees)'}")
     print("=" * 60)
+    t1 = threading.Thread(target=boucle_collecte, daemon=True)
+    t2 = threading.Thread(target=boucle_commandes, daemon=True)
+    t1.start()
+    t2.start()
     try:
         while True:
-            try:
-                data = collecter()
-                envoyer(data)
-                commandes = get_commandes()
-                for cmd in commandes:
-                    executer_commande(cmd)
-                print(f"[{time.strftime('%H:%M:%S')}] OK - CPU: {data['cpu_utilisation_pct']}% | RAM: {data['ram_utilisation_pct']}% | Temp: {data['cpu_temperature_c'] or 'N/A'}C")
-            except Exception as e:
-                print(f"[{time.strftime('%H:%M:%S')}] Erreur: {e}")
-            time.sleep(INTERVALLE)
+            time.sleep(1)
     except KeyboardInterrupt:
-        print("\\n Agent arrete.")
+        print("\\nArret de l'agent.")
+        sys.exit(0)
 
 if __name__ == '__main__':
     main()
 `;
-            const blob = new Blob([contenu], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'agent_diag.py';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('✓ Agent v2 téléchargé', 'success');
-            fermerModalTelechargement();
-        }
+        const blob = new Blob([contenu], { type: 'text/x-python;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'agent_diag.py';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        fermerModalTelechargement();
+        showToast('✓ Agent téléchargé — exécutez agent_diag.py sur le PC cible', 'success');
+    }
 
-        async function supprimerPC(pcId) {
-            if (!confirm('Supprimer ce PC de la liste ?')) return;
-            try {
-                const { error } = await supabaseClient.from('diagnostics_pc').delete().eq('id', pcId);
-                if (error) throw error;
-                showToast('✓ PC supprimé', 'success');
-                chargerPCs();
-            } catch (e) {
-                showToast('❌ ' + e.message, 'error');
-            }
-        }
-
-        function demarrerRefresh() {
-            if (refreshInterval) clearInterval(refreshInterval);
-            refreshInterval = setInterval(() => {
-                chargerPCs();
-                if (pcSelectionne) {
-                    if (document.getElementById('tabSecurite').classList.contains('active')) chargerResultats('securite');
-                    if (document.getElementById('tabMaintenance').classList.contains('active')) chargerResultats('maintenance');
-                    if (document.getElementById('tabHistorique').classList.contains('active')) chargerCommandes();
-                }
-            }, 3000);
-        }
-
+    // ============================================================
+    // INIT
+    // ============================================================
+    (async function init() {
         createParticles();
-        chargerPCs();
-        demarrerRefresh();
+        voixActive = localStorage.getItem('diag_voix') === '1';
+        majBoutonVoix();
+
+        const ok = await verifierAcces();
+        if (!ok) return;
+
+        const nom = localStorage.getItem('directionMemberNom') || '';
+        const prenom = localStorage.getItem('directionMemberPrenom') || '';
+        const fonction = localStorage.getItem('directionMemberFonction') || '';
+        document.getElementById('userInfo').innerHTML =
+            `<i class="fas fa-user-shield"></i> ${esc(prenom)} ${esc(nom)} — ${esc(fonction)}`;
+
+        await chargerPCs();
+        refreshInterval = setInterval(chargerPCs, 5000);
+
+        // Realtime Supabase (bonus, si activé)
+        try {
+            supabaseClient
+                .channel('diag_changes')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'diagnostics_pc' }, () => chargerPCs())
+                .subscribe();
+        } catch (e) { /* ignore */ }
+    })();
+
+    // Nettoyage à la fermeture
+    window.addEventListener('beforeunload', () => {
+        if (refreshInterval) clearInterval(refreshInterval);
+        if (scanInterval) clearInterval(scanInterval);
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+    });
     </script>
 </body>
 </html>
