@@ -90,7 +90,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   </header>
 
   <div id="home">
-    <h2 class="st">1 · Choisissez un projet source</h2>
+    <h2 class="st">1 · Choisissez un modèle de départ</h2>
     <div class="gs" id="gs"></div>
     <h2 class="st">2 · Mes rédactions</h2>
     <div class="gl" id="gl"></div>
@@ -148,10 +148,10 @@ $('who').innerHTML='<i class="fas fa-user-shield"></i> '+esc(who||'Direction');
 function toast(m,t){const o=document.querySelector('.toast');if(o)o.remove();const e=document.createElement('div');e.className='toast '+(t||'');e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}
 
 // ============================================================
-// 13 SECTIONS OFFICIELLES (configuration "financeur/investisseur")
+// 13 SECTIONS OFFICIELLES
 // ============================================================
 const SECTIONS = [
-  ['resume',      'Résumé exécutif',       'Qui, quel problème, quelle solution, combien vous demandez, pour obtenir quoi. Doit être compris en 30 secondes par un non-technicien. Ajoutez la phrase centrale : « Nous aidons [qui] à [résultat] grâce à [solution] ».', 1],
+  ['resume',      'Résumé exécutif',       'Qui, quel problème, quelle solution, combien vous demandez, pour obtenir quoi. Doit être compris en 30 secondes par un non-technicien.', 1],
   ['probleme',    'Problème',              'Qui souffre, où, combien de personnes, ce que ça leur coûte. Chiffres locaux et sourcés (ANSD, BCEAO, Banque mondiale, FAO).', 1],
   ['solution',    'Solution',              'Ce que fait votre solution, avec photo, schéma ou description visuelle. Expliquez la valeur ajoutée concrète.', 1],
   ['preuves',     'Preuves',               'Prototype, tests, utilisateurs, ventes, lettres d\'intérêt. Une démonstration vidéo courte d\'un prototype qui marche est un atout majeur.', 0],
@@ -161,7 +161,7 @@ const SECTIONS = [
   ['equipe',      'Équipe',                'Rôles et réalisations de chaque membre. Compétences clés. Un projet solide repose sur une équipe solide.', 0],
   ['plan',        'Plan d\'action',        'Étapes datées sur 12 à 24 mois. Jalons concrets, livrables, échéances.', 1],
   ['finances',    'Finances',              'Prévisions sur 3 ans et trésorerie. Coûts, revenus, point mort, rentabilité.', 0],
-  ['demande',     'Demande de financement', 'Montant exact, utilisation ligne par ligne (avec devis), forme (prêt, subvention, capital). Adaptez la demande au type de financeur.', 1],
+  ['demande',     'Demande de financement', 'Montant exact, utilisation ligne par ligne (avec devis), forme (prêt, subvention, capital).', 1],
   ['risques',     'Risques et impact',     'Ce qui peut échouer et votre parade pour chaque risque. Emplois créés, impact social, ODD concernés.', 0],
   ['annexes',     'Annexes',               'Statuts, registre, devis, CV, certifications, lettres d\'intérêt, photos, schémas techniques.', 0]
 ];
@@ -169,178 +169,50 @@ const SECTIONS = [
 const FIELDS = ['titre'].concat(SECTIONS.map(s => s[0]));
 
 // ============================================================
-// LES 8 PROJETS RÉÉCRITS POUR LES 13 SECTIONS
+// MODÈLES DE DÉPART (Vides, l'utilisateur remplit tout)
 // ============================================================
-
 const BASE = [
-  // ---------------- IRRITECH ----------------
   {
-    id: 'irritech',
-    titre: 'IRRITECH — Système d\'arrosage automatique intelligent',
-    resume: "Nous aidons les agriculteurs africains à économiser jusqu'à 30% d'eau et à sécuriser leurs récoltes grâce à un système d'arrosage automatique intelligent, conçu et fabriqué localement.\n\nIRRITECH est un système d'irrigation autonome piloté par ESP32, lisant en temps réel l'humidité du sol via des capteurs et déclenchant l'arrosage uniquement quand la plante en a besoin. Nous demandons 15 millions FCFA pour finaliser le prototype industriel, réaliser 6 mois de tests terrain sur 5 exploitations pilotes et lancer une première série de 20 unités.",
-    probleme: "L'agriculture africaine fait face à plusieurs problèmes structurels liés à l'irrigation :\n- Dépendance à l'arrosage manuel entraînant une consommation excessive ou insuffisante d'eau.\n- Sécheresses récurrentes et changement climatique rendant l'eau plus rare.\n- Pertes de récoltes dues à un arrosage inadapté (jusqu'à 40% dans certaines zones).\n- Absence d'outils intelligents accessibles aux petits exploitants.\n- Solutions importées chères et non adaptées aux réalités locales.\n\nConséquences : baisse des rendements, gaspillage d'eau, exode rural, insécurité alimentaire dans les zones sahéliennes.",
-    solution: "IRRITECH est un système d'arrosage automatique intelligent composé de :\n- Un microcontrôleur ESP32 (WiFi + Bluetooth).\n- 4 capteurs d'humidité du sol (Soil Moisture V1.2) résinés et gainés pour résister au terrain.\n- Un capteur DHT22 pour la température et l'humidité ambiante.\n- Une pompe 12-24V DC alimentée par un panneau solaire.\n- Une logique de décision embarquée (moyenne pondérée, seuil configurable) qui déclenche l'arrosage seulement si la plante en a besoin.\n\nUn module 1,70 m × 1,20 m couvre 4 capteurs, extensible par blocs pour les grandes surfaces.",
-    preuves: "Déjà réalisé :\n- Une version réduite a été conçue et testée avec succès.\n- L'ESP32 a été choisi après comparaison technique (15-18 ADC, 12 bits).\n- Les capteurs Soil Moisture V1.2 sont protégés par résine et gaine.\n- Le code MicroPython (Thonny) implémente une moyenne pondérée avec seuil à 1500.\n- Les contraintes terrain ont été documentées.\n\nÀ venir :\n- Prototypage de la version grande surface.\n- Calibration sur 6 variétés de plantes.\n- Tests de 6 mois sur 5 exploitations pilotes.",
-    marche: "Marché visé :\n- Plus de 5 millions de petits et moyens exploitants agricoles au Sénégal.\n- Coopératives agricoles, maraîchers, jardins communautaires.\n- Marché initial réaliste : 500 exploitations pilotes la première année, 5000 la troisième.\n\nCanaux : coopératives, ONG agricoles, revendeurs de matériel agricole, programmes de développement rural.",
-    modele: "Modèle économique :\n- Vente d'unités complètes : 350 000 FCFA / module (comprenant capteurs, ESP32, pompe, solaire).\n- Coût de revient estimé : 180 000 FCFA / module → marge brute ≈ 48%.\n- Option leasing : 15 000 FCFA / mois sur 24 mois avec maintenance incluse.\n- Services : installation, formation, maintenance annuelle (50 000 FCFA / an / exploitation).",
-    concurrence: "Solutions actuelles :\n- Arrosage manuel (gratuit mais inefficace, chronophage).\n- Systèmes importés (Israël, Chine) : 800 000 à 2 000 000 FCFA, pièces non disponibles localement.\n- Minuteries mécaniques : 30 000 FCFA mais aveugles à l'humidité réelle.\n\nAvantage IRRITECH :\n- Made in Africa → réparable localement.\n- Prix 3 à 5 fois inférieur à l'importé.\n- Intelligence embarquée (arrosage basé sur la donnée réelle du sol).\n- Formation et maintenance assurées par AFRICA.TECH21.",
-    equipe: "Équipe projet IRRITECH :\n- Direction technique : BIRANE DIAO (conception électronique et firmware).\n- Ingénierie capteurs : équipe technique AFRICA.TECH21.\n- Agronomie : partenariat avec école d'agronomie (à formaliser).\n- Commercialisation : à recruter en phase 2.\n\nRéalisations de l'équipe : version réduite d'IRRITECH déjà conçue et testée.",
-    plan: "Plan d'action sur 24 mois :\n- Mois 1-3 : finalisation du prototype grande surface.\n- Mois 4-6 : tests terrain sur 5 exploitations pilotes (6 variétés de plantes).\n- Mois 7-9 : industrialisation du module, certification, documentation.\n- Mois 10-12 : lancement série pilote de 20 unités.\n- Mois 13-18 : formation de 50 techniciens locaux.\n- Mois 19-24 : déploiement commercial auprès de 500 exploitations.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 15M FCFA, chiffre d'affaires 7M FCFA (20 unités), résultat -8M.\n- Année 2 : CA 70M FCFA (200 unités), résultat +12M.\n- Année 3 : CA 175M FCFA (500 unités), résultat +35M.\n\nBesoin de trésorerie : 15M FCFA pour la première année.",
-    demande: "Montant demandé : 15 000 000 FCFA\n\nUtilisation ligne par ligne (avec devis) :\n- Prototype grande surface (composants) : 4 500 000 FCFA.\n- Tests terrain 6 mois (5 exploitations) : 3 000 000 FCFA.\n- Industrialisation et certification : 2 500 000 FCFA.\n- Série pilote de 20 unités : 3 500 000 FCFA.\n- Formation et documentation : 1 500 000 FCFA.\n\nForme : subvention + prêt (50/50) — adaptée DER/FJ et BNDE.",
-    risques: "Risques identifiés et parades :\n- Risque technique (usure capteurs) → capteurs résinés + maintenance annuelle.\n- Risque commercial (adoption lente) → leasing + démonstrations terrain.\n- Risque climatique (sécheresse extrême) → dimensionnement sur marge.\n- Risque financier (délais de paiement) → acompte 30% à la commande.\n\nImpact : 30% d'économie d'eau, 20% d'augmentation des rendements, 50 emplois créés en 3 ans. ODD 2, 6, 13.",
-    annexes: "Annexes à joindre :\n- Statuts et registre de commerce AFRICA.TECH21.\n- Schémas techniques du module (ESP32, capteurs, pompe).\n- Devis fournisseurs (composants, pompe, solaire).\n- CV de l'équipe technique.\n- Lettres d'intérêt de coopératives agricoles (à obtenir).\n- Photos du prototype existant.\n- Certifications électroniques éventuelles."
+    id: 'vierge',
+    titre: 'Projet Vierge',
+    resume: "", probleme: "", solution: "", preuves: "", marche: "", modele: "", concurrence: "", equipe: "", plan: "", finances: "", demande: "", risques: "", annexes: ""
   },
-
-  // ---------------- MK-40 ----------------
   {
-    id: 'mk40',
-    titre: 'MK-40 — Couveuse automatique intelligente',
-    resume: "Nous aidons les éleveurs de volaille africains à augmenter leur taux d'éclosion de 50% à plus de 80% grâce à une couveuse automatique intelligente, fiable et réparable localement.\n\nMK-40 recrée les conditions de couvaison naturelle avec précision (température, humidité, retournement automatique, mirage) et s'adresse aux éleveurs professionnels, coopératives et projets d'insertion. Nous demandons 12 millions FCFA pour le prototypage, les tests et une première série de 10 unités.",
-    probleme: "Les éleveurs de volaille africains font face à :\n- Taux d'éclosion faibles (<50%) dus à un contrôle imprécis température/humidité.\n- Pertes d'œufs par méconnaissance du bon moment du mirage.\n- Couveuses importées chères (800 000 à 3 000 000 FCFA) et impossibles à réparer localement.\n- Absence de retournement automatique (retournement manuel chronophage et source d'erreurs).\n- Climat chaud compliquant la régulation thermique.\n- Manque de traçabilité des jours d'incubation.\n\nConséquences : pertes économiques importantes pour les éleveurs, dépendance aux importations, frein à la filière avicole.",
-    solution: "MK-40, successeur de la MK08 conçue par AFRICA.TECH21, est une couveuse automatique intelligente qui combine :\n- Un capteur TMP117 (température ultra-précise ±0,1°C).\n- Des capteurs SHT30 + BME280 pour redondance humidité.\n- Un retournement automatique 3 à 5 fois par jour du 3e au 18e jour.\n- Une horloge RTC DS3231 pour suivre les jours d'incubation.\n- Une caméra ESP32-CAM pour un mirage automatisé.\n- Un écran tactile 3,5 pouces pour le pilotage.\n- Un thermostat et une lampe 12V pour la chaleur.\n- Un ventilateur 220V pour la circulation d'air.",
-    preuves: "Déjà réalisé :\n- Retour d'expérience complet de la MK08 (première génération).\n- Sélection complète des composants (TMP117, SHT30, BME280, ESP32-CAM, RTC DS3231, écran TFT 3,5\", minuterie, thermostat, lampe 12V, ventilateur 220V, moteur pas-à-pas).\n- Schéma électronique conçu autour d'ARDUINO UNO.\n- Plan mécanique conçu par le MAJOR DIAO.\n- Cycles de retournement définis (3 à 5 fois/jour).\n\nÀ venir : prototypage et tests sur 3 cycles d'incubation complets.",
-    marche: "Marché visé :\n- Plus de 200 000 éleveurs de volaille professionnels au Sénégal.\n- Coopératives avicoles, projets d'insertion des jeunes, ménages ruraux et urbains.\n- Marché initial réaliste : 30 unités la première année, 150 la troisième.\n\nCanaux : coopératives avicoles, écoles vétérinaires, revendeurs de matériel agricole, programmes d'insertion.",
-    modele: "Modèle économique :\n- Vente d'unités MK-40 : 450 000 FCFA / unité (40 œufs).\n- Coût de revient estimé : 250 000 FCFA → marge brute ≈ 44%.\n- Option leasing : 20 000 FCFA / mois sur 24 mois.\n- Formation et maintenance : 75 000 FCFA / an / éleveur.",
-    concurrence: "Solutions actuelles :\n- Couvaison naturelle : gratuite mais aléatoire, lente, dépendante du climat.\n- Couveuses importées : 800 000 à 3 000 000 FCFA, pièces non disponibles.\n- Couveuses artisanales locales : efficacité aléatoire, pas de mirage automatique.\n\nAvantage MK-40 :\n- Made in Africa → réparable localement.\n- Prix 2 à 6 fois inférieur à l'importé.\n- Précision industrielle (TMP117, redondance humidité).\n- Mirage automatisé (gain de temps et de précision).\n- Formation et maintenance assurées par AFRICA.TECH21.",
-    equipe: "Équipe projet MK-40 :\n- Direction technique : BIRANE DIAO (conception électronique et firmware).\n- Conception mécanique : MAJOR DIAO.\n- Ingénierie logicielle : équipe technique AFRICA.TECH21.\n- Aviculture : partenariat avec école vétérinaire (à formaliser).\n\nRéalisations : la MK08 a déjà été conçue et testée, la MK-40 en est la version industrialisée.",
-    plan: "Plan d'action sur 24 mois :\n- Mois 1-3 : prototypage complet de la MK-40.\n- Mois 4-6 : 3 cycles d'incubation tests.\n- Mois 7-9 : certification et documentation.\n- Mois 10-12 : série pilote de 10 unités.\n- Mois 13-18 : déploiement auprès de 30 éleveurs pilotes.\n- Mois 19-24 : industrialisation, formation de 30 techniciens.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 12M FCFA, CA 13,5M FCFA (30 unités), résultat -3M.\n- Année 2 : CA 45M FCFA (100 unités), résultat +8M.\n- Année 3 : CA 67,5M FCFA (150 unités), résultat +15M.\n\nBesoin de trésorerie : 12M FCFA pour la première année.",
-    demande: "Montant demandé : 12 000 000 FCFA\n\nUtilisation :\n- Prototypage (composants) : 3 500 000 FCFA.\n- Tests 3 cycles : 2 000 000 FCFA.\n- Certification et doc : 2 000 000 FCFA.\n- Série pilote 10 unités : 3 000 000 FCFA.\n- Formation de 30 techniciens : 1 500 000 FCFA.\n\nForme : subvention DER/FJ + prêt BNDE.",
-    risques: "Risques et parades :\n- Risque technique (précision) → redondance capteurs + tests longs.\n- Risque commercial (adoption) → leasing + démonstrations en coopérative.\n- Risque sanitaire (maladies) → partenariat vétérinaire.\n- Risque financier → acompte 30%.\n\nImpact : +30 points de taux d'éclosion en moyenne, 100 emplois créés en 3 ans. ODD 1, 2, 8.",
-    annexes: "Annexes :\n- Statuts et registre AFRICA.TECH21.\n- Schémas électroniques MK-40.\n- Plans mécaniques.\n- Devis composants.\n- CV équipe.\n- Retour d'expérience MK08.\n- Lettres d'intérêt d'éleveurs (à obtenir)."
+    id: 'tech',
+    titre: 'Modèle Technologique / Robotique',
+    resume: "", probleme: "", solution: "", preuves: "", marche: "", modele: "", concurrence: "", equipe: "", plan: "", finances: "", demande: "", risques: "", annexes: ""
   },
-
-  // ---------------- OXY ----------------
   {
-    id: 'oxy',
-    titre: 'Projet OXY — Système d\'assistance respiratoire automatique',
-    resume: "Nous aidons les hôpitaux africains à sauver des vies en insuffisance respiratoire aiguë grâce à un système d'assistance respiratoire automatique, robuste et réparable localement, fabriqué à partir d'un ballon Ambu et d'un bras motorisé.\n\nOXY vise à combler la pénurie critique de ventilateurs dans les services de réanimation africains. Nous demandons 25 millions FCFA pour le prototypage clinique, la validation médicale et la certification.",
-    probleme: "Les systèmes de santé africains font face à :\n- Pénurie critique de ventilateurs (moins de 5 pour 100 000 habitants dans plusieurs pays).\n- Équipements importés coûteux (millions FCFA) souvent hors service faute de pièces.\n- Dépendance aux chaînes d'approvisionnement internationales.\n- Absence de solutions adaptées aux réalités locales (pannes, poussière, chaleur).\n- Mortalité élevée en insuffisance respiratoire aiguë (SDRA, AVC, SLA, Guillain-Barré, traumatismes, prématurés, pneumonies).\n\nConséquences : des milliers de décès évitables chaque année, particulièrement en période de crise sanitaire.",
-    solution: "OXY est un système d'assistance respiratoire automatique qui compresse un ballon Ambu standard grâce à un bras motorisé. Il intègre :\n- Un moteur NEMA23 + driver TB6600 piloté par ESP32.\n- Une base de données médicale sur MicroSD (volume, fréquence, PEP par pathologie).\n- Une interface tactile 3,5\" ILI9488.\n- Une redondance mécanique via boutons IP67 et E-STOP.\n- Un monitoring temps réel (pression, débit, SpO2, température, courant).\n- Une batterie Li-ion pour 4h d'autonomie.\n\nLe système est conçu pour être réparé localement.",
-    preuves: "Déjà réalisé :\n- Étude médicale de 7 familles de pathologies (SDRA, AVC, SLA, Guillain-Barré, traumatismes, prématurés, pneumonies).\n- Sélection complète des composants (NEMA23, TB6600, ESP32, TFT ILI9488, MPXV7002DP, MAX30102, SFM3000, DS3231, TPL5110, LM2596, INA219, DS18B20, filtre HEPA, ballon Ambu ISO 10651-4).\n- Architecture système complète.\n- Paramètres ventilatoires par pathologie documentés.\n- Conception mécanique préliminaire.\n\nÀ venir : prototypage, tests cliniques, validation médicale.",
-    marche: "Marché visé :\n- Hôpitaux, cliniques, centres de santé au Sénégal (plus de 1 500 structures).\n- Ministères de la Santé, OMS, UNICEF, ONG médicales.\n- Marché initial réaliste : 5 unités pilotes en année 1, 30 en année 3.",
-    modele: "Modèle économique :\n- Vente d'unités : 1 200 000 FCFA / unité.\n- Coût de revient estimé : 600 000 FCFA → marge brute ≈ 50%.\n- Contrats de maintenance annuels : 100 000 FCFA / an / hôpital.\n- Formation du personnel soignant : 50 000 FCFA / session.",
-    concurrence: "Solutions actuelles :\n- Ventilateurs importés (Dräger, Philips) : 8 à 30 millions FCFA.\n- Ballon Ambu manuel : 20 000 FCFA mais nécessite une personne formée en continu.\n- Ventilateurs de fortune bricolés : efficacité et sécurité aléatoires.\n\nAvantage OXY :\n- Made in Africa → réparable localement.\n- Prix 5 à 25 fois inférieur à l'importé.\n- Sécurité renforcée (redondance, monitoring, E-STOP).\n- Adaptation aux pathologies locales.\n- Formation incluse.",
-    equipe: "Équipe projet OXY :\n- Direction technique : BIRANE DIAO.\n- Ingénierie biomédicale : équipe AFRICA.TECH21.\n- Validation médicale : comité médical à constituer (hôpitaux universitaires).\n- Certification : à réaliser en phase 2.\n\nRéalisations : étude médicale déjà effectuée, architecture complète définie.",
-    plan: "Plan d'action sur 24 mois :\n- Mois 1-4 : prototypage complet.\n- Mois 5-8 : tests laboratoire (sécurité, précision).\n- Mois 9-12 : tests cliniques (validation comité médical).\n- Mois 13-18 : certification.\n- Mois 19-24 : déploiement 5 unités pilotes.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 25M FCFA, CA 6M FCFA (5 unités), résultat -19M.\n- Année 2 : CA 18M (15 unités), résultat +2M.\n- Année 3 : CA 36M (30 unités), résultat +10M.\n\nBesoin : 25M FCFA la première année.",
-    demande: "Montant demandé : 25 000 000 FCFA\n\nUtilisation :\n- Prototypage (composants critiques) : 8 000 000 FCFA.\n- Tests labo et cliniques : 6 000 000 FCFA.\n- Certification médicale : 5 000 000 FCFA.\n- 5 unités pilotes : 4 000 000 FCFA.\n- Formation personnel : 2 000 000 FCFA.\n\nForme : subvention ministère + fonds OMS/UNICEF.",
-    risques: "Risques et parades :\n- Risque médical (sécurité patient) → tests cliniques validés par comité.\n- Risque réglementaire (certification) → partenariat avec autorité sanitaire.\n- Risque technique → redondance mécanique et monitoring.\n- Risque financier → financement multi-bailleurs.\n\nImpact : potentiel de sauver 500 à 1 000 vies par an au Sénégal, 200 emplois qualifiés créés. ODD 3.",
-    annexes: "Annexes :\n- Statuts AFRICA.TECH21.\n- Étude médicale des 7 pathologies.\n- Architecture système et schémas.\n- Devis composants.\n- CV équipe.\n- Convention avec hôpital partenaire (à obtenir).\n- Fiches techniques Ambu ISO 10651-4."
+    id: 'agri',
+    titre: 'Modèle Agricole / Agritech',
+    resume: "", probleme: "", solution: "", preuves: "", marche: "", modele: "", concurrence: "", equipe: "", plan: "", finances: "", demande: "", risques: "", annexes: ""
   },
-
-  // ---------------- QUALIWASH ----------------
   {
-    id: 'qualiwash',
-    titre: 'QUALIWASH — Mini machines à laver locales',
-    resume: "Nous aidons les ménages africains à accéder à des machines à laver fiables et abordables grâce à QUALIWASH, une mini machine à laver conçue et fabriquée localement, avec un design sphérique innovant et un rapport qualité/prix transparent.\n\nQUALIWASH répond à un marché dominé par des produits importés de qualité douteuse et à des prix prohibitifs. Nous demandons 8 millions FCFA pour le prototypage et une série pilote de 20 unités.",
-    probleme: "Le marché africain du lavage domestique fait face à :\n- Machines importées chères (80 000 à 300 000 FCFA) et de qualité médiocre.\n- Arnaques récurrentes sur la qualité (produits reconditionnés vendus neufs).\n- Absence de production locale.\n- Design inadapté aux réalités locales (taille, consommation d'eau).\n- Coût total de possession élevé (pannes, pièces introuvables).\n\nConséquences : dépenses inutiles, dépendance aux importations, frustration, perte de devises.",
-    solution: "QUALIWASH est une mini machine à laver conçue et fabriquée localement avec :\n- Un design sphérique innovant (plus compact, plus maniable).\n- Des ailettes en silicone (durabilité et douceur pour le linge).\n- Une étanchéité IPX4 garantie.\n- Un respect des normes de sécurité, bruit et consommation d'eau.\n- Un rapport qualité/prix transparent et affiché.\n- Un coût de production cible ≤ 50 000 FCFA.\n\nObjectif : production locale, réparable, accessible aux ménages urbains et périurbains.",
-    preuves: "Déjà réalisé :\n- Analyse complète de la machine existante (benchmark de 5 modèles importés).\n- Décision du design sphérique avec ailettes silicone.\n- Budget cible ≤ 50 000 FCFA validé.\n- Priorités identifiées (sécurité, étanchéité, bruit, consommation).\n- Vision de souveraineté technologique affirmée.\n\nÀ venir : dimensionnement, prototypage, tests durabilité, série pilote.",
-    marche: "Marché visé :\n- Plus de 3 millions de ménages urbains et périurbains au Sénégal.\n- Jeunes actifs, petites structures (salons de coiffure, restaurants, cliniques).\n- Marché initial réaliste : 50 unités en année 1, 500 en année 3.\n\nCanaux : boutiques locales, revendeurs, marketplaces, coopératives féminines.",
-    modele: "Modèle économique :\n- Vente d'unités : 85 000 FCFA / unité.\n- Coût de revient cible : 50 000 FCFA → marge brute ≈ 41%.\n- Option paiement échelonné : 8 000 FCFA / mois sur 12 mois.\n- Garantie 2 ans pièces et main d'œuvre.",
-    concurrence: "Solutions actuelles :\n- Machines importées bas de gamme : 80 000 à 150 000 FCFA, pannes fréquentes.\n- Machines importées haut de gamme : 300 000+ FCFA, hors budget.\n- Lavage manuel : gratuit mais chronophage.\n\nAvantage QUALIWASH :\n- Made in Africa → réparable localement.\n- Prix 30 à 60% inférieur aux importés.\n- Design unique et adapté.\n- Transparence qualité/prix.\n- Pièces détachées disponibles localement.",
-    equipe: "Équipe projet QUALIWASH :\n- Direction technique : BIRANE DIAO.\n- Design industriel : à renforcer (recrutement designer).\n- Fabrication : partenariat avec atelier mécanique local (à formaliser).\n- Commercialisation : à structurer en phase 2.\n\nRéalisations : analyse et décision de design déjà effectuées.",
-    plan: "Plan d'action sur 18 mois :\n- Mois 1-3 : dimensionnement et prototypage.\n- Mois 4-6 : tests durabilité.\n- Mois 7-9 : certification et documentation.\n- Mois 10-12 : série pilote de 20 unités.\n- Mois 13-18 : déploiement commercial.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 8M FCFA, CA 4,25M FCFA (50 unités), résultat -4M.\n- Année 2 : CA 17M FCFA (200 unités), résultat +3M.\n- Année 3 : CA 42,5M FCFA (500 unités), résultat +10M.\n\nBesoin : 8M FCFA la première année.",
-    demande: "Montant demandé : 8 000 000 FCFA\n\nUtilisation :\n- Prototypage et dimensionnement : 2 500 000 FCFA.\n- Tests durabilité : 1 500 000 FCFA.\n- Certification : 1 500 000 FCFA.\n- Série pilote de 20 unités : 2 000 000 FCFA.\n- Commercialisation : 500 000 FCFA.\n\nForme : prêt BNDE + subvention DER/FJ.",
-    risques: "Risques et parades :\n- Risque technique (durabilité) → tests longs + garantie 2 ans.\n- Risque commercial (concurrence import) → prix agressif + transparence.\n- Risque logistique → partenariat atelier local.\n- Risque financier → acompte 30%.\n\nImpact : 100 emplois locaux créés en 3 ans, réduction de 60% des dépenses des ménages. ODD 8, 9, 12.",
-    annexes: "Annexes :\n- Statuts AFRICA.TECH21.\n- Étude de marché (5 modèles importés analysés).\n- Plans de design sphérique.\n- Devis matériaux.\n- CV équipe.\n- Lettres d'intérêt de revendeurs (à obtenir)."
+    id: 'sante',
+    titre: 'Modèle Santé / Medtech',
+    resume: "", probleme: "", solution: "", preuves: "", marche: "", modele: "", concurrence: "", equipe: "", plan: "", finances: "", demande: "", risques: "", annexes: ""
   },
-
-  // ---------------- RGA ----------------
   {
-    id: 'rga',
-    titre: 'RGA — Robot de guide et assistance',
-    resume: "Nous aidons les grandes infrastructures africaines (universités, hôpitaux, aéroports) à mieux accueillir leurs visiteurs grâce à RGA, un robot autonome intelligent capable de reconnaître, accueillir et guider les usagers.\n\nRGA est un projet pionnier pour développer les compétences locales en robotique et IA. Nous demandons 20 millions FCFA pour le prototypage, les tests en environnement réel et la démonstration publique.",
-    probleme: "Les grandes infrastructures africaines font face à :\n- Déficit d'accueil humain (manque d'agents, files d'attente).\n- Absence de solutions robotiques locales.\n- Manque de compétences locales en robotique et IA.\n- Expérience visiteur dégradée (perte, stress, désorientation).\n- Besoin croissant d'automatisation sous pression budgétaire.\n\nConséquences : mauvaise image des institutions, perte de temps pour les usagers, frein à l'innovation locale.",
-    solution: "RGA est un robot autonome intelligent qui combine :\n- Un Raspberry Pi 5 8GB pour le calcul embarqué.\n- Une Pi Camera Module 3 pour la reconnaissance faciale (Deep Learning).\n- Des moteurs RS-550 12V avec driver TB6612FNG pour la navigation.\n- Une batterie LiPo 12-24V pour 4h d'autonomie.\n- Un écran HDMI pour l'interface visuelle.\n- Des haut-parleurs USB pour l'interface vocale.\n- Une navigation autonome avec évitement d'obstacles.\n\nArchitecture : 2 roues motrices + 2 directrices.",
-    preuves: "Déjà réalisé :\n- Fonctionnalités définies (reconnaissance faciale, navigation, interface vocale, IA).\n- Composants sélectionnés (Raspberry Pi 5 8GB, Pi Camera Module 3, moteurs RS-550 12V, driver TB6612FNG, batterie LiPo 12-24V, écran HDMI, haut-parleurs USB).\n- Architecture électronique validée (TB6612FNG, rendement >90%).\n- Conception mécanique (2 roues motrices + 2 directrices).\n- Feuille de route logicielle (Python, TensorFlow, OpenCV).\n\nÀ venir : prototypage, tests en environnement réel, démonstration.",
-    marche: "Marché visé :\n- Plus de 100 universités et grandes écoles au Sénégal.\n- Hôpitaux (1 500 structures), aéroports, gares, centres commerciaux.\n- Marché initial réaliste : 2 unités pilotes en année 1, 15 en année 3.\n\nCanaux : appels d'offres publics, partenariats institutionnels, salons tech.",
-    modele: "Modèle économique :\n- Vente d'unités : 3 500 000 FCFA / unité.\n- Coût de revient estimé : 1 800 000 FCFA → marge brute ≈ 48%.\n- Maintenance annuelle : 300 000 FCFA / an / unité.\n- Personnalisation par site : 500 000 FCFA.",
-    concurrence: "Solutions actuelles :\n- Agents d'accueil humains : coût récurrent élevé.\n- Panneaux statiques : inefficaces.\n- Robots importés (Pepper, etc.) : 15 à 50 millions FCFA.\n\nAvantage RGA :\n- Made in Africa → réparable localement.\n- Prix 4 à 15 fois inférieur à l'importé.\n- Personnalisation par site incluse.\n- Formation des équipes locales.",
-    equipe: "Équipe projet RGA :\n- Direction technique : BIRANE DIAO.\n- IA et vision : équipe AFRICA.TECH21 (Python, TensorFlow, OpenCV).\n- Mécanique : équipe technique.\n- Partenariats : universités et hôpitaux pilotes (à formaliser).\n\nRéalisations : architecture et composants validés.",
-    plan: "Plan d'action sur 24 mois :\n- Mois 1-4 : prototypage.\n- Mois 5-8 : tests en laboratoire.\n- Mois 9-12 : tests en environnement réel (université + hôpital).\n- Mois 13-18 : démonstration publique et médiatisation.\n- Mois 19-24 : déploiement de 2 unités pilotes.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 20M FCFA, CA 3,5M (1 unité), résultat -16,5M.\n- Année 2 : CA 14M (4 unités), résultat +1M.\n- Année 3 : CA 52,5M (15 unités), résultat +18M.\n\nBesoin : 20M FCFA la première année.",
-    demande: "Montant demandé : 20 000 000 FCFA\n\nUtilisation :\n- Prototypage (composants) : 7 000 000 FCFA.\n- Tests labo et terrain : 4 000 000 FCFA.\n- Démonstration publique : 3 000 000 FCFA.\n- 2 unités pilotes : 4 000 000 FCFA.\n- Communication : 2 000 000 FCFA.\n\nForme : subvention ministère + fonds innovation.",
-    risques: "Risques et parades :\n- Risque technique (complexité IA) → équipe renforcée + partenariats.\n- Risque d'usage (acceptation) → démonstrations + formation utilisateurs.\n- Risque financier (long cycle de vente) → financement multi-sources.\n- Risque réputationnel → médiatisation maîtrisée.\n\nImpact : création filière robotique locale, 50 emplois qualifiés en 3 ans. ODD 4, 9, 11.",
-    annexes: "Annexes :\n- Statuts AFRICA.TECH21.\n- Schémas électroniques et mécaniques.\n- Devis composants.\n- CV équipe.\n- Lettres d'intérêt universités/hôpitaux (à obtenir).\n- Vidéo de démonstration (à produire)."
-  },
-
-  // ---------------- RSMA ----------------
-  {
-    id: 'rsma',
-    titre: 'RSMA — Robot sous-marin autonome',
-    resume: "Nous aidons la recherche marine africaine à explorer les fonds marins grâce à RSMA, un robot sous-marin autonome conçu localement, accessible et réparable sur place.\n\nRSMA ouvre la voie à la cartographie, la surveillance et l'exploration des ressources maritimes africaines. Nous demandons 18 millions FCFA pour le prototypage, les tests en mer et une première unité pilote.",
-    probleme: "L'exploration marine africaine est freinée par :\n- Absence de robots sous-marins locaux.\n- Manque de compétences locales en robotique sous-marine.\n- Méconnaissance des fonds marins (cartographie incomplète).\n- Enjeux de sécurité (surveillance, pêche illégale).\n- Dépendance technologique étrangère pour missions stratégiques.\n\nConséquences : perte de souveraineté maritime, retard scientifique, sous-exploitation des ressources.",
-    solution: "RSMA est un robot sous-marin autonome conçu avec :\n- Une structure PVC étanche IP68.\n- 3 à 6 thrusters pour la propulsion.\n- Une caméra ESP32-CAM pour photos et vidéos HD.\n- Un IMU MPU6050 pour la stabilisation.\n- Un capteur barométrique étanche pour la profondeur.\n- Une batterie Li-ion 11,1V 2200mAh pour 1h d'autonomie.\n- Une communication WiFi/Radio temps réel.\n- Un microcontrôleur Arduino Uno/Mega + ESP32.\n\nDesign 3D hydrodynamique optimisé.",
-    preuves: "Déjà réalisé :\n- Fonctionnalités définies (capture multimédia, cartographie, autonomie, communication).\n- Composants sélectionnés (Arduino Uno/Mega, ESP32, 3-6 thrusters, MPU6050, capteur barométrique, ESP32-CAM, batterie Li-ion 11,1V 2200mAh, structure PVC).\n- Architecture système complète.\n- Contraintes d'étanchéité définies (résine époxy, IP68).\n- Design 3D hydrodynamique.\n\nÀ venir : prototypage, tests en piscine puis en mer.",
-    marche: "Marché visé :\n- Instituts de recherche marine (Sénégal, Côte d'Ivoire, Ghana).\n- Universités (océanographie, robotique), autorités portuaires.\n- Industries pétrolières et gazières, ONG environnementales.\n- Marché initial réaliste : 1 unité pilote en année 1, 10 en année 3.",
-    modele: "Modèle économique :\n- Vente d'unités : 2 500 000 FCFA / unité.\n- Coût de revient estimé : 1 200 000 FCFA → marge brute ≈ 52%.\n- Missions d'exploration (location) : 250 000 FCFA / jour.\n- Formation : 150 000 FCFA / session.",
-    concurrence: "Solutions actuelles :\n- Robots sous-marins importés : 20 à 100 millions FCFA.\n- Plongeurs humains : limités en profondeur et dangereux.\n- Solutions artisanales : efficacité aléatoire.\n\nAvantage RSMA :\n- Made in Africa → réparable localement.\n- Prix 8 à 40 fois inférieur à l'importé.\n- Adapté aux missions locales.\n- Formation incluse.",
-    equipe: "Équipe projet RSMA :\n- Direction technique : BIRANE DIAO.\n- Robotique sous-marine : équipe AFRICA.TECH21.\n- Recherche marine : partenariats instituts (à formaliser).\n- Logistique maritime : à structurer.\n\nRéalisations : architecture et design 3D déjà effectués.",
-    plan: "Plan d'action sur 24 mois :\n- Mois 1-4 : prototypage.\n- Mois 5-8 : tests en piscine.\n- Mois 9-12 : tests en mer.\n- Mois 13-18 : première unité pilote.\n- Mois 19-24 : déploiement 3 unités.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 18M FCFA, CA 2,5M (1 unité), résultat -15,5M.\n- Année 2 : CA 7,5M (3 unités), résultat -3M.\n- Année 3 : CA 25M (10 unités), résultat +5M.\n\nBesoin : 18M FCFA la première année.",
-    demande: "Montant demandé : 18 000 000 FCFA\n\nUtilisation :\n- Prototypage (composants étanches) : 6 000 000 FCFA.\n- Tests piscine et mer : 5 000 000 FCFA.\n- Unité pilote : 4 000 000 FCFA.\n- Formation et documentation : 3 000 000 FCFA.\n\nForme : subvention ministère + fonds maritimes.",
-    risques: "Risques et parades :\n- Risque technique (étanchéité) → tests progressifs + redondance.\n- Risque de perte en mer → protocoles de récupération.\n- Risque financier → financement multi-bailleurs.\n- Risque scientifique → partenariat instituts.\n\nImpact : souveraineté maritime, 30 emplois qualifiés en 3 ans. ODD 14, 9.",
-    annexes: "Annexes :\n- Statuts AFRICA.TECH21.\n- Schémas techniques.\n- Design 3D.\n- Devis composants étanches.\n- CV équipe.\n- Lettres d'intérêt instituts marins (à obtenir)."
-  },
-
-  // ---------------- SAGAF ----------------
-  {
-    id: 'sagaf',
-    titre: 'SAGAF — Système d\'alerte pour fuite de gaz',
-    resume: "Nous aidons les ménages et petits commerces africains à prévenir les explosions de gaz grâce à SAGAF, un détecteur d'alerte précoce compact, abordable et réparable localement.\n\nSAGAF détecte les fuites de gaz (GPL, propane, méthane, butane, fumée) et alerte par buzzer 80-95 dB et LEDs. Nous demandons 6 millions FCFA pour le prototypage et une série pilote de 50 unités.",
-    probleme: "La sécurité gaz domestique est un enjeu majeur en Afrique :\n- Fuites non détectées à temps → explosions mortelles (centaines de victimes par an).\n- Détecteurs chers (importés) et peu fiables.\n- Aucune alerte précoce dans les foyers, restaurants et écoles.\n- Absence de solution locale et réparable.\n\nConséquences : pertes humaines, dégâts matériels considérables, traumatismes familiaux.",
-    solution: "SAGAF est un système d'alerte précoce qui combine :\n- Un capteur MQ-2 (GPL, propane, méthane, fumée).\n- Un capteur MQ-4 ou MQ-5 pour le butane.\n- Un buzzer 80-95 dB et des LEDs bleues.\n- Un ESP32 (WiFi + Bluetooth).\n- Un boîtier type smartphone avec batterie 5V.\n- Une version SMS via module SIM800L.\n\nLogique : détection → lecture ADC → analyse → alerte sonore/visuelle → notification.",
-    preuves: "Déjà réalisé :\n- Problème et contexte documentés.\n- Architecture définie (ESP32 + MQ-2/MQ-4/MQ-5 + buzzer + LEDs + batterie).\n- Logique complète (détection → lecture ADC → analyse → alerte → réinitialisation).\n- Format cible identifié.\n- Feuille de route (SMS, WiFi, notifications, solaire).\n\nÀ venir : prototypage, tests 50 foyers pilotes.",
-    marche: "Marché visé :\n- Plus de 2 millions de ménages urbains au Sénégal.\n- Restaurants, petits commerces, écoles, lieux publics.\n- Marché initial réaliste : 100 unités en année 1, 2000 en année 3.\n\nCanaux : quincailleries, revendeurs gaz, marketplaces, sensibilisation ONG.",
-    modele: "Modèle économique :\n- Vente d'unités : 25 000 FCFA / unité.\n- Coût de revient estimé : 12 000 FCFA → marge brute ≈ 52%.\n- Version SMS : 35 000 FCFA / unité.\n- Abonnement monitoring : 1 000 FCFA / mois (optionnel).",
-    concurrence: "Solutions actuelles :\n- Détecteurs importés : 40 000 à 80 000 FCFA, peu fiables.\n- Aucun détecteur local.\n- Sensibilisation orale : inefficace sans outil.\n\nAvantage SAGAF :\n- Made in Africa → réparable localement.\n- Prix 2 à 3 fois inférieur à l'importé.\n- Version SMS innovante.\n- Sensibilisation incluse.",
-    equipe: "Équipe projet SAGAF :\n- Direction technique : BIRANE DIAO.\n- Électronique : équipe AFRICA.TECH21.\n- Sensibilisation : partenariat ONG (à formaliser).\n- Commercialisation : à structurer.\n\nRéalisations : architecture et logique déjà conçues.",
-    plan: "Plan d'action sur 18 mois :\n- Mois 1-3 : prototypage.\n- Mois 4-6 : tests labo.\n- Mois 7-9 : certification.\n- Mois 10-12 : série pilote de 50 unités.\n- Mois 13-18 : déploiement 100 unités.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 6M FCFA, CA 2,5M (100 unités), résultat -3,5M.\n- Année 2 : CA 12,5M (500 unités), résultat +2M.\n- Année 3 : CA 50M (2000 unités), résultat +15M.\n\nBesoin : 6M FCFA la première année.",
-    demande: "Montant demandé : 6 000 000 FCFA\n\nUtilisation :\n- Prototypage : 2 000 000 FCFA.\n- Tests 50 foyers : 1 500 000 FCFA.\n- Certification : 1 000 000 FCFA.\n- Série pilote 50 unités : 1 000 000 FCFA.\n- Sensibilisation : 500 000 FCFA.\n\nForme : subvention DER/FJ + prêt BNDE.",
-    risques: "Risques et parades :\n- Risque technique (faux positifs) → calibration précise + tests longs.\n- Risque d'usage (installation) → notice claire + vidéos.\n- Risque commercial (prix) → paiement échelonné.\n- Risque financier → acompte 30%.\n\nImpact : prévention de centaines d'accidents par an, 50 emplois créés. ODD 3, 11.",
-    annexes: "Annexes :\n- Statuts AFRICA.TECH21.\n- Schémas techniques.\n- Devis composants.\n- CV équipe.\n- Lettres d'intérêt pompiers/assurances (à obtenir).\n- Étude de cas accidents gaz au Sénégal."
-  },
-
-  // ---------------- BINV ----------------
-  {
-    id: 'binv',
-    titre: 'BINV — Bâton intelligent pour les non-voyants',
-    resume: "Nous aidons les personnes non-voyantes africaines à se déplacer en sécurité grâce à BINV (V360), un bâton intelligent qui détecte les obstacles, analyse l'environnement par IA et alerte par message vocal multilingue (français, wolof, anglais).\n\nBINV améliore l'autonomie et la sécurité des non-voyants dans leurs déplacements quotidiens. Nous demandons 10 millions FCFA pour le prototypage et une phase de test avec 10 utilisateurs.",
-    probleme: "Les personnes non-voyantes africaines font face à :\n- Manque d'outils technologiques abordables.\n- Détection limitée avec la canne blanche traditionnelle (tactile, courte distance).\n- Risques élevés d'accidents (obstacles, trous, véhicules).\n- Absence de messages vocaux en langues locales.\n- Faible autonomie dans les déplacements.\n\nConséquences : exclusion sociale, dépendance permanente, risque vital.",
-    solution: "BINV est un bâton intelligent qui combine :\n- Une caméra ESP32-CAM pour capturer l'environnement.\n- Une IA embarquée pour analyser les obstacles en temps réel.\n- Un module DFPlayer Mini pour les alertes vocales (FR, Wolof, EN).\n- Un stockage audio sur microSD.\n- Une batterie Li-ion 7,4V.\n- Versions évolutives : Bluetooth, GPS, solaire.\n\nLogique : capture → IA → décision → alerte vocale.",
-    preuves: "Déjà réalisé :\n- Fonctionnement défini (capture → IA → décision → alerte).\n- Composants sélectionnés (ESP32-CAM, DFPlayer Mini, haut-parleur, microSD, batterie Li-ion 7,4V).\n- Architecture système complète.\n- Rôle central de l'IA documenté.\n- Feuille de route évolutive.\n\nÀ venir : prototypage, tests avec 10 utilisateurs non-voyants.",
-    marche: "Marché visé :\n- Plus de 100 000 personnes non-voyantes et malvoyantes au Sénégal.\n- Associations d'insertion, écoles spécialisées.\n- Marché initial réaliste : 20 unités en année 1, 200 en année 3.\n\nCanaux : associations de non-voyants, écoles spécialisées, ministère Solidarité.",
-    modele: "Modèle économique :\n- Vente d'unités : 60 000 FCFA / unité.\n- Coût de revient estimé : 30 000 FCFA → marge brute ≈ 50%.\n- Subvention partielle pour les plus démunis (via ministère/ONG).\n- Maintenance annuelle : 10 000 FCFA.",
-    concurrence: "Solutions actuelles :\n- Cannes blanches traditionnelles : 5 000 FCFA, détection tactile limitée.\n- Bâtons intelligents importés : 300 000 à 800 000 FCFA.\n- Applications mobiles : limitées (nécessitent smartphone + data).\n\nAvantage BINV :\n- Made in Africa → réparable localement.\n- Prix 5 à 13 fois inférieur à l'importé.\n- Messages vocaux en langues locales.\n- IA embarquée.",
-    equipe: "Équipe projet BINV :\n- Direction technique : BIRANE DIAO.\n- IA et vision : équipe AFRICA.TECH21.\n- Accessibilité : partenariat associations non-voyants (à formaliser).\n- Ergonomie : à renforcer.\n\nRéalisations : architecture et rôle IA déjà définis.",
-    plan: "Plan d'action sur 24 mois :\n- Mois 1-4 : prototypage.\n- Mois 5-8 : tests labo.\n- Mois 9-12 : tests avec 10 utilisateurs non-voyants.\n- Mois 13-18 : série pilote de 20 unités.\n- Mois 19-24 : déploiement 200 unités.",
-    finances: "Prévisions sur 3 ans :\n- Année 1 : investissement 10M FCFA, CA 1,2M (20 unités), résultat -8,8M.\n- Année 2 : CA 6M (100 unités), résultat -1M.\n- Année 3 : CA 12M (200 unités), résultat +3M.\n\nBesoin : 10M FCFA la première année.",
-    demande: "Montant demandé : 10 000 000 FCFA\n\nUtilisation :\n- Prototypage : 3 500 000 FCFA.\n- Tests 10 utilisateurs : 2 000 000 FCFA.\n- Série pilote 20 unités : 2 500 000 FCFA.\n- Formation utilisateurs : 1 500 000 FCFA.\n- Communication : 500 000 FCFA.\n\nForme : subvention ministère Solidarité + fonds inclusion.",
-    risques: "Risques et parades :\n- Risque technique (IA imparfaite) → tests utilisateurs + amélioration continue.\n- Risque d'usage (acceptation) → co-conception avec non-voyants.\n- Risque financier → subvention partielle.\n- Risque de production → partenariat atelier local.\n\nImpact : inclusion sociale, 100 personnes accompagnées en année 1, 30 emplois créés. ODD 3, 10.",
-    annexes: "Annexes :\n- Statuts AFRICA.TECH21.\n- Schémas techniques.\n- Devis composants.\n- CV équipe.\n- Lettres d'intérêt associations non-voyants (à obtenir).\n- Vidéo démonstration (à produire)."
+    id: 'service',
+    titre: 'Modèle Service / Application',
+    resume: "", probleme: "", solution: "", preuves: "", marche: "", modele: "", concurrence: "", equipe: "", plan: "", finances: "", demande: "", risques: "", annexes: ""
   }
 ];
 
-let custom=[];
+const ICONS={
+  vierge:['fa-file-alt','#ffffff'],
+  tech:['fa-robot','#00f0ff'],
+  agri:['fa-leaf','#00ff88'],
+  sante:['fa-heartbeat','#ff4757'],
+  service:['fa-mobile-alt','#ffd700']
+};
+            let custom=[];
 try{custom=JSON.parse(localStorage.getItem('customSources')||'[]')}catch(e){}
 const sources=()=>BASE.concat(custom);
-const ICONS={
-  irritech:['fa-droplet','#00f0ff'],
-  mk40:['fa-egg','#ffd700'],
-  oxy:['fa-wind','#00ff88'],
-  qualiwash:['fa-soap','#9d5cff'],
-  rga:['fa-robot','#ff8c00'],
-  rsma:['fa-water','#00a2ff'],
-  sagaf:['fa-triangle-exclamation','#ff4757'],
-  binv:['fa-eye-slash','#c0c0ff']
-};
+
 let cur=null,step=0,saving=false,again=false,timer=null,rows=[];
-const filled=r=>SECTIONS.filter(s=>String(r[s[0]]||'').trim()).length;            
+const filled=r=>SECTIONS.filter(s=>String(r[s[0]]||'').trim()).length;
+
 // ============================================================
 // ACCUEIL
 // ============================================================
@@ -351,12 +223,11 @@ function homeRender(){
    return `<button class="src" data-s="${esc(p.id)}" style="--c:${ic[1]};animation-delay:${i*40}ms">
      <div class="ic"><i class="fas ${ic[0]}"></i></div>
      <h3>${esc(p.titre)}</h3>
-     <p>${esc(d)}${d?'…':''}</p>
+     <p>${esc(d)||'Modèle vide. Cliquez pour commencer à rédiger.'}</p>
      <span class="go">Commencer la rédaction →</span>
    </button>`;
  }).join('')
- +`<button class="src" data-s="" style="--c:#ffffff"><div class="ic"><i class="fas fa-pen-fancy"></i></div><h3>Rédaction libre</h3><p>Partez d'une page blanche pour un nouveau projet.</p><span class="go">Commencer →</span></button>
-   <button class="src" data-s="__add" style="--c:#00ff88"><div class="ic"><i class="fas fa-plus"></i></div><h3>Ajouter un projet source</h3><p>Enregistrez un titre pour le retrouver dans cette liste.</p><span class="go">Ajouter →</span></button>`;
+ +`<button class="src" data-s="__add" style="--c:#00ff88"><div class="ic"><i class="fas fa-plus"></i></div><h3>Créer un modèle</h3><p>Enregistrez un titre pour le retrouver dans cette liste.</p><span class="go">Créer →</span></button>`;
  listRender();
 }
 
@@ -374,19 +245,19 @@ async function listRender(){
      <button class="btn gh sm" data-d="${r.id}">Dupliquer</button>
      <button class="btn dg sm" data-x="${r.id}">Supprimer</button>
    </div>`;
- }).join(''):'<div class="empty"><i class="fas fa-file-alt" style="font-size:2rem;display:block;margin-bottom:.6rem;color:var(--go)"></i>Aucune rédaction pour le moment. Choisissez un projet ci-dessus pour commencer.</div>';
+ }).join(''):'<div class="empty"><i class="fas fa-file-alt" style="font-size:2rem;display:block;margin-bottom:.6rem;color:var(--go)"></i>Aucune rédaction pour le moment. Choisissez un modèle ci-dessus pour commencer.</div>';
 }
 
 $('gs').onclick=e=>{
  const b=e.target.closest('[data-s]');if(!b)return;
  const id=b.dataset.s;
  if(id==='__add'){
-   const t=prompt('Titre du nouveau projet source :');
+   const t=prompt('Titre du nouveau modèle :');
    if(!t||!t.trim())return;
    custom.push({id:'custom_'+Date.now(),titre:t.trim()});
    localStorage.setItem('customSources',JSON.stringify(custom));
    homeRender();
-   toast('Projet source ajouté','ok');
+   toast('Modèle ajouté','ok');
    return;
  }
  openNew(id);
@@ -419,7 +290,7 @@ function openNew(id){
  const p=sources().find(x=>x.id===id)||{};
  cur={id:null,projet_source:id||'',statut:'brouillon'};
  FIELDS.forEach(k=>cur[k]=p[k]||'');
- begin('Brouillon prérempli à partir du projet source. Relisez chaque étape.');
+ begin('Nouveau brouillon. Remplissez chaque section.');
 }
 
 function openRed(r){cur={...r};begin('')}
@@ -602,7 +473,7 @@ addEventListener('beforeunload',()=>{if(timer&&cur&&cur.titre&&cur.titre.trim())
 homeRender();
 
 // ============================================================
-// ASSISTANT VOCAL — VERSION CALME (1 seule action à la fois, précis)
+// ASSISTANT VOCAL
 // ============================================================
 const synth=window.speechSynthesis;
 let voice=null,active=false,speaking=false,voiceRec=null;
@@ -662,7 +533,6 @@ function stopVoiceAssistant(){
 
 function handleVoice(t){
  if(!t)return;
- // Navigation (une seule action par commande)
  const sections={
    'resume':'resume','résumé':'resume',
    'probleme':'probleme','problème':'probleme',
@@ -685,31 +555,26 @@ function handleVoice(t){
      return;
    }
  }
- // Sauvegarde
  if(t.includes('enregistre')||t.includes('sauvegarde')){
    save().then(()=>speak('Enregistré.'));
    return;
  }
- // PDF
  if(t.includes('pdf')||t.includes('télécharge')||t.includes('telecharge')){
    speak('Génération du PDF en cours.');
    setTimeout(pdf,500);
    return;
  }
- // Aperçu
  if(t.includes('aperçu')||t.includes('apercu')){
    $('mDoc').innerHTML=docHtml();
    $('md').classList.add('on');
    speak('Aperçu affiché.');
    return;
  }
- // Dictée
  if(t.includes('dicte')||t.includes('dictée')||t.includes('dictee')){
    dictate();
    speak('Dictée activée.');
    return;
  }
- // Arrêt
  if(t.includes('stop')||t.includes('arrête')||t.includes('arrete')||t.includes('silence')){
    stopRec();
    if(synth)synth.cancel();
@@ -717,11 +582,9 @@ function handleVoice(t){
    toast('Arrêté');
    return;
  }
- // Incompris
  speak("Je n'ai pas compris. Dites par exemple : ouvre la section résumé, enregistre, télécharge le PDF, ou dicte.");
 }
 
-// Bouton flottant pour l'assistant
 const orb=document.createElement('button');
 orb.innerHTML='<i class="fas fa-microphone"></i>';
 orb.style.cssText='position:fixed;bottom:1.8rem;right:1.8rem;width:70px;height:70px;border-radius:50%;border:3px solid var(--go);background:linear-gradient(135deg,#4b0082,#7b1fa2);color:var(--go);font-size:1.6rem;cursor:pointer;z-index:9990;box-shadow:0 0 30px rgba(255,215,0,.55);transition:.3s';
