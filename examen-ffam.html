@@ -1,356 +1,166 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Examen FFAM | AFRICA.TECH21</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ===== STYLES IDENTIQUES À LA VERSION PRÉCÉDENTE ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Exo 2', 'Segoe UI', sans-serif;
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Exo 2','Segoe UI',sans-serif; }
+        :root{
+            --neon-blue:#00f0ff; --neon-purple:#7b2cbf; --neon-green:#00ff88;
+            --neon-pink:#ff00ff; --dark-space:#0a0a12; --deep-space:#050510;
+            --text-primary:#ffffff; --text-secondary:#a0a8c0;
+            --glass:rgba(255,255,255,0.05); --glass-border:rgba(255,255,255,0.1);
+            --panel-glow:0 0 30px rgba(0,240,255,0.2);
         }
-
-        :root {
-            --neon-blue: #00f0ff;
-            --neon-purple: #7b2cbf;
-            --neon-green: #00ff88;
-            --neon-pink: #ff00ff;
-            --dark-space: #0a0a12;
-            --deep-space: #050510;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a8c0;
-            --glass: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --panel-glow: 0 0 30px rgba(0, 240, 255, 0.2);
+        body{
+            background:linear-gradient(135deg,var(--deep-space) 0%,var(--dark-space) 50%,#0f0f1f 100%);
+            color:var(--text-primary); min-height:100vh; padding:2rem;
         }
-
-        body {
-            background: linear-gradient(135deg, var(--deep-space) 0%, var(--dark-space) 50%, #0f0f1f 100%);
-            color: var(--text-primary);
-            min-height: 100vh;
-            padding: 2rem;
-            transition: all 0.5s ease;
+        .hologram-grid{
+            position:fixed; top:0; left:0; width:100%; height:100%;
+            background:linear-gradient(90deg,rgba(0,240,255,0.02) 1px,transparent 1px),
+                       linear-gradient(180deg,rgba(0,240,255,0.02) 1px,transparent 1px);
+            background-size:50px 50px; animation:gridScan 20s linear infinite;
+            pointer-events:none; z-index:-2;
         }
-
-        .hologram-grid {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(180deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridScan 20s linear infinite;
-            pointer-events: none;
-            z-index: -2;
+        @keyframes gridScan{0%{transform:translate(0,0)}100%{transform:translate(50px,50px)}}
+        .back-btn{
+            display:inline-block; padding:0.8rem 2rem; margin-bottom:2rem;
+            background:rgba(0,240,255,0.1); border:1px solid var(--neon-blue);
+            border-radius:10px; color:var(--neon-blue); text-decoration:none;
+            font-weight:600; transition:all 0.3s ease;
         }
-
-        @keyframes gridScan {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
+        .back-btn:hover{background:rgba(0,240,255,0.2); box-shadow:0 0 20px rgba(0,240,255,0.3)}
+        .page-container{max-width:1000px; margin:0 auto}
+        .page-header{
+            background:var(--glass); backdrop-filter:blur(15px);
+            border:1px solid var(--glass-border); border-radius:25px;
+            padding:2rem; margin-bottom:2rem; text-align:center;
+            box-shadow:var(--panel-glow);
         }
-
-        .back-btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            margin-bottom: 2rem;
-            background: rgba(0, 240, 255, 0.1);
-            border: 1px solid var(--neon-blue);
-            border-radius: 10px;
-            color: var(--neon-blue);
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
+        .page-header h1{
+            font-family:'Orbitron',sans-serif; font-size:2.2rem;
+            background:linear-gradient(45deg,var(--neon-blue),var(--neon-green));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            background-clip:text;
         }
-
-        .back-btn:hover {
-            background: rgba(0, 240, 255, 0.2);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        .page-header .subtitle{color:var(--text-secondary); margin-top:0.3rem}
+        .exam-info{
+            display:flex; justify-content:space-between; align-items:center;
+            flex-wrap:wrap; gap:1rem; margin-top:1rem; padding:1rem;
+            background:rgba(0,0,0,0.3); border-radius:12px;
         }
-
-        .page-container {
-            max-width: 900px;
-            margin: 0 auto;
+        .exam-info .timer{font-family:'Orbitron',monospace; font-size:1.8rem; color:var(--neon-blue)}
+        .exam-info .timer.danger{color:#ff4757; animation:blink 0.5s infinite}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+        .exam-info .candidate{color:var(--neon-green); font-weight:700}
+        .exam-box{
+            background:var(--glass); backdrop-filter:blur(15px);
+            border:1px solid var(--glass-border); border-radius:25px;
+            padding:2rem; box-shadow:var(--panel-glow); min-height:400px;
         }
-
-        .page-header {
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            border-radius: 25px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            box-shadow: var(--panel-glow);
+        .question-block{margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.05)}
+        .question-block:last-child{border-bottom:none}
+        .question-title{font-weight:600; font-size:1.15rem; margin-bottom:0.8rem}
+        .question-title .qnum{color:var(--neon-blue); margin-right:0.5rem}
+        .options-group{display:flex; flex-direction:column; gap:0.5rem; padding-left:1.5rem}
+        .options-group label{
+            display:flex; align-items:center; gap:0.8rem; cursor:pointer;
+            color:var(--text-secondary); transition:0.3s; padding:0.3rem 0;
         }
-
-        .page-header h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.2rem;
-            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .options-group label:hover{color:var(--text-primary)}
+        .options-group input[type="checkbox"]{
+            width:18px; height:18px; accent-color:var(--neon-blue);
+            cursor:pointer; flex-shrink:0;
         }
-
-        .page-header .subtitle {
-            color: var(--text-secondary);
-            margin-top: 0.3rem;
-            font-size: 1rem;
+        .redaction-area{margin-top:1.5rem}
+        .redaction-area textarea{
+            width:100%; min-height:150px; padding:1rem;
+            background:rgba(255,255,255,0.05); border:1px solid var(--glass-border);
+            border-radius:12px; color:var(--text-primary); font-size:1rem;
+            resize:vertical; outline:none; transition:0.3s;
         }
-
-        .exam-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1rem;
-            padding: 1rem;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
+        .redaction-area textarea:focus{
+            border-color:var(--neon-blue); box-shadow:0 0 20px rgba(0,240,255,0.1);
         }
-
-        .exam-info .timer {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.8rem;
-            color: var(--neon-blue);
+        .btn-submit-exam{
+            width:100%; padding:1rem; margin-top:2rem;
+            background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+            border:none; border-radius:12px; color:white; font-weight:700;
+            font-size:1.2rem; cursor:pointer; transition:0.3s;
+            box-shadow:0 4px 15px rgba(123,44,191,0.4);
         }
-        .exam-info .timer.danger {
-            color: #ff4757;
-            animation: blink 0.5s infinite;
+        .btn-submit-exam:hover{transform:translateY(-2px); box-shadow:0 6px 25px rgba(123,44,191,0.6)}
+        .btn-submit-exam:disabled{opacity:0.5; cursor:not-allowed; transform:none}
+        .result-box{
+            margin-top:2rem; padding:2rem; background:rgba(0,0,0,0.4);
+            border-radius:15px; border-left:4px solid var(--neon-green); display:none;
         }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+        .result-box.active{display:block}
+        .result-box .note-finale{font-size:2.5rem; font-weight:900; color:var(--neon-blue)}
+        .result-box .mention{font-size:1.2rem; font-weight:700; margin:0.5rem 0}
+        .result-box .mention.reussite{color:var(--neon-green)}
+        .result-box .mention.echec{color:#ff4757}
+        .loading-text{text-align:center; color:var(--text-secondary); padding:2rem; display:none}
+        .loading-text.active{display:block}
+        .loading-spinner{
+            display:inline-block; width:40px; height:40px;
+            border:4px solid var(--glass-border); border-top:4px solid var(--neon-blue);
+            border-radius:50%; animation:spin 0.8s linear infinite; margin-bottom:1rem;
         }
-
-        .exam-info .candidate {
-            color: var(--neon-green);
-            font-weight: 700;
+        @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+        .toast-message{
+            position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
+            background:rgba(255,71,87,0.95); color:white; padding:1rem 2rem;
+            border-radius:12px; font-weight:700; font-size:1.1rem;
+            z-index:9999; box-shadow:0 4px 20px rgba(255,71,87,0.4);
+            animation:fadeInUp 0.3s ease; max-width:90%; text-align:center;
         }
-
-        .exam-box {
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            border-radius: 25px;
-            padding: 2rem;
-            box-shadow: var(--panel-glow);
-            min-height: 400px;
+        .toast-message.success{background:rgba(0,255,136,0.9); color:#050510}
+        @keyframes fadeInUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+        .progress-bar-container{
+            width:100%; height:8px; background:rgba(0,0,0,0.4);
+            border-radius:10px; overflow:hidden; margin-top:1rem;
+            border:1px solid rgba(0,240,255,0.15);
         }
-
-        .question-block {
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        .progress-bar-fill{
+            height:100%; background:linear-gradient(90deg,var(--neon-blue),var(--neon-green));
+            border-radius:10px; transition:width 0.4s ease;
+            box-shadow:0 0 15px rgba(0,255,136,0.5);
         }
-
-        .question-block:last-child {
-            border-bottom: none;
+        .access-card{
+            text-align:center; padding:3rem 2rem;
+            background:rgba(0,0,0,0.3); border-radius:20px;
+            border:1px solid var(--glass-border);
         }
-
-        .question-title {
-            font-weight: 600;
-            font-size: 1.15rem;
-            margin-bottom: 0.8rem;
-            color: var(--text-primary);
+        .access-card i{font-size:3rem; margin-bottom:1rem}
+        .access-card h2{font-family:'Orbitron',sans-serif; font-size:1.6rem; margin-bottom:1rem}
+        .access-card p{color:var(--text-secondary); line-height:1.7; margin-bottom:1.5rem}
+        .access-card a{
+            display:inline-block; padding:0.8rem 1.6rem;
+            background:rgba(0,240,255,0.1); border:1px solid var(--neon-blue);
+            border-radius:10px; color:var(--neon-blue); text-decoration:none;
+            font-weight:600; transition:0.3s;
         }
-
-        .question-title .qnum {
-            color: var(--neon-blue);
-            margin-right: 0.5rem;
-        }
-
-        .options-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            padding-left: 1.5rem;
-        }
-
-        .options-group label {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            cursor: pointer;
-            color: var(--text-secondary);
-            transition: 0.3s;
-            padding: 0.3rem 0;
-        }
-
-        .options-group label:hover {
-            color: var(--text-primary);
-        }
-
-        .options-group input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--neon-blue);
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .redaction-area {
-            margin-top: 1.5rem;
-        }
-
-        .redaction-area textarea {
-            width: 100%;
-            min-height: 150px;
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            color: var(--text-primary);
-            font-size: 1rem;
-            resize: vertical;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .redaction-area textarea:focus {
-            border-color: var(--neon-blue);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
-        }
-
-        .btn-submit-exam {
-            width: 100%;
-            padding: 1rem;
-            margin-top: 2rem;
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-weight: 700;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);
-        }
-
-        .btn-submit-exam:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(123, 44, 191, 0.6);
-        }
-
-        .btn-submit-exam:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .result-box {
-            margin-top: 2rem;
-            padding: 2rem;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 15px;
-            border-left: 4px solid var(--neon-green);
-            display: none;
-        }
-
-        .result-box.active {
-            display: block;
-        }
-
-        .result-box .note-finale {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: var(--neon-blue);
-        }
-
-        .result-box .mention {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin: 0.5rem 0;
-        }
-
-        .result-box .mention.reussite {
-            color: var(--neon-green);
-        }
-        .result-box .mention.echec {
-            color: #ff4757;
-        }
-
-        .loading-text {
-            text-align: center;
-            color: var(--text-secondary);
-            padding: 2rem;
-            display: none;
-        }
-        .loading-text.active {
-            display: block;
-        }
-
-        .loading-spinner {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            border: 4px solid var(--glass-border);
-            border-top: 4px solid var(--neon-blue);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin-bottom: 1rem;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .toast-message {
-            position: fixed;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 71, 87, 0.95);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            z-index: 9999;
-            box-shadow: 0 4px 20px rgba(255, 71, 87, 0.4);
-            animation: fadeInUp 0.3s ease;
-            max-width: 90%;
-            text-align: center;
-        }
-
-        .toast-message.success {
-            background: rgba(0, 255, 136, 0.9);
-            color: #050510;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
-            to { opacity: 1; transform: translateX(-50%) translateY(0); }
-        }
-
-        @media (max-width: 768px) {
-            body { padding: 1rem; }
-            .page-header h1 { font-size: 1.8rem; }
-            .exam-info { flex-direction: column; align-items: stretch; text-align: center; }
-            .exam-info .timer { font-size: 1.5rem; }
-            .question-title { font-size: 1rem; }
+        .access-card a:hover{background:rgba(0,240,255,0.2)}
+        @media(max-width:768px){
+            body{padding:1rem}
+            .page-header h1{font-size:1.8rem}
+            .exam-info{flex-direction:column; align-items:stretch; text-align:center}
+            .exam-info .timer{font-size:1.5rem}
+            .question-title{font-size:1rem}
         }
     </style>
 </head>
 <body>
     <div class="hologram-grid"></div>
-
     <div class="page-container">
         <a href="dashboard.html" class="back-btn">
             <i class="fas fa-arrow-left"></i> RETOUR AU DASHBOARD
         </a>
-
         <header class="page-header">
             <h1><i class="fas fa-graduation-cap"></i> EXAMEN FFAM</h1>
             <p class="subtitle">Formation Future Members – Évaluation technique</p>
@@ -359,59 +169,71 @@
                 <span class="timer" id="timerDisplay">⏱️ 30:00</span>
                 <span id="questionCounter">📝 Question 1 / 50</span>
             </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+            </div>
         </header>
-
         <div class="exam-box" id="examBox">
             <div id="examContent"></div>
             <button class="btn-submit-exam" id="submitExamBtn" style="display:none;">
                 📤 SOUMETTRE L'EXAMEN
             </button>
         </div>
-
         <div class="loading-text" id="loadingArea">
             <div class="loading-spinner"></div>
             <p>Le système corrige votre rédaction...</p>
-            <p style="font-size:0.9rem; color:var(--text-secondary);">Cela peut prendre quelques secondes.</p>
         </div>
-
         <div class="result-box" id="resultBox">
             <h2>📋 RÉSULTAT DE L'EXAMEN</h2>
             <div id="resultContent"></div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        // ==================== CONFIGURATION ====================
+        // ==================== CONFIG ====================
+        const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
         const GROQ_API_KEY = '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';
         const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
         const SCRIPT_URL_EVAL = 'https://script.google.com/macros/s/AKfycbzdreoJkj4zaCzN1QiLJA6cipZw64YafOqbBGJh-GUuhm9T0p7zzzT0Imy8BrufkXo/exec';
-        const IDS_AUTORISES = ['AT21_0041', 'AT21_0062', 'AT21_006','Birane186@00','AT21_0092'];
+
+        // ==================== VARIABLES GLOBALES ====================
+        let memberId = '';
+        let memberNom = '';
+        let memberPrenom = '';
+        let sessionFFAM = null;
+        let examQuestions = [];
+        let reponses = {};
+        let tempsRestant = 1800;
+        let examenTermine = false;
+        let timerInterval = null;
+        let redaction = '';
+        let dateDebutSession = null;
+
+        // ==================== REFS DOM ====================
+        const examContent = document.getElementById('examContent');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const questionCounter = document.getElementById('questionCounter');
+        const submitBtn = document.getElementById('submitExamBtn');
+        const loadingArea = document.getElementById('loadingArea');
+        const resultBox = document.getElementById('resultBox');
+        const resultContent = document.getElementById('resultContent');
+        const progressFill = document.getElementById('progressFill');
 
         // ==================== VÉRIFICATION ACCÈS ====================
         if (localStorage.getItem('memberLoggedIn') !== 'true') {
             window.location.href = 'espace-membres.html';
         }
-
-        const memberId = localStorage.getItem('memberId') || '';
-        if (!IDS_AUTORISES.includes(memberId)) {
-            document.body.innerHTML = `
-                <div style="display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column; gap:1rem; text-align:center; padding:2rem;">
-                    <i class="fas fa-lock" style="font-size:4rem; color:#ff4757;"></i>
-                    <h1 style="color:#ff4757;">ACCÈS REFUSÉ</h1>
-                    <p style="color:var(--text-secondary);">Vous n'êtes pas autorisé à passer cet examen.</p>
-                    <a href="dashboard.html" style="color:var(--neon-blue); text-decoration:underline;">Retour au Dashboard</a>
-                </div>
-            `;
-            throw new Error('Accès refusé');
-        }
-
-        const memberNom = localStorage.getItem('memberNom') || '';
-        const memberPrenom = localStorage.getItem('memberPrenom') || '';
+        memberId = localStorage.getItem('memberId') || '';
+        memberNom = localStorage.getItem('memberNom') || '';
+        memberPrenom = localStorage.getItem('memberPrenom') || '';
         document.getElementById('candidateName').textContent = `👤 ${memberPrenom} ${memberNom} (${memberId})`;
 
-        // ==================== BASE DE 50 QUESTIONS AVEC PIÈGES ET RÉPONSES MULTIPLES ====================
+        // ==================== QUESTIONS (50) ====================
         const QUESTIONS = [
-            // --- ÉLECTRONIQUE GÉNÉRALE (1-12) ---
             { q: "Le courant électrique est défini comme :", opts: ["Un flux d'électrons", "Une différence de potentiel", "Une résistance au passage du courant", "Une puissance dissipée"], correct: [0] },
             { q: "L'unité de mesure de la résistance est :", opts: ["L'ohm (Ω)", "Le volt (V)", "L'ampère (A)", "Le watt (W)"], correct: [0] },
             { q: "En Afrique, la tension standard du secteur est :", opts: ["110 V / 60 Hz", "220-240 V / 50 Hz", "12 V / 60 Hz", "5 V / 50 Hz"], correct: [1] },
@@ -424,8 +246,6 @@
             { q: "Un MOSFET est un type de :", opts: ["Transistor à effet de champ", "Diode", "Condensateur", "Résistance"], correct: [0] },
             { q: "La fréquence du courant alternatif en Afrique est de :", opts: ["50 Hz", "60 Hz", "100 Hz", "200 Hz"], correct: [0] },
             { q: "Le rôle d'un redresseur est de :", opts: ["Transformer le courant alternatif en courant continu", "Transformer le courant continu en alternatif", "Stocker l'énergie", "Amplifier la tension"], correct: [0] },
-
-            // --- COMPOSANTS ÉLECTRONIQUES (13-20) ---
             { q: "Un condensateur électrochimique se caractérise par :", opts: ["Une forme cylindrique", "Une capacité élevée", "Une faible tension de claquage", "Une résistance interne nulle"], correct: [0,1] },
             { q: "Les diodes Zener sont utilisées pour :", opts: ["Réguler la tension", "Détecter la lumière", "Stocker l'énergie", "Amplifier le signal"], correct: [0] },
             { q: "Un transistor bipolaire (BJT) possède :", opts: ["Trois bornes", "Deux jonctions PN", "Une plaque thermique", "Une tension de seuil"], correct: [0,1] },
@@ -434,8 +254,6 @@
             { q: "Un pont de diodes sert à :", opts: ["Redresser le courant", "Amplifier la tension", "Filtrer les interférences", "Stocker l'énergie"], correct: [0] },
             { q: "Le MOSFET est généralement utilisé pour :", opts: ["La commutation rapide", "L'amplification de puissance", "La régulation de tension", "Le filtrage"], correct: [0,1] },
             { q: "Un relais est un :", opts: ["Commutateur électromécanique", "Composant semiconducteur", "Capteur", "Actionneur"], correct: [0] },
-
-            // --- MOTEURS (21-28) ---
             { q: "Un moteur à courant continu (CC) utilise :", opts: ["Des balais en graphite", "Un collecteur", "Des aimants permanents", "Un rotor bobiné"], correct: [0,1] },
             { q: "Un moteur pas à pas est privilégié pour :", opts: ["Sa précision de positionnement", "Sa vitesse élevée", "Son couple important", "Sa faible consommation"], correct: [0] },
             { q: "Un moteur brushless se distingue par :", opts: ["L'absence de balais", "Une grande vitesse", "Un rendement élevé", "Un entretien facile"], correct: [0,1,2] },
@@ -444,18 +262,14 @@
             { q: "Les moteurs Inrunner sont utilisés dans :", opts: ["Les voitures télécommandées", "Les drones", "Les imprimantes 3D", "Les ventilateurs"], correct: [0] },
             { q: "Un moteur pas à pas peut fonctionner :", opts: ["En courant continu", "En courant alternatif", "Avec une tension stabilisée", "Avec une tension variable"], correct: [0,1] },
             { q: "La principale caractéristique d'un moteur synchrone est :", opts: ["Sa vitesse de rotation est fixée par la fréquence du réseau", "Son rotor tourne plus vite que le stator", "Il nécessite un démarrage assisté", "Il est toujours triphasé"], correct: [0,2] },
-
-            // --- ARDUINO (29-36) ---
             { q: "Le langage de programmation d'Arduino est basé sur :", opts: ["C / C++", "Python", "Java", "JavaScript"], correct: [0] },
             { q: "Une broche numérique d'Arduino peut être configurée comme :", opts: ["Entrée ou sortie", "Uniquement sortie", "Uniquement entrée", "Pas configurable"], correct: [0] },
-            { q: "La fonction `digitalWrite()` permet de :", opts: ["Écrire une valeur sur une broche numérique", "Lire une valeur sur une broche numérique", "Écrire sur une broche analogique", "Lire sur une broche analogique"], correct: [0] },
+            { q: "La fonction digitalWrite() permet de :", opts: ["Écrire une valeur sur une broche numérique", "Lire une valeur sur une broche numérique", "Écrire sur une broche analogique", "Lire sur une broche analogique"], correct: [0] },
             { q: "Le microcontrôleur de l'Arduino Uno est :", opts: ["Le cerveau de la carte", "L'alimentation", "L'horloge", "La mémoire"], correct: [0] },
-            { q: "Un programme Arduino commence par :", opts: ["La fonction `setup()`", "La fonction `loop()`", "La fonction `main()`", "La fonction `begin()`"], correct: [0,1] },
-            { q: "La fonction `analogRead()` retourne une valeur :", opts: ["Comprise entre 0 et 1023", "Comprise entre 0 et 255", "Comprise entre 0 et 4095", "Binaire (0 ou 1)"], correct: [0] },
+            { q: "Un programme Arduino commence par :", opts: ["La fonction setup()", "La fonction loop()", "La fonction main()", "La fonction begin()"], correct: [0,1] },
+            { q: "La fonction analogRead() retourne une valeur :", opts: ["Comprise entre 0 et 1023", "Comprise entre 0 et 255", "Comprise entre 0 et 4095", "Binaire (0 ou 1)"], correct: [0] },
             { q: "L'IDE Arduino est :", opts: ["Un environnement de développement intégré", "Un compilateur", "Un débogueur", "Un simulateur"], correct: [0] },
             { q: "Une résistance de pull-up sert à :", opts: ["Maintenir une broche à l'état HIGH par défaut", "Maintenir une broche à LOW", "Protéger la broche", "Augmenter le courant"], correct: [0] },
-
-            // --- CAPTEURS (37-44) ---
             { q: "Le capteur HC-SR04 mesure :", opts: ["La distance", "La température", "L'humidité", "La lumière"], correct: [0] },
             { q: "Un capteur DHT22 permet de mesurer :", opts: ["La température et l'humidité", "La pression", "La distance", "La lumière"], correct: [0] },
             { q: "Le capteur infrarouge a une portée :", opts: ["Plus courte que l'ultrasonique", "Plus longue que l'ultrasonique", "Identique", "Variable"], correct: [0] },
@@ -464,8 +278,6 @@
             { q: "Un module PIR détecte :", opts: ["Les mouvements", "La température", "L'humidité", "La lumière"], correct: [0] },
             { q: "Le capteur ultrasonique possède 4 broches :", opts: ["VCC, GND, TRIG, ECHO", "VCC, GND, OUT, DATA", "VCC, GND, SDA, SCL", "VCC, GND, RX, TX"], correct: [0] },
             { q: "Un capteur de lumière LDR est :", opts: ["Une résistance variable avec la lumière", "Une diode", "Un condensateur", "Un transistor"], correct: [0] },
-
-            // --- PROJETS AFRICA.TECH21 (45-50) ---
             { q: "Le projet OXY vise à :", opts: ["Produire de l'oxygène", "Arroser les plantes", "Détecter les gaz", "Contrôler un robot"], correct: [0] },
             { q: "Le projet IRRITECH est un système d' :", opts: ["Arrosage automatique", "Alerte au gaz", "Production d'oxygène", "Assistance respiratoire"], correct: [0] },
             { q: "Le projet MK-40 est une :", opts: ["Couveuse automatique", "Imprimante 3D", "Machine à café", "Station météo"], correct: [0] },
@@ -474,48 +286,22 @@
             { q: "Le projet RGA est un :", opts: ["Robot de guide", "Robot sous-marin", "Système d'alarme", "Capteur de gaz"], correct: [0] }
         ];
 
-        // ==================== ÉTAT DE L'EXAMEN ====================
-        let examQuestions = [];
-        let reponses = {};
-        let tempsRestant = 1800; // 30 minutes en secondes
-        let examenTermine = false;
-        let timerInterval = null;
-        let redaction = '';
-
-        // ==================== RÉFÉRENCES DOM ====================
-        const examContent = document.getElementById('examContent');
-        const timerDisplay = document.getElementById('timerDisplay');
-        const questionCounter = document.getElementById('questionCounter');
-        const submitBtn = document.getElementById('submitExamBtn');
-        const loadingArea = document.getElementById('loadingArea');
-        const resultBox = document.getElementById('resultBox');
-        const resultContent = document.getElementById('resultContent');
-
-        // ==================== BLOCAGE COPIER-COLLER ====================
-        document.addEventListener('copy', (e) => {
-            e.preventDefault();
-            showToast('⚠️ Copier-coller est interdit pendant l\'examen.');
-        });
-
-        document.addEventListener('paste', (e) => {
-            e.preventDefault();
-            showToast('⚠️ Copier-coller est interdit pendant l\'examen.');
-        });
-
-        // ==================== BLOCAGE SORTIE DE PAGE ====================
-        window.addEventListener('beforeunload', (e) => {
-            if (!examenTermine) {
+        // ==================== ANTI-TRICHE ====================
+        document.addEventListener('copy', e => { e.preventDefault(); showToast('⚠️ Copier-coller interdit.'); });
+        document.addEventListener('paste', e => { e.preventDefault(); showToast('⚠️ Copier-coller interdit.'); });
+        window.addEventListener('beforeunload', e => {
+            if (!examenTermine && sessionFFAM) {
                 e.preventDefault();
-                e.returnValue = '⚠️ Si vous quittez maintenant, l\'examen sera terminé. Voulez-vous continuer ?';
+                e.returnValue = '⚠️ Si vous quittez, l\'examen sera terminé.';
             }
         });
-
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden && !examenTermine) {
+            if (document.hidden && !examenTermine && sessionFFAM) {
                 examenTermine = true;
                 clearInterval(timerInterval);
-                showToast('❌ Vous avez quitté la page. L\'examen est terminé.');
+                showToast('❌ Vous avez quitté la page. Examen terminé.');
                 submitBtn.style.display = 'none';
+                enregistrerEchec('abandon');
                 showResult('abandon');
             }
         });
@@ -535,7 +321,7 @@
             }, 4000);
         }
 
-        // ==================== MÉLANGE DES QUESTIONS ====================
+        // ==================== SHUFFLE ====================
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -544,12 +330,135 @@
             return array;
         }
 
-        // ==================== AFFICHAGE DE L'EXAMEN ====================
-        function afficherExamen() {
-            // Mélanger les 50 questions pour chaque candidat
-            const shuffled = shuffleArray([...QUESTIONS]);
-            examQuestions = shuffled; // Toutes les 50 questions
+        // ==================== VÉRIFICATION ACCÈS FFAM ====================
+        async function verifierAccesFFAM() {
+            examContent.innerHTML = `
+                <div class="access-card">
+                    <div class="loading-spinner"></div>
+                    <p style="margin-top:1rem;">Vérification de votre accès à l'examen...</p>
+                </div>
+            `;
 
+            // 1. Éligibilité : au moins 8 chapitres validés sur 9
+            const { data: prog, error: e1 } = await supabaseClient
+                .from('cours_progression')
+                .select('chapitre_id, statut')
+                .eq('member_id', memberId)
+                .eq('statut', 'examen_reussi');
+
+            if (e1) {
+                examContent.innerHTML = `<div class="access-card"><i class="fas fa-exclamation-triangle" style="color:#ff4757"></i><h2 style="color:#ff4757">Erreur</h2><p>${e1.message}</p></div>`;
+                return false;
+            }
+
+            const chapitresValides = (prog || []).length;
+            if (chapitresValides < 8) {
+                examContent.innerHTML = `
+                    <div class="access-card">
+                        <i class="fas fa-lock" style="color:#ff4757"></i>
+                        <h2 style="color:#ff4757">NON ÉLIGIBLE</h2>
+                        <p>Vous devez valider au moins <strong>8 chapitres sur 9</strong> dans l'espace cours.<br>
+                        Vous en avez validé <strong>${chapitresValides}/9</strong>.</p>
+                        <a href="cours.html">Aller aux cours</a>
+                    </div>
+                `;
+                return false;
+            }
+
+            // 2. Vérifier la planification
+            const { data: sess, error: e2 } = await supabaseClient
+                .from('ffam_sessions')
+                .select('*')
+                .eq('member_id', memberId)
+                .in('statut', ['planifie', 'en_cours'])
+                .order('date_planifiee', { ascending: true })
+                .limit(1);
+
+            if (e2) {
+                examContent.innerHTML = `<div class="access-card"><i class="fas fa-exclamation-triangle" style="color:#ff4757"></i><h2 style="color:#ff4757">Erreur</h2><p>${e2.message}</p></div>`;
+                return false;
+            }
+
+            if (!sess || sess.length === 0) {
+                examContent.innerHTML = `
+                    <div class="access-card">
+                        <i class="fas fa-clock" style="color:#ffd700"></i>
+                        <h2 style="color:#ffd700">AUCUN EXAMEN PLANIFIÉ</h2>
+                        <p>Le MAJOR ne vous a pas encore planifié d'examen.<br>Contactez l'administration.</p>
+                        <a href="dashboard.html">Retour au Dashboard</a>
+                    </div>
+                `;
+                return false;
+            }
+
+            const s = sess[0];
+            const datePlan = new Date(s.date_planifiee);
+            const nowDate = new Date();
+
+            if (nowDate < datePlan) {
+                const diff = Math.ceil((datePlan - nowDate) / 1000 / 60);
+                examContent.innerHTML = `
+                    <div class="access-card">
+                        <i class="fas fa-hourglass-half" style="color:#ffd700"></i>
+                        <h2 style="color:#ffd700">TROP TÔT</h2>
+                        <p>Votre examen est planifié pour le<br>
+                        <strong style="color:var(--neon-blue); font-size:1.1rem;">${datePlan.toLocaleString('fr-FR')}</strong><br>
+                        Il reste <strong>${diff} minute${diff > 1 ? 's' : ''}</strong>.</p>
+                        <a href="dashboard.html">Retour au Dashboard</a>
+                    </div>
+                `;
+                return false;
+            }
+
+            // Si session déjà en cours → reprise
+            if (s.statut === 'en_cours') {
+                sessionFFAM = s;
+                return true;
+            }
+
+            // Démarrer la session
+            const { error: e3 } = await supabaseClient
+                .from('ffam_sessions')
+                .update({ statut: 'en_cours', date_debut: new Date().toISOString() })
+                .eq('id', s.id);
+
+            if (e3) {
+                examContent.innerHTML = `<div class="access-card"><i class="fas fa-exclamation-triangle" style="color:#ff4757"></i><h2 style="color:#ff4757">Erreur</h2><p>${e3.message}</p></div>`;
+                return false;
+            }
+
+            // Notification Major
+            await supabaseClient.from('ffam_notifications').insert([{
+                member_id: memberId,
+                membre_nom: `${memberPrenom} ${memberNom}`.trim(),
+                type: 'demarrage',
+                message: `${memberPrenom} ${memberNom} a commencé son examen FFAM.`,
+                session_id: s.id
+            }]);
+
+            sessionFFAM = s;
+            return true;
+        }
+
+        // ==================== ENREGISTRER ÉCHEC AUTO ====================
+        async function enregistrerEchec(motif) {
+            if (!sessionFFAM) return;
+            await supabaseClient
+                .from('ffam_sessions')
+                .update({
+                    statut: 'echoue',
+                    date_fin: new Date().toISOString(),
+                    note: 0,
+                    reussi: false,
+                    details: { motif: motif }
+                })
+                .eq('id', sessionFFAM.id);
+        }
+
+        // ==================== AFFICHAGE EXAMEN ====================
+        function afficherExamen() {
+            const shuffled = shuffleArray([...QUESTIONS]);
+            examQuestions = shuffled;
             let html = '';
             examQuestions.forEach((q, idx) => {
                 const num = idx + 1;
@@ -558,40 +467,31 @@
                 html += `<div class="options-group">`;
                 q.opts.forEach((opt, oi) => {
                     const id = `q${num}_${oi}`;
-                    html += `
-                        <label>
-                            <input type="checkbox" id="${id}" name="q${num}" value="${oi}" onchange="enregistrerReponse(${idx}, ${oi}, this.checked)">
-                            ${opt}
-                        </label>
-                    `;
+                    html += `<label><input type="checkbox" id="${id}" name="q${num}" value="${oi}" onchange="enregistrerReponse(${idx}, ${oi}, this.checked)"> ${opt}</label>`;
                 });
                 html += `</div></div>`;
             });
-
-            // Rédaction
             html += `
                 <div class="question-block redaction-area">
                     <div class="question-title"><span class="qnum">51.</span> Rédaction : Comment faire pour allumer une LED avec une carte ARDUINO et la faire clignoter ?</div>
                     <textarea id="redactionInput" placeholder="Écrivez votre réponse ici..." oninput="enregistrerRedaction(this.value)"></textarea>
                 </div>
             `;
-
             examContent.innerHTML = html;
             submitBtn.style.display = 'block';
             questionCounter.textContent = `📝 Question 1 / 50`;
         }
 
-        // ==================== ENREGISTRER LES RÉPONSES ====================
         function enregistrerReponse(qIndex, optIndex, checked) {
             if (examenTermine) return;
             if (!reponses[qIndex]) reponses[qIndex] = [];
             if (checked) {
-                if (!reponses[qIndex].includes(optIndex)) {
-                    reponses[qIndex].push(optIndex);
-                }
+                if (!reponses[qIndex].includes(optIndex)) reponses[qIndex].push(optIndex);
             } else {
                 reponses[qIndex] = reponses[qIndex].filter(v => v !== optIndex);
             }
+            const done = Object.keys(reponses).filter(k => reponses[k].length > 0).length;
+            progressFill.style.width = Math.min(100, (done / 50) * 100) + '%';
         }
 
         function enregistrerRedaction(value) {
@@ -599,23 +499,21 @@
             redaction = value;
         }
 
-        // ==================== CHRONOMÈTRE ====================
+        // ==================== CHRONO ====================
         function demarrerChronometre() {
             timerInterval = setInterval(() => {
                 tempsRestant--;
                 if (tempsRestant <= 0) {
                     clearInterval(timerInterval);
                     examenTermine = true;
-                    showToast('⏰ Temps écoulé ! L\'examen est terminé.');
+                    showToast('⏰ Temps écoulé !');
                     submitExam('timeout');
                     return;
                 }
                 const mins = Math.floor(tempsRestant / 60);
                 const secs = tempsRestant % 60;
                 timerDisplay.textContent = `⏱️ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-                if (tempsRestant < 300) {
-                    timerDisplay.classList.add('danger');
-                }
+                if (tempsRestant < 300) timerDisplay.classList.add('danger');
             }, 1000);
         }
 
@@ -626,36 +524,25 @@
             clearInterval(timerInterval);
             submitBtn.disabled = true;
             submitBtn.style.display = 'none';
-
-            // Désactiver tous les champs
             document.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
 
             loadingArea.classList.add('active');
 
-            // Corriger les QCM (50 questions)
             let scoreQCM = 0;
-            const totalQCM = examQuestions.length;
             examQuestions.forEach((q, idx) => {
-                const rep = reponses[idx] || [];
+                const rep = (reponses[idx] || []).slice().sort();
                 const correct = q.correct.slice().sort();
-                const sortedRep = rep.slice().sort();
-                if (JSON.stringify(sortedRep) === JSON.stringify(correct)) {
-                    scoreQCM++;
-                }
+                if (JSON.stringify(rep) === JSON.stringify(correct)) scoreQCM++;
             });
 
-            // Évaluer la rédaction avec Groq
             let noteRedaction = 0;
             let commentaireRedaction = '';
-
             if (redaction.trim().length < 20) {
                 noteRedaction = 0;
                 commentaireRedaction = 'Rédaction trop courte ou vide.';
             } else {
                 try {
-                    const sysPrompt = `Tu es un examinateur technique strict. Évalue la réponse du candidat sur 10 points.
-                    Critères : rigueur technique (4 pts), clarté (3 pts), exhaustivité (3 pts).
-                    Retourne uniquement : "NOTE: X/10" suivi d'un court commentaire.`;
+                    const sysPrompt = `Tu es un examinateur technique strict. Évalue la réponse du candidat sur 10 points. Critères : rigueur technique (4 pts), clarté (3 pts), exhaustivité (3 pts). Retourne uniquement : "NOTE: X/10" suivi d'un court commentaire.`;
                     const response = await fetch(GROQ_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${GROQ_API_KEY}` },
@@ -665,8 +552,7 @@
                                 { role: 'system', content: sysPrompt },
                                 { role: 'user', content: `Rédaction : ${redaction}` }
                             ],
-                            temperature: 0.2,
-                            max_tokens: 300
+                            temperature: 0.2, max_tokens: 300
                         })
                     });
                     const data = await response.json();
@@ -683,13 +569,48 @@
             loadingArea.classList.remove('active');
 
             const totalPoints = scoreQCM + noteRedaction;
-            // 50 questions + 10 points rédaction = 60 points max, ramené sur 20
             const noteFinale = (totalPoints / 60) * 20;
             const noteArrondie = Math.round(noteFinale * 10) / 10;
             const reussite = noteArrondie >= 12;
             const mention = reussite ? '✅ Réussi' : '❌ Échec';
 
-            // Sauvegarder dans Google Sheets
+            // Sauvegarde Supabase (ffam_sessions)
+            if (sessionFFAM) {
+                await supabaseClient.from('ffam_sessions').update({
+                    statut: 'termine',
+                    date_fin: new Date().toISOString(),
+                    note: noteArrondie,
+                    reussi: reussite,
+                    details: { scoreQCM, noteRedaction, commentaire: commentaireRedaction }
+                }).eq('id', sessionFFAM.id);
+            }
+
+            // Sauvegarde cours_examens
+            await supabaseClient.from('cours_examens').insert([{
+                member_id: memberId,
+                chapitre_id: 'FFAM',
+                note: noteArrondie,
+                note_requise: 12,
+                reussi: reussite,
+                annule: false,
+                date_examen: new Date().toLocaleString('fr-FR'),
+                duree_secondes: 1800 - tempsRestant,
+                details: { scoreQCM, noteRedaction, commentaire: commentaireRedaction },
+                timestamp: Date.now()
+            }]);
+
+            // Notification Major (terminé)
+            if (sessionFFAM) {
+                await supabaseClient.from('ffam_notifications').insert([{
+                    member_id: memberId,
+                    membre_nom: `${memberPrenom} ${memberNom}`.trim(),
+                    type: 'termine',
+                    message: `${memberPrenom} ${memberNom} a terminé : ${noteArrondie}/20 (${reussite ? 'réussi' : 'échoué'}).`,
+                    session_id: sessionFFAM.id
+                }]);
+            }
+
+            // Google Sheets (legacy)
             try {
                 await fetch(SCRIPT_URL_EVAL, {
                     method: 'POST',
@@ -698,43 +619,30 @@
                         membre: `${memberPrenom} ${memberNom} (${memberId})`,
                         fichier: `Examen FFAM - ${new Date().toLocaleDateString()}`,
                         commentaire: `QCM: ${scoreQCM}/50, Rédaction: ${noteRedaction}/10`,
-                        note: noteArrondie,
-                        mention: mention,
+                        note: noteArrondie, mention: mention,
                         rapport: `QCM: ${scoreQCM}/50 | Rédaction: ${noteRedaction}/10 | Note: ${noteArrondie}/20`,
                         date: new Date().toLocaleString('fr-FR')
                     })
                 });
-            } catch (e) {
-                console.warn('Erreur sauvegarde:', e);
-            }
+            } catch (e) { console.warn(e); }
 
-            // Afficher les résultats
             showResult('termine', { note: noteArrondie, mention, scoreQCM, noteRedaction, commentaireRedaction });
         }
 
-        // ==================== AFFICHER LES RÉSULTATS ====================
+        // ==================== RÉSULTAT ====================
         function showResult(type, data = null) {
             if (type === 'abandon') {
-                resultContent.innerHTML = `
-                    <p style="color:#ff4757; font-size:1.5rem;">❌ EXAMEN ABANDONNÉ</p>
-                    <p>Vous avez quitté la page. L'examen est terminé.</p>
-                    <p>Veuillez contacter le MAJOR pour une nouvelle tentative.</p>
-                `;
+                resultContent.innerHTML = `<p style="color:#ff4757; font-size:1.5rem;">❌ EXAMEN ABANDONNÉ</p><p>Vous avez quitté la page.</p>`;
                 resultBox.classList.add('active');
                 return;
             }
-
             if (type === 'timeout') {
-                resultContent.innerHTML = `
-                    <p style="color:#ff4757; font-size:1.5rem;">⏰ TEMPS ÉCOULÉ</p>
-                    <p>Le temps imparti est écoulé. L'examen est terminé.</p>
-                `;
+                resultContent.innerHTML = `<p style="color:#ff4757; font-size:1.5rem;">⏰ TEMPS ÉCOULÉ</p>`;
                 resultBox.classList.add('active');
                 return;
             }
-
             if (data) {
-                const mentionClass = data.mention === '✅ Réussi' ? 'reussite' : 'echec';
+                const mentionClass = data.mention.includes('Réussi') ? 'reussite' : 'echec';
                 resultContent.innerHTML = `
                     <div style="text-align:center; padding:1rem;">
                         <div class="note-finale">${data.note} / 20</div>
@@ -750,16 +658,19 @@
             }
         }
 
-        // ==================== INITIALISATION ====================
-        afficherExamen();
-        demarrerChronometre();
-
-        // Bouton de soumission
-        document.getElementById('submitExamBtn').addEventListener('click', () => {
-            if (confirm('⚠️ Êtes-vous sûr de vouloir soumettre l\'examen ? Vous ne pourrez plus modifier vos réponses.')) {
-                submitExam('normal');
+        // ==================== INIT ====================
+        (async () => {
+            const ok = await verifierAccesFFAM();
+            if (!ok) {
+                examContent.innerHTML = examContent.innerHTML; // déjà affiché
+                return;
             }
-        });
+            afficherExamen();
+            demarrerChronometre();
+            document.getElementById('submitExamBtn').addEventListener('click', () => {
+                if (confirm('⚠️ Soumettre l\'examen ? Vous ne pourrez plus modifier.')) submitExam('normal');
+            });
+        })();
     </script>
 </body>
 </html>
