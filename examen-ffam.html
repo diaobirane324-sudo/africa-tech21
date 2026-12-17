@@ -191,7 +191,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        // ==================== CONFIG ====================
         const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -200,7 +199,6 @@
         const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
         const SCRIPT_URL_EVAL = 'https://script.google.com/macros/s/AKfycbzdreoJkj4zaCzN1QiLJA6cipZw64YafOqbBGJh-GUuhm9T0p7zzzT0Imy8BrufkXo/exec';
 
-        // ==================== VARIABLES GLOBALES ====================
         let memberId = '';
         let memberNom = '';
         let memberPrenom = '';
@@ -211,9 +209,7 @@
         let examenTermine = false;
         let timerInterval = null;
         let redaction = '';
-        let dateDebutSession = null;
 
-        // ==================== REFS DOM ====================
         const examContent = document.getElementById('examContent');
         const timerDisplay = document.getElementById('timerDisplay');
         const questionCounter = document.getElementById('questionCounter');
@@ -223,7 +219,6 @@
         const resultContent = document.getElementById('resultContent');
         const progressFill = document.getElementById('progressFill');
 
-        // ==================== VÉRIFICATION ACCÈS ====================
         if (localStorage.getItem('memberLoggedIn') !== 'true') {
             window.location.href = 'espace-membres.html';
         }
@@ -232,7 +227,6 @@
         memberPrenom = localStorage.getItem('memberPrenom') || '';
         document.getElementById('candidateName').textContent = `👤 ${memberPrenom} ${memberNom} (${memberId})`;
 
-        // ==================== QUESTIONS (50) ====================
         const QUESTIONS = [
             { q: "Le courant électrique est défini comme :", opts: ["Un flux d'électrons", "Une différence de potentiel", "Une résistance au passage du courant", "Une puissance dissipée"], correct: [0] },
             { q: "L'unité de mesure de la résistance est :", opts: ["L'ohm (Ω)", "Le volt (V)", "L'ampère (A)", "Le watt (W)"], correct: [0] },
@@ -286,7 +280,6 @@
             { q: "Le projet RGA est un :", opts: ["Robot de guide", "Robot sous-marin", "Système d'alarme", "Capteur de gaz"], correct: [0] }
         ];
 
-        // ==================== ANTI-TRICHE ====================
         document.addEventListener('copy', e => { e.preventDefault(); showToast('⚠️ Copier-coller interdit.'); });
         document.addEventListener('paste', e => { e.preventDefault(); showToast('⚠️ Copier-coller interdit.'); });
         window.addEventListener('beforeunload', e => {
@@ -306,7 +299,6 @@
             }
         });
 
-        // ==================== TOAST ====================
         function showToast(message, type = '') {
             const old = document.querySelector('.toast-message');
             if (old) old.remove();
@@ -321,7 +313,6 @@
             }, 4000);
         }
 
-        // ==================== SHUFFLE ====================
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -330,7 +321,6 @@
             return array;
         }
 
-        // ==================== VÉRIFICATION ACCÈS FFAM ====================
         async function verifierAccesFFAM() {
             examContent.innerHTML = `
                 <div class="access-card">
@@ -339,7 +329,6 @@
                 </div>
             `;
 
-            // 1. Éligibilité : au moins 8 chapitres validés sur 9
             const { data: prog, error: e1 } = await supabaseClient
                 .from('cours_progression')
                 .select('chapitre_id, statut')
@@ -351,7 +340,9 @@
                 return false;
             }
 
-            const chapitresValides = (prog || []).length;
+            const chapitresValides = (prog || []).filter(p => /^ch[1-9]$/.test(p.chapitre_id)).length;
+            console.log('Chapitres validés :', chapitresValides, prog);
+
             if (chapitresValides < 8) {
                 examContent.innerHTML = `
                     <div class="access-card">
@@ -365,7 +356,6 @@
                 return false;
             }
 
-            // 2. Vérifier la planification
             const { data: sess, error: e2 } = await supabaseClient
                 .from('ffam_sessions')
                 .select('*')
@@ -410,13 +400,11 @@
                 return false;
             }
 
-            // Si session déjà en cours → reprise
             if (s.statut === 'en_cours') {
                 sessionFFAM = s;
                 return true;
             }
 
-            // Démarrer la session
             const { error: e3 } = await supabaseClient
                 .from('ffam_sessions')
                 .update({ statut: 'en_cours', date_debut: new Date().toISOString() })
@@ -427,7 +415,6 @@
                 return false;
             }
 
-            // Notification Major
             await supabaseClient.from('ffam_notifications').insert([{
                 member_id: memberId,
                 membre_nom: `${memberPrenom} ${memberNom}`.trim(),
@@ -440,7 +427,6 @@
             return true;
         }
 
-        // ==================== ENREGISTRER ÉCHEC AUTO ====================
         async function enregistrerEchec(motif) {
             if (!sessionFFAM) return;
             await supabaseClient
@@ -455,7 +441,6 @@
                 .eq('id', sessionFFAM.id);
         }
 
-        // ==================== AFFICHAGE EXAMEN ====================
         function afficherExamen() {
             const shuffled = shuffleArray([...QUESTIONS]);
             examQuestions = shuffled;
@@ -499,7 +484,6 @@
             redaction = value;
         }
 
-        // ==================== CHRONO ====================
         function demarrerChronometre() {
             timerInterval = setInterval(() => {
                 tempsRestant--;
@@ -517,7 +501,6 @@
             }, 1000);
         }
 
-        // ==================== SOUMISSION ====================
         async function submitExam(reason = 'normal') {
             if (examenTermine && reason !== 'timeout') return;
             examenTermine = true;
@@ -574,7 +557,6 @@
             const reussite = noteArrondie >= 12;
             const mention = reussite ? '✅ Réussi' : '❌ Échec';
 
-            // Sauvegarde Supabase (ffam_sessions)
             if (sessionFFAM) {
                 await supabaseClient.from('ffam_sessions').update({
                     statut: 'termine',
@@ -585,7 +567,6 @@
                 }).eq('id', sessionFFAM.id);
             }
 
-            // Sauvegarde cours_examens
             await supabaseClient.from('cours_examens').insert([{
                 member_id: memberId,
                 chapitre_id: 'FFAM',
@@ -599,7 +580,6 @@
                 timestamp: Date.now()
             }]);
 
-            // Notification Major (terminé)
             if (sessionFFAM) {
                 await supabaseClient.from('ffam_notifications').insert([{
                     member_id: memberId,
@@ -610,7 +590,6 @@
                 }]);
             }
 
-            // Google Sheets (legacy)
             try {
                 await fetch(SCRIPT_URL_EVAL, {
                     method: 'POST',
@@ -629,7 +608,6 @@
             showResult('termine', { note: noteArrondie, mention, scoreQCM, noteRedaction, commentaireRedaction });
         }
 
-        // ==================== RÉSULTAT ====================
         function showResult(type, data = null) {
             if (type === 'abandon') {
                 resultContent.innerHTML = `<p style="color:#ff4757; font-size:1.5rem;">❌ EXAMEN ABANDONNÉ</p><p>Vous avez quitté la page.</p>`;
@@ -658,13 +636,9 @@
             }
         }
 
-        // ==================== INIT ====================
         (async () => {
             const ok = await verifierAccesFFAM();
-            if (!ok) {
-                examContent.innerHTML = examContent.innerHTML; // déjà affiché
-                return;
-            }
+            if (!ok) return;
             afficherExamen();
             demarrerChronometre();
             document.getElementById('submitExamBtn').addEventListener('click', () => {
