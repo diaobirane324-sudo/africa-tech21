@@ -7097,8 +7097,8 @@ async function afficherBilan() {
             ? Math.round((totalNotes / chapitresAvecNote) * 100) / 100
             : 0;
 
-        const parcoursTotal = chapitresParcours().length;
-        const parcoursReussis = parcoursReussis();
+       const parcoursTotal = chapitresParcours().length;
+       const nombreParcoursReussis = parcoursReussis();
         const totalCh = COURS_DATA.length;
 
         const parcoursComplet = parcoursReussis === parcoursTotal;
