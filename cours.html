@@ -1119,43 +1119,43 @@ function stripHtml(html) {
 function chapitresParcours() { return COURS_DATA.filter(c => !c.avance && !c.memoire); }
 function chapitresAvances() { return COURS_DATA.filter(c => c.avance); }
 function totalChapitres() { return COURS_DATA.length; }
+function chapitreEstReussi(chapitre) {
+    if (!chapitre) return false;
+
+    const aUnExamenReussi = examensMembre.some(e =>
+        e.chapitre_id === chapitre.id &&
+        !e.annule &&
+        e.reussi === true &&
+        Number(e.note) >= Number(chapitre.noteRequise || 0)
+    );
+
+    // Compatibilité avec les dossiers existants qui possèdent une progression
+    // réussie, mais pas encore l'historique complet des examens.
+    const progression = progressionMembre[chapitre.id];
+    return aUnExamenReussi || !!(progression && progression.statut === 'examen_reussi');
+}
+
 function chapitresReussis() {
-    return COURS_DATA.filter(c => progressionMembre[c.id] && progressionMembre[c.id].statut === 'examen_reussi').length;
+    return COURS_DATA.filter(chapitreEstReussi).length;
 }
+
+function chapitresNormauxReussis() {
+    return chapitresNormaux().filter(chapitreEstReussi).length;
+}
+
 function parcoursReussis() {
-    return chapitresParcours().filter(c => progressionMembre[c.id] && progressionMembre[c.id].statut === 'examen_reussi').length;
+    return chapitresParcours().filter(chapitreEstReussi).length;
 }
+
 function getChapitre(id) {
     return COURS_DATA.find(c => c.id === id);
 }
 function getStatutChapitre(chapitreId) {
-    const prog = progressionMembre[chapitreId];
-    if (!prog) {
-        const idx = COURS_DATA.findIndex(c => c.id === chapitreId);
-        if (idx === 0) return 'current';
-        const prev = COURS_DATA[idx - 1];
-        if (prev && progressionMembre[prev.id] && progressionMembre[prev.id].statut === 'examen_reussi') return 'current';
-        return 'locked';
-    }
-    if (prog.statut === 'examen_reussi') return 'completed';
-    if (prog.statut === 'examen_echoue') return 'failed';
-    return 'current';
+    return getStatutChapitrePourMoi(chapitreId);
 }
+
 function prochainChapitre() {
-    for (let i = 0; i < COURS_DATA.length; i++) {
-        const ch = COURS_DATA[i];
-        const statut = getStatutChapitrePourMoi(ch.id);
-        if (statut === 'completed') continue;
-        if (statut === 'locked') return null;
-        const prog = progressionMembre[ch.id];
-        let enCours = false, leconNum = 1, leconTitre = ch.lecons[0] ? ch.lecons[0].titre : '';
-        if (prog && prog.lecon_id) {
-            const idx = ch.lecons.findIndex(l => l.id === prog.lecon_id);
-            if (idx >= 0) { enCours = true; leconNum = idx + 1; leconTitre = ch.lecons[idx].titre; }
-        }
-        return { chapitre: ch, statut, enCours, leconNum, leconTitre };
-    }
-    return null;
+    return prochainChapitrePourMoi();
 }
 
 /* ============================================================
@@ -1250,7 +1250,10 @@ async function validerIdentification() {
         localStorage.setItem('cours_member_nom', membreActuel.nom);
         localStorage.setItem('cours_member_prenom', membreActuel.prenom);
 
-        await chargerProgression();
+        const progressionChargee = await chargerProgression();
+        if (!progressionChargee) {
+            throw new Error('La progression du membre n’a pas pu être chargée.');
+        }
 
         btn.innerHTML = '<i class="fas fa-check"></i> ACCÈS AUTORISÉ';
 
@@ -1310,108 +1313,96 @@ function deconnecterMembre() {
    CHARGEMENT DE LA PROGRESSION
    ============================================================ */
 async function chargerProgression() {
-    if (!membreActuel) return;
+    if (!membreActuel) return false;
+
     try {
-        const { data: prog } = await supabaseClient
+        const { data: prog, error: progressionError } = await supabaseClient
             .from('cours_progression')
             .select('*')
             .eq('member_id', membreActuel.id);
-        progressionMembre = {};
-        (prog || []).forEach(p => { progressionMembre[p.chapitre_id] = p; });
+        if (progressionError) throw progressionError;
 
-        const { data: exams } = await supabaseClient
+        const { data: exams, error: examensError } = await supabaseClient
             .from('cours_examens')
             .select('*')
             .eq('member_id', membreActuel.id)
             .order('timestamp', { ascending: false });
+        if (examensError) throw examensError;
+
+        progressionMembre = {};
+        (prog || []).forEach(p => { progressionMembre[p.chapitre_id] = p; });
         examensMembre = exams || [];
         examensAnnulesCount = examensMembre.filter(e => e.annule).length;
 
-        const { data: imgs } = await supabaseClient.from('cours_images').select('*');
-        imagesCours = {};
-        (imgs || []).forEach(i => { imagesCours[i.placeholder_id] = i.image_url; });
+        // Le chargement des images est facultatif : une erreur ne doit pas
+        // empêcher l'accès aux leçons et à la progression.
+        const { data: imgs, error: imagesError } = await supabaseClient
+            .from('cours_images')
+            .select('*');
+        if (imagesError) {
+            console.warn('Images de cours indisponibles :', imagesError);
+            imagesCours = {};
+        } else {
+            imagesCours = {};
+            (imgs || []).forEach(i => { imagesCours[i.placeholder_id] = i.image_url; });
+        }
 
         majStats();
+        return true;
     } catch (e) {
         console.error('Erreur chargement progression :', e);
+        afficherToast('Chargement incomplet', 'La progression ou les examens n’ont pas pu être récupérés. Vérifiez la connexion et les autorisations Supabase.');
+        return false;
     }
 }
 
 function moyenneGenerale() {
-    let total = 0, n = 0;
-    COURS_DATA.forEach(ch => {
-        const reussis = examensMembre.filter(e => e.chapitre_id === ch.id && e.reussi && !e.annule);
-        if (reussis.length) {
-            total += Math.max(...reussis.map(e => Number(e.note) || 0));
-            n++;
+    const chapitres = chapitresNormaux();
+    let total = 0;
+    let nombre = 0;
+
+    chapitres.forEach(ch => {
+        const notes = examensMembre
+            .filter(e => e.chapitre_id === ch.id && e.reussi === true && !e.annule)
+            .map(e => Number(e.note))
+            .filter(note => Number.isFinite(note) && note >= Number(ch.noteRequise || 0));
+
+        if (notes.length) {
+            total += Math.max(...notes);
+            nombre++;
         }
     });
-    return n ? total / n : null;
+
+    return nombre ? total / nombre : null;
 }
 
 function majStats() {
-    const reussis = chapitresReussis();
-    const total = totalChapitres();
-    const pct = total ? Math.round((reussis / total) * 100) : 0;
-
-    $('progressDisplay').textContent = reussis + ' / ' + total;
-    $('stProgress').textContent = reussis + ' / ' + total;
-    $('stTemps').textContent = formaterTemps(tempsTotalSecondes);
-    $('timeOnCours').textContent = formaterTemps(tempsTotalSecondes);
-    $('stAnnules').textContent = examensAnnulesCount;
-
-    const moy = moyenneGenerale();
-    $('stMoyenne').textContent = moy === null ? '—' : moy.toFixed(1) + '/20';
-
-    const ring = $('heroRing');
-    if (ring) {
-        const C = 2 * Math.PI * 52;
-        ring.style.strokeDasharray = C.toFixed(1);
-        ring.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(1);
-    }
-    $('heroPct').textContent = pct + '%';
-    $('heroRingNote').textContent = reussis + (reussis > 1 ? ' chapitres validés' : ' chapitre validé');
-
-    majHero();
-    majBilanZone();
+    // Une seule logique de statistiques pour le chargement, les examens et le dashboard.
+    return majStatsPourMoi();
 }
 
 function majHero() {
-    const next = prochainChapitre();
-    const btn = $('heroContinueBtn');
-    const lbl = $('heroContinueLabel');
-    const desc = $('heroDesc');
-    if (!next) {
-        lbl.textContent = 'Voir mon bilan';
-        btn.onclick = () => afficherBilan();
-        desc.textContent = 'Tous les chapitres sont validés. Consultez votre bilan de formation.';
-        return;
-    }
-    btn.onclick = () => ouvrirChapitre(next.chapitre.id);
-    lbl.textContent = next.statut === 'failed'
-        ? 'Repasser l\'examen — Ch. ' + next.chapitre.numero
-        : (next.statut === 'current' && next.enCours ? 'Reprendre — Ch. ' + next.chapitre.numero : 'Commencer — Ch. ' + next.chapitre.numero);
-    if (next.statut === 'current' && next.enCours) {
-        desc.textContent = 'Vous étiez sur « ' + next.chapitre.titre + ' », leçon ' + next.leconNum + ' : ' + next.leconTitre + '.';
-    } else if (next.statut === 'failed') {
-        desc.textContent = 'Le chapitre « ' + next.chapitre.titre + ' » est à repasser. Révisez puis retentez l\'examen.';
-    } else {
-        desc.textContent = 'Prochaine étape : « ' + next.chapitre.titre + ' » — ' + next.chapitre.lecons.length + ' leçons, examen à partir de ' + next.chapitre.noteRequise + '/20.';
-    }
+    return majHeroPourMoi();
 }
 
 function majBilanZone() {
     const zone = $('bilanZone');
     if (!zone) return;
-    const all = chapitresReussis() === totalChapitres();
-    const parcours = parcoursReussis() === chapitresParcours().length;
-    zone.classList.toggle('visible', all || parcours);
-    if (all) {
-        $('bilanZoneTitle').textContent = 'Parcours complet — toutes les unités validées';
-        $('bilanZoneText').textContent = 'Consultez votre bilan général et vos résultats détaillés.';
-    } else if (parcours) {
-        $('bilanZoneTitle').textContent = 'Parcours principal terminé';
-        $('bilanZoneText').textContent = 'Le chapitre 9 (Programmation Arduino Uno) reste ouvert pour aller plus loin.';
+
+    const principalTermine = parcoursReussis() === chapitresParcours().length;
+    const tousLesNormauxTermines = chapitresNormaux().every(chapitreEstReussi);
+    zone.classList.toggle('visible', principalTermine);
+
+    const titre = $('bilanZoneTitle');
+    const texte = $('bilanZoneText');
+    if (titre && texte) {
+        if (tousLesNormauxTermines) {
+            titre.textContent = 'Parcours principal et approfondissement terminés';
+            texte.textContent = 'Consultez votre bilan général et vos résultats détaillés.';
+        } else if (principalTermine) {
+            titre.textContent = 'Parcours principal terminé';
+            texte.textContent = 'Vous pouvez consulter votre bilan et contacter le Major. Le chapitre 9 reste un approfondissement.';
+        }
     }
 }
 
@@ -6894,36 +6885,49 @@ async function annulerExamen(motif, message) {
     if (!examenEnCours) return;
     examenEnCours = false;
     desactiverAntiTriche();
-    if (examenTimerInterval) { clearInterval(examenTimerInterval); examenTimerInterval = null; }
+    if (examenTimerInterval) {
+        clearInterval(examenTimerInterval);
+        examenTimerInterval = null;
+    }
 
+    const examenAnnule = {
+        member_id: membreActuel.id,
+        chapitre_id: examenChapitreId,
+        note: 0,
+        note_requise: chapitreActuel.noteRequise,
+        reussi: false,
+        annule: true,
+        motif_annulation: motif,
+        date_examen: new Date().toLocaleString('fr-FR'),
+        duree_secondes: examenTempsSecondes,
+        details: { motif, message },
+        timestamp: Date.now()
+    };
+
+    let annulationEnregistree = false;
     try {
-        await supabaseClient.from('cours_examens').insert([{
-            member_id: membreActuel.id,
-            chapitre_id: examenChapitreId,
-            note: 0,
-            note_requise: chapitreActuel.noteRequise,
-            reussi: false,
-            annule: true,
-            motif_annulation: motif,
-            date_examen: new Date().toLocaleString('fr-FR'),
-            duree_secondes: examenTempsSecondes,
-            details: { motif, message },
-            timestamp: Date.now()
-        }]);
+        const { error } = await supabaseClient.from('cours_examens').insert([examenAnnule]);
+        if (error) throw error;
+        examensMembre.unshift(examenAnnule);
         examensAnnulesCount++;
+        annulationEnregistree = true;
         majStats();
     } catch (e) {
         console.error('Erreur annulation examen :', e);
+        afficherToast('Enregistrement impossible', 'L’annulation de cet examen n’a pas pu être enregistrée sur le serveur.');
     }
 
     $('examScreen').classList.remove('active');
     montrerEcran('mainScreen');
 
-    const raisonTxt = motif === 'changement_onglet' ? 'changement d\'onglet' : (motif === 'copier_coller' ? 'copier/coller' : motif);
+    const raisonTxt = motif === 'changement_onglet'
+        ? 'changement d\'onglet'
+        : (motif === 'copier_coller' ? 'copier/coller' : motif);
     afficherOverlay(
         'Examen annulé',
         `<strong>Motif :</strong> ${esc(raisonTxt)}.<br>${esc(message)}<br><br>
-         Cet incident a été enregistré. Nombre total d'examens annulés : <strong>${examensAnnulesCount}</strong>`,
+         ${annulationEnregistree ? 'Cet incident a été enregistré.' : 'ATTENTION : cet incident n’a pas pu être enregistré sur le serveur.'}
+         Nombre total d'examens annulés : <strong>${examensAnnulesCount}</strong>`,
         'danger',
         [{ label: 'Retour aux chapitres', class: 'primary', onClick: fermerOverlayGenerique }]
     );
@@ -6956,61 +6960,95 @@ async function soumettreExamen() {
 }
 
 async function validerSoumissionExamen() {
+    if (!examenEnCours || !chapitreActuel || !membreActuel) return;
+
     examenEnCours = false;
     desactiverAntiTriche();
-    if (examenTimerInterval) { clearInterval(examenTimerInterval); examenTimerInterval = null; }
-
-    let correct = 0;
-    chapitreActuel.examen.forEach((q, idx) => {
-        if (examenReponses[idx] === q.bonne) correct++;
-    });
-
-    const total = chapitreActuel.examen.length;
-    const note = Math.round((correct / total) * 20 * 100) / 100;
-    const reussi = note >= chapitreActuel.noteRequise;
-
-    try {
-        await supabaseClient.from('cours_examens').insert([{
-            member_id: membreActuel.id,
-            chapitre_id: examenChapitreId,
-            note: note,
-            note_requise: chapitreActuel.noteRequise,
-            reussi: reussi,
-            annule: false,
-            motif_annulation: '',
-            date_examen: new Date().toLocaleString('fr-FR'),
-            duree_secondes: examenTempsSecondes,
-            details: { correct, total, reponses: examenReponses },
-            timestamp: Date.now()
-        }]);
-
-        const statut = reussi ? 'examen_reussi' : 'examen_echoue';
-        const { data: progData } = await supabaseClient
-            .from('cours_progression')
-            .upsert({
-                member_id: membreActuel.id,
-                chapitre_id: examenChapitreId,
-                lecon_id: '',
-                statut: statut,
-                date_derniere_activite: new Date().toLocaleString('fr-FR'),
-                timestamp: Date.now()
-            }, { onConflict: 'member_id,chapitre_id' })
-            .select();
-
-        if (progData && progData[0]) progressionMembre[examenChapitreId] = progData[0];
-        else progressionMembre[examenChapitreId] = { ...(progressionMembre[examenChapitreId] || {}), statut };
-
-    } catch (e) {
-        console.error('Erreur soumission examen :', e);
+    if (examenTimerInterval) {
+        clearInterval(examenTimerInterval);
+        examenTimerInterval = null;
     }
 
-    afficherResultatExamen(note, reussi, correct, total);
+    const questions = Array.isArray(chapitreActuel.examen) ? chapitreActuel.examen : [];
+    if (!questions.length) {
+        afficherToast('Examen indisponible', 'Aucune question n’est configurée pour ce chapitre.');
+        return;
+    }
+
+    let correct = 0;
+    questions.forEach((question, index) => {
+        if (examenReponses[index] === question.bonne) correct++;
+    });
+
+    const total = questions.length;
+    const note = Math.round((correct / total) * 20 * 100) / 100;
+    const reussi = note >= chapitreActuel.noteRequise;
+    const timestamp = Date.now();
+    const examenEnregistre = {
+        member_id: membreActuel.id,
+        chapitre_id: examenChapitreId,
+        note,
+        note_requise: chapitreActuel.noteRequise,
+        reussi,
+        annule: false,
+        motif_annulation: '',
+        date_examen: new Date().toLocaleString('fr-FR'),
+        duree_secondes: examenTempsSecondes,
+        details: { correct, total, reponses: examenReponses },
+        timestamp
+    };
+
+    let sauvegardeOK = false;
+    try {
+        const { error } = await supabaseClient.from('cours_examens').insert([examenEnregistre]);
+        if (error) throw error;
+        examensMembre.unshift(examenEnregistre);
+        sauvegardeOK = true;
+    } catch (e) {
+        console.error('Erreur sauvegarde du résultat :', e);
+        afficherToast('Sauvegarde impossible', 'Le score a été calculé, mais le résultat n’a pas été confirmé dans la base de données.');
+    }
+
+    // La progression n'est mise à jour que si l'enregistrement de l'examen a réussi.
+    // L'historique des examens reste toutefois la source de vérité pour conserver
+    // un chapitre validé même si une tentative ultérieure est échouée.
+    if (sauvegardeOK) {
+        const statut = reussi ? 'examen_reussi' : 'examen_echoue';
+        const payload = {
+            member_id: membreActuel.id,
+            chapitre_id: examenChapitreId,
+            lecon_id: '',
+            statut,
+            date_derniere_activite: new Date().toLocaleString('fr-FR'),
+            timestamp
+        };
+
+        try {
+            const { data, error } = await supabaseClient
+                .from('cours_progression')
+                .upsert(payload, { onConflict: 'member_id,chapitre_id' })
+                .select();
+            if (error) throw error;
+            progressionMembre[examenChapitreId] = data && data[0]
+                ? data[0]
+                : { ...(progressionMembre[examenChapitreId] || {}), ...payload };
+        } catch (e) {
+            console.error('Erreur mise à jour de la progression après examen :', e);
+            // L'examen enregistré suffit à conserver le statut validé via chapitreEstReussi().
+            progressionMembre[examenChapitreId] = {
+                ...(progressionMembre[examenChapitreId] || {}),
+                ...payload
+            };
+        }
+    }
+
+    afficherResultatExamen(note, reussi, correct, total, sauvegardeOK);
 }
 
 /* ============================================================
    ÉCRAN DE RÉSULTAT
    ============================================================ */
-function afficherResultatExamen(note, reussi, correct, total) {
+function afficherResultatExamen(note, reussi, correct, total, sauvegardeOK = true) {
     $('examScreen').classList.remove('active');
 
     const card = $('resultCard');
@@ -7025,33 +7063,46 @@ function afficherResultatExamen(note, reussi, correct, total) {
     noteEl.innerHTML = note.toFixed(2) + '<small> / 20</small>';
 
     const m = Math.floor(examenTempsSecondes / 60);
-    const s = examenTempsSecondes % 60;
-
-    const chNum = chapitreActuel.numero;
-    const totalCh = COURS_DATA.length;
-    const chSuivantExiste = COURS_DATA.find(c => c.numero === chNum + 1);
-
+    const sec = examenTempsSecondes % 60;
     let suiteMsg = '';
-    if (reussi) {
-        if (chNum === 8) {
-            // 8 chapitres = parcours principal terminé
-            suiteMsg = `<p class="r-gold"><strong>🏆 Parcours principal terminé !</strong></p>
-                        <p class="r-info">Vous pouvez contacter le <strong>Major</strong> pour programmer votre examen pratique et/ou continuer avec le chapitre 9 (Programmation Arduino Uno).</p>`;
-        } else if (chSuivantExiste) {
-            suiteMsg = `<p class="r-ok">✓ Chapitre ${chNum} validé !</p>
-                        <p class="r-info">Le chapitre ${chNum + 1} est maintenant débloqué.</p>`;
+
+    if (!sauvegardeOK) {
+        suiteMsg = `<p class="r-ko"><strong>Attention : résultat non enregistré.</strong></p>
+                    <p class="r-info">Vérifiez votre connexion puis contactez le responsable de la formation avant de considérer cet examen comme validé.</p>`;
+    } else if (!reussi) {
+        suiteMsg = `<p class="r-ko">✗ Note insuffisante (minimum ${chapitreActuel.noteRequise}/20).</p>
+                    <p class="r-info">Revoyez le chapitre et retentez l’examen quand vous êtes prêt.</p>`;
+    } else if (chapitreActuel.memoire) {
+        if (estDebutant() && memoireValidee()) {
+            suiteMsg = `<p class="r-gold"><strong>✓ Bases préalables validées !</strong></p>
+                        <p class="r-info">Les chapitres de mémoire sont validés avec la moyenne requise. Le parcours principal est maintenant débloqué.</p>`;
+        } else if (estDebutant()) {
+            const nextMemoire = prochainChapitrePourMoi();
+            suiteMsg = `<p class="r-ok">✓ Chapitre mémoire validé.</p>
+                        <p class="r-info">${nextMemoire ? `Votre prochaine étape est le chapitre ${nextMemoire.chapitre.numero} — ${esc(nextMemoire.chapitre.titre)}.` : 'Continuez à valider les deux chapitres mémoire avec une moyenne minimale de 15/20.'}</p>`;
         } else {
-            suiteMsg = `<p class="r-gold"><strong>🎉 Tous les chapitres sont validés !</strong></p>`;
+            suiteMsg = `<p class="r-ok">✓ Chapitre mémoire validé.</p>
+                        <p class="r-info">Ce chapitre de révision est facultatif et ne modifie pas votre progression principale.</p>`;
         }
+    } else if (chapitreActuel.avance) {
+        suiteMsg = `<p class="r-gold"><strong>🎓 Approfondissement validé !</strong></p>
+                    <p class="r-info">Vous avez terminé le chapitre d’approfondissement « ${esc(chapitreActuel.titre)} ».</p>`;
+    } else if (estParcoursPrincipalTermine() && estApteExamensPratiques()) {
+        suiteMsg = `<p class="r-gold"><strong>🏆 Parcours principal terminé !</strong></p>
+                    <p class="r-info">Votre moyenne atteint le seuil requis. Vous pouvez contacter le <strong>Major</strong> pour programmer votre examen pratique. Le chapitre 9 reste facultatif.</p>`;
+    } else if (estParcoursPrincipalTermine()) {
+        suiteMsg = `<p class="r-gold"><strong>🏆 Parcours principal terminé.</strong></p>
+                    <p class="r-info">Votre moyenne sur le parcours principal doit atteindre 14/20 pour être admissible à l’examen pratique. Vous pouvez repasser des examens pour l’améliorer.</p>`;
     } else {
-        suiteMsg = `<p class="r-ko">✗ Note insuffisante (min. ${chapitreActuel.noteRequise}/20).</p>
-                    <p class="r-info">Revoyez le chapitre et retentez l'examen quand vous êtes prêt.</p>`;
+        const next = prochainChapitrePourMoi();
+        suiteMsg = `<p class="r-ok">✓ Chapitre ${chapitreActuel.numero} validé !</p>
+                    ${next ? `<p class="r-info">Votre prochaine étape : chapitre ${next.chapitre.numero} — ${esc(next.chapitre.titre)}.</p>` : '<p class="r-info">Votre progression a été enregistrée.</p>'}`;
     }
 
     details.innerHTML = `
         <p>Vous avez répondu correctement à <strong>${correct} / ${total}</strong> questions.</p>
         <p>Note minimale requise : <strong>${chapitreActuel.noteRequise}/20</strong></p>
-        <p>Temps : <strong>${m}m ${s}s</strong></p>
+        <p>Temps : <strong>${m}m ${sec}s</strong></p>
         ${suiteMsg}
     `;
 
@@ -7070,46 +7121,46 @@ function fermerResultatExamen() {
    ============================================================ */
 async function afficherBilan() {
     if (!membreActuel) return;
-
     montrerEcran('bilanScreen');
 
     try {
-        const { data: exams } = await supabaseClient
+        const { data: exams, error } = await supabaseClient
             .from('cours_examens')
             .select('*')
             .eq('member_id', membreActuel.id)
-            .eq('annule', false);
+            .order('timestamp', { ascending: false });
+        if (error) throw error;
 
-        const examsList = exams || [];
+        // Actualise l'historique local pour que les statuts reflètent les derniers examens.
+        examensMembre = (exams || []).filter(e => !e.annule);
+        examensAnnulesCount = (exams || []).filter(e => e.annule).length;
 
-        let totalNotes = 0;
-        let chapitresReussis = 0;
-        let chapitresAvecNote = 0;
+        const principaux = chapitresParcours();
+        const normaux = chapitresNormaux();
 
-        COURS_DATA.forEach(ch => {
-            const examsCh = examsList.filter(e => e.chapitre_id === ch.id && e.reussi);
-            if (examsCh.length > 0) {
-                const best = Math.max(...examsCh.map(e => Number(e.note) || 0));
-                totalNotes += best;
-                chapitresAvecNote++;
-                if (best >= ch.noteRequise) chapitresReussis++;
-            }
-        });
+        function meilleureNote(chapitre) {
+            const notes = examensMembre
+                .filter(e => e.chapitre_id === chapitre.id && e.reussi === true && !e.annule)
+                .map(e => Number(e.note))
+                .filter(n => Number.isFinite(n) && n >= Number(chapitre.noteRequise || 0));
+            return notes.length ? Math.max(...notes) : null;
+        }
 
-        const moyenne = chapitresAvecNote > 0
-            ? Math.round((totalNotes / chapitresAvecNote) * 100) / 100
-            : 0;
+        function moyenneDes(chapitres) {
+            const notes = chapitres.map(meilleureNote).filter(n => n !== null);
+            return notes.length ? notes.reduce((a, b) => a + b, 0) / notes.length : null;
+        }
 
-       const parcoursTotal = chapitresParcours().length;
-       const nombreParcoursReussis = parcoursReussis();
-        const totalCh = COURS_DATA.length;
+        const chapitresPrincipauxReussis = principaux.filter(ch => meilleureNote(ch) !== null).length;
+        const chapitresNormauxReussis = normaux.filter(ch => meilleureNote(ch) !== null).length;
+        const moyenneParcours = moyenneDes(principaux);
+        const moyenne = moyenneDes(normaux);
+        const parcoursComplet = chapitresPrincipauxReussis === principaux.length;
+        const apte = parcoursComplet && moyenneParcours !== null && moyenneParcours >= 14;
 
-       const parcoursComplet = nombreParcoursReussis === parcoursTotal;
-        const toutComplet = chapitresReussis === totalCh;
-        const apte = toutComplet && moyenne >= 14;
-
-        $('bilanMoyenne').innerHTML = moyenne.toFixed(2) + '<small> / 20</small>';
-        $('bilanChapitres').textContent = chapitresReussis + ' / ' + totalCh;
+        const moyenneAffichee = moyenne === null ? 0 : moyenne;
+        $('bilanMoyenne').innerHTML = moyenneAffichee.toFixed(2) + '<small> / 20</small>';
+        $('bilanChapitres').textContent = chapitresNormauxReussis + ' / ' + normaux.length;
         $('bilanAnnules').textContent = examensAnnulesCount;
         $('bilanTemps').textContent = formaterTemps(tempsTotalSecondes);
 
@@ -7124,58 +7175,48 @@ async function afficherBilan() {
             title.textContent = '🎉 APTE AUX EXAMENS PRATIQUES';
             msg.innerHTML = `
                 <strong style="color: var(--mint); font-size: 1.05rem;">Félicitations ${esc((membreActuel.prenom || membreActuel.nom || '').split(' ')[0])} !</strong><br><br>
-                Vous avez réussi <strong>tous les chapitres</strong> avec une moyenne générale de <strong>${moyenne.toFixed(2)}/20</strong>.<br><br>
-                Le <strong>Major</strong> et la Direction AFRICA.TECH21 vous invitent à passer les <strong>examens oraux et pratiques</strong> pour intégrer officiellement l'équipe technique.<br><br>
-                <em>Votre dossier est automatiquement transmis à la direction.</em>
+                Vous avez validé les <strong>${principaux.length} chapitres du parcours principal</strong> avec une moyenne de <strong>${moyenneParcours.toFixed(2)}/20</strong>.<br><br>
+                Vous pouvez contacter le <strong>Major</strong> pour programmer votre <strong>examen pratique</strong>.<br><br>
+                Le chapitre 9 et les chapitres « Rafraîchir la mémoire » ne sont pas nécessaires à cette validation finale.
             `;
-        } else if (parcoursComplet && !toutComplet) {
-            card.className = 'bilan-card apte';
-            icon.className = 'fas fa-medal bilan-icon';
-            title.textContent = '🏆 PARCOURS PRINCIPAL TERMINÉ';
-            msg.innerHTML = `
-                <strong style="color: var(--mint);">Bravo !</strong> Vous avez validé les <strong>${parcoursTotal} chapitres du parcours principal</strong>.<br><br>
-                Moyenne actuelle : <strong>${moyenne.toFixed(2)}/20</strong>.<br><br>
-                Vous pouvez désormais contacter le <strong>Major</strong> pour programmer votre <strong>examen pratique</strong> et/ou approfondir avec le <strong>Chapitre 9 (Programmation Arduino Uno)</strong>.<br><br>
-                <em>Chapitres réussis : ${chapitresReussis}/${totalCh}</em>
-            `;
-        } else {
+        } else if (parcoursComplet) {
             card.className = 'bilan-card non-apte';
             icon.className = 'fas fa-circle-info bilan-icon';
-            title.textContent = 'Parcours en cours';
-
-            let raison = '';
-            if (chapitresReussis < parcoursTotal) {
-                raison = `Il vous reste <strong>${parcoursTotal - chapitresReussis} chapitre(s)</strong> du parcours principal à valider.`;
-            } else if (chapitresReussis < totalCh) {
-                raison = `Parcours principal terminé. Il reste <strong>${totalCh - chapitresReussis} chapitre(s)</strong> d'approfondissement (chapitre 9).`;
-            } else if (moyenne < 14) {
-                raison = `Votre moyenne (<strong>${moyenne.toFixed(2)}/20</strong>) doit atteindre <strong>14/20</strong> pour être apte aux examens pratiques.`;
-            }
-
+            title.textContent = 'Parcours principal terminé — moyenne à renforcer';
             msg.innerHTML = `
-                ${raison}<br><br>
-                Continuez à travailler, révisez les chapitres échoués et retentez les examens.<br><br>
-                <em>Chapitres réussis : ${chapitresReussis}/${totalCh} · Moyenne : ${moyenne.toFixed(2)}/20</em>
+                Vous avez validé les <strong>${principaux.length} chapitres du parcours principal</strong>, mais votre moyenne sur ce parcours est de <strong>${(moyenneParcours || 0).toFixed(2)}/20</strong>.<br><br>
+                Une moyenne de <strong>14/20 minimum</strong> est nécessaire pour être déclaré apte aux examens pratiques. Vous pouvez repasser les examens pour améliorer vos résultats.<br><br>
+                Le chapitre 9 reste un approfondissement facultatif.
+            `;
+        } else {
+            const restants = Math.max(0, principaux.length - chapitresPrincipauxReussis);
+            card.className = 'bilan-card non-apte';
+            icon.className = 'fas fa-circle-info bilan-icon';
+            title.textContent = 'Parcours principal en cours';
+            msg.innerHTML = `
+                Il vous reste <strong>${restants} chapitre(s)</strong> du parcours principal à valider.<br><br>
+                Votre moyenne actuelle sur les chapitres principaux réussis est de <strong>${(moyenneParcours || 0).toFixed(2)}/20</strong>.<br><br>
+                Continuez votre formation. Pour les membres débutants, les deux chapitres mémoire doivent d’abord être validés avec une moyenne minimale de 15/20.
             `;
         }
 
-        // Sauvegarde du bilan
-        await supabaseClient.from('cours_bilan').upsert({
+        const { error: bilanError } = await supabaseClient.from('cours_bilan').upsert({
             member_id: membreActuel.id,
-            moyenne_generale: moyenne,
-            chapitres_reussis: chapitresReussis,
-            chapitres_total: totalCh,
+            moyenne_generale: moyenne === null ? 0 : moyenne,
+            chapitres_reussis: chapitresNormauxReussis,
+            chapitres_total: normaux.length,
             apte_examens_pratiques: apte,
             date_bilan: new Date().toLocaleString('fr-FR'),
             timestamp: Date.now()
         }, { onConflict: 'member_id' });
+        if (bilanError) throw bilanError;
 
-        // Suggestion vocale MAJOR si parcours principal terminé
-        if (parcoursComplet && !estVeteran()) {
-            setTimeout(() => suggestionMajor(), 900);
+        if (apte && !estVeteran()) {
+            setTimeout(() => { suggestionMajor(); }, 900);
         }
     } catch (e) {
         console.error('Erreur bilan :', e);
+        afficherToast('Bilan indisponible', 'Impossible de charger ou d’enregistrer le bilan depuis le serveur.');
     }
 }
 
@@ -7251,8 +7292,12 @@ function renderSuivi() {
             $('suiviNextText').textContent = next.chapitre.lecons.length + ' leçons à parcourir avant l\'examen (min. ' + next.chapitre.noteRequise + '/20).';
         }
     } else {
-        $('suiviNextTitle').textContent = 'Parcours terminé 🎉';
-        $('suiviNextText').textContent = 'Tous les chapitres sont validés. Consultez votre bilan ou contactez le Major pour vos examens pratiques.';
+        $('suiviNextTitle').textContent = estParcoursPrincipalTermine() ? 'Parcours principal terminé 🎉' : 'Parcours terminé';
+        $('suiviNextText').textContent = estApteExamensPratiques()
+            ? 'Vous pouvez consulter votre bilan et contacter le Major. Le chapitre 9 est facultatif.'
+            : (estParcoursPrincipalTermine()
+                ? 'Votre moyenne doit atteindre 14/20 pour être admissible à l’examen pratique.'
+                : 'Aucune étape suivante n’est actuellement disponible. Vérifiez les conditions de validation des chapitres mémoire.');
     }
 
     renderTimeline();
@@ -7291,32 +7336,74 @@ function estParcoursPrincipalTermine() {
     return parcoursReussis() === chapitresParcours().length;
 }
 
-function suggestionMajor() {
-    // Ne pas déranger les vétérans avec cette suggestion
-    if (estVeteran()) return;
+function moyenneParcoursPrincipal() {
+    const notes = chapitresParcours().map(ch => {
+        const resultats = examensMembre
+            .filter(e => e.chapitre_id === ch.id && e.reussi === true && !e.annule)
+            .map(e => Number(e.note))
+            .filter(note => Number.isFinite(note) && note >= Number(ch.noteRequise || 0));
+        return resultats.length ? Math.max(...resultats) : null;
+    }).filter(note => note !== null);
+    return notes.length ? notes.reduce((a, b) => a + b, 0) / notes.length : null;
+}
 
-    const message = 'Félicitations ! Vous avez terminé les 8 chapitres de la formation FFAM. '
-        + 'Vous pouvez maintenant contacter le Major pour programmer votre examen pratique. '
-        + 'Le Major vous contactera pour organiser cette étape finale.';
+function estApteExamensPratiques() {
+    const principaux = chapitresParcours();
+    if (!principaux.length || !principaux.every(chapitreEstReussi)) return false;
+    const moyenne = moyenneParcoursPrincipal();
+    return moyenne !== null && moyenne >= 14;
+}
 
-    afficherToast('🎓 Félicitations !', message);
+let suggestionMajorEnCours = false;
 
-    // Message vocal si activé
-    if ('speechSynthesis' in window) {
-        setTimeout(() => {
-            parler(message);
-        }, 500);
+async function suggestionMajor() {
+    if (!membreActuel || estVeteran() || !estApteExamensPratiques()) return;
+    if (suggestionMajorEnCours) return;
+
+    const cleLocale = 'cours_major_suggestion_' + String(membreActuel.id);
+    try {
+        if (localStorage.getItem(cleLocale) === '1') return;
+    } catch (e) {
+        // Le stockage local peut être désactivé ; la vérification serveur reste utilisée.
     }
 
-    // Journalisation
-    if (membreActuel) {
-        supabaseClient.from('cours_rappels').insert([{
+    suggestionMajorEnCours = true;
+    try {
+        const { data: dejaEnvoyee, error: lectureError } = await supabaseClient
+            .from('cours_rappels')
+            .select('type_rappel')
+            .eq('member_id', membreActuel.id)
+            .eq('type_rappel', 'suggestion_major')
+            .limit(1);
+
+        if (!lectureError && dejaEnvoyee && dejaEnvoyee.length) {
+            try { localStorage.setItem(cleLocale, '1'); } catch (e) {}
+            return;
+        }
+
+        const message = 'Félicitations ! Vous avez terminé les 8 chapitres de la formation FFAM. '
+            + 'Vous pouvez maintenant contacter le Major pour programmer votre examen pratique. '
+            + 'Le Major vous contactera pour organiser cette étape finale.';
+
+        const { error: insertionError } = await supabaseClient.from('cours_rappels').insert([{
             member_id: membreActuel.id,
             type_rappel: 'suggestion_major',
-            message: message,
+            message,
             lu: false,
             timestamp: Date.now()
-        }]).catch(() => {});
+        }]);
+        if (insertionError) console.error('Erreur notification Major :', insertionError);
+
+        // Empêche les répétitions à chaque ouverture du bilan sur ce navigateur.
+        try { localStorage.setItem(cleLocale, '1'); } catch (e) {}
+        afficherToast('🎓 Félicitations !', message);
+        if ('speechSynthesis' in window) {
+            setTimeout(() => { parler(message); }, 500);
+        }
+    } catch (e) {
+        console.error('Erreur suggestion Major :', e);
+    } finally {
+        suggestionMajorEnCours = false;
     }
 }
 
@@ -7731,12 +7818,15 @@ function genererReponse(texte, texteOriginal) {
 
     // Suggestion Major
     if (/(major|examen pratique|contacter le major)/.test(texte)) {
-        if (estParcoursPrincipalTermine()) {
-            return estVeteran()
-                ? messageVeteran()
-                : `Félicitations, vous avez terminé votre parcours. Contactez le Major pour programmer votre examen pratique. Vous pouvez lui écrire via la plateforme AFRICA.TECH21 pour fixer la date.`;
+        if (estVeteran()) return messageVeteran();
+        if (estApteExamensPratiques()) {
+            return `Félicitations, vous avez terminé les 8 chapitres du parcours principal avec la moyenne requise. Contactez le Major pour programmer votre examen pratique.`;
         }
-        return 'Le Major est à contacter une fois les 8 chapitres de la formation FFAM validés. Vous n\'en êtes pas encore là, mais continuez, vous y êtes presque !';
+        if (estParcoursPrincipalTermine()) {
+            const moyenne = moyenneParcoursPrincipal();
+            return `Vous avez terminé les 8 chapitres, mais votre moyenne du parcours principal est de ${(moyenne || 0).toFixed(2)}/20. Il faut atteindre 14/20 avant de contacter le Major pour l’examen pratique.`;
+        }
+        return 'Le Major pourra être contacté après la validation des 8 chapitres du parcours principal et d’une moyenne minimale de 14/20.';
     }
 
     // Vétéran
@@ -7750,8 +7840,8 @@ function genererReponse(texte, texteOriginal) {
 
 function reponseProgression() {
     if (!membreActuel) return 'Vous n\'êtes pas encore identifié.';
-    const reussis = chapitresReussis();
-    const total = totalChapitres();
+    const reussis = chapitresNormauxReussis();
+    const total = chapitresNormaux().length;
     const pct = total ? Math.round((reussis / total) * 100) : 0;
 
     const next = prochainChapitrePourMoi()
@@ -7896,8 +7986,8 @@ function majBoutonMicroUI(active) {
 function accueilVocal() {
     if (!membreActuel) return;
     const prenom = (membreActuel.prenom || membreActuel.nom || '').split(' ')[0] || 'membre';
-    const reussis = chapitresReussis();
-    const total = totalChapitres();
+    const reussis = chapitresNormauxReussis();
+    const total = chapitresNormaux().length;
     let msg = `Bonjour ${prenom} et bienvenue sur votre espace de formation AFRICA.TECH21. `;
     if (reussis === 0) {
         msg += `Vous démarrez votre parcours. Rendez-vous sur le chapitre un pour commencer. Bonne étude !`;
@@ -7953,13 +8043,20 @@ window.addEventListener('load', async () => {
 
     const savedId = localStorage.getItem('cours_member_id');
     if (!savedId) return;
+    if (!/^[A-Z0-9_-]{3,64}$/i.test(savedId)) {
+        localStorage.removeItem('cours_member_id');
+        localStorage.removeItem('cours_member_nom');
+        localStorage.removeItem('cours_member_prenom');
+        return;
+    }
 
     try {
-        const { data: membres } = await supabaseClient
+        const { data: membres, error: membreError } = await supabaseClient
             .from('membres')
             .select('*')
             .or(`id.eq.${savedId},member_id.eq.${savedId}`)
             .limit(1);
+        if (membreError) throw membreError;
 
         if (!membres || membres.length === 0) {
             localStorage.removeItem('cours_member_id');
@@ -7979,7 +8076,10 @@ window.addEventListener('load', async () => {
         };
        membreActuel.member_id = membre.member_id || membre.id || savedId;
 
-        await chargerProgression();
+        const progressionChargee = await chargerProgression();
+        if (!progressionChargee) {
+            throw new Error('La progression du membre n’a pas pu être restaurée.');
+        }
 
         // Bascule directe sur le dashboard
         $('identScreen').classList.remove('active');
@@ -8055,7 +8155,7 @@ window.reprendreParcours = reprendreParcours;
 window.afficherSuivi = afficherSuivi;
 window.retourDashboard = retourDashboard;
 window.retourAccueilCours = retourAccueilCours;
-window.ouvrirChapitre = ouvrirChapitre;
+window.ouvrirChapitre = ouvrirChapitrePourMoi;
 window.repondreQuiz = repondreQuiz;
 window.quizSuivant = quizSuivant;
 window.verifierExercice = verifierExercice;
@@ -8136,41 +8236,41 @@ function debutantAutoriseSuite() {
 function chapitreVerrouillePourMoi(chapitreId) {
     const ch = getChapitre(chapitreId);
     if (!ch) return true;
-
-    // Les chapitres mémoire : toujours accessibles (débutant ET non débutant)
     if (ch.memoire) return false;
-
-    // Pour les non-débutants : accès normal (règle habituelle)
     if (!estDebutant()) return false;
-
-    // Pour les débutants : les chapitres normaux sont verrouillés tant que
-    // les chapitres mémoire ne sont pas validés avec moyenne >= 15
-    return !debutantAutoriseSuite();
+    return !memoireValidee();
 }
 
-/* Statut d'un chapitre pour le membre actuel (en tenant compte de la logique débutant) */
 function getStatutChapitrePourMoi(chapitreId) {
     const ch = getChapitre(chapitreId);
     if (!ch) return 'locked';
 
-    // Priorité : verrouillage débutant
+    // Un examen réussi dans l'historique reste acquis, même si une tentative
+    // ultérieure est échouée et modifie le statut de progression courant.
+    if (chapitreEstReussi(ch)) return 'completed';
+
+    const prog = progressionMembre[chapitreId];
+
+    // Les chapitres mémoire sont toujours ouvrables ; ils sont obligatoires
+    // uniquement pour les membres débutants.
+    if (ch.memoire) {
+        return prog && prog.statut === 'examen_echoue' ? 'failed' : 'current';
+    }
+
     if (chapitreVerrouillePourMoi(chapitreId)) return 'locked';
 
-    // Sinon, logique normale
-    const prog = progressionMembre[chapitreId];
-    if (!prog) {
-        // Si c'est un chapitre mémoire, il est toujours "current" pour un débutant
-       if (ch.memoire) return 'current';
-        // Comportement normal pour les autres chapitres
-        const normaux = chapitresNormaux();
-        const idx = normaux.findIndex(c => c.id === chapitreId);
-        if (idx === 0) return 'current';
-        const prev = normaux[idx - 1];
-        if (prev && progressionMembre[prev.id] && progressionMembre[prev.id].statut === 'examen_reussi') return 'current';
-        return 'locked';
+    // Les chapitres normaux suivent un ordre séquentiel : parcours principal,
+    // puis approfondissement. Une ancienne progression ne permet pas de sauter
+    // un prérequis non validé.
+    const normaux = chapitresNormaux();
+    const idx = normaux.findIndex(c => c.id === chapitreId);
+    if (idx < 0) return 'locked';
+
+    for (let i = 0; i < idx; i++) {
+        if (!chapitreEstReussi(normaux[i])) return 'locked';
     }
-    if (prog.statut === 'examen_reussi') return 'completed';
-    if (prog.statut === 'examen_echoue') return 'failed';
+
+    if (prog && prog.statut === 'examen_echoue') return 'failed';
     return 'current';
 }
 
@@ -8206,7 +8306,7 @@ function renderSectionMemoire() {
     // Décide si la section est visible :
     // - pour un débutant : TOUJOURS visible (obligatoire)
     // - pour un non-débutant : visible seulement s'il a cliqué sur "Rafraîchir la mémoire"
-    const cache = localStorage.getItem('cours_memoire_visible');
+    const cache = localStorage.getItem(cleMemoireVisible());
     const visible = debutant || cache === '1';
 
     if (!visible) { section.style.display = 'none'; return; }
@@ -8313,10 +8413,8 @@ function renderChapitres() {
     const gridCh9 = $('ch9Grid');
     if (!gridParcours) return;
 
-    // 1) Section mémoire
     renderSectionMemoire();
 
-    // 2) Chapitres normaux
     const normaux = chapitresNormaux();
     const parcours = normaux.filter(c => !c.avance);
     const avances = normaux.filter(c => c.avance);
@@ -8324,42 +8422,46 @@ function renderChapitres() {
     gridParcours.innerHTML = parcours.map(ch => renderChapitreCardPourMoi(ch)).join('');
     if (gridCh9) gridCh9.innerHTML = avances.map(ch => renderChapitreCardPourMoi(ch)).join('');
 
-    // 3) Bouton bilan : visible si tous les chapitres normaux sont réussis
-    //    (les chapitres mémoire ne bloquent pas le bilan)
-    const normauxReussis = normaux.every(ch => progressionMembre[ch.id] && progressionMembre[ch.id].statut === 'examen_reussi');
-    const zone = $('bilanZone');
-    if (zone) zone.classList.toggle('visible', normauxReussis);
-
-    // 4) Stats : on compte les chapitres normaux (pas les chapitres mémoire)
+    majBilanZone();
     majStatsPourMoi();
 }
 
 function majStatsPourMoi() {
     const normaux = chapitresNormaux();
-    const reussis = normaux.filter(c => progressionMembre[c.id] && progressionMembre[c.id].statut === 'examen_reussi').length;
+    const reussis = normaux.filter(chapitreEstReussi).length;
     const total = normaux.length;
     const pct = total ? Math.round((reussis / total) * 100) : 0;
 
-    const elProg = $('progressDisplay'); if (elProg) elProg.textContent = reussis + ' / ' + total;
-    const elStProg = $('stProgress'); if (elStProg) elStProg.textContent = reussis + ' / ' + total;
-    const elStTemps = $('stTemps'); if (elStTemps) elStTemps.textContent = formaterTemps(tempsTotalSecondes);
-    const elTime = $('timeOnCours'); if (elTime) elTime.textContent = formaterTemps(tempsTotalSecondes);
-    const elStAnnules = $('stAnnules'); if (elStAnnules) elStAnnules.textContent = examensAnnulesCount;
+    const elProg = $('progressDisplay');
+    const elStProg = $('stProgress');
+    const elStTemps = $('stTemps');
+    const elTime = $('timeOnCours');
+    const elStAnnules = $('stAnnules');
+    const elStMoy = $('stMoyenne');
 
-    const moy = moyenneGenerale();
-    const elStMoy = $('stMoyenne'); if (elStMoy) elStMoy.textContent = moy === null ? '—' : moy.toFixed(1) + '/20';
+    if (elProg) elProg.textContent = reussis + ' / ' + total;
+    if (elStProg) elStProg.textContent = reussis + ' / ' + total;
+    if (elStTemps) elStTemps.textContent = formaterTemps(tempsTotalSecondes);
+    if (elTime) elTime.textContent = formaterTemps(tempsTotalSecondes);
+    if (elStAnnules) elStAnnules.textContent = examensAnnulesCount;
+
+    const moyenne = moyenneGenerale();
+    if (elStMoy) elStMoy.textContent = moyenne === null ? '—' : moyenne.toFixed(1) + '/20';
 
     const ring = $('heroRing');
     if (ring) {
-        const C = 2 * Math.PI * 52;
-        ring.style.strokeDasharray = C.toFixed(1);
-        ring.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(1);
+        const circumference = 2 * Math.PI * 52;
+        ring.style.strokeDasharray = circumference.toFixed(1);
+        ring.style.strokeDashoffset = (circumference * (1 - pct / 100)).toFixed(1);
     }
-    const elHeroPct = $('heroPct'); if (elHeroPct) elHeroPct.textContent = pct + '%';
-    const elHeroNote = $('heroRingNote');
-    if (elHeroNote) elHeroNote.textContent = reussis + (reussis > 1 ? ' chapitres validés' : ' chapitre validé');
+
+    const heroPct = $('heroPct');
+    const heroNote = $('heroRingNote');
+    if (heroPct) heroPct.textContent = pct + '%';
+    if (heroNote) heroNote.textContent = reussis + (reussis > 1 ? ' chapitres validés' : ' chapitre validé');
 
     majHeroPourMoi();
+    majBilanZone();
 }
 
 function majHeroPourMoi() {
@@ -8372,7 +8474,7 @@ function majHeroPourMoi() {
     if (!next) {
         if (lbl) lbl.textContent = 'Voir mon bilan';
         btn.onclick = () => afficherBilan();
-        if (desc) desc.textContent = 'Tous les chapitres sont validés. Consultez votre bilan de formation.';
+        if (desc) desc.textContent = 'Votre parcours principal et les modules non-mémoire sont terminés. Consultez votre bilan de formation.';
         return;
     }
     btn.onclick = () => ouvrirChapitre(next.chapitre.id);
@@ -8396,66 +8498,114 @@ function majHeroPourMoi() {
 
 /* Prochain chapitre en tenant compte de la logique débutant */
 function prochainChapitrePourMoi() {
-    // Priorité : si débutant et mémoire non validée → on pointe sur le prochain chapitre mémoire
     if (estDebutant() && !memoireValidee()) {
-        const memoire = chapitresMemoire();
-        for (const ch of memoire) {
-            const prog = progressionMembre[ch.id];
-            if (!prog || prog.statut !== 'examen_reussi') {
-                let enCours = false, leconNum = 1, leconTitre = ch.lecons[0] ? ch.lecons[0].titre : '';
-                if (prog && prog.lecon_id) {
-                    const idx = ch.lecons.findIndex(l => l.id === prog.lecon_id);
-                    if (idx >= 0) { enCours = true; leconNum = idx + 1; leconTitre = ch.lecons[idx].titre; }
+        for (const chapitre of chapitresMemoire()) {
+            if (chapitreEstReussi(chapitre)) continue;
+            const prog = progressionMembre[chapitre.id] || {};
+            let leconNum = 1;
+            let leconTitre = chapitre.lecons[0] ? chapitre.lecons[0].titre : '';
+            let enCours = false;
+
+            if (prog.lecon_id) {
+                const index = chapitre.lecons.findIndex(lecon => lecon.id === prog.lecon_id);
+                if (index >= 0) {
+                    enCours = true;
+                    leconNum = index + 1;
+                    leconTitre = chapitre.lecons[index].titre;
                 }
-                const statut = prog && prog.statut === 'examen_echoue' ? 'failed' : 'current';
-                return { chapitre: ch, statut, enCours, leconNum, leconTitre };
             }
+
+            return {
+                chapitre,
+                statut: prog.statut === 'examen_echoue' ? 'failed' : 'current',
+                enCours,
+                leconNum,
+                leconTitre
+            };
         }
+
+        // Si tous les chapitres individuels sont réussis mais que la règle
+        // de moyenne n'est pas satisfaite, il n'y a pas encore de déblocage.
+        if (!memoireValidee()) return null;
     }
 
-    // Sinon : parcours normal (chapitres normaux uniquement)
-    const normaux = chapitresNormaux();
-    for (let i = 0; i < normaux.length; i++) {
-        const ch = normaux[i];
-        const statut = getStatutChapitrePourMoi(ch.id);
+    for (const chapitre of chapitresNormaux()) {
+        const statut = getStatutChapitrePourMoi(chapitre.id);
         if (statut === 'completed') continue;
         if (statut === 'locked') return null;
-        const prog = progressionMembre[ch.id];
-        let enCours = false, leconNum = 1, leconTitre = ch.lecons[0] ? ch.lecons[0].titre : '';
-        if (prog && prog.lecon_id) {
-            const idx = ch.lecons.findIndex(l => l.id === prog.lecon_id);
-            if (idx >= 0) { enCours = true; leconNum = idx + 1; leconTitre = ch.lecons[idx].titre; }
+
+        const prog = progressionMembre[chapitre.id] || {};
+        let leconNum = 1;
+        let leconTitre = chapitre.lecons[0] ? chapitre.lecons[0].titre : '';
+        let enCours = false;
+
+        if (prog.lecon_id) {
+            const index = chapitre.lecons.findIndex(lecon => lecon.id === prog.lecon_id);
+            if (index >= 0) {
+                enCours = true;
+                leconNum = index + 1;
+                leconTitre = chapitre.lecons[index].titre;
+            }
         }
-        return { chapitre: ch, statut, enCours, leconNum, leconTitre };
+
+        return {
+            chapitre,
+            statut,
+            enCours,
+            leconNum,
+            leconTitre
+        };
     }
+
     return null;
 }
 
 /* ============================================================
    BOUTON « RAFRAÎCHIR LA MÉMOIRE » (pour non-débutants)
    ============================================================ */
-function activerBoutonMemoire() {
-    if (estDebutant()) return; // les débutants voient déjà la section
+function cleMemoireVisible() {
+    const membreId = membreActuel ? membreActuel.id : 'anonyme';
+    return 'cours_memoire_visible_' + String(membreId);
+}
 
+function activerBoutonMemoire() {
     const btn = $('btnRafraichirMemoire');
     if (!btn) return;
 
-    // Restaure l'état visuel si déjà activé
-    if (localStorage.getItem('cours_memoire_visible') === '1') {
-        btn.innerHTML = '<i class="fas fa-eye-slash"></i> Masquer la mémoire';
+    if (estDebutant()) {
+        btn.style.display = 'none';
+        return;
     }
+    btn.style.display = '';
 
-    btn.onclick = () => {
-        const visible = localStorage.getItem('cours_memoire_visible') === '1';
-        if (visible) {
+    const cle = cleMemoireVisible();
+    let migrationEffectuee = false;
+    // Migration unique de l'ancien réglage global vers le membre actuellement connecté.
+    try {
+        if (localStorage.getItem(cle) === null && localStorage.getItem('cours_memoire_visible') === '1') {
+            localStorage.setItem(cle, '1');
             localStorage.removeItem('cours_memoire_visible');
-            btn.innerHTML = '<i class="fas fa-brain"></i> Rafraîchir la mémoire';
-        } else {
-            localStorage.setItem('cours_memoire_visible', '1');
-            btn.innerHTML = '<i class="fas fa-eye-slash"></i> Masquer la mémoire';
+            migrationEffectuee = true;
         }
+    } catch (e) {}
+
+    const actualiserLibelle = () => {
+        const visible = localStorage.getItem(cle) === '1';
+        btn.innerHTML = visible
+            ? '<i class="fas fa-eye-slash"></i> Masquer la mémoire'
+            : '<i class="fas fa-brain"></i> Rafraîchir la mémoire';
+    };
+
+    actualiserLibelle();
+    btn.onclick = () => {
+        const visible = localStorage.getItem(cle) === '1';
+        if (visible) localStorage.removeItem(cle);
+        else localStorage.setItem(cle, '1');
+        actualiserLibelle();
         renderChapitres();
     };
+
+    if (migrationEffectuee) renderChapitres();
 }
 
 /* ============================================================
@@ -8511,16 +8661,6 @@ window.ouvrirChapitre = ouvrirChapitrePourMoi;
 window.reprendreParcours = reprendreParcoursPourMoi;
 window.majStats = majStatsPourMoi;
 
-/* ============================================================
-   INIT APRÈS IDENTIFICATION : activer les fonctions débutant
-   ============================================================ */
-window.addEventListener('load', () => {
-    // Après identification, on active le bouton mémoire et on rafraîchit
-    if (membreActuel) {
-        activerBoutonMemoire();
-        renderChapitres();
-    }
-});
 /* ============================================================
    FIN DU SCRIPT
    ============================================================ */
