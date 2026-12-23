@@ -3972,9 +3972,1040 @@ void loop() {
         { type: 'quiz', question: 'Quelle fonction permet de créer une fonction utilitaire réutilisable ?', options: ['void nomFonction() { }','function nomFonction() { }','def nomFonction() { }','fn nomFonction() { }','func nomFonction() { }'], bonne: 0 }
     ]
 }
+,
+
+/* ============================================================
+   CHAPITRE M1 — L'ORDINATEUR (fixe et portable)
+   Section « Rafraîchir la mémoire »
+   ============================================================ */
+{
+    id: 'chM1', numero: 101, avance: false, memoire: true,
+    titre: 'L\'ordinateur — fixe et portable',
+    description: 'De la carte mère au processeur, du disque dur à la carte graphique, du moniteur à la batterie : comprenez enfin ce qu\'il y a dans une tour, un portable, et comment tout cela fonctionne ensemble. Un cours complet pour ne plus jamais être perdu.',
+    noteRequise: 15,
+    lecons: [
+        {
+            id: 'chM1_l1',
+            titre: 'Qu\'est-ce qu\'un ordinateur ?',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 1',
+            contenu: `
+<h3>Une machine qui traite de l'information</h3>
+<p>Un <strong>ordinateur</strong> est une machine électronique capable de <strong>recevoir</strong> des informations, de les <strong>traiter</strong>, de les <strong>stocker</strong> et de les <strong>restitution</strong> sous forme de texte, d'image, de son ou de vidéo. En anglais on dit <em>computer</em>, ce qui vient du verbe <em>to compute</em> (calculer). Un ordinateur est donc, avant tout, une machine à calculer très rapide.</p>
+
+<h3>Les 4 fonctions fondamentales</h3>
+<p>Tout ordinateur, qu'il soit un superordinateur de laboratoire ou le téléphone dans votre poche, remplit toujours les mêmes quatre fonctions. C'est ce qu'on appelle le <strong>cycle de traitement de l'information</strong> :</p>
+<ul>
+    <li><strong>Acquérir</strong> (entrée) : recevoir des données brutes depuis l'extérieur (clavier, souris, micro, capteur, caméra…)</li>
+    <li><strong>Traiter</strong> : transformer ces données selon les instructions d'un programme (calculs, comparaisons, décisions…)</li>
+    <li><strong>Stocker</strong> : conserver les données et les résultats dans un endroit durable (mémoire, disque dur…)</li>
+    <li><strong>Restituer</strong> (sortie) : présenter les résultats à l'utilisateur (écran, haut-parleur, imprimante…)</li>
+</ul>
+
+<div class="analogy">
+    <strong>Analogie :</strong> Imaginez un cuisinier dans une cuisine. Il <strong>reçoit</strong> les ingrédients (entrée), les <strong>prépare</strong> selon une recette (traitement), <strong>range</strong> les restes au frigo (stockage), puis <strong>sert</strong> le plat (sortie). L'ordinateur fait exactement la même chose, mais avec des données.
+</div>
+
+<h3>Les deux grandes familles d'ordinateurs</h3>
+<p>On distingue les ordinateurs selon leur <strong>format</strong> et leur <strong>usage</strong>. Les deux grandes familles que vous rencontrerez au quotidien :</p>
+
+<h4>1. L'ordinateur de bureau (fixe / desktop)</h4>
+<p>C'est un ensemble posé sur un bureau. Il comprend généralement une <strong>tour</strong> (l'unité centrale, avec le processeur, la mémoire, le disque dur), un <strong>moniteur</strong>, un <strong>clavier</strong> et une <strong>souris</strong>. Avantages : très puissant, facile à réparer et à faire évoluer, écran souvent grand. Inconvénient : peu transportable.</p>
+
+<h4>2. L'ordinateur portable (laptop)</h4>
+<p>C'est un appareil tout-en-un qui regroupe dans un seul boîtier : l'écran, le clavier, le touchpad (pavé tactile), les haut-parleurs, la batterie et tous les composants internes. Avantages : transportable, fonctionne sans prise grâce à sa batterie. Inconvénients : moins puissant à prix égal, moins facile à réparer soi-même, écran plus petit.</p>
+
+<h3>Les autres formats (pour information)</h3>
+<ul>
+    <li><strong>All-in-One</strong> : un écran dans lequel est intégré l'ordinateur complet (comme les iMac). Pas de tour séparée.</li>
+    <li><strong>Station de travail (workstation)</strong> : ordinateur fixe très puissant pour des métiers exigeants (vidéo, 3D, IA).</li>
+    <li><strong>Serveur</strong> : ordinateur conçu pour fonctionner en permanence et fournir des services à d'autres ordinateurs (sites web, bases de données).</li>
+    <li><strong>Mini-PC</strong> : boîtier minuscule (taille d'un livre de poche) à brancher sur un écran externe.</li>
+</ul>
+
+<h3>Pourquoi un ordinateur portable chauffe-t-il plus qu'un fixe ?</h3>
+<p>Parce que dans un portable, <strong>tous les composants sont entassés dans un espace minuscule</strong>, et il n'y a pas de grandes ventilations. Le processeur, la carte graphique et la batterie produisent de la chaleur qui s'évacue mal. C'est pour cela que les portables ont souvent des ventilateurs qui tournent fort, et que leurs performances sont limitées par la température.</p>
+
+<h3>Comment choisir entre un fixe et un portable ?</h3>
+<ul>
+    <li><strong>Vous restez toujours au même endroit</strong> (bureau, maison) et vous voulez de la puissance pour un bon prix → <strong>fixe</strong></li>
+    <li><strong>Vous vous déplacez souvent</strong> (étudiant, voyageur, télétravail) → <strong>portable</strong></li>
+    <li><strong>Vous voulez faire évoluer votre machine</strong> (ajouter de la mémoire, changer la carte graphique) → <strong>fixe</strong></li>
+    <li><strong>Vous bricolez ou vous apprenez la maintenance</strong> → <strong>fixe</strong></li>
+</ul>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Un ordinateur reçoit, traite, stocke et restitue de l'information. Les deux grandes familles sont le <strong>fixe</strong> (puissant, évolutif, sédentaire) et le <strong>portable</strong> (transportable, moins puissant à prix égal). Tous les formats (all-in-one, serveur, mini-PC) ne sont que des variantes de ces deux familles.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Quelle est la fonction première d\'un ordinateur ?',
+                    options: [
+                        'Uniquement jouer à des jeux vidéo',
+                        'Traiter de l\'information (données)',
+                        'Uniquement stocker des photos',
+                        'Remplacer la télévision',
+                        'Aucune des réponses'
+                    ],
+                    bonne: 1,
+                    explication: 'Un ordinateur est avant tout une machine à traiter de l\'information : il reçoit des données, les transforme (calcule, compare, décide), les stocke, puis les restitue sous forme de texte, d\'image, de son ou de vidéo. Les jeux vidéo et le stockage de photos ne sont que des usages parmi tant d\'autres.'
+                },
+                {
+                    question: 'Lequel de ces éléments n\'est PAS une fonction fondamentale d\'un ordinateur ?',
+                    options: ['Acquérir (entrée)', 'Traiter', 'Stocker', 'Restituer (sortie)', 'Refroidir le monde'],
+                    bonne: 4,
+                    explication: 'Les 4 fonctions fondamentales sont : acquérir, traiter, stocker, restituer. Refroidir le monde n\'a rien à voir avec l\'informatique. Le refroidissement est une contrainte technique des composants, pas une fonction de l\'ordinateur.'
+                },
+                {
+                    question: 'Le mot "computer" (en anglais) vient de :',
+                    options: ['Compute (calculer)', 'Computer (un objet)', 'Comptoir', 'Comporte', 'Compléter'],
+                    bonne: 0,
+                    explication: 'Le mot anglais "computer" vient du verbe "to compute" qui signifie calculer. Historiquement, un "computer" désignait d\'abord une personne chargée de faire des calculs (avant l\'invention des machines). Aujourd\'hui, c\'est la machine qui calcule.'
+                },
+                {
+                    question: 'Quelle est la principale différence entre un ordinateur fixe et un portable ?',
+                    options: [
+                        'Le fixe n\'a pas d\'écran',
+                        'Le portable n\'a pas de clavier',
+                        'Le fixe est posé sur un bureau et le portable est transportable avec batterie',
+                        'Le portable ne peut pas aller sur internet',
+                        'Le fixe ne peut pas faire de calculs'
+                    ],
+                    bonne: 2,
+                    explication: 'Un ordinateur fixe (ou "desktop") est composé d\'une tour, d\'un écran, d\'un clavier et d\'une souris posés sur un bureau. Un portable (ou "laptop") regroupe tous les composants dans un seul boîtier transportable avec une batterie intégrée. Les deux peuvent faire exactement les mêmes tâches, mais le portable est conçu pour être emporté partout.'
+                },
+                {
+                    question: 'Pourquoi un portable chauffe-t-il généralement plus qu\'un ordinateur fixe ?',
+                    options: [
+                        'Parce qu\'il a moins de composants',
+                        'Parce que les composants sont entassés dans un espace minuscule et mal ventilés',
+                        'Parce qu\'il est en plastique',
+                        'Parce qu\'il fonctionne à l\'électricité',
+                        'Parce qu\'il est plus léger'
+                    ],
+                    bonne: 1,
+                    explication: 'Dans un portable, le processeur, la carte graphique, la mémoire et la batterie sont entassés dans un boîtier très fin, sans grande ventilation. La chaleur s\'évacue mal, donc la température monte. Un ordinateur fixe a une grande tour avec plusieurs ventilateurs et un espace beaucoup plus large pour dissiper la chaleur.'
+                }
+            ]
+        },
+        {
+            id: 'chM1_l2',
+            titre: 'Le boîtier et la carte mère',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 2',
+            contenu: `
+<h3>Le boîtier : la coque extérieure</h3>
+<p>Le <strong>boîtier</strong> (en anglais <em>case</em> ou <em>chassis</em>) est l'armature métallique ou plastique qui protège l'ensemble des composants d'un ordinateur. C'est ce qu'on appelle communément la <strong>tour</strong> quand on parle d'un ordinateur fixe. Il sert à :</p>
+<ul>
+    <li><strong>Protéger</strong> les composants fragiles des chocs, de la poussière et de l'humidité</li>
+    <li><strong>Ventiler</strong> en permettant à l'air de circuler (grilles, ventilateurs)</li>
+    <li><strong>Supporter</strong> physiquement la carte mère, le disque, l'alimentation…</li>
+    <li><strong>Filtrer les ondes</strong> électromagnétiques (le métal fait écran)</li>
+</ul>
+
+<p>Les boîtiers sont classés par <strong>format</strong> (ATX, micro-ATX, mini-ITX…) qui détermine la taille maximale de carte mère qu'ils peuvent contenir. Un boîtier plus grand refroidit mieux et accepte plus de composants.</p>
+
+<h3>La carte mère : le cœur logistique</h3>
+<p>La <strong>carte mère</strong> (en anglais <em>motherboard</em>, ou <em>mainboard</em>) est la grande carte électronique plate, de couleur souvent verte, bleue ou noire, qui relie <strong>tous les composants entre eux</strong>. C'est le « grand carrefour » de l'ordinateur : tout ce qui entre, sort, se calcule ou se stocke passe par elle.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> La carte mère, c'est le <strong>réseau routier d'une ville</strong>. Le processeur est l'hôtel de ville (où l'on décide), la mémoire est un parking, le disque dur est un entrepôt, la carte graphique est un cinéma. Toutes ces « destinations » sont reliées par des routes (les pistes électriques de la carte mère). Sans le réseau routier, aucune information ne circule.
+</div>
+
+<h3>Ce qu'on trouve sur une carte mère</h3>
+<ul>
+    <li><strong>Le socket du processeur</strong> : le logement où vient se fixer le processeur (CPU)</li>
+    <li><strong>Les fentes mémoire</strong> (slots DIMM) : où l'on insère les barrettes de RAM</li>
+    <li><strong>Les ports PCI Express</strong> : où l'on branche la carte graphique, une carte son, une carte réseau…</li>
+    <li><strong>Les ports SATA</strong> : où l'on branche les disques durs et SSD</li>
+    <li><strong>Le chipset</strong> : une puce qui gère la communication entre le processeur et les périphériques</li>
+    <li><strong>Le BIOS/UEFI</strong> : une petite mémoire qui contient le programme de démarrage</li>
+    <li><strong>Les ports USB, HDMI, audio, Ethernet</strong> sur le bord extérieur</li>
+    <li><strong>La pile bouton</strong> qui garde l'horloge et le BIOS à l'heure et en mémoire quand la machine est éteinte</li>
+</ul>
+
+<h3>Le chipset : le chef d'orchestre des communications</h3>
+<p>Le <strong>chipset</strong> est un ensemble de puces soudées sur la carte mère. Il gère la circulation des données entre le processeur et les autres composants (ports USB, disque, réseau, audio, PCI Express…). Historiquement, il était composé de deux puces : le <em>northbridge</em> (rapide, proche du processeur) et le <em>southbridge</em> (lent, pour les périphériques). Aujourd'hui, sur les processeurs modernes, beaucoup de fonctions sont intégrées directement dans le processeur lui-même.</p>
+
+<h3>Le BIOS et l'UEFI : la mémoire du démarrage</h3>
+<p>Quand vous allumez un ordinateur, il faut d'abord lui dire <em>ce qu'il doit faire</em> avant de charger le système d'exploitation. C'est le rôle du <strong>BIOS</strong> (Basic Input Output System) ou, sur les machines plus récentes, de l'<strong>UEFI</strong> (Unified Extensible Firmware Interface).</p>
+
+<p>Le BIOS/UEFI est un petit programme stocké dans une puce de mémoire particulière (mémoire flash) soudée sur la carte mère. Au démarrage, il :</p>
+<ol>
+    <li><strong>Vérifie</strong> que les composants essentiels (processeur, mémoire, disque) sont présents et fonctionnels (test POST)</li>
+    <li><strong>Détermine</strong> l'ordre dans lequel chercher le système à partir (disque dur, clé USB, DVD…)</li>
+    <li><strong>Charge</strong> le <strong>bootloader</strong> (petit programme de démarrage) qui va ensuite lancer le système d'exploitation (Windows, Linux…)</li>
+</ol>
+
+<div class="warning-note">
+    <strong>Attention :</strong> Ne modifiez pas les réglages du BIOS/UEFI sans savoir ce que vous faites. Un mauvais réglage peut empêcher l'ordinateur de démarrer. En cas de problème, on peut souvent réinitialiser le BIOS en retirant la pile bouton de la carte mère pendant quelques minutes (carte débranchée).
+</div>
+
+<h3>La pile bouton</h3>
+<p>Sur la carte mère, il y a une <strong>petite pile bouton</strong> (souvent de type CR2032). Elle alimente une minuscule mémoire (CMOS) qui conserve : l'<strong>heure</strong>, la <strong>date</strong>, et les <strong>réglages du BIOS</strong> quand l'ordinateur est débranché. Quand cette pile est usée (au bout de 5-10 ans), l'ordinateur affiche une heure fausse à chaque démarrage et peut demander d'appuyer sur F1 pour continuer. La solution : remplacer la pile par une neuve.</p>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Le <strong>boîtier</strong> protège et ventile. La <strong>carte mère</strong> est le grand carrefour qui relie tous les composants. Le <strong>chipset</strong> gère la communication. Le <strong>BIOS/UEFI</strong> contient le programme de démarrage. La <strong>pile bouton</strong> garde l'heure et les réglages quand la machine est éteinte.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'À quoi sert la carte mère dans un ordinateur ?',
+                    options: [
+                        'À jouer de la musique',
+                        'À relier tous les composants entre eux',
+                        'À imprimer des documents',
+                        'À stocker les photos',
+                        'À nettoyer l\'écran'
+                    ],
+                    bonne: 1,
+                    explication: 'La carte mère est la grande carte électronique qui relie tous les composants : processeur, mémoire, disque, carte graphique, ports USB, etc. C\'est le "grand carrefour" de l\'ordinateur. Sans elle, les composants ne peuvent ni communiquer ni fonctionner ensemble.'
+                },
+                {
+                    question: 'Que fait le BIOS/UEFI au démarrage ?',
+                    options: [
+                        'Il joue un son de bienvenue',
+                        'Il vérifie les composants et lance le système d\'exploitation',
+                        'Il installe Windows',
+                        'Il éteint l\'ordinateur',
+                        'Il vide le disque dur'
+                    ],
+                    bonne: 1,
+                    explication: 'Le BIOS (ou UEFI sur les machines récentes) est un petit programme stocké dans une puce de la carte mère. Au démarrage, il vérifie que les composants essentiels fonctionnent (test POST), détermine l\'ordre de démarrage, puis charge le système d\'exploitation (Windows, Linux, macOS...).'
+                },
+                {
+                    question: 'À quoi sert la petite pile bouton de la carte mère ?',
+                    options: [
+                        'À alimenter le processeur',
+                        'À garder l\'heure et les réglages du BIOS quand l\'ordinateur est débranché',
+                        'À faire fonctionner la souris',
+                        'À chauffer la carte mère',
+                        'À connecter Internet'
+                    ],
+                    bonne: 1,
+                    explication: 'La pile bouton (souvent CR2032) alimente la mémoire CMOS qui contient l\'heure, la date et les réglages du BIOS. Sans elle, l\'ordinateur perdrait l\'heure à chaque extinction et redemanderait les réglages à chaque démarrage.'
+                },
+                {
+                    question: 'Le chipset d\'une carte mère sert à :',
+                    options: [
+                        'À refroidir le processeur',
+                        'À gérer la communication entre le processeur et les autres composants',
+                        'À afficher des images',
+                        'À stocker les fichiers',
+                        'À imprimer'
+                    ],
+                    bonne: 1,
+                    explication: 'Le chipset est un ensemble de puces sur la carte mère qui gère la circulation des données entre le processeur et les périphériques (ports USB, disque, réseau, audio, PCI Express...). C\'est lui qui orchestre les échanges.'
+                },
+                {
+                    question: 'Quelle est la fonction principale du boîtier d\'un ordinateur fixe ?',
+                    options: [
+                        'À décorer le bureau',
+                        'À protéger les composants, faciliter la ventilation et supporter la carte mère',
+                        'À remplacer l\'écran',
+                        'À jouer de la musique',
+                        'À stocker les fichiers'
+                    ],
+                    bonne: 1,
+                    explication: 'Le boîtier (ou "tour") protège les composants contre les chocs, la poussière et l\'humidité, permet à l\'air de circuler pour refroidir (grilles, ventilateurs), supporte physiquement la carte mère et les autres éléments, et filtre les ondes électromagnétiques grâce à son métal.'
+                }
+            ]
+        },
+        {
+            id: 'chM1_l3',
+            titre: 'Le processeur (CPU) — le cerveau',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 3',
+            contenu: `
+<h3>Le processeur, cerveau de l'ordinateur</h3>
+<p>Le <strong>processeur</strong>, aussi appelé <strong>CPU</strong> (Central Processing Unit — Unité Centrale de Traitement) ou <strong>microprocesseur</strong>, est la puce qui <strong>exécute les instructions</strong> de tous les programmes. C'est le composant qui « pense » et qui calcule. C'est le cerveau de l'ordinateur.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> Le processeur, c'est le <strong>cerveau d'un être humain</strong>. Il lit les instructions (comme vous lisez une recette), comprend ce qu'il faut faire, et exécute. Plus il est rapide, plus l'ordinateur réagit vite. Mais comme un cerveau, il a besoin de repos : trop sollicité, il chauffe.
+</div>
+
+<h3>Où se trouve-t-il physiquement ?</h3>
+<p>Le processeur est une <strong>petite plaque carrée</strong> en silicium, de la taille d'un timbre-poste (ou un peu plus grand), fixée sur un support appelé <strong>socket</strong> sur la carte mère. Il est recouvert d'une <strong>pâte thermique</strong> (une sorte de graisse grise qui conduit la chaleur) et surmonté d'un <strong>ventirad</strong> (ventilateur + radiateur) qui l'empêche de fondre. En fonctionnement, un processeur moderne peut atteindre 70-100°C sans danger (au-delà, il s'éteint automatiquement pour se protéger).</p>
+
+<h3>À l'intérieur d'un processeur</h3>
+<p>Un processeur moderne contient <strong>des milliards de transistors</strong> (les composants élémentaires qui laissent passer ou non le courant). Ces transistors forment des blocs spécialisés :</p>
+<ul>
+    <li><strong>L'unité de contrôle</strong> : lit les instructions, les décode et les distribue aux bons endroits</li>
+    <li><strong>L'unité arithmétique et logique (ALU)</strong> : effectue les calculs (addition, soustraction, comparaisons, opérations logiques)</li>
+    <li><strong>Les registres</strong> : de minuscules mémoires ultra-rapides pour les calculs immédiats</li>
+    <li><strong>Les caches (L1, L2, L3)</strong> : de la mémoire très rapide pour éviter que le processeur attende les données de la RAM (qui est plus lente)</li>
+</ul>
+
+<h3>Les caractéristiques d'un processeur</h3>
+
+<h4>1. La fréquence (vitesse)</h4>
+<p>Exprimée en <strong>gigahertz (GHz)</strong>, elle indique combien de cycles le processeur effectue par seconde. Un processeur à 3 GHz effectue 3 milliards de cycles par seconde. Plus la fréquence est élevée, plus le processeur est rapide (à architecture égale). Attention : un processeur moderne à 2 GHz peut être plus rapide qu'un vieux à 4 GHz, car chaque cycle fait plus de travail.</p>
+
+<h4>2. Le nombre de cœurs</h4>
+<p>Un <strong>cœur</strong> est une unité de calcul complète à l'intérieur du processeur. Un processeur moderne a souvent 4, 6, 8, 12 ou 16 cœurs. Plus il y a de cœurs, plus l'ordinateur peut faire de choses <em>en même temps</em> (multitâche réel). Attention : un logiciel codé pour un seul cœur n'utilisera qu'un cœur même si vous en avez 16.</p>
+
+<h4>3. Le cache</h4>
+<p>Mémoire ultra-rapide intégrée au processeur, en plusieurs niveaux (L1, L2, L3). Plus le cache est grand, moins le processeur doit attendre les données de la RAM, donc plus il est efficace.</p>
+
+<h4>4. La finesse de gravure</h4>
+<p>Exprimée en <strong>nanomètres (nm)</strong> (5 nm, 7 nm, 10 nm, 14 nm…), elle indique la taille des transistors. Plus le chiffre est petit, plus on peut mettre de transistors, et plus le processeur consomme peu et chauffe peu. C'est le progrès qui fait qu'un smartphone d'aujourd'hui dépasse un ordinateur d'il y a 20 ans.</p>
+
+<h4>5. La consommation (TDP)</h4>
+<p>Exprimée en <strong>watts (W)</strong>, elle indique la chaleur que le processeur dégage au maximum. Un processeur de bureau peut consommer 65 à 250W, un processeur de portable 15 à 45W. Plus il consomme, plus il faut un bon refroidissement.</p>
+
+<h3>Les deux grands fabricants</h3>
+<ul>
+    <li><strong>Intel</strong> : fabricant historique (séries Core i3, i5, i7, i9, ou Core Ultra)</li>
+    <li><strong>AMD</strong> : concurrent (séries Ryzen 3, 5, 7, 9, ou Threadripper pour les stations de travail)</li>
+    <li>Il y a aussi <strong>Apple Silicon</strong> (M1, M2, M3…) pour les Mac et les iPad, et <strong>Qualcomm Snapdragon</strong> pour les téléphones et certains portables ARM.</li>
+</ul>
+
+<h3>Processeur vs carte graphique : qui fait quoi ?</h3>
+<p>Le processeur est <strong>généraliste</strong> : il fait tous les calculs, mais un par un (ou quelques-uns à la fois). La <strong>carte graphique (GPU)</strong>, elle, est <strong>spécialisée</strong> dans les calculs parallèles massifs (image, vidéo, IA). C'est pour cela qu'un jeu vidéo 3D a besoin d'une bonne carte graphique : le processeur ne suffit pas.</p>
+
+<div class="warning-note">
+    <strong>Attention :</strong> Ne touchez JAMAIS au processeur sans avoir coupé l'ordinateur et s'être déchargé de l'électricité statique (touchez une partie métallique de la tour avant). Ne retirez jamais le ventirad sans remettre de la pâte thermique neuve au remontage : le processeur chaufferait excessivement et pourrait s'abîmer.
+</div>
+
+<h3>En résumé</h3>
+<ul>
+    <li><strong>Processeur (CPU)</strong> = cerveau qui exécute les instructions</li>
+    <li><strong>Fréquence (GHz)</strong> = vitesse (nombre de cycles/seconde)</li>
+    <li><strong>Cœurs</strong> = unités de calcul parallèles</li>
+    <li><strong>Cache</strong> = mémoire ultra-rapide interne</li>
+    <li><strong>Finesse (nm)</strong> = taille des transistors (plus petit = plus efficace)</li>
+    <li><strong>Fabricants</strong> : Intel, AMD, Apple, Qualcomm</li>
+</ul>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Le processeur est le cerveau de l'ordinateur. Il exécute toutes les instructions. Sa vitesse se mesure en GHz, son parallélisme en nombre de cœurs. Plus il est rapide et plus il a de cœurs, plus l'ordinateur réagit vite. Mais il chauffe : c'est pour cela qu'il y a toujours un ventirad et de la pâte thermique sur un processeur.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Que signifie CPU ?',
+                    options: [
+                        'Central Power Unit',
+                        'Central Processing Unit (Unité Centrale de Traitement)',
+                        'Computer Personal Unit',
+                        'Core Programming Utility',
+                        'Control Panel User'
+                    ],
+                    bonne: 1,
+                    explication: 'CPU = Central Processing Unit, en français "Unité Centrale de Traitement". C\'est le nom officiel du processeur, le composant qui exécute toutes les instructions de l\'ordinateur.'
+                },
+                {
+                    question: 'À quoi correspond la fréquence d\'un processeur (3 GHz par exemple) ?',
+                    options: [
+                        'Au nombre de ventilateurs',
+                        'Au nombre de cœurs',
+                        'Au nombre de cycles par seconde (3 milliards par seconde)',
+                        'À la taille de l\'écran',
+                        'À la quantité de mémoire'
+                    ],
+                    bonne: 2,
+                    explication: 'La fréquence (en GHz, gigahertz) indique combien de cycles le processeur effectue par seconde. 3 GHz = 3 milliards de cycles par seconde. Plus la fréquence est élevée, plus le processeur peut travailler vite (à architecture égale).'
+                },
+                {
+                    question: 'Que signifie "un processeur 8 cœurs" ?',
+                    options: [
+                        'Qu\'il a 8 ventilateurs',
+                        'Qu\'il contient 8 unités de calcul indépendantes capables de travailler en parallèle',
+                        'Qu\'il a 8 Go de mémoire',
+                        'Qu\'il pèse 8 kilos',
+                        'Qu\'il a 8 boutons'
+                    ],
+                    bonne: 1,
+                    explication: 'Un cœur est une unité de calcul complète à l\'intérieur du processeur. Un processeur 8 cœurs peut donc effectuer jusqu\'à 8 tâches indépendantes en même temps (multitâche réel). Plus il y a de cœurs, plus l\'ordinateur est à l\'aise pour faire plusieurs choses simultanément.'
+                },
+                {
+                    question: 'Pourquoi met-on de la pâte thermique entre le processeur et le ventirad ?',
+                    options: [
+                        'Pour la décoration',
+                        'Pour coller le processeur',
+                        'Pour améliorer le transfert de chaleur entre le processeur et le radiateur',
+                        'Pour isoler électriquement',
+                        'Pour faire du bruit'
+                    ],
+                    bonne: 2,
+                    explication: 'La pâte thermique est une graisse spéciale qui comble les micro-espaces entre la surface du processeur et celle du radiateur. Elle conduit bien mieux la chaleur que l\'air, ce qui permet au radiateur d\'absorber efficacement la chaleur du processeur, puis au ventilateur de l\'évacuer.'
+                },
+                {
+                    question: 'Quelle est la différence principale entre un processeur et une carte graphique (GPU) ?',
+                    options: [
+                        'Le processeur ne calcule pas',
+                        'La carte graphique est uniquement pour les jeux',
+                        'Le processeur est généraliste (traite tous les calculs), la carte graphique est spécialisée dans le calcul parallèle massif (image, vidéo, IA)',
+                        'La carte graphique remplace le processeur',
+                        'Le processeur chauffe moins'
+                    ],
+                    bonne: 2,
+                    explication: 'Le processeur est un composant GÉNÉRALISTE : il exécute toutes sortes d\'instructions, mais avec peu de cœurs (4 à 16 typiquement). La carte graphique (GPU) est un composant SPÉCIALISÉ dans le calcul parallèle massif : elle contient des milliers de petits cœurs qui font tous le même calcul en même temps, ce qui est idéal pour les images, la vidéo, l\'IA. D\'où son surnom de "carte graphique".'
+                }
+            ]
+        },
+        {
+            id: 'chM1_l4',
+            titre: 'La mémoire vive (RAM)',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 4',
+            contenu: `
+<h3>Qu'est-ce que la RAM ?</h3>
+<p>La <strong>RAM</strong> (Random Access Memory — Mémoire à Accès Aléatoire), appelée en français <strong>mémoire vive</strong>, est la mémoire <strong>temporaire</strong> de l'ordinateur. C'est là que sont stockées, pendant que l'ordinateur fonctionne, <strong>toutes les données en cours d'utilisation</strong> : le système d'exploitation, les programmes ouverts, le document en cours d'édition, la musique en cours de lecture, etc.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> La RAM, c'est le <strong>bureau de travail</strong>. Sur votre bureau, vous posez les livres, les feuilles, les stylos que vous utilisez <em>maintenant</em>. Le disque dur, c'est la <strong>bibliothèque</strong> : tout est rangé, mais il faut se lever pour aller chercher. Plus votre bureau est grand, plus vous pouvez avoir de choses en cours en même temps. Quand vous rangez tout à la fin de la journée (extinction), le bureau est vidé — mais la bibliothèque garde tout.
+</div>
+
+<h3>RAM vs disque dur : ne pas confondre</h3>
+<p>C'est la confusion la plus fréquente chez les débutants. Voici la différence :</p>
+<ul>
+    <li><strong>La RAM</strong> est <strong>ultra-rapide</strong> (des milliards d'opérations par seconde), mais <strong>volatile</strong> : quand on éteint l'ordinateur, tout son contenu est <strong>perdu</strong>. Sa capacité est typiquement de 8 à 32 Go aujourd'hui.</li>
+    <li><strong>Le disque dur / SSD</strong> est <strong>plus lent</strong> (millions d'opérations par seconde), mais <strong>permanent</strong> : il garde les données même éteint. Sa capacité est typiquement de 256 Go à 4 To aujourd'hui.</li>
+</ul>
+
+<div class="warning-note">
+    <strong>Attention :</strong> « J'ai 16 Go de RAM » ne veut PAS dire « j'ai 16 Go de stockage ». Ce sont deux choses différentes. Un ordinateur peut avoir 1 To de disque dur et seulement 8 Go de RAM, ou l'inverse (rare). Pour travailler confortablement en 2025, il faut aujourd'hui au minimum <strong>8 Go de RAM</strong>, idéalement <strong>16 Go</strong>, et 32 Go pour les métiers exigeants (vidéo, IA, 3D).
+</div>
+
+<h3>À quoi ressemble une barrette de RAM ?</h3>
+<p>La RAM se présente sous forme de <strong>barrettes</strong> (petites cartes vertes ou noires de 13 cm de long environ) qui s'insèrent dans les fentes DIMM de la carte mère. Une barrette contient plusieurs puces mémoire noires rectangulaires.</p>
+
+<p>Les types de RAM ont évolué au fil du temps :</p>
+<ul>
+    <li><strong>DDR3</strong> (2007-2015) : ancienne génération, encore présente sur de vieux PC</li>
+    <li><strong>DDR4</strong> (2015-2021) : standard encore très répandu</li>
+    <li><strong>DDR5</strong> (depuis 2021) : nouvelle génération, plus rapide</li>
+</ul>
+
+<p>Attention : les barrettes DDR3, DDR4 et DDR5 <strong>ne sont pas compatibles entre elles</strong>. Chaque génération a une encoche à un endroit différent pour éviter de se tromper.</p>
+
+<h3>Comment la RAM est-elle utilisée ?</h3>
+<p>Quand vous ouvrez un programme (par exemple un navigateur), le système d'exploitation <strong>copie</strong> le programme et ses données depuis le disque dur vers la RAM. Le processeur travaille ensuite avec ces données en RAM, car c'est beaucoup plus rapide. Plus la RAM est grande, plus vous pouvez ouvrir de programmes en même temps sans ralentissement.</p>
+
+<p>Si la RAM est pleine, l'ordinateur utilise une partie du disque dur comme « RAM temporaire » (appelée <strong>fichier d'échange</strong> ou <em>swap</em>). Le problème : c'est beaucoup plus lent. C'est pour cela qu'un ordinateur avec peu de RAM devient très lent dès qu'on ouvre beaucoup de choses.</p>
+
+<h3>Les caractéristiques de la RAM</h3>
+<ul>
+    <li><strong>Capacité</strong> : en gigaoctets (Go). 8 Go = minimum, 16 Go = confortable, 32 Go = confortable +, 64 Go = station de travail.</li>
+    <li><strong>Fréquence</strong> : en mégahertz (MHz) ou en <em>méga-transfers par seconde</em> (MT/s). Plus c'est élevé, plus la RAM est rapide. Exemple : DDR4-3200 = 3200 MT/s.</li>
+    <li><strong>Latence (CAS)</strong> : temps d'attente en cycles (CL16, CL18…). Plus c'est bas, mieux c'est.</li>
+    <li><strong>Nombre de barrettes</strong> : on peut en mettre 1, 2, 4 selon la carte mère. Le mode <strong>dual channel</strong> (2 barrettes identiques) double la vitesse d'échange avec le processeur.</li>
+</ul>
+
+<h3>Peut-on ajouter de la RAM ?</h3>
+<p>Oui, sur un ordinateur fixe, c'est une des mises à jour les plus faciles et les plus rentables : on ouvre la tour, on repère les fentes RAM libres, on insère une nouvelle barrette compatible (même type DDR, même fréquence ou plus, même capacité ou peu importe), et l'ordinateur la reconnaît immédiatement. Sur un portable, c'est souvent plus compliqué (certains portables ont la RAM soudée, non modifiable).</p>
+
+<div class="key-point">
+    <strong>À retenir :</strong> La RAM est la mémoire <strong>temporaire</strong> et <strong>ultra-rapide</strong> de l'ordinateur. Elle stocke les programmes et données en cours d'utilisation. Elle est <strong>volatile</strong> (perdue à l'extinction). Ne pas confondre avec le disque dur (permanent). En 2025 : minimum 8 Go, idéalement 16 Go, 32 Go pour les professionnels. Les générations DDR3/DDR4/DDR5 ne sont pas compatibles entre elles.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Que signifie RAM ?',
+                    options: [
+                        'Rapid Access Memory',
+                        'Random Access Memory (Mémoire à Accès Aléatoire)',
+                        'Read And Modify',
+                        'Real Application Module',
+                        'Random Application Memory'
+                    ],
+                    bonne: 1,
+                    explication: 'RAM = Random Access Memory, en français "Mémoire à Accès Aléatoire". Le mot "aléatoire" signifie qu\'on peut accéder à n\'importe quelle case de la mémoire en un temps constant, contrairement à une bande magnétique où il faut chercher séquentiellement. Aujourd\'hui, c\'est le nom standard de la mémoire vive.'
+                },
+                {
+                    question: 'Quelle est la différence principale entre la RAM et le disque dur ?',
+                    options: [
+                        'La RAM est plus lente',
+                        'La RAM est temporaire (volatile), le disque dur est permanent',
+                        'La RAM stocke les photos, le disque dur le texte',
+                        'Il n\'y a aucune différence',
+                        'La RAM est en plastique, le disque en métal'
+                    ],
+                    bonne: 1,
+                    explication: 'La RAM est la mémoire TEMPORAIRE : elle stocke les données en cours d\'utilisation, mais perd tout quand on éteint l\'ordinateur (elle est dite "volatile"). Le disque dur (ou SSD) est PERMANENT : il garde les données même éteint. C\'est pour cela qu\'il faut toujours "enregistrer" son travail avant de fermer un programme.'
+                },
+                {
+                    question: 'Que se passe-t-il quand la RAM est pleine ?',
+                    options: [
+                        'L\'ordinateur s\'éteint',
+                        'L\'ordinateur utilise une partie du disque dur comme RAM temporaire (fichier d\'échange), ce qui ralentit tout',
+                        'L\'ordinateur supprime les fichiers',
+                        'Rien, aucun effet',
+                        'L\'écran devient noir'
+                    ],
+                    bonne: 1,
+                    explication: 'Quand la RAM est pleine, le système d\'exploitation utilise une partie du disque dur (ou SSD) comme mémoire temporaire (appelée fichier d\'échange, swap, ou mémoire virtuelle). Mais le disque dur est BEAUCOUP plus lent que la RAM (des centaines de fois plus lent). D\'où un ralentissement très net de tout l\'ordinateur.'
+                },
+                {
+                    question: 'En 2025, combien de RAM faut-il au minimum pour un usage bureautique confortable ?',
+                    options: [
+                        '1 Go',
+                        '2 Go',
+                        '4 Go',
+                        '8 Go',
+                        '64 Go'
+                    ],
+                    bonne: 3,
+                    explication: 'En 2025, 8 Go de RAM est le minimum pour un usage bureautique confortable (navigation web avec plusieurs onglets, traitement de texte, vidéo). 4 Go est vraiment insuffisant pour un usage moderne (Windows 11 en consomme presque 4 Go à lui seul). 16 Go est recommandé pour plus de confort, 32 Go pour les métiers exigeants (vidéo, IA, 3D).'
+                },
+                {
+                    question: 'Peut-on mélanger des barrettes DDR3 et DDR4 dans le même ordinateur ?',
+                    options: [
+                        'Oui, sans problème',
+                        'Non, elles ne sont pas compatibles (encoches différentes)',
+                        'Oui, mais seulement si elles ont la même capacité',
+                        'Oui, mais seulement sur les portables',
+                        'Oui, mais il faut installer un pilote'
+                    ],
+                    bonne: 1,
+                    explication: 'Les générations DDR3, DDR4 et DDR5 ne sont PAS compatibles entre elles. Chaque génération a une encoche (un petit décrochement sur la barrette) placée à un endroit différent pour empêcher physiquement de la mettre dans une fente incompatible. Une carte mère conçue pour DDR4 n\'acceptera que de la DDR4.'
+                }
+            ]
+        },
+        {
+            id: 'chM1_l5',
+            titre: 'Le disque dur et le SSD — le stockage permanent',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 5',
+            contenu: `
+<h3>Le stockage permanent</h3>
+<p>Le <strong>stockage</strong> (ou <em>storage</em> en anglais) désigne l'ensemble des supports qui conservent les données <strong>de manière permanente</strong>, même quand l'ordinateur est éteint. C'est là que vivent : le système d'exploitation, tous vos programmes, tous vos documents, toutes vos photos, toute votre musique, toutes vos vidéos, tous vos jeux, tous vos fichiers personnels.</p>
+
+<p>Il existe deux grandes technologies de stockage aujourd'hui :</p>
+<ul>
+    <li><strong>Le disque dur mécanique (HDD)</strong> : technologie ancienne, avec des plateaux magnétiques qui tournent.</li>
+    <li><strong>Le disque SSD (Solid State Drive)</strong> : technologie moderne, sans pièce mobile, basée sur la mémoire flash.</li>
+</ul>
+
+<h3>1. Le disque dur (HDD — Hard Disk Drive)</h3>
+<p>Le <strong>disque dur</strong> est un appareil qui contient des <strong>plateaux métalliques magnétiques</strong> qui tournent très vite (5400 ou 7200 tours par minute), et des <strong>têtes de lecture/écriture</strong> qui se déplacent au-dessus pour lire ou écrire les données (comme une aiguille sur un tourne-disque, mais à très grande vitesse).</p>
+
+<h4>Avantages du disque dur</h4>
+<ul>
+    <li><strong>Très grande capacité</strong> : facilement 1 To, 2 To, 4 To, jusqu'à 20 To et plus</li>
+    <li><strong>Prix au gigaoctet très bas</strong> : c'est le support le moins cher</li>
+    <li>Bonne solution pour l'archivage massif (photos, vidéos, sauvegardes)</li>
+</ul>
+
+<h4>Inconvénients du disque dur</h4>
+<ul>
+    <li><strong>Lent</strong> : 80 à 160 Mo/s en lecture/écriture (contre 500 à 7000 Mo/s pour un SSD)</li>
+    <li><strong>Fragile</strong> : les plateaux tournent à grande vitesse, donc une chute ou un choc peut le casser (et faire perdre toutes les données)</li>
+    <li><strong>Bruyant</strong> : on entend les plateaux et les têtes bouger</li>
+    <li><strong>Sensible aux aimants</strong> : un aimant puissant posé dessus peut effacer les données</li>
+    <li><strong>Consommation énergétique</strong> plus élevée que le SSD</li>
+</ul>
+
+<h3>2. Le disque SSD (Solid State Drive)</h3>
+<p>Le <strong>SSD</strong> (Solid State Drive — disque à l'état solide) est un support de stockage qui n'utilise <strong>aucune pièce mécanique en mouvement</strong>. Il stocke les données dans des puces de <strong>mémoire flash</strong>, exactement comme une clé USB mais en beaucoup plus rapide et plus fiable.</p>
+
+<h4>Avantages du SSD</h4>
+<ul>
+    <li><strong>Extrêmement rapide</strong> : 500 Mo/s (SSD SATA) à 7000 Mo/s (SSD NVMe), soit 5 à 50 fois plus rapide qu'un disque dur</li>
+    <li><strong>Résistant aux chocs</strong> : aucune pièce mobile, donc insensible aux vibrations et aux chutes (dans un portable, c'est un gros avantage)</li>
+    <li><strong>Silencieux</strong> : aucun bruit (pas de pièces qui tournent)</li>
+    <li><strong>Faible consommation</strong> : allonge l'autonomie des portables</li>
+    <li><strong>Démarrages ultra-rapides</strong> : un ordinateur avec SSD démarre en 10-20 secondes contre 1-2 minutes avec un HDD</li>
+</ul>
+
+<h4>Inconvénients du SSD</h4>
+<ul>
+    <li><strong>Prix au gigaoctet plus élevé</strong> que le HDD (mais l'écart se réduit)</li>
+    <li><strong>Capacité maximale plus limitée</strong> à prix raisonnable (souvent 256 Go à 4 To)</li>
+    <li><strong>Durée de vie limitée en nombre de cycles</strong> d'écriture (mais très élevée en pratique : des années)</li>
+    <li>Quand un SSD meurt, il meurt souvent d'un coup, sans prévenir (contrairement à un HDD qui donne parfois des signes)</li>
+</ul>
+
+<h3>Comment lire les chiffres sur un disque ?</h3>
+<ul>
+    <li><strong>Capacité</strong> : en Go (gigaoctets) ou To (téraoctets). 1 To = 1000 Go (ou 1024 Go selon la convention).</li>
+    <li><strong>Vitesse de lecture/écriture</strong> : en Mo/s (mégaoctets par seconde) ou Go/s. Plus c'est élevé, plus vite on copie des fichiers.</li>
+    <li><strong>Interface</strong> : SATA (ancien, 6 Gb/s max), NVMe (moderne, sur PCIe, jusqu'à 7-14 Go/s)</li>
+    <li><strong>Format physique</strong> : 3,5 pouces (grand disque dur de tour), 2,5 pouces (petit disque dur de portable ou SSD SATA), M.2 (petite barrette de SSD NVMe qui se visse sur la carte mère)</li>
+</ul>
+
+<h3>Lequel choisir en 2025 ?</h3>
+<p>Aujourd'hui, <strong>le SSD est le standard</strong> pour le disque principal (celui où est installé le système d'exploitation). C'est ce qui apporte le plus grand gain de vitesse ressenti au quotidien. On recommande :</p>
+<ul>
+    <li><strong>SSD NVMe de 512 Go à 1 To</strong> pour le disque système (Windows/Linux)</li>
+    <li>Éventuellement <strong>un disque dur de 2 à 4 To</strong> en complément pour stocker les gros fichiers (photos, vidéos, archives)</li>
+    <li>Un disque dur seul comme disque principal est aujourd'hui à éviter : il rend l'ordinateur très lent, même avec un bon processeur</li>
+</ul>
+
+<div class="warning-note">
+    <strong>Important :</strong> Quelle que soit la technologie (HDD ou SSD), <strong>aucun support n'est éternel</strong>. Un disque dur peut lâcher au bout de 5-10 ans. Un SSD a une durée de vie finie. <strong>Faites toujours des sauvegardes</strong> de vos données importantes sur un deuxième support (disque externe, cloud, clé USB). Une perte de données sans sauvegarde est un drame évitable.
+</div>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Le stockage permanent conserve les données même éteint. <strong>HDD</strong> = plateaux magnétiques, grande capacité, lent, fragile, pas cher. <strong>SSD</strong> = mémoire flash, très rapide, résistant, silencieux, plus cher au Go. En 2025, le SSD est le standard pour le disque système. Faites toujours des sauvegardes.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Quelle est la principale différence entre un disque dur (HDD) et un SSD ?',
+                    options: [
+                        'Le HDD stocke les photos, le SSD les vidéos',
+                        'Le HDD utilise des plateaux magnétiques en mouvement, le SSD utilise de la mémoire flash sans pièce mobile',
+                        'Le HDD est plus rapide',
+                        'Le SSD coûte moins cher au Go',
+                        'Il n\'y a aucune différence'
+                    ],
+                    bonne: 1,
+                    explication: 'Un disque dur (HDD) contient des plateaux magnétiques qui tournent à grande vitesse (5400 ou 7200 tours/minute) et des têtes de lecture/écriture qui se déplacent. Un SSD (Solid State Drive) n\'a AUCUNE pièce mobile : il stocke les données dans des puces de mémoire flash. C\'est pour cela qu\'il est beaucoup plus rapide, plus résistant aux chocs et silencieux.'
+                },
+                {
+                    question: 'Pourquoi un SSD est-il plus résistant qu\'un disque dur aux chutes d\'un ordinateur portable ?',
+                    options: [
+                        'Parce qu\'il est en métal',
+                        'Parce qu\'il n\'a aucune pièce mécanique en mouvement',
+                        'Parce qu\'il est plus petit',
+                        'Parce qu\'il est plus léger',
+                        'Parce qu\'il coûte plus cher'
+                    ],
+                    bonne: 1,
+                    explication: 'Un disque dur contient des plateaux qui tournent à 5400 ou 7200 tours/minute et des têtes de lecture/écriture qui flottent à quelques nanomètres des plateaux. Une chute pendant que le disque tourne peut faire toucher la tête contre le plateau et rayer la surface : c\'est la "panne des têtes". Un SSD n\'a aucune pièce mobile, donc il ne craint ni les chocs ni les vibrations.'
+                },
+                {
+                    question: 'En 2025, quel type de disque est recommandé pour installer le système d\'exploitation ?',
+                    options: [
+                        'Un disque dur HDD de 4 To',
+                        'Une clé USB',
+                        'Un SSD (idéalement NVMe)',
+                        'Un CD-ROM',
+                        'Une carte SD'
+                    ],
+                    bonne: 2,
+                    explication: 'En 2025, le SSD est le standard pour le disque système (celui où est installé Windows/Linux/macOS). Il apporte le plus grand gain de vitesse ressenti au quotidien : démarrage en 10-20 secondes, ouverture rapide des programmes, copies de fichiers plus rapides. Un disque dur seul comme disque système rend l\'ordinateur très lent, même avec un bon processeur.'
+                },
+                {
+                    question: 'Pourquoi faut-il TOUJOURS faire des sauvegardes, même avec un SSD ?',
+                    options: [
+                        'Parce que le SSD est plus cher',
+                        'Parce qu\'aucun support n\'est éternel : HDD comme SSD peuvent tomber en panne',
+                        'Parce que le SSD a peur du froid',
+                        'Parce que Windows l\'exige',
+                        'Ce n\'est pas nécessaire avec un SSD'
+                    ],
+                    bonne: 1,
+                    explication: 'Aucun support de stockage n\'est éternel : un disque dur lâche typiquement au bout de 5-10 ans, un SSD a une durée de vie finie en nombre de cycles d\'écriture. De plus, un SSD qui tombe en panne peut mourir d\'un coup, sans prévenir. Sans sauvegarde sur un deuxième support (disque externe, cloud, clé USB), vous risquez de perdre définitivement toutes vos données.'
+                }
+            ]
+        },
+        {
+            id: 'chM1_l6',
+            titre: 'La carte graphique (GPU) et l\'affichage',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 6',
+            contenu: `
+<h3>Qu'est-ce qu'une carte graphique ?</h3>
+<p>La <strong>carte graphique</strong>, appelée aussi <strong>GPU</strong> (Graphics Processing Unit — Unité de Traitement Graphique) ou <strong>carte vidéo</strong>, est le composant qui s'occupe de <strong>calculer et produire les images</strong> que vous voyez sur l'écran. Sans elle, l'ordinateur ne pourrait afficher ni texte, ni image, ni vidéo, ni interface : écran noir.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> Si le processeur est le cerveau qui réfléchit (calculs généraux), la carte graphique est un <strong>peintre ultra-rapide</strong> qui reçoit des instructions ("dessine un personnage à cette position, avec cette couleur") et les exécute instantanément, des millions de fois par seconde pour créer une image animée fluide. C'est pour cela que les jeux vidéo 3D demandent une bonne carte graphique.
+</div>
+
+<h3>Où se trouve-t-elle ?</h3>
+<p>Il y a deux possibilités :</p>
+<ul>
+    <li><strong>Carte graphique dédiée</strong> : une carte indépendante, avec son propre processeur graphique (GPU), sa propre mémoire (VRAM) et son propre refroidissement, que l'on branche dans un port PCI Express de la carte mère. C'est ce qu'on trouve dans les ordinateurs de jeu et les stations de travail. Exemples : NVIDIA GeForce RTX, AMD Radeon RX.</li>
+    <li><strong>Carte graphique intégrée</strong> : le processeur lui-même (ou une puce séparée sur la carte mère) contient une petite carte graphique intégrée, qui suffit pour la bureautique, la vidéo, la navigation web. Exemples : Intel Iris Xe, AMD Radeon Graphics intégré, Apple GPU dans les puces M1/M2/M3.</li>
+</ul>
+
+<h3>Que fait concrètement une carte graphique ?</h3>
+<p>Son rôle est de transformer une scène décrite par le programme (des formes géométriques, des textures, des lumières, des personnages) en une image affichable sur l'écran. Pour cela, elle effectue des <strong>millions de calculs en parallèle</strong> : chaque pixel de l'écran doit être calculé séparément (couleur, luminosité, transparence...). Un écran Full HD (1920 × 1080) contient plus de 2 millions de pixels, et à 60 images par seconde, cela fait 120 millions de pixels calculés chaque seconde. Une carte graphique moderne y arrive sans effort.</p>
+
+<h3>Les caractéristiques d'une carte graphique</h3>
+
+<h4>1. Le modèle de GPU</h4>
+<p>Le nom du processeur graphique (par exemple <strong>NVIDIA GeForce RTX 4060</strong> ou <strong>AMD Radeon RX 7600</strong>) détermine la puissance brute. Les séries se suivent (RTX 4060, 4070, 4080, 4090…), le chiffre le plus haut étant le plus puissant.</p>
+
+<h4>2. La mémoire vidéo (VRAM)</h4>
+<p>La carte graphique a sa propre mémoire, appelée <strong>VRAM</strong> (Video RAM), généralement de 4 à 24 Go aujourd'hui. Elle stocke les textures, les modèles 3D, les images en cours de calcul. Plus la VRAM est grande, plus la carte peut afficher des scènes complexes (jeux en 4K, rendu 3D, IA).</p>
+
+<h4>3. La fréquence et le nombre de cœurs</h4>
+<p>Comme pour un processeur, mais en bien plus grand nombre : une carte graphique moderne a des <strong>milliers de petits cœurs</strong> (appelés "shaders" ou "CUDA cores" chez NVIDIA) qui travaillent tous en parallèle sur des pixels différents.</p>
+
+<h4>4. Les sorties vidéo</h4>
+<p>Sur le bord de la carte (ou de la carte mère pour une carte intégrée) se trouvent les ports de sortie vidéo : <strong>HDMI</strong>, <strong>DisplayPort</strong>, parfois <strong>DVI</strong> ou <strong>VGA</strong> (ancien). C'est là que l'on branche l'écran.</p>
+
+<h3>Le moniteur (écran)</h3>
+<p>Le <strong>moniteur</strong> est le périphérique de sortie principal. Il reçoit le signal de la carte graphique et l'affiche. Ses caractéristiques principales :</p>
+<ul>
+    <li><strong>Taille</strong> : en pouces (24", 27", 32"…), mesurée en diagonale</li>
+    <li><strong>Résolution</strong> : nombre de pixels. HD (1280×720), Full HD (1920×1080), 2K/QHD (2560×1440), 4K/UHD (3840×2160)</li>
+    <li><strong>Dalle</strong> : TN (rapide, moins de couleurs), IPS (belles couleurs, angle de vue large), VA (bon contraste), OLED (noirs parfaits, très cher)</li>
+    <li><strong>Fréquence de rafraîchissement</strong> : 60 Hz (standard), 120 Hz, 144 Hz, 240 Hz (gaming). Plus c'est élevé, plus l'image est fluide</li>
+    <li><strong>Temps de réponse</strong> : en millisecondes (ms). Plus c'est bas, moins il y a de traînée (flou) dans les mouvements</li>
+    <li><strong>Connectique</strong> : HDMI, DisplayPort, USB-C, VGA (ancien)</li>
+</ul>
+
+<h3>Carte intégrée vs carte dédiée : que choisir ?</h3>
+<ul>
+    <li><strong>Bureautique, web, vidéo</strong> → carte intégrée suffit largement</li>
+    <li><strong>Jeux vidéo 3D récents</strong> → carte dédiée obligatoire (au moins une RTX 4060 / RX 7600 pour du 1080p 60 fps confortable)</li>
+    <li><strong>Montage vidéo, 3D, IA</strong> → carte dédiée puissante avec beaucoup de VRAM</li>
+    <li><strong>Calcul scientifique, deep learning</strong> → cartes professionnelles (NVIDIA RTX A, NVIDIA H100, etc.)</li>
+</ul>
+
+<div class="warning-note">
+    <strong>Attention :</strong> Sur un ordinateur portable, la carte graphique dédiée chauffe beaucoup et consomme beaucoup de batterie. Beaucoup de portables ont DEUX cartes : une intégrée (économe, pour la bureautique) et une dédiée (puissante, pour les jeux). Le système bascule automatiquement entre les deux selon les besoins.
+</div>
+
+<div class="key-point">
+    <strong>À retenir :</strong> La carte graphique (GPU) calcule et produit les images affichées à l'écran. Elle existe en version <strong>intégrée</strong> (dans le processeur, pour la bureautique) ou <strong>dédiée</strong> (carte indépendante, pour les jeux, la 3D, l'IA). Ses caractéristiques : modèle de GPU, VRAM, sorties vidéo. Le moniteur, lui, affiche les images : sa résolution, sa dalle et sa fréquence de rafraîchissement déterminent le confort visuel.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Quel est le rôle principal d\'une carte graphique ?',
+                    options: [
+                        'Stocker les fichiers',
+                        'Gérer la connexion Internet',
+                        'Calculer et produire les images affichées sur l\'écran',
+                        'Refroidir le processeur',
+                        'Alimenter les périphériques'
+                    ],
+                    bonne: 2,
+                    explication: 'La carte graphique (GPU) transforme des scènes décrites par les programmes (formes, textures, lumières, personnages) en images affichables à l\'écran. Elle effectue des millions de calculs en parallèle pour chaque pixel. Sans elle, l\'ordinateur ne pourrait afficher ni texte, ni image, ni interface.'
+                },
+                {
+                    question: 'Que signifie VRAM ?',
+                    options: [
+                        'Very Rapid Access Memory',
+                        'Video RAM (mémoire vidéo dédiée à la carte graphique)',
+                        'Virtual Random Access Memory',
+                        'Vector RAM',
+                        'Variable RAM'
+                    ],
+                    bonne: 1,
+                    explication: 'VRAM = Video RAM. C\'est la mémoire dédiée à la carte graphique. Elle stocke les textures, les modèles 3D, les images en cours de calcul. Plus la VRAM est grande (4, 8, 12, 16, 24 Go...), plus la carte peut afficher des scènes complexes (jeux en haute résolution, rendu 3D, IA).'
+                },
+                {
+                    question: 'Quelle est la différence entre carte graphique intégrée et carte graphique dédiée ?',
+                    options: [
+                        'Il n\'y a aucune différence',
+                        'L\'intégrée est dans le processeur (bureautique), la dédiée est une carte indépendante (jeux, 3D, IA)',
+                        'L\'intégrée est plus puissante',
+                        'La dédiée est moins chère',
+                        'L\'intégrée ne sert qu\'à imprimer'
+                    ],
+                    bonne: 1,
+                    explication: 'Une carte graphique intégrée est directement dans le processeur (ou une puce sur la carte mère). Elle suffit pour la bureautique, la navigation web, la lecture vidéo. Une carte graphique dédiée est une carte indépendante avec son propre GPU, sa propre VRAM et son propre refroidissement, branchée dans un port PCI Express. Elle est indispensable pour les jeux 3D récents, le montage vidéo, la 3D et l\'IA.'
+                },
+                {
+                    question: 'Que signifie "la résolution 1920×1080" d\'un écran ?',
+                    options: [
+                        'La taille physique en centimètres',
+                        'Le nombre de pixels horizontaux × verticaux',
+                        'La fréquence de rafraîchissement',
+                        'Le temps de réponse',
+                        'La consommation électrique'
+                    ],
+                    bonne: 1,
+                    explication: 'La résolution est le nombre de pixels que l\'écran peut afficher, en largeur × hauteur. 1920×1080 = Full HD, soit 1920 pixels horizontaux et 1080 pixels verticaux, soit un peu plus de 2 millions de pixels. Plus la résolution est élevée (4K = 3840×2160), plus l\'image est nette et détaillée, mais plus il faut une carte graphique puissante pour l\'alimenter.'
+                },
+                {
+                    question: 'Sur un ordinateur portable haut de gamme, pourquoi trouve-t-on souvent DEUX cartes graphiques ?',
+                    options: [
+                        'Pour faire joli',
+                        'L\'une intégrée (économe, pour la bureautique) et l\'autre dédiée (puissante, pour les jeux), avec bascule automatique',
+                        'Pour multiplier la résolution',
+                        'Parce que Windows l\'exige',
+                        'Pour imprimer plus vite'
+                    ],
+                    bonne: 1,
+                    explication: 'Les portables haut de gamme ont souvent DEUX cartes graphiques : une intégrée au processeur (très économe, utilisée pour la bureautique, la navigation, la lecture vidéo, pour préserver la batterie) et une carte dédiée (puissante, utilisée pour les jeux, la 3D, le montage vidéo). Le système d\'exploitation bascule automatiquement entre les deux selon les besoins du programme lancé.'
+                }
+            ]
+        },
+        {
+            id: 'chM1_l7',
+            titre: 'L\'alimentation et le refroidissement',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 7',
+            contenu: `
+<h3>L'alimentation électrique (PSU)</h3>
+<p>L'<strong>alimentation</strong> (en anglais <strong>PSU</strong> — Power Supply Unit) est le composant qui <strong>transforme le courant du secteur</strong> (220-240V alternatif) en <strong>courants continus basse tension</strong> utilisables par les composants de l'ordinateur (3,3V, 5V, 12V). Sans elle, rien ne fonctionne.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> L'alimentation, c'est comme un <strong>transformateur/adapateur de voyage</strong>. Le courant qui sort de la prise murale (220V, très dangereux) n'est pas utilisable directement par l'électronique. L'alimentation le convertit en petites tensions sûres (3,3V, 5V, 12V). C'est un composant essentiel mais souvent négligé : une mauvaise alimentation peut griller tout le reste.
+</div>
+
+<h3>Les caractéristiques d'une alimentation</h3>
+<ul>
+    <li><strong>Puissance (en watts)</strong> : indique la puissance maximale que l'alimentation peut fournir à l'ensemble des composants. Un ordinateur bureautique consomme 200-300W, un PC gamer 500-800W, une station de travail 1000W+.</li>
+    <li><strong>Certification 80 PLUS</strong> : indique le rendement de l'alimentation (Bronze, Silver, Gold, Platinum, Titanium). Plus le rendement est élevé, moins l'alimentation gaspille d'énergie en chaleur.</li>
+    <li><strong>Connecteurs</strong> : chaque alimentation fournit des connecteurs pour la carte mère (24 broches), le processeur (4 ou 8 broches), la carte graphique (6 ou 8 broches PCIe), les disques (SATA ou Molex)…</li>
+    <li><strong>Modularité</strong> : une alimentation "modulaire" permet de ne brancher que les câbles nécessaires, ce qui améliore la circulation de l'air. Une alimentation "non modulaire" a tous ses câbles attachés.</li>
+</ul>
+
+<h3>Pourquoi l'alimentation est-elle si importante ?</h3>
+<p>Beaucoup de débutants pensent que l'alimentation n'est pas importante et choisissent la moins chère. C'est une erreur coûteuse :</p>
+<ul>
+    <li><strong>Une alimentation sous-dimensionnée</strong> ne peut pas fournir assez de puissance, ce qui provoque des arrêts intempestifs, des redémarrages, ou des instabilités.</li>
+    <li><strong>Une alimentation bas de gamme</strong> fournit un courant "sale" (avec des variations), ce qui peut user prématurément les autres composants et provoquer des pannes étranges.</li>
+    <li><strong>Une alimentation défectueuse</strong> peut littéralement griller la carte mère, le processeur, la carte graphique, et tous les disques.</li>
+</ul>
+
+<div class="warning-note">
+    <strong>Règle d'or :</strong> Ne lésinez jamais sur l'alimentation. Une bonne alimentation certifiée 80 PLUS Bronze minimum, de marque reconnue (Corsair, Seasonic, Be Quiet, EVGA…), avec 100 à 200W de marge par rapport à la consommation réelle, durera des années sans problème. Une alimentation no-name à 20 € peut détruire un ordinateur à 2000 € en une seconde.
+</div>
+
+<h3>Le refroidissement</h3>
+<p>Tous les composants électroniques produisent de la <strong>chaleur</strong> en fonctionnant (surtout le processeur et la carte graphique). Si cette chaleur n'est pas évacuée, les composants surchauffent, ralentissent, plantent, et finissent par se détériorer. C'est tout l'enjeu du <strong>refroidissement</strong>.</p>
+
+<h3>Les différents systèmes de refroidissement</h3>
+
+<h4>1. Le refroidissement à air (le plus courant)</h4>
+<p>Un <strong>ventirad</strong> (ventilateur + radiateur) est posé sur le processeur. Le radiateur, fait d'ailettes métalliques (aluminium ou cuivre), absorbe la chaleur du processeur. Le ventilateur souffle l'air chaud hors du boîtier. C'est simple, fiable, et suffisant pour 90% des utilisations.</p>
+
+<h4>2. Le watercooling (refroidissement liquide)</h4>
+<p>Un <strong>watercooling</strong> (ou <strong>AIO</strong> — All-In-One) utilise un liquide caloporteur qui circule dans des tubes entre une pompe posée sur le processeur et un radiateur avec ventilateur. Le liquide transporte la chaleur du processeur vers le radiateur où elle est évacuée. Plus efficace que l'air pour les configurations puissantes, mais plus cher, plus complexe, et avec un risque (faible mais réel) de fuite.</p>
+
+<h4>3. Les ventilateurs de boîtier</h4>
+<p>En plus du ventilateur du processeur, le boîtier contient souvent <strong>plusieurs ventilateurs</strong> (à l'avant pour faire entrer l'air frais, à l'arrière et en haut pour évacuer l'air chaud). C'est ce qu'on appelle le <strong>flux d'air</strong> (airflow). Un bon flux d'air (entrée → sortie) maintient tous les composants à température raisonnable.</p>
+
+<h4>4. Les autres refroidissements</h4>
+<ul>
+    <li><strong>Dissipateur passif</strong> : un simple radiateur sans ventilateur (pour les composants peu puissants). Silencieux mais moins efficace.</li>
+    <li><strong>Refroidissement par effet Peltier</strong> : rare et inefficace en pratique.</li>
+    <li><strong>Refroidissement par azote liquide</strong> : extrême, réservé aux records d'overclocking, pas pour un usage quotidien.</li>
+</ul>
+
+<h3>La poussière : l'ennemi n°1</h3>
+<p>Avec le temps, la <strong>poussière</strong> s'accumule dans les ventilateurs, sur les radiateurs et dans les grilles. Elle bouche les passages d'air, réduit l'efficacité du refroidissement, et fait chauffer les composants. C'est la cause n°1 de surchauffe et de ralentissement sur un ordinateur de plus de 2 ans.</p>
+
+<p><strong>Que faire ?</strong></p>
+<ul>
+    <li><strong>Dépoussiérer</strong> l'ordinateur tous les 6 à 12 mois (soufflette d'air sec, pinceau doux, aspirateur en mode faible puissance)</li>
+    <li><strong>Ne jamais</strong> utiliser d'aspirateur puissant directement sur les composants (risque d'électricité statique et d'aspiration de petits éléments)</li>
+    <li><strong>Placer l'ordinateur</strong> dans un endroit sec et bien ventilé, pas au sol contre un mur</li>
+    <li><strong>Ne pas fumer</strong> à côté (la fumée encrasse les ventilateurs)</li>
+</ul>
+
+<h3>La pâte thermique</h3>
+<p>Entre le processeur et le radiateur, on applique de la <strong>pâte thermique</strong>, une graisse grise très conductrice de chaleur. Elle comble les micro-espaces entre les deux surfaces (qui ne sont jamais parfaitement lisses) et assure un bon transfert de chaleur. Avec le temps (5-10 ans), la pâte thermique sèche et perd son efficacité : on peut la remplacer. C'est une opération courante lors d'un dépoussiérage complet.</p>
+
+<div class="key-point">
+    <strong>À retenir :</strong> L'<strong>alimentation</strong> convertit le 220V du secteur en petites tensions pour les composants. Ne jamais négliger sa qualité. Le <strong>refroidissement</strong> évacue la chaleur produite par les composants : ventirad à air (courant), watercooling (puissant), ventilateurs de boîtier (flux d'air). La <strong>poussière</strong> est l'ennemi n°1 : dépoussiérer régulièrement. La <strong>pâte thermique</strong> assure le contact thermique entre processeur et radiateur.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Quel est le rôle de l\'alimentation d\'un ordinateur ?',
+                    options: [
+                        'Stocker les fichiers',
+                        'Convertir le courant du secteur (220V AC) en courants continus basse tension (3,3V, 5V, 12V) utilisables par les composants',
+                        'Refroidir le processeur',
+                        'Afficher les images',
+                        'Gérer Internet'
+                    ],
+                    bonne: 1,
+                    explication: 'L\'alimentation (PSU) transforme le courant alternatif 220-240V du secteur en courants continus basse tension (3,3V, 5V, 12V) utilisables par les composants électroniques. Sans elle, aucun composant ne peut fonctionner. C\'est un composant essentiel mais souvent négligé.'
+                },
+                {
+                    question: 'Pourquoi ne faut-il PAS choisir une alimentation bas de gamme ?',
+                    options: [
+                        'Parce qu\'elle est plus lourde',
+                        'Parce qu\'elle peut fournir un courant instable et griller les autres composants',
+                        'Parce qu\'elle est bruyante',
+                        'Parce qu\'elle ne fonctionne pas',
+                        'Ce n\'est pas important'
+                    ],
+                    bonne: 1,
+                    explication: 'Une alimentation bas de gamme fournit un courant "sale" (avec des variations, du bruit électrique) et peut être sous-dimensionnée. Cela peut user prématurément les autres composants, provoquer des pannes étranges, des arrêts intempestifs, voire littéralement griller la carte mère, le processeur, la carte graphique et les disques. Une bonne alimentation certifiée 80 PLUS Bronze minimum de marque reconnue est indispensable.'
+                },
+                {
+                    question: 'Quelle est la différence entre un refroidissement à air et un watercooling ?',
+                    options: [
+                        'Il n\'y a aucune différence',
+                        'Le refroidissement à air utilise un ventirad (ventilateur + radiateur), le watercooling fait circuler un liquide caloporteur',
+                        'Le watercooling est moins cher',
+                        'Le refroidissement à air est plus puissant',
+                        'Le watercooling ne fonctionne que sur les portables'
+                    ],
+                    bonne: 1,
+                    explication: 'Le refroidissement à air utilise un ventirad (ventilateur + radiateur à ailettes métalliques) posé sur le processeur : simple, fiable, suffisant pour 90% des configurations. Le watercooling fait circuler un liquide caloporteur entre une pompe (sur le processeur) et un radiateur (avec ventilateur) : plus efficace pour les configurations puissantes, mais plus cher, plus complexe, avec un faible risque de fuite.'
+                },
+                {
+                    question: 'Pourquoi la poussière est-elle un problème pour un ordinateur ?',
+                    options: [
+                        'Parce qu\'elle est salissante',
+                        'Parce qu\'elle bouche les ventilateurs et radiateurs, ce qui réduit l\'efficacité du refroidissement et fait chauffer les composants',
+                        'Parce qu\'elle attire les virus',
+                        'Parce qu\'elle ralentit Internet',
+                        'Ce n\'est pas un problème'
+                    ],
+                    bonne: 1,
+                    explication: 'La poussière s\'accumule dans les ventilateurs, sur les radiateurs et dans les grilles. Elle bouche les passages d\'air, réduit l\'efficacité du refroidissement et fait chauffer les composants. C\'est la cause n°1 de surchauffe et de ralentissement sur un ordinateur de plus de 2 ans. Il faut dépoussiérer tous les 6 à 12 mois avec une soufflette d\'air sec.'
+                },
+                {
+                    question: 'À quoi sert la pâte thermique ?',
+                    options: [
+                        'À coller le processeur au radiateur',
+                        'À améliorer le transfert de chaleur entre le processeur et le radiateur',
+                        'À isoler électriquement',
+                        'À décorer',
+                        'À faire du bruit'
+                    ],
+                    bonne: 1,
+                    explication: 'La pâte thermique est une graisse spéciale très conductrice de chaleur, appliquée entre le processeur et le radiateur. Elle comble les micro-espaces (les surfaces ne sont jamais parfaitement lisses) et assure un bon transfert thermique entre les deux. Sans elle, le radiateur n\'absorberait pas correctement la chaleur du processeur, qui chaufferait dangereusement. Elle sèche avec le temps (5-10 ans) et doit parfois être remplacée.'
+                }
+            ]
+        },
+        {
+            id: 'chM1_l8',
+            titre: 'Les périphériques : entrée, sortie, stockage',
+            sousTitre: 'Chapitre mémoire 1 — Leçon 8',
+            contenu: `
+<h3>Qu'est-ce qu'un périphérique ?</h3>
+<p>Un <strong>périphérique</strong> (en anglais <em>peripheral</em>) est un appareil connecté à l'ordinateur pour lui permettre de <strong>communiquer avec le monde extérieur</strong> : envoyer des informations (entrée), en recevoir (sortie), ou stocker des données. Ce sont tous les appareils que vous branchez à l'ordinateur : clavier, souris, écran, imprimante, scanner, disque externe, webcam, enceintes, micro, clé USB, manette de jeu, etc.</p>
+
+<p>On classe les périphériques en <strong>trois catégories</strong> :</p>
+<ul>
+    <li><strong>Périphériques d'entrée</strong> : envoient des informations <em>vers</em> l'ordinateur</li>
+    <li><strong>Périphériques de sortie</strong> : reçoivent des informations <em>de</em> l'ordinateur</li>
+    <li><strong>Périphériques d'entrée/sortie</strong> (ou mixtes) : les deux à la fois</li>
+</ul>
+
+<h3>1. Les périphériques d'entrée</h3>
+<p>Ils permettent à l'utilisateur d'envoyer des informations à l'ordinateur.</p>
+<ul>
+    <li><strong>Le clavier</strong> : permet de taper du texte, des chiffres, des commandes. C'est le périphérique d'entrée principal pour la plupart des usages.</li>
+    <li><strong>La souris</strong> : permet de pointer, cliquer, sélectionner, faire défiler. Une souris moderne a 2 à 5 boutons et une molette.</li>
+    <li><strong>Le scanner</strong> : numérise un document papier (texte, image) pour le transformer en fichier numérique.</li>
+    <li><strong>La webcam</strong> : capture des images vidéo (visioconférence, streaming).</li>
+    <li><strong>Le microphone</strong> : capture du son (voix, musique) pour l'enregistrer ou communiquer.</li>
+    <li><strong>Le lecteur d'empreintes / scanner d'iris</strong> : identifie l'utilisateur pour la sécurité.</li>
+    <li><strong>Les manettes de jeu (gamepads, joysticks)</strong> : pour les jeux vidéo.</li>
+    <li><strong>La tablette graphique</strong> : pour dessiner directement à l'écran (dessinateurs, graphistes).</li>
+</ul>
+
+<h3>2. Les périphériques de sortie</h3>
+<p>Ils permettent à l'ordinateur de restituer des informations à l'utilisateur.</p>
+<ul>
+    <li><strong>Le moniteur (écran)</strong> : affiche le texte, les images, les vidéos, les interfaces. C'est le périphérique de sortie principal aujourd'hui.</li>
+    <li><strong>L'imprimante</strong> : imprime des documents (texte, images) sur papier. Peut être à jet d'encre ou laser.</li>
+    <li><strong>Les enceintes / haut-parleurs</strong> : produisent du son (musique, voix, sons du système).</li>
+    <li><strong>Le casque audio</strong> : sortie sonore privée.</li>
+    <li><strong>Le vidéoprojecteur</strong> : projette l'image de l'écran sur un mur ou un grand écran.</li>
+    <li><strong>L'imprimante 3D</strong> : fabrique des objets physiques couche par couche à partir d'un modèle numérique.</li>
+</ul>
+
+<h3>3. Les périphériques d'entrée/sortie (mixtes)</h3>
+<p>Ils peuvent à la fois envoyer et recevoir des informations.</p>
+<ul>
+    <li><strong>L'écran tactile</strong> : affiche (sortie) ET détecte les touchers (entrée). C'est le périphérique principal des smartphones et tablettes.</li>
+    <li><strong>Le disque externe / clé USB</strong> : stocke (et donc peut recevoir ou envoyer des données).</li>
+    <li><strong>La carte réseau</strong> : envoie et reçoit des données via Internet ou le réseau local.</li>
+    <li><strong>Le modem / routeur</strong> : communique dans les deux sens avec Internet.</li>
+    <li><strong>L'imprimante multifonction</strong> : imprime (sortie) et scanne (entrée).</li>
+</ul>
+
+<h3>Les ports de connexion</h3>
+<p>Les périphériques se branchent sur l'ordinateur via des <strong>ports</strong> (ou <strong>connecteurs</strong>). Voici les principaux :</p>
+<ul>
+    <li><strong>USB-A</strong> : le port rectangulaire classique, très répandu (clés USB, souris, claviers, disques externes).</li>
+    <li><strong>USB-C</strong> : le port ovale moderne, réversible, qui tend à tout remplacer (charge, données, vidéo). Présent sur les ordinateurs récents, les smartphones, les tablettes.</li>
+    <li><strong>HDMI</strong> : pour brancher un écran, un vidéoprojecteur, une télévision. Transporte vidéo ET audio.</li>
+    <li><strong>DisplayPort</strong> : alternative à HDMI, surtout pour les écrans haute fréquence (gaming).</li>
+    <li><strong>Jack 3,5 mm</strong> : pour casque audio, enceintes, micro.</li>
+    <li><strong>Ethernet (RJ45)</strong> : pour la connexion Internet filaire (câble réseau).</li>
+    <li><strong>VGA / DVI</strong> : anciens connecteurs vidéo (remplacés par HDMI/DisplayPort).</li>
+    <li><strong>SD / microSD</strong> : pour les cartes mémoire photo/vidéo.</li>
+</ul>
+
+<h3>Le clavier : un peu plus en détail</h3>
+<p>Le clavier est organisé en <strong>touches</strong> regroupées par fonction :</p>
+<ul>
+    <li><strong>Touches alphanumériques</strong> : lettres A-Z, chiffres 0-9, ponctuation (pour taper du texte)</li>
+    <li><strong>Touches de fonction (F1 à F12)</strong> : raccourcis (F1 = aide, F5 = rafraîchir, F11 = plein écran…)</li>
+    <li><strong>Touches de modification</strong> : Ctrl, Alt, Maj (Shift), Windows/Cmd — utilisées en combinaison avec d'autres touches</li>
+    <li><strong>Touches de navigation</strong> : flèches, Début, Fin, Page précédente/suivante</li>
+    <li><strong>Pavé numérique</strong> : chiffres à droite (sur les claviers complets)</li>
+    <li><strong>Touches spéciales</strong> : Entrée, Retour arrière, Échap, Tabulation, Verrouillage majuscules</li>
+</ul>
+
+<p>La disposition des touches s'appelle <strong>AZERTY</strong> en France (première ligne A-Z-E-R-T-Y), <strong>QWERTY</strong> dans les pays anglophones, <strong>QWERTZ</strong> en Allemagne. Chaque pays a sa disposition, mais la logique reste la même.</p>
+
+<h3>La souris : les types principaux</h3>
+<ul>
+    <li><strong>Souris optique</strong> : utilise une LED infrarouge pour détecter le mouvement (le standard aujourd'hui).</li>
+    <li><strong>Souris laser</strong> : utilise un laser, plus précise, fonctionne sur plus de surfaces.</li>
+    <li><strong>Souris sans fil</strong> : communique par radiofréquence (Bluetooth ou dongle USB) ou par WiFi. Plus de câble mais batterie/pile à gérer.</li>
+    <li><strong>Souris ergonomique</strong> : forme spéciale pour réduire la fatigue (souris verticale, trackball).</li>
+    <li><strong>Souris gaming</strong> : capteur haute précision, boutons programmables, éclairage RGB.</li>
+</ul>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Un périphérique est un appareil connecté à l'ordinateur pour communiquer avec le monde extérieur. On classe en <strong>entrée</strong> (clavier, souris, micro, webcam, scanner), <strong>sortie</strong> (écran, imprimante, enceintes, vidéoprojecteur) et <strong>mixte</strong> (écran tactile, disque externe, réseau). Les <strong>ports</strong> principaux sont USB-A, USB-C, HDMI, DisplayPort, jack, Ethernet. Le clavier existe en AZERTY (France), QWERTY (anglophones), QWERTZ (Allemagne).
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Parmi ces périphériques, lequel est un périphérique d\'entrée ?',
+                    options: ['L\'imprimante', 'Le scanner', 'Les enceintes', 'Le vidéoprojecteur', 'Le moniteur'],
+                    bonne: 1,
+                    explication: 'Un périphérique d\'entrée envoie des informations VERS l\'ordinateur. Le scanner numérise un document papier et envoie l\'image à l\'ordinateur : c\'est donc une entrée. L\'imprimante, les enceintes, le vidéoprojecteur et le moniteur sont des sorties (l\'ordinateur leur envoie des données).'
+                },
+                {
+                    question: 'Que signifie "périphérique mixte" ?',
+                    options: [
+                        'Un périphérique qui n\'existe pas',
+                        'Un périphérique qui peut à la fois envoyer et recevoir des informations (entrée + sortie)',
+                        'Un périphérique sans fil',
+                        'Un périphérique pour les enfants',
+                        'Un périphérique en panne'
+                    ],
+                    bonne: 1,
+                    explication: 'Un périphérique mixte (ou d\'entrée/sortie) peut à la fois envoyer ET recevoir des informations. Exemples : un écran tactile (affiche = sortie, détecte les touchers = entrée), un disque externe (stocke et peut recevoir ou envoyer des données), une carte réseau (envoie et reçoit sur le réseau).'
+                },
+                {
+                    question: 'Quel port est le plus moderne et peut tout transporter (données, vidéo, charge) ?',
+                    options: ['VGA', 'USB-A', 'USB-C', 'PS/2', 'FireWire'],
+                    bonne: 2,
+                    explication: 'L\'USB-C (ou USB Type-C) est le port ovale réversible moderne, capable de transporter des données (jusqu\'à plusieurs Gb/s), de la vidéo (DisplayPort alternatif), de l\'audio, et de fournir de la puissance (jusqu\'à 240W avec USB Power Delivery). Il tend à remplacer tous les autres ports sur les ordinateurs récents, smartphones et tablettes.'
+                },
+                {
+                    question: 'Lequel de ces appareils est un périphérique de sortie ?',
+                    options: ['Le clavier', 'La souris', 'Le microphone', 'L\'imprimante', 'Le scanner'],
+                    bonne: 3,
+                    explication: 'Un périphérique de sortie reçoit des informations DE l\'ordinateur. L\'imprimante reçoit du texte ou des images pour les imprimer sur papier : c\'est une sortie. Le clavier, la souris, le micro et le scanner sont des entrées (ils envoient des données à l\'ordinateur).'
+                },
+                {
+                    question: 'Quelle est la disposition de clavier la plus courante en France ?',
+                    options: ['QWERTY', 'AZERTY', 'QWERTZ', 'DVORAK', 'ABCDE'],
+                    bonne: 1,
+                    explication: 'En France, la disposition de clavier la plus courante est AZERTY (les 6 premières lettres de la première ligne alphabétique sont A-Z-E-R-T-Y). Au Royaume-Uni et aux États-Unis, c\'est QWERTY. En Allemagne, c\'est QWERTZ. Ces dispositions viennent de contraintes historiques des machines à écrire.'
+                }
+            ]
+        }
+    ],
+    examen: [
+        { type: 'quiz', question: 'Quelles sont les 4 fonctions fondamentales d\'un ordinateur ?', options: ['Jouer, regarder, imprimer, dormir', 'Acquérir, traiter, stocker, restituer', 'Allumer, éteindre, redémarrer, dormir', 'Lire, écrire, copier, coller', 'Aucune de ces réponses'], bonne: 1 },
+        { type: 'quiz', question: 'Le mot "computer" vient du mot anglais :', options: ['Computer', 'Compute (calculer)', 'Compote', 'Compatir', 'Compter'], bonne: 1 },
+        { type: 'quiz', question: 'La principale différence entre un fixe et un portable est :', options: ['Le fixe n\'a pas d\'écran', 'Le portable est transportable avec batterie', 'Le fixe est plus lent', 'Le portable n\'a pas de processeur', 'Ils sont identiques'], bonne: 1 },
+        { type: 'quiz', question: 'La carte mère sert à :', options: ['Imprimer', 'Relier tous les composants entre eux', 'Refroidir', 'Afficher les images', 'Stocker les fichiers'], bonne: 1 },
+        { type: 'quiz', question: 'Le BIOS/UEFI sert à :', options: ['Jouer de la musique', 'Vérifier les composants et lancer le système au démarrage', 'Chauffer le processeur', 'Envoyer des emails', 'Imprimer'], bonne: 1 },
+        { type: 'quiz', question: 'La pile bouton de la carte mère sert à :', options: ['Alimenter le processeur', 'Garder l\'heure et les réglages du BIOS quand l\'ordinateur est débranché', 'Éclairer la carte', 'Connecter Internet', 'Refroidir'], bonne: 1 },
+        { type: 'quiz', question: 'Le CPU (processeur) est :', options: ['La mémoire temporaire', 'Le cerveau de l\'ordinateur qui exécute les instructions', 'L\'écran', 'Le disque dur', 'La carte graphique'], bonne: 1 },
+        { type: 'quiz', question: 'Que signifie 3 GHz pour un processeur ?', options: ['3 gigaoctets de mémoire', '3 milliards de cycles par seconde', '3 cœurs', '3 ventilateurs', '3 watts'], bonne: 1 },
+        { type: 'quiz', question: 'Un processeur 8 cœurs peut :', options: ['Avoir 8 ventilateurs', 'Effectuer jusqu\'à 8 tâches indépendantes en même temps', 'Avoir 8 Go de RAM', 'Peser 8 kilos', 'Avoir 8 écrans'], bonne: 1 },
+        { type: 'quiz', question: 'La RAM est une mémoire :', options: ['Permanente', 'Temporaire et volatile', 'Sans utilité', 'Réservée aux jeux', 'Uniquement pour la musique'], bonne: 1 },
+        { type: 'quiz', question: 'Que signifie RAM ?', options: ['Rapid Access Memory', 'Random Access Memory', 'Real Application Memory', 'Read And Modify', 'Random Application Module'], bonne: 1 },
+        { type: 'quiz', question: 'En 2025, combien de RAM minimum pour la bureautique ?', options: ['1 Go', '2 Go', '8 Go', '64 Go', '256 Go'], bonne: 2 },
+        { type: 'quiz', question: 'Le SSD se distingue du disque dur par :', options: ['Sa couleur', 'L\'absence de pièce mobile (mémoire flash)', 'Son prix plus bas', 'Sa capacité plus grande', 'Sa lenteur'], bonne: 1 },
+        { type: 'quiz', question: 'Lequel est le plus rapide ?', options: ['Un disque dur HDD', 'Un SSD NVMe', 'Une clé USB 2.0', 'Un CD-ROM', 'Une disquette'], bonne: 1 },
+        { type: 'quiz', question: 'Le rôle principal de la carte graphique est :', options: ['Stocker les données', 'Calculer et produire les images affichées à l\'écran', 'Gérer Internet', 'Alimenter l\'ordinateur', 'Refroidir le processeur'], bonne: 1 },
+        { type: 'quiz', question: 'Que signifie VRAM ?', options: ['Very Rapid Access Memory', 'Video RAM (mémoire dédiée à la carte graphique)', 'Virtual Random Access Memory', 'Vector RAM', 'Variable RAM'], bonne: 1 },
+        { type: 'quiz', question: 'L\'alimentation d\'un ordinateur sert à :', options: ['Stocker les fichiers', 'Convertir le 220V AC en courants continus basse tension (3,3V, 5V, 12V)', 'Refroidir', 'Afficher', 'Gérer Internet'], bonne: 1 },
+        { type: 'quiz', question: 'Le watercooling utilise :', options: ['De l\'air', 'Un liquide caloporteur', 'De l\'huile de moteur', 'Du sable', 'Du vide'], bonne: 1 },
+        { type: 'quiz', question: 'La poussière dans un ordinateur :', options: ['N\'a aucun effet', 'Réduit l\'efficacité du refroidissement et fait chauffer les composants', 'Améliore les performances', 'Rend l\'ordinateur plus rapide', 'Fait joli'], bonne: 1 },
+        { type: 'quiz', question: 'La pâte thermique sert à :', options: ['Coller le processeur', 'Améliorer le transfert de chaleur entre le processeur et le radiateur', 'Isoler électriquement', 'Décorer', 'Faire du bruit'], bonne: 1 },
+        { type: 'quiz', question: 'Parmi ces périphériques, lequel est une ENTRÉE ?', options: ['L\'imprimante', 'Le scanner', 'Les enceintes', 'Le vidéoprojecteur', 'Le moniteur'], bonne: 1 },
+        { type: 'quiz', question: 'Lequel est un périphérique de SORTIE ?', options: ['Le clavier', 'La souris', 'L\'imprimante', 'Le scanner', 'Le micro'], bonne: 2 },
+        { type: 'quiz', question: 'Un périphérique MIXTE :', options: ['N\'existe pas', 'Peut envoyer et recevoir (ex : écran tactile, disque externe, réseau)', 'Est réservé aux jeux', 'Est toujours sans fil', 'N\'a pas de câble'], bonne: 1 },
+        { type: 'quiz', question: 'Le port moderne qui peut tout transporter (données, vidéo, charge) est :', options: ['VGA', 'USB-A', 'USB-C', 'PS/2', 'FireWire'], bonne: 2 },
+        { type: 'quiz', question: 'La disposition de clavier la plus courante en France est :', options: ['QWERTY', 'AZERTY', 'QWERTZ', 'DVORAK', 'ABCDE'], bonne: 1 }
+    ]
+}
 
 ]; /* Fin de COURS_DATA */
-    
 /* ============================================================
    RENDU DES CHAPITRES (dashboard)
    ============================================================ */
