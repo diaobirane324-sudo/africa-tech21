@@ -8482,7 +8482,7 @@ function ouvrirChapitrePourMoi(chapitreId) {
     }
 
     // Appelle la fonction existante
-    ouvrirChapitre(chapitreId);
+    ouvrirChapitreBase(chapitreId);
 }
 
 /* ============================================================
@@ -8511,13 +8511,10 @@ window.majStats = majStatsPourMoi;
    ============================================================ */
 window.addEventListener('load', () => {
     // Après identification, on active le bouton mémoire et on rafraîchit
-    const observer = new MutationObserver(() => {
-        if (membreActuel && $('mainScreen').classList.contains('active')) {
-            activerBoutonMemoire();
-            renderChapitres();
-        }
-    });
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    if (membreActuel) {
+        activerBoutonMemoire();
+        renderChapitres();
+    }
 });
 /* ============================================================
    FIN DU SCRIPT
