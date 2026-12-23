@@ -8079,7 +8079,7 @@ window.fermerOverlayGenerique = fermerOverlayGenerique;
 /* Détection d'un débutant : ID commence par AT21_DBT */
 function estDebutant() {
     if (!membreActuel) return false;
-    const id = String(membreActuel.id || '').toUpperCase();
+    const id = String(membreActuel.member_id || membreActuel.id || '').toUpperCase();
     return id.startsWith('AT21_DBT');
 }
 
