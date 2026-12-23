@@ -6406,15 +6406,6 @@ function reprendreParcours() {
 function ouvrirChapitreBase(chapitreId) {
     const ch = getChapitre(chapitreId);
     if (!ch) return;
-
-    const statut = getStatutChapitre(chapitreId);
-    if (statut === 'locked') {
-        afficherOverlay('Chapitre verrouillé', 'Vous devez d\'abord réussir l\'examen du chapitre précédent.', 'warning', [
-            { label: 'Compris', class: 'primary', onClick: fermerOverlayGenerique }
-        ]);
-        return;
-    }
-
     chapitreActuel = ch;
     dernierChapitreVu = chapitreId;
 
