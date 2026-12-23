@@ -5004,6 +5004,1299 @@ void loop() {
         { type: 'quiz', question: 'La disposition de clavier la plus courante en France est :', options: ['QWERTY', 'AZERTY', 'QWERTZ', 'DVORAK', 'ABCDE'], bonne: 1 }
     ]
 }
+,
+
+/* ============================================================
+   CHAPITRE M2 — L'INFORMATIQUE DE BASE (vrais débutants)
+   Section « Rafraîchir la mémoire »
+   ============================================================ */
+{
+    id: 'chM2', numero: 102, avance: false, memoire: true,
+    titre: 'L\'informatique de base — pour vrais débutants',
+    description: 'Vous n\'avez jamais touché un ordinateur ? Ce chapitre est pour vous. Vous allez apprendre, pas à pas, comme à un enfant de 5 ans, ce qu\'est un ordinateur, comment on s\'en sert, comment on range ses fichiers, comment on écrit sans clavier, comment on se protège sur Internet. À la fin, plus rien ne vous fera peur.',
+    noteRequise: 15,
+    lecons: [
+        {
+            id: 'chM2_l1',
+            titre: 'C\'est quoi un ordinateur ? (version simple)',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 1',
+            contenu: `
+<h3>Une machine qui obéit à des ordres</h3>
+<p>Un <strong>ordinateur</strong>, c'est une machine qui peut faire beaucoup de choses : écrire du texte, dessiner, jouer de la musique, montrer des vidéos, calculer, jouer à des jeux, parler à des gens à l'autre bout du monde.</p>
+
+<p>Mais attention : un ordinateur <strong>ne fait rien tout seul</strong>. Il attend que quelqu'un lui dise quoi faire. C'est <strong>toi</strong> qui lui donnes les ordres.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> Pense à un chien bien dressé. Le chien sait s'asseoir, donner la patte, faire le mort. Mais il ne le fait que si tu lui dis « assis ! » ou « la patte ! ». L'ordinateur, c'est pareil : il sait faire plein de choses, mais il attend tes ordres.
+</div>
+
+<h3>À quoi ressemble un ordinateur ?</h3>
+<p>Un ordinateur, ce n'est pas un seul objet. C'est un <strong>ensemble de plusieurs objets</strong> qui travaillent ensemble :</p>
+<ul>
+    <li><strong>L'écran</strong> : c'est la télé qui te montre les images, les textes, les vidéos.</li>
+    <li><strong>Le clavier</strong> : c'est le rectangle avec toutes les petites touches. Tu appuies dessus pour écrire.</li>
+    <li><strong>La souris</strong> : c'est le petit objet que tu tiens dans la main. Tu la bouges pour déplacer un petit pointeur sur l'écran.</li>
+    <li><strong>Le boîtier (ou la tour)</strong> : c'est la grande boîte qui contient « le cerveau » de l'ordinateur. Sur un ordinateur portable, cette boîte est collée à l'écran.</li>
+</ul>
+
+<h3>Les 3 types d'ordinateurs que tu peux voir</h3>
+
+<h4>1. L'ordinateur de bureau (ou « fixe »)</h4>
+<p>Il reste toujours à la même place, sur une table. Il a un grand écran séparé, un clavier séparé, une souris séparée, et une grande boîte à côté.</p>
+
+<h4>2. L'ordinateur portable (ou « laptop »)</h4>
+<p>C'est un seul objet qu'on peut emporter partout. L'écran est attaché au clavier, et il y a une batterie pour l'utiliser sans être branché.</p>
+
+<h4>3. La tablette et le téléphone</h4>
+<p>Ce sont aussi des ordinateurs, mais plus petits ! Ton téléphone peut faire presque tout ce qu'un ordinateur fait. On les appelle parfois « smartphones » (téléphones intelligents) ou « tablettes ».</p>
+
+<h3>Ce que l'ordinateur ne sait pas faire</h3>
+<p>Attention ! L'ordinateur n'est pas magique. Il ne peut pas :</p>
+<ul>
+    <li><strong>Penser tout seul</strong> : il faut lui dire quoi faire.</li>
+    <li><strong>Avoir des émotions</strong> : il ne ressent rien, ni joie ni tristesse.</li>
+    <li><strong>Deviner</strong> : si tu ne lui dis pas ce que tu veux, il ne peut pas le savoir.</li>
+    <li><strong>Apprendre par lui-même</strong> (sauf si on l'a programmé pour ça, comme l'intelligence artificielle).</li>
+</ul>
+
+<h3>Les 4 choses que l'ordinateur sait faire</h3>
+<p>Tout ordinateur, même le plus simple, sait faire exactement 4 choses :</p>
+<ol>
+    <li><strong>Recevoir</strong> des informations (quand tu appuies sur une touche, quand tu parles dans le micro, quand tu branches une clé USB…)</li>
+    <li><strong>Calculer</strong> avec ces informations (additionner, comparer, transformer)</li>
+    <li><strong>Garder</strong> ces informations (dans sa mémoire)</li>
+    <li><strong>Montrer</strong> le résultat (sur l'écran, dans les enceintes, sur l'imprimante)</li>
+</ol>
+
+<p>C'est tout ! Les jeux vidéo, les vidéos YouTube, les messages WhatsApp, les photos… tout cela n'est que « recevoir, calculer, garder, montrer » des informations.</p>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Un ordinateur est une machine qui obéit à des ordres. Il ne fait rien tout seul. Il existe en plusieurs formes : fixe, portable, tablette, téléphone. Il sait faire 4 choses : recevoir, calculer, garder, montrer.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Un ordinateur peut-il faire quelque chose tout seul, sans qu\'on lui dise quoi faire ?',
+                    options: [
+                        'Oui, toujours',
+                        'Non, il attend toujours qu\'on lui donne des ordres',
+                        'Oui, s\'il est neuf',
+                        'Oui, la nuit',
+                        'Seulement s\'il est branché'
+                    ],
+                    bonne: 1,
+                    explication: 'Un ordinateur ne fait RIEN tout seul : il attend toujours que quelqu\'un (toi, ou un programme que tu as lancé) lui dise quoi faire. C\'est pour cela qu\'il faut cliquer sur des boutons, taper au clavier, ou lancer un programme pour qu\'il se passe quelque chose.'
+                },
+                {
+                    question: 'Lequel de ces objets est un ordinateur ?',
+                    options: [
+                        'Un grille-pain',
+                        'Un téléphone portable moderne',
+                        'Une chaise',
+                        'Un ballon',
+                        'Une cuillère'
+                    ],
+                    bonne: 1,
+                    explication: 'Un téléphone portable moderne (smartphone) est un véritable ordinateur miniature : il a un processeur, de la mémoire, un écran tactile, il peut recevoir, calculer, garder, montrer des informations. Il est juste plus petit qu\'un ordinateur classique.'
+                },
+                {
+                    question: 'Parmi ces 4 choses, laquelle un ordinateur NE SAIT PAS FAIRE ?',
+                    options: [
+                        'Recevoir des informations',
+                        'Calculer',
+                        'Garder des informations',
+                        'Deviner ce que tu penses sans que tu le dises',
+                        'Montrer des résultats sur l\'écran'
+                    ],
+                    bonne: 3,
+                    explication: 'Un ordinateur ne peut pas lire dans les pensées ni deviner ce que tu veux s\'il n\'a pas d\'information. Il faut lui dire ce qu\'il doit faire (par le clavier, la souris, la voix, un programme). C\'est pour cela qu\'on dit qu\'il "exécute" des instructions.'
+                },
+                {
+                    question: 'Comment appelle-t-on le grand objet qui reste toujours sur une table et qui a un écran, un clavier et une souris séparés ?',
+                    options: [
+                        'Un ordinateur portable',
+                        'Une tablette',
+                        'Un ordinateur de bureau (fixe)',
+                        'Un téléphone',
+                        'Un grille-pain'
+                    ],
+                    bonne: 2,
+                    explication: 'Un ordinateur de bureau (ou "fixe") reste à la même place sur une table. Il est composé de plusieurs éléments séparés : un écran, un clavier, une souris, et une tour (boîtier) qui contient le cerveau de l\'ordinateur.'
+                },
+                {
+                    question: 'Un ordinateur peut-il ressentir de la joie ou de la tristesse ?',
+                    options: [
+                        'Oui, quand il est content',
+                        'Non, il n\'a pas d\'émotions',
+                        'Oui, s\'il a une âme',
+                        'Oui, quand on lui parle gentiment',
+                        'Seulement le week-end'
+                    ],
+                    bonne: 1,
+                    explication: 'Un ordinateur est une machine électronique : il n\'a ni conscience ni émotions. Il exécute des calculs et des instructions. Quand on dit "l\'ordinateur est content" ou "il est triste", c\'est une façon de parler, pas une réalité : il ne ressent rien.'
+                }
+            ]
+        },
+        {
+            id: 'chM2_l2',
+            titre: 'L\'écran, le clavier et la souris',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 2',
+            contenu: `
+<h3>L'écran : les yeux de l'ordinateur</h3>
+<p>L'<strong>écran</strong> est la partie de l'ordinateur qui te montre tout : les textes, les images, les vidéos, les jeux, les boutons. C'est comme la télé, mais en plus petit et en plus précis.</p>
+
+<p>Sur l'écran, tu vois :</p>
+<ul>
+    <li><strong>Le fond</strong> (appelé <em>bureau</em> ou <em>desktop</em>) : une image qui ressemble à un paysage ou à un motif.</li>
+    <li><strong>Des petites images avec des noms</strong> (appelées <em>icônes</em>) : elles représentent des programmes ou des fichiers. Clique deux fois dessus pour les ouvrir.</li>
+    <li><strong>Une barre en bas</strong> (appelée <em>barre des tâches</em> sur Windows) : elle contient le bouton Démarrer, la liste des programmes ouverts, l'heure, et d'autres petites icônes.</li>
+    <li><strong>Le pointeur de la souris</strong> : une petite flèche blanche (souvent) qui bouge quand tu bouges la souris.</li>
+</ul>
+
+<div class="analogy">
+    <strong>Analogie :</strong> L'écran, c'est comme <strong>une fenêtre</strong> entre toi et l'ordinateur. Tu ne peux pas toucher ce qui est dans l'ordinateur, mais à travers la fenêtre, tu peux le voir. Plus la fenêtre est grande (grand écran), plus tu vois de choses facilement.
+</div>
+
+<h3>Le clavier : la bouche de l'ordinateur</h3>
+<p>Le <strong>clavier</strong> est la partie avec toutes les touches. Il te permet de <strong>parler à l'ordinateur</strong> : écrire du texte, taper des nombres, donner des ordres (raccourcis clavier).</p>
+
+<p>Sur un clavier, tu trouves :</p>
+<ul>
+    <li><strong>Les lettres</strong> : A, B, C... en bas (comme sur un clavier de machine à écrire)</li>
+    <li><strong>Les chiffres</strong> : 1, 2, 3... en haut</li>
+    <li><strong>La barre d'espace</strong> : la longue touche tout en bas (pour faire un espace entre les mots)</li>
+    <li><strong>Les touches Entrée</strong> (souvent un grand « ↵ » à droite) : pour valider ou aller à la ligne</li>
+    <li><strong>La touche Retour arrière</strong> (souvent « ⌫ » en haut) : pour effacer la lettre avant le curseur</li>
+    <li><strong>La touche Maj (ou Shift)</strong> : pour faire une majuscule (maintenir Maj + lettre)</li>
+    <li><strong>La touche Échap (Esc)</strong> : pour annuler ou fermer</li>
+    <li><strong>La touche Ctrl</strong> et <strong>Alt</strong> : pour les raccourcis (Ctrl+C copier, Ctrl+V coller, etc.)</li>
+</ul>
+
+<h3>La souris : les mains de l'ordinateur</h3>
+<p>La <strong>souris</strong> est le petit objet que tu tiens dans la main droite (ou gauche, si tu es gaucher). Elle te permet de <strong>pointer</strong>, <strong>cliquer</strong>, <strong>sélectionner</strong> et <strong>faire défiler</strong>.</p>
+
+<p>Sur une souris, tu as :</p>
+<ul>
+    <li><strong>Le clic gauche</strong> : sert à sélectionner, ouvrir, cliquer sur des boutons</li>
+    <li><strong>Le clic droit</strong> : ouvre un menu avec des options (par exemple « Copier », « Coller », « Supprimer »)</li>
+    <li><strong>La molette</strong> (au milieu) : sert à faire défiler le contenu de haut en bas (pour voir plus de choses à l'écran)</li>
+</ul>
+
+<h3>Comment faire pour déplacer le pointeur ?</h3>
+<p>Tu <strong>bouges la souris sur la table</strong>, et en même temps le pointeur (la petite flèche blanche) <strong>bouge à l'écran</strong>. C'est aussi simple que ça.</p>
+
+<h3>Comment faire pour ouvrir un programme ?</h3>
+<ol>
+    <li><strong>Déplace</strong> le pointeur sur l'icône du programme (avec la souris)</li>
+    <li><strong>Clique deux fois rapidement</strong> sur le bouton gauche de la souris (on appelle ça « double-clic »)</li>
+    <li>Le programme s'ouvre dans une fenêtre au milieu de l'écran</li>
+</ol>
+
+<h3>Comment faire pour fermer un programme ?</h3>
+<ul>
+    <li>Clique sur le petit « <strong>X</strong> » en haut à droite de la fenêtre du programme</li>
+    <li>Ou appuie sur les touches <strong>Alt + F4</strong> en même temps</li>
+</ul>
+
+<h3>Les raccourcis utiles à connaître</h3>
+<p>Un <strong>raccourci clavier</strong>, c'est une combinaison de touches qui remplace un clic de souris. Voici les 4 plus utiles :</p>
+<ul>
+    <li><strong>Ctrl + C</strong> : <em>copier</em> (garder en mémoire ce qui est sélectionné)</li>
+    <li><strong>Ctrl + V</strong> : <em>coller</em> (mettre ce qui est en mémoire à l'endroit où tu es)</li>
+    <li><strong>Ctrl + Z</strong> : <em>annuler</em> la dernière action (super utile si tu effaces par erreur !)</li>
+    <li><strong>Ctrl + S</strong> : <em>enregistrer</em> (sauvegarder le fichier en cours)</li>
+</ul>
+
+<div class="warning-note">
+    <strong>Attention :</strong> Pour faire un raccourci clavier, il faut <strong>maintenir la première touche appuyée</strong> (Ctrl) et appuyer sur la deuxième (C). Si tu appuies sur les deux en même temps sans maintenir, ça ne marche pas. C'est une des choses les plus importantes à comprendre au début.
+</div>
+
+<h3>Le pavé tactile (touchpad) sur un ordinateur portable</h3>
+<p>Sur un ordinateur portable, il n'y a souvent pas de souris séparée. À la place, il y a un <strong>pavé tactile</strong> (touchpad) sous le clavier : c'est une surface plate que tu touches avec ton doigt. Tu fais glisser ton doigt pour déplacer le pointeur, tu tapes une fois pour cliquer, deux fois pour double-cliquer.</p>
+
+<div class="key-point">
+    <strong>À retenir :</strong> L'<strong>écran</strong> montre (texte, images, vidéos). Le <strong>clavier</strong> permet d'écrire. La <strong>souris</strong> permet de pointer et cliquer. Pour ouvrir un programme : double-clic sur l'icône. Pour le fermer : clic sur le X en haut à droite. Les 4 raccourcis essentiels : Ctrl+C (copier), Ctrl+V (coller), Ctrl+Z (annuler), Ctrl+S (enregistrer). Pour faire un raccourci : maintenir la première touche + appuyer sur la deuxième.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'À quoi sert l\'écran d\'un ordinateur ?',
+                    options: [
+                        'À écrire du texte',
+                        'À montrer les textes, images, vidéos et interfaces',
+                        'À faire du bruit',
+                        'À imprimer',
+                        'À refroidir l\'ordinateur'
+                    ],
+                    bonne: 1,
+                    explication: 'L\'écran est la partie de l\'ordinateur qui AFFICHE : les textes, les images, les vidéos, les jeux, les boutons sur lesquels on clique. C\'est le périphérique de sortie principal. Sans écran, on ne verrait rien de ce que fait l\'ordinateur.'
+                },
+                {
+                    question: 'Comment fait-on pour ouvrir un programme sur un ordinateur ?',
+                    options: [
+                        'On appuie sur n\'importe quelle touche',
+                        'On clique une fois sur l\'icône',
+                        'On double-clique sur l\'icône du programme',
+                        'On éteint et on rallume',
+                        'On souffle sur l\'écran'
+                    ],
+                    bonne: 2,
+                    explication: 'Pour ouvrir un programme, on place le pointeur de la souris sur son icône, puis on fait un DOUBLE-CLIC (deux clics rapides du bouton gauche de la souris). Sur un écran tactile, on tape deux fois rapidement sur l\'icône.'
+                },
+                {
+                    question: 'Que fait Ctrl+C ?',
+                    options: [
+                        'Éteint l\'ordinateur',
+                        'Copie ce qui est sélectionné (met une copie en mémoire)',
+                        'Ferme la fenêtre',
+                        'Change la couleur de l\'écran',
+                        'Augmente le son'
+                    ],
+                    bonne: 1,
+                    explication: 'Ctrl+C sert à COPIER. On sélectionne d\'abord un texte ou un fichier, puis on appuie sur Ctrl+C : une copie est gardée en mémoire. Ensuite Ctrl+V (coller) permet de la mettre ailleurs. C\'est un des raccourcis les plus utilisés au quotidien.'
+                },
+                {
+                    question: 'Que fait Ctrl+V ?',
+                    options: [
+                        'Copie',
+                        'Colle ce qui a été copié',
+                        'Annule la dernière action',
+                        'Enregistre le fichier',
+                        'Ferme l\'ordinateur'
+                    ],
+                    bonne: 1,
+                    explication: 'Ctrl+V sert à COLLER. Après avoir copié quelque chose (avec Ctrl+C), on place le curseur là où on veut le mettre, puis on appuie sur Ctrl+V pour y mettre la copie. C\'est le duo gagnant : Ctrl+C puis Ctrl+V.'
+                },
+                {
+                    question: 'Comment faire un raccourci clavier comme Ctrl+C ?',
+                    options: [
+                        'Appuyer sur C, puis sur Ctrl, un peu après',
+                        'Maintenir Ctrl appuyé et appuyer sur C en même temps',
+                        'Appuyer sur Ctrl deux fois',
+                        'Appuyer sur C trois fois',
+                        'Écrire "Ctrl+C" avec les lettres'
+                    ],
+                    bonne: 1,
+                    explication: 'Pour faire un raccourci clavier, il faut MAINTENIR la première touche enfoncée (ici Ctrl) avec un doigt, puis appuyer sur la deuxième touche (C) avec un autre doigt, puis relâcher les deux. C\'est comme tenir la porte ouverte pour laisser passer quelqu\'un : tu maintiens Ctrl appuyé pour "ouvrir la porte", puis tu appuies sur C.'
+                }
+            ]
+        },
+        {
+            id: 'chM2_l3',
+            titre: 'Les fichiers et les dossiers',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 3',
+            contenu: `
+<h3>C'est quoi un fichier ?</h3>
+<p>Un <strong>fichier</strong>, c'est un « paquet » d'informations enregistré sur l'ordinateur. Imagine que tu écris une lettre sur du papier : cette lettre, c'est un fichier. Une photo, un morceau de musique, une vidéo, un texte, un dessin : tout cela est stocké dans des fichiers.</p>
+
+<p>Chaque fichier a trois choses importantes :</p>
+<ul>
+    <li><strong>Un nom</strong> : c'est le nom que tu lui donnes (par exemple « ma-lettre »)</li>
+    <li><strong>Une extension</strong> : c'est la partie après le point (par exemple « .docx » pour un document Word, « .jpg » pour une photo, « .mp3 » pour une musique)</li>
+    <li><strong>Un contenu</strong> : c'est ce qu'il y a dedans (le texte, l'image, le son…)</li>
+</ul>
+
+<h3>Les types de fichiers les plus courants</h3>
+<ul>
+    <li><strong>.txt</strong> : un texte simple (dans le Bloc-notes)</li>
+    <li><strong>.docx</strong> : un document Microsoft Word</li>
+    <li><strong>.pdf</strong> : un document figé (qu'on peut lire partout mais pas modifier facilement)</li>
+    <li><strong>.jpg</strong> ou <strong>.png</strong> : une photo ou une image</li>
+    <li><strong>.mp3</strong> ou <strong>.wav</strong> : un fichier audio (musique, voix)</li>
+    <li><strong>.mp4</strong> ou <strong>.avi</strong> : une vidéo</li>
+    <li><strong>.xlsx</strong> : un tableur Microsoft Excel (tableau avec des chiffres)</li>
+    <li><strong>.pptx</strong> : une présentation PowerPoint</li>
+    <li><strong>.zip</strong> ou <strong>.rar</strong> : une « archive » (plusieurs fichiers compressés ensemble)</li>
+    <li><strong>.exe</strong> : un programme (à ne pas ouvrir si on ne sait pas ce que c'est)</li>
+</ul>
+
+<div class="analogy">
+    <strong>Analogie :</strong> Un fichier, c'est comme une <strong>boîte</strong> dans un entrepôt. Le nom du fichier, c'est l'étiquette sur la boîte (« vaisselle », « livres », « hiver »). L'extension, c'est la couleur de la boîte qui indique ce qu'il y a dedans (rouge = photos, bleu = documents, vert = musiques). Le contenu, c'est ce qu'il y a réellement dans la boîte.
+</div>
+
+<h3>C'est quoi un dossier ?</h3>
+<p>Un <strong>dossier</strong> (ou <em>folder</em> en anglais), c'est un « classeur » dans lequel on peut <strong>ranger plusieurs fichiers</strong>. Sur l'écran, il apparaît comme une petite image de dossier jaune (souvent).</p>
+
+<p>On peut mettre :</p>
+<ul>
+    <li>Des fichiers dans un dossier</li>
+    <li>Des dossiers dans un dossier (un dossier dans un dossier, comme des poupées russes)</li>
+</ul>
+
+<h3>Une image pour comprendre : l'arborescence</h3>
+<p>Sur un ordinateur, tout est rangé comme un <strong>arbre</strong> : un tronc, des branches, des feuilles. Voici comment ça marche sous Windows :</p>
+
+<pre>Ce PC (le tronc)
+├── Bureau (une branche : ce que tu vois sur l'écran)
+│   ├── ma-lettre.docx (une feuille)
+│   └── photo-vacances.jpg (une feuille)
+├── Documents (une branche)
+│   ├── factures (une branche plus petite)
+│   │   └── facture-edf.pdf
+│   └── notes.txt
+├── Images (une branche)
+│   └── anniversaire.jpg
+├── Musique (une branche)
+│   └── chanson-preferee.mp3
+├── Vidéos (une branche)
+│   └── film.mp4
+└── Téléchargements (une branche : où arrivent les fichiers téléchargés)</pre>
+
+<h3>Les dossiers par défaut (Windows et Mac)</h3>
+<p>Sur Windows, tu as par défaut ces dossiers dans « Ce PC » :</p>
+<ul>
+    <li><strong>Bureau</strong> : ce que tu vois sur l'écran principal</li>
+    <li><strong>Documents</strong> : pour les textes, feuilles de calcul, présentations</li>
+    <li><strong>Images</strong> : pour les photos et dessins</li>
+    <li><strong>Musique</strong> : pour les chansons et sons</li>
+    <li><strong>Vidéos</strong> : pour les vidéos et films</li>
+    <li><strong>Téléchargements</strong> : où arrivent tout ce que tu télécharges depuis Internet</li>
+</ul>
+
+<p>Sur Mac, c'est pareil mais avec des noms anglais : Desktop (bureau), Documents, Pictures (images), Music (musique), Movies (vidéos), Downloads (téléchargements).</p>
+
+<h3>Comment créer un dossier ?</h3>
+<ol>
+    <li><strong>Va</strong> dans l'endroit où tu veux créer le dossier (par exemple Bureau)</li>
+    <li><strong>Fais un clic droit</strong> sur un endroit vide (avec le bouton droit de la souris)</li>
+    <li><strong>Choisis « Nouveau »</strong>, puis <strong>« Dossier »</strong></li>
+    <li><strong>Tape</strong> le nom que tu veux donner au dossier</li>
+    <li><strong>Appuie sur Entrée</strong> pour valider</li>
+</ol>
+
+<h3>Comment renommer un fichier ou un dossier ?</h3>
+<ol>
+    <li><strong>Clic droit</strong> sur le fichier ou dossier</li>
+    <li><strong>Choisis « Renommer »</strong></li>
+    <li><strong>Tape</strong> le nouveau nom</li>
+    <li><strong>Appuie sur Entrée</strong></li>
+</ol>
+
+<h3>Comment déplacer un fichier dans un dossier ?</h3>
+<p>Il y a deux méthodes :</p>
+<ol>
+    <li><strong>Méthode 1 : le glisser-déposer</strong>. Tu cliques sur le fichier (bouton gauche), tu MAINTIENS le bouton enfoncé, tu déplaces la souris vers le dossier, puis tu relâches le bouton. Le fichier va dans le dossier.</li>
+    <li><strong>Méthode 2 : couper-coller</strong>. Tu cliques sur le fichier, tu appuies sur <strong>Ctrl+X</strong> (couper), tu vas dans le dossier, puis tu appuies sur <strong>Ctrl+V</strong> (coller). Le fichier se déplace.</li>
+</ol>
+
+<h3>Comment supprimer un fichier ?</h3>
+<ol>
+    <li><strong>Clic droit</strong> sur le fichier</li>
+    <li><strong>Choisis « Supprimer »</strong> (ou appuie sur la touche <strong>Suppr</strong> du clavier)</li>
+    <li>Le fichier va dans la <strong>corbeille</strong> (une poubelle dans laquelle on peut encore récupérer ce qu\'on a jeté)</li>
+</ol>
+
+<p>Pour <strong>récupérer</strong> un fichier supprimé par erreur : ouvre la corbeille, clic droit sur le fichier, choisis « Restaurer ». Pour <strong>vider</strong> la corbeille définitivement : clic droit sur la corbeille, « Vider la corbeille ». Attention : après avoir vidé la corbeille, les fichiers sont perdus.</p>
+
+<div class="warning-note">
+    <strong>Attention :</strong> Ne supprime jamais un fichier dont tu ne connais pas le contenu. Si tu supprimes un fichier du système (dans <code>C:\Windows</code> par exemple), tu peux empêcher l\'ordinateur de fonctionner. Ne touche pas aux dossiers système si tu ne sais pas ce que tu fais.
+</div>
+
+<h3>Où sont mes fichiers quand je les enregistre ?</h3>
+<p>Quand tu crées un document (dans Word, par exemple) et que tu fais <strong>Ctrl+S</strong> (enregistrer), une fenêtre s'ouvre et te demande <strong>où</strong> tu veux l'enregistrer et <strong>comment</strong> tu veux l'appeler. Par défaut, ce sera souvent dans <em>Documents</em> ou <em>Bureau</em>. Tu peux choisir un autre dossier. <strong>Retiens bien où tu l'as mis</strong> pour le retrouver plus tard !</p>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Un <strong>fichier</strong> est un paquet d'informations (texte, image, son, vidéo) avec un nom et une extension. Un <strong>dossier</strong> est un classeur qui range plusieurs fichiers. Sur l'ordinateur, tout est organisé en <strong>arbre</strong> (Ce PC → dossiers → sous-dossiers → fichiers). Les dossiers par défaut : Bureau, Documents, Images, Musique, Vidéos, Téléchargements. Pour créer/renommer : clic droit → Nouveau/Renommer. Pour déplacer : glisser-déposer ou Ctrl+X puis Ctrl+V. Pour supprimer : clic droit → Supprimer (va dans la corbeille).
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Qu\'est-ce qu\'un fichier ?',
+                    options: [
+                        'Un objet physique',
+                        'Un paquet d\'informations enregistré sur l\'ordinateur (texte, image, son…)',
+                        'Un bouton du clavier',
+                        'Une icône sur l\'écran',
+                        'Une marque d\'ordinateur'
+                    ],
+                    bonne: 1,
+                    explication: 'Un fichier est un "paquet" d\'informations enregistré sur l\'ordinateur : un texte, une photo, une musique, une vidéo, un programme. Chaque fichier a un nom, une extension (qui indique son type) et un contenu.'
+                },
+                {
+                    question: 'À quoi sert un dossier ?',
+                    options: [
+                        'À ranger plusieurs fichiers ensemble',
+                        'À imprimer',
+                        'À jouer de la musique',
+                        'À éteindre l\'ordinateur',
+                        'À faire des calculs'
+                    ],
+                    bonne: 0,
+                    explication: 'Un dossier est un "classeur" qui permet de RANGER plusieurs fichiers ensemble pour s\'y retrouver. On peut mettre des fichiers dedans, et même d\'autres dossiers dedans (comme des poupées russes). Sans dossiers, tous les fichiers seraient mélangés sur l\'écran, ce serait un vrai bazar.'
+                },
+                {
+                    question: 'Quelle est l\'extension d\'un document Microsoft Word ?',
+                    options: ['.txt', '.docx', '.jpg', '.mp3', '.exe'],
+                    bonne: 1,
+                    explication: 'Un document Microsoft Word a l\'extension .docx (les anciennes versions avaient .doc). L\'extension est la partie après le point dans le nom du fichier. Elle indique à l\'ordinateur quel type de contenu il y a dans le fichier, et quel programme doit l\'ouvrir.'
+                },
+                {
+                    question: 'Comment faire pour renommer un fichier ?',
+                    options: [
+                        'On l\'efface et on le recrée',
+                        'Clic droit sur le fichier → Renommer → taper le nouveau nom → Entrée',
+                        'On appuie sur Ctrl+R',
+                        'On le déplace dans un autre dossier',
+                        'On éteint et on rallume'
+                    ],
+                    bonne: 1,
+                    explication: 'Pour renommer un fichier : 1) Faire un clic droit sur le fichier avec le bouton droit de la souris ; 2) Choisir "Renommer" dans le menu qui apparaît ; 3) Taper le nouveau nom ; 4) Appuyer sur Entrée pour valider. Simple et rapide.'
+                },
+                {
+                    question: 'Où va un fichier quand on le supprime ?',
+                    options: [
+                        'Il disparaît pour toujours',
+                        'Il va dans la corbeille (on peut encore le récupérer)',
+                        'Il va dans le cloud',
+                        'Il s\'imprime tout seul',
+                        'Il se transforme en musique'
+                    ],
+                    bonne: 1,
+                    explication: 'Quand on supprime un fichier, il ne disparaît pas immédiatement : il va dans la CORBEILLE. On peut encore le récupérer en ouvrant la corbeille, en faisant un clic droit sur le fichier et en choisissant "Restaurer". Ce n\'est que lorsqu\'on VIDE la corbeille que le fichier est définitivement perdu. C\'est une sécurité très utile contre les erreurs.'
+                }
+            ]
+        },
+        {
+            id: 'chM2_l4',
+            titre: 'Allumer, éteindre, ouvrir une session',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 4',
+            contenu: `
+<h3>Comment allumer un ordinateur ?</h3>
+<p>C'est très simple, mais il faut savoir où appuyer.</p>
+
+<h4>Sur un ordinateur fixe</h4>
+<ol>
+    <li><strong>Vérifie</strong> que l'écran est branché (prise électrique + câble vers la tour)</li>
+    <li><strong>Appuie</strong> sur le bouton d'alimentation de l'écran (souvent en bas à droite ou en dessous)</li>
+    <li><strong>Appuie</strong> sur le bouton d'alimentation de la tour (souvent en haut à l'avant, avec un symbole ⏻)</li>
+</ol>
+
+<h4>Sur un ordinateur portable</h4>
+<ol>
+    <li><strong>Appuie</strong> sur le bouton d'alimentation (souvent en haut à droite du clavier ou au-dessus)</li>
+    <li><strong>Si la batterie est vide</strong>, branche d'abord le chargeur</li>
+</ol>
+
+<h3>Que se passe-t-il après avoir allumé ?</h3>
+<p>Après avoir appuyé sur le bouton, l'ordinateur va faire plusieurs choses <strong>tout seul</strong> :</p>
+<ol>
+    <li><strong>Vérifier</strong> que tout va bien (quelques secondes d'écran noir avec parfois du texte)</li>
+    <li><strong>Charger</strong> le système d'exploitation (Windows, Mac, Linux...) : c'est le programme principal qui gère tout</li>
+    <li><strong>Afficher</strong> l'écran de connexion (ou te connecter directement si tu n'as pas de mot de passe)</li>
+</ol>
+
+<p>Tout cela prend généralement <strong>entre 15 secondes et 2 minutes</strong> selon l'ordinateur (plus rapide avec un SSD).</p>
+
+<h3>L'écran de connexion</h3>
+<p>Au démarrage, tu vois souvent un <strong>écran de connexion</strong>. Il te demande :</p>
+<ul>
+    <li><strong>Ton nom d'utilisateur</strong> (souvent déjà rempli)</li>
+    <li><strong>Ton mot de passe</strong> (si tu en as un)</li>
+</ul>
+
+<p>Une fois que tu as entré ton mot de passe et appuyé sur Entrée, tu arrives sur ton <strong>bureau</strong> : c'est l'écran principal de l'ordinateur, avec le fond d'écran, les icônes et la barre des tâches.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> L'écran de connexion, c'est comme <strong>la porte d'entrée de ta maison</strong>. Tu ne peux pas entrer sans ouvrir la porte (mettre ton mot de passe). Une fois à l'intérieur, tu es chez toi (sur ton bureau) et tu peux faire ce que tu veux.
+</div>
+
+<h3>Comment éteindre correctement ?</h3>
+<p><strong>C'est très important :</strong> il ne faut PAS éteindre l'ordinateur en appuyant sur le bouton d'alimentation ou en débranchant la prise. Cela peut abîmer le système et faire perdre des données.</p>
+
+<p>La bonne méthode :</p>
+<ol>
+    <li><strong>Clique</strong> sur le bouton <strong>Démarrer</strong> (en bas à gauche sur Windows, en forme de fenêtre)</li>
+    <li><strong>Clique</strong> sur le bouton <strong>Alimentation</strong> (un symbole ⏻)</li>
+    <li><strong>Choisis « Arrêter »</strong></li>
+    <li><strong>Attends</strong> que l'écran devienne noir ET que l'ordinateur s'éteigne complètement</li>
+    <li><strong>Alors seulement</strong>, tu peux éteindre l'écran et débrancher</li>
+</ol>
+
+<p>Pourquoi c'est si important ? Parce que l'ordinateur, avant de s'éteindre, prend le temps de « ranger » tout : il enregistre les fichiers en cours, ferme les programmes, prépare la prochaine ouverture. Si tu l'éteins brutalement, il n'a pas le temps de le faire, et tu risques de perdre des données ou d'abîmer le système.</p>
+
+<h3>Comment redémarrer ?</h3>
+<p>Le <strong>redémarrage</strong> éteint puis rallume l'ordinateur. C'est utile quand un programme ne répond plus, ou après une mise à jour.</p>
+<ol>
+    <li><strong>Clique</strong> sur Démarrer</li>
+    <li><strong>Clique</strong> sur Alimentation</li>
+    <li><strong>Choisis « Redémarrer »</strong></li>
+</ol>
+
+<h3>Comment mettre en veille ?</h3>
+<p>La <strong>veille</strong> éteint l'écran et met l'ordinateur dans un état de « sommeil » : il ne travaille plus, mais il se rallume très vite quand tu appuies sur une touche. C'est utile quand tu fais une pause.</p>
+<ul>
+    <li><strong>Veille</strong> : l'ordinateur s'arrête presque complètement, mais garde la mémoire. Tu retrouves tout de suite ce que tu faisais au réveil.</li>
+    <li><strong>Veille prolongée</strong> (hibernation) : l'ordinateur enregistre tout sur le disque puis s'éteint complètement. Plus lent à reprendre, mais ne consomme plus rien.</li>
+</ul>
+
+<h3>Que faire si l'ordinateur plante (bloque) ?</h3>
+<p>Parfois, un programme ne répond plus, l'écran se fige, la souris ne bouge plus. Voici ce qu'il faut faire :</p>
+<ol>
+    <li><strong>Attends 30 secondes</strong> : parfois, c'est juste un ralentissement passager</li>
+    <li><strong>Essaie Ctrl + Alt + Suppr</strong> : cette combinaison ouvre un menu spécial qui permet de fermer le programme bloqué ou de redémarrer</li>
+    <li><strong>Si rien ne marche</strong>, maintiens le bouton d'alimentation enfoncé pendant 10 secondes : l'ordinateur va s'éteindre de force. <strong>Attention :</strong> tu perdras ce qui n'était pas enregistré.</li>
+    <li><strong>Rallume</strong> l'ordinateur normalement</li>
+</ol>
+
+<h3>Les bonnes habitudes à prendre</h3>
+<ul>
+    <li><strong>Toujours</strong> éteindre correctement (par le menu Démarrer, pas par le bouton)</li>
+    <li><strong>Enregistrer régulièrement</strong> ce que tu fais (Ctrl+S toutes les 5 minutes)</li>
+    <li><strong>Ne jamais</strong> débrancher brutalement l'ordinateur pendant qu'il travaille</li>
+    <li><strong>Attendre</strong> la fin des mises à jour (ne pas éteindre en plein milieu)</li>
+    <li><strong>Ne pas</strong> poser de boisson à côté de l'ordinateur (un verre renversé = drame)</li>
+</ul>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Pour allumer : bouton d'alimentation de l'écran + bouton de la tour (ou du portable). Pour éteindre correctement : Démarrer → Alimentation → Arrêter. Ne JAMAIS éteindre par le bouton ni débrancher brutalement. Redémarrer = éteindre puis rallumer (utile en cas de blocage). Ctrl+Alt+Suppr = menu de secours si un programme est bloqué. Enregistre souvent (Ctrl+S).
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Comment doit-on éteindre correctement un ordinateur ?',
+                    options: [
+                        'En appuyant longuement sur le bouton d\'alimentation',
+                        'En débranchant la prise',
+                        'Par le menu Démarrer → Alimentation → Arrêter',
+                        'En fermant l\'écran',
+                        'En appuyant sur la touche Échap'
+                    ],
+                    bonne: 2,
+                    explication: 'La bonne façon d\'éteindre un ordinateur est de passer par le menu : Démarrer → Alimentation → Arrêter. L\'ordinateur prend alors le temps de bien fermer tous les programmes et d\'enregistrer les données. Éteindre brutalement (bouton maintenu, débranchement) peut faire perdre des données et abîmer le système.'
+                },
+                {
+                    question: 'À quoi sert le mot de passe de connexion ?',
+                    options: [
+                        'À faire joli',
+                        'À protéger ton compte : personne ne peut accéder à ton espace sans le connaître',
+                        'À éteindre l\'ordinateur',
+                        'À imprimer',
+                        'À faire du bruit'
+                    ],
+                    bonne: 1,
+                    explication: 'Le mot de passe de connexion protège ton compte utilisateur : lui seul permet d\'entrer sur ton espace et d\'accéder à tes fichiers, tes programmes, tes données personnelles. Si plusieurs personnes utilisent le même ordinateur, chacune a son compte protégé par son mot de passe.'
+                },
+                {
+                    question: 'Que fait la combinaison Ctrl + Alt + Suppr ?',
+                    options: [
+                        'Elle éteint l\'ordinateur immédiatement',
+                        'Elle ouvre un menu de secours pour fermer un programme bloqué ou redémarrer',
+                        'Elle efface tout le disque',
+                        'Elle imprime l\'écran',
+                        'Elle augmente le son'
+                    ],
+                    bonne: 1,
+                    explication: 'Ctrl + Alt + Suppr (ou Ctrl + Alt + Delete) ouvre un menu spécial sur Windows. Ce menu permet de : verrouiller l\'ordinateur, fermer un programme qui ne répond plus (via le gestionnaire des tâches), redémarrer, ou éteindre. C\'est le "bouton de secours" quand quelque chose est bloqué.'
+                },
+                {
+                    question: 'Que se passe-t-il quand tu mets l\'ordinateur en veille ?',
+                    options: [
+                        'Il s\'éteint complètement',
+                        'L\'écran s\'éteint, l\'ordinateur ne travaille plus mais garde la mémoire : il se rallume très vite quand tu appuies sur une touche',
+                        'Il se met à jour',
+                        'Il imprime',
+                        'Il fait du café'
+                    ],
+                    bonne: 1,
+                    explication: 'La mise en veille éteint l\'écran et met l\'ordinateur en mode "sommeil" : il ne travaille plus, mais il garde le contenu de la mémoire. Quand tu appuies sur une touche ou bouges la souris, il se rallume instantanément et tu retrouves ce que tu faisais. C\'est pratique pour une pause, mais ça consomme encore un peu de batterie.'
+                },
+                {
+                    question: 'Que faut-il faire AVANT d\'éteindre complètement un ordinateur portable ?',
+                    options: [
+                        'Le secouer',
+                        'Enlever la batterie',
+                        'Sauvegarder (enregistrer) son travail',
+                        'Le mettre au congélateur',
+                        'Appuyer sur la touche F12'
+                    ],
+                    bonne: 2,
+                    explication: 'Avant d\'éteindre complètement un ordinateur, il faut toujours SAUVEGARDER son travail (Ctrl+S dans chaque programme ouvert). Sinon, ce qui n\'est pas enregistré sera perdu. C\'est une règle d\'or de l\'informatique : "Enregistre souvent, même si tu crois que tout va bien."'
+                }
+            ]
+        },
+        {
+            id: 'chM2_l5',
+            titre: 'Écrire sans clavier : la dictée vocale',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 5',
+            contenu: `
+<h3>Pourquoi écrire sans clavier ?</h3>
+<p>Écrire au clavier, ce n'est pas toujours facile : quand on tape lentement, quand on a les mains occupées, quand on ne connaît pas bien les touches, ou tout simplement quand on préfère parler. Heureusement, il existe aujourd'hui une solution magique : la <strong>dictée vocale</strong>.</p>
+
+<p>La <strong>dictée vocale</strong> (ou <em>reconnaissance vocale</em>), c'est une fonction qui te permet de <strong>parler à ton ordinateur</strong> et qui <strong>écrit automatiquement ce que tu dis</strong>. Tu parles, et le texte apparaît à l'écran.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> La dictée vocale, c'est comme avoir un <strong>secrétaire personnel</strong> qui t'écoute parler et qui tape tout ce que tu dis. Sauf que ce secrétaire est un programme dans ton ordinateur, et il ne se fatigue jamais.
+</div>
+
+<h3>Comment ça marche ?</h3>
+<p>Quand tu parles, le programme :</p>
+<ol>
+    <li><strong>Écoute</strong> ta voix grâce au microphone (celui de ton ordinateur, de ton casque, ou de ton téléphone)</li>
+    <li><strong>Reconnaît</strong> les mots que tu prononces (grâce à l'intelligence artificielle)</li>
+    <li><strong>Écrit</strong> les mots reconnus à l'endroit où tu es en train de taper</li>
+</ol>
+
+<p>Tout cela se fait <strong>en quelques secondes</strong>, souvent même en temps réel.</p>
+
+<h3>Où trouver la dictée vocale ?</h3>
+
+<h4>Sur Windows (10 et 11)</h4>
+<ul>
+    <li><strong>La touche Windows + H</strong> : cette combinaison lance la dictée vocale à tout moment. Tu parles, le texte s'écrit là où tu es en train d'écrire (Word, Bloc-notes, navigateur, etc.).</li>
+    <li><strong>Le micro dans la barre des tâches</strong> : sur Windows 11, il y a parfois une icône de micro en bas à droite pour lancer la dictée.</li>
+</ul>
+
+<h4>Sur Mac</h4>
+<ul>
+    <li><strong>La touche Fn (ou 🌐) deux fois</strong> : sur les Mac modernes, appuyer deux fois sur la touche Fn lance la dictée.</li>
+    <li><strong>Ou aller dans Réglages → Clavier → Dictée</strong> pour l'activer si ce n'est pas déjà fait.</li>
+</ul>
+
+<h4>Sur les smartphones (Android et iPhone)</h4>
+<ul>
+    <li><strong>Le micro sur le clavier</strong> : quand le clavier est ouvert, il y a une petite icône de micro (souvent en bas à gauche ou à droite du clavier). Tu appuies dessus, tu parles, et le texte s'écrit.</li>
+    <li><strong>Google Assistant / Siri</strong> : tu peux aussi utiliser l'assistant vocal qui écrit sous ta dictée.</li>
+</ul>
+
+<h3>Comment utiliser la dictée vocale ? (exemple avec Windows + H)</h3>
+<ol>
+    <li><strong>Ouvre</strong> le programme dans lequel tu veux écrire (Word, Bloc-notes, un site web…)</li>
+    <li><strong>Clique</strong> à l'endroit où tu veux écrire (pour y placer le curseur)</li>
+    <li><strong>Appuie</strong> sur les touches <strong>Windows + H</strong> en même temps</li>
+    <li><strong>Une fenêtre s'ouvre</strong> avec un petit micro : c'est la dictée vocale</li>
+    <li><strong>Parle distinctement</strong> (mais normalement) : les mots s'écrivent automatiquement</li>
+    <li><strong>Quand tu as fini</strong>, clique sur le micro ou dis « stop » pour arrêter la dictée</li>
+</ol>
+
+<h3>Les commandes vocales à connaître</h3>
+<p>Quand tu utilises la dictée vocale, tu peux dire des commandes spéciales :</p>
+<ul>
+    <li><strong>« Point »</strong> → écrit un point (.)</li>
+    <li><strong>« Virgule »</strong> → écrit une virgule (,)</li>
+    <li><strong>« Point d'interrogation »</strong> → écrit un ?</li>
+    <li><strong>« Nouvelle ligne »</strong> → passe à la ligne suivante</li>
+    <li><strong>« Nouveau paragraphe »</strong> → saute une ligne</li>
+    <li><strong>« Supprimer »</strong> ou <strong>« Efface »</strong> → efface le dernier mot</li>
+    <li><strong>« Tout sélectionner »</strong> → sélectionne tout le texte</li>
+    <li><strong>« Stop »</strong> ou <strong>« Arrêter »</strong> → arrête la dictée</li>
+</ul>
+
+<h3>Conseils pour une bonne dictée</h3>
+<ul>
+    <li><strong>Parle dans un endroit calme</strong> (évite le bruit de fond, la musique, les conversations autour)</li>
+    <li><strong>Parle distinctement</strong> mais pas trop lentement, et pas trop vite</li>
+    <li><strong>Approche-toi du micro</strong> (20-30 cm environ)</li>
+    <li><strong>Utilise des phrases complètes</strong> (la dictée reconnaît mieux les phrases que les mots isolés)</li>
+    <li><strong>Vérifie</strong> à la fin ce qui a été écrit (la dictée fait parfois des erreurs, surtout sur les noms propres)</li>
+</ul>
+
+<h3>Quand la dictée vocale fait-elle des erreurs ?</h3>
+<ul>
+    <li><strong>Noms propres inconnus</strong> (une ville, un nom de famille)</li>
+    <li><strong>Mots techniques</strong> ou mots inventés</li>
+    <li><strong>Homophones</strong> (des mots qui se prononcent pareil mais s'écrivent différemment : « et » vs « est », « ce » vs « se »)</li>
+    <li><strong>Bruit de fond important</strong></li>
+    <li><strong>Voix très éloignée du micro</strong></li>
+</ul>
+
+<p>Il faut donc toujours <strong>relire</strong> ce qui a été écrit, et corriger manuellement si besoin.</p>
+
+<h3>La dictée vocale sur les autres programmes</h3>
+<p>La dictée vocale fonctionne dans <strong>presque tous les programmes</strong> : Word, Bloc-notes, navigateurs (Chrome, Firefox, Edge), mails, réseaux sociaux, formulaires en ligne… Dès qu'il y a un champ où tu peux écrire, tu peux dicter.</p>
+
+<div class="warning-note">
+    <strong>Attention à la vie privée :</strong> Certaines dictées vocales envoient ta voix à un serveur en ligne (Google, Microsoft) pour la reconnaissance. Si tu dictes des informations sensibles (mot de passe, numéro de carte bancaire…), fais-le dans un endroit privé et vérifie que tu es d'accord avec la politique de confidentialité du programme.
+</div>
+
+<div class="key-point">
+    <strong>À retenir :</strong> La <strong>dictée vocale</strong> permet de parler à l'ordinateur pour qu'il écrive ce que tu dis. Sur Windows : touches <strong>Windows + H</strong>. Sur Mac : touche <strong>Fn</strong> deux fois. Sur smartphone : icône <strong>micro sur le clavier</strong>. Tu peux dire « point », « virgule », « nouvelle ligne », « supprimer », « stop » pour ponctuer. Parle distinctement, dans un endroit calme, près du micro. Relis toujours ce qui a été écrit.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'À quoi sert la dictée vocale ?',
+                    options: [
+                        'À écouter de la musique',
+                        'À parler à l\'ordinateur pour qu\'il écrive automatiquement ce qu\'on dit',
+                        'À imprimer',
+                        'À éteindre l\'ordinateur',
+                        'À jouer à des jeux'
+                    ],
+                    bonne: 1,
+                    explication: 'La dictée vocale (ou reconnaissance vocale) est une fonction qui te permet de PARLER à ton ordinateur, et il écrit automatiquement ce que tu dis dans le champ de texte. Tu parles, le texte apparaît à l\'écran. C\'est très pratique quand on tape lentement ou qu\'on a les mains occupées.'
+                },
+                {
+                    question: 'Sur Windows, quelle combinaison de touches lance la dictée vocale ?',
+                    options: [
+                        'Ctrl + C',
+                        'Windows + H',
+                        'Alt + F4',
+                        'Ctrl + Alt + Suppr',
+                        'Échap'
+                    ],
+                    bonne: 1,
+                    explication: 'Sur Windows 10 et Windows 11, la combinaison Windows + H (maintenir la touche Windows enfoncée puis appuyer sur H) lance la dictée vocale. Une petite fenêtre avec un micro s\'ouvre, tu parles, et le texte s\'écrit automatiquement là où tu es en train d\'écrire.'
+                },
+                {
+                    question: 'Comment dit-on "point" à la dictée vocale pour qu\'elle écrive un point ?',
+                    options: [
+                        'On appuie sur la touche du point',
+                        'On dit simplement le mot « point »',
+                        'On crie « point ! »',
+                        'On tape "point" au clavier',
+                        'Ce n\'est pas possible'
+                    ],
+                    bonne: 1,
+                    explication: 'La dictée vocale reconnaît les commandes vocales de ponctuation. Tu dis simplement « point » (ou « virgule », « point d\'interrogation », « nouvelle ligne », etc.) et le signe correspondant s\'écrit automatiquement. C\'est très pratique pour dicter un texte complet sans toucher au clavier.'
+                },
+                {
+                    question: 'Pourquoi la dictée vocale fait-elle parfois des erreurs ?',
+                    options: [
+                        'Parce qu\'elle est cassée',
+                        'Parce qu\'elle peut confondre les homophones, les noms propres, ou être gênée par le bruit',
+                        'Parce qu\'on parle trop fort',
+                        'Parce qu\'il n\'y a pas de micro',
+                        'Ce n\'est pas vrai'
+                    ],
+                    bonne: 1,
+                    explication: 'La dictée vocale fait parfois des erreurs : sur les homophones (mots qui se prononcent pareil mais s\'écrivent différemment, comme « et » / « est », « ce » / « se »), sur les noms propres inconnus, sur les mots techniques, ou quand il y a du bruit autour. Il faut donc toujours RELIRE ce qui a été écrit et corriger si besoin.'
+                },
+                {
+                    question: 'Sur un smartphone, où trouve-t-on généralement le bouton pour la dictée vocale ?',
+                    options: [
+                        'Sur l\'écran d\'accueil',
+                        'C\'est une icône de micro sur le clavier qui s\'affiche quand on tape un texte',
+                        'Dans les paramètres',
+                        'Sur le bouton power',
+                        'Il n\'y en a pas'
+                    ],
+                    bonne: 1,
+                    explication: 'Sur un smartphone (Android ou iPhone), quand le clavier s\'affiche pour écrire, il y a une petite icône de micro (souvent en bas à gauche ou à droite du clavier, parfois au-dessus). Il suffit d\'appuyer dessus, de parler, et le texte s\'écrit tout seul dans le champ.'
+                }
+            ]
+        },
+        {
+            id: 'chM2_l6',
+            titre: 'Internet : les bases pour ne pas se perdre',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 6',
+            contenu: `
+<h3>C'est quoi Internet ?</h3>
+<p><strong>Internet</strong>, c'est un <strong>très grand réseau</strong> qui relie des milliards d'ordinateurs, de téléphones et de tablettes dans le monde entier. Grâce à Internet, tu peux :</p>
+<ul>
+    <li><strong>Chercher des informations</strong> (sur Google, Bing, etc.)</li>
+    <li><strong>Voir des vidéos</strong> (sur YouTube, TikTok, etc.)</li>
+    <li><strong>Parler à des gens</strong> (WhatsApp, Messenger, e-mail…)</li>
+    <li><strong>Acheter des choses</strong> (Amazon, boutiques en ligne…)</li>
+    <li><strong>Écouter de la musique</strong> (Spotify, Deezer…)</li>
+    <li><strong>Apprendre</strong> (cours en ligne, tutoriels…)</li>
+</ul>
+
+<p>C'est un peu comme une immense autoroute de l'information, où circulent des milliards de messages, d'images et de vidéos à toute vitesse.</p>
+
+<div class="analogy">
+    <strong>Analogie :</strong> Internet, c'est comme le <strong>réseau de routes et de facteurs</strong> d'un pays. Chaque ordinateur est une maison. La poste (Internet) transporte des lettres (les données) entre les maisons, en passant par des routes (les câbles, le WiFi, la 4G). Tu peux envoyer une lettre à n'importe qui dans le monde, et recevoir du courrier de n'importe qui.
+</div>
+
+<h3>Comment se connecter à Internet ?</h3>
+<p>Il y a plusieurs façons :</p>
+
+<h4>1. Le WiFi (sans fil)</h4>
+<p>C'est la méthode la plus courante à la maison. Une box (routeur) émet un signal invisible (les ondes WiFi) auquel ton ordinateur, ton téléphone ou ta tablette se connecte. Tu dois choisir le nom du réseau (appelé SSID) et entrer un mot de passe (appelé clé WiFi).</p>
+
+<h4>2. Le câble Ethernet</h4>
+<p>Un câble (appelé RJ45) relie directement l'ordinateur à la box. C'est plus rapide et plus stable que le WiFi, mais il faut un câble.</p>
+
+<h4>3. La 4G / 5G (mobile)</h4>
+<p>Sur les smartphones, la connexion passe par les antennes relais (comme pour les appels téléphoniques). Tu peux partager cette connexion avec ton ordinateur (c'est ce qu'on appelle le « partage de connexion » ou « hotspot »).</p>
+
+<h3>Le navigateur : ta porte d'entrée vers Internet</h3>
+<p>Pour aller sur Internet, il faut un programme appelé <strong>navigateur</strong> (ou <em>browser</em> en anglais). C'est lui qui affiche les pages web. Les plus connus :</p>
+<ul>
+    <li><strong>Google Chrome</strong> (le plus utilisé)</li>
+    <li><strong>Mozilla Firefox</strong> (gratuit, libre)</li>
+    <li><strong>Microsoft Edge</strong> (installé par défaut sur Windows)</li>
+    <li><strong>Safari</strong> (sur Mac et iPhone)</li>
+</ul>
+
+<h3>Les mots à connaître sur Internet</h3>
+<ul>
+    <li><strong>Site web</strong> : un ensemble de pages qu'on peut visiter (par exemple wikipedia.org)</li>
+    <li><strong>Page web</strong> : une page d'un site (comme la page d'accueil)</li>
+    <li><strong>Lien</strong> (ou <em>lien hypertexte</em>) : un texte ou une image sur lequel tu peux cliquer pour aller vers une autre page</li>
+    <li><strong>Adresse web</strong> (ou <em>URL</em>) : l'adresse d'une page (par exemple <code>https://www.google.com</code>)</li>
+    <li><strong>Moteur de recherche</strong> : un site qui permet de chercher sur Internet (Google, Bing, DuckDuckGo)</li>
+    <li><strong>Télécharger</strong> : récupérer un fichier depuis Internet vers ton ordinateur</li>
+    <li><strong>Téléverser</strong> (ou <em>uploader</em>) : envoyer un fichier de ton ordinateur vers Internet</li>
+</ul>
+
+<h3>Comment chercher une information sur Internet ?</h3>
+<ol>
+    <li><strong>Ouvre ton navigateur</strong></li>
+    <li><strong>Tape ta question</strong> dans la barre de recherche (par exemple « recette de cuisine »)</li>
+    <li><strong>Appuie sur Entrée</strong></li>
+    <li><strong>Une page de résultats s'affiche</strong> : ce sont des liens vers des sites</li>
+    <li><strong>Clique sur un résultat</strong> qui te semble intéressant</li>
+    <li><strong>Lis</strong> la page qui s'ouvre</li>
+</ol>
+
+<h3>Comment être sûr qu'un site est fiable ?</h3>
+<p>Sur Internet, tout le monde peut écrire à peu près n'importe quoi. Voici quelques conseils pour repérer les sites fiables :</p>
+<ul>
+    <li><strong>Regarde l'adresse</strong> : est-ce un site connu (wikipedia.org, lemonde.fr, gouv.fr) ?</li>
+    <li><strong>Méfie-toi des sites avec beaucoup de publicités</strong> ou qui te demandent de cliquer partout</li>
+    <li><strong>Croise les informations</strong> : si trois sites différents disent la même chose, c'est probablement vrai</li>
+    <li><strong>Méfie-toi des titres racoleurs</strong> (« Ce que les médecins ne veulent pas que vous sachiez ! »)</li>
+    <li><strong>Regarde la date</strong> : une information de 2010 n'est peut-être plus vraie aujourd'hui</li>
+</ul>
+
+<h3>Les dangers d'Internet (et comment s'en protéger)</h3>
+
+<h4>1. Les virus</h4>
+<p>Un <strong>virus</strong> est un programme dangereux qui peut abîmer ton ordinateur ou voler tes informations. Il se cache souvent dans des fichiers téléchargés ou dans des liens suspects.</p>
+<p><strong>Comment se protéger :</strong></p>
+<ul>
+    <li><strong>N'ouvre pas</strong> les fichiers dont tu ne connais pas l'origine</li>
+    <li><strong>N'clique pas</strong> sur les liens bizarres dans les e-mails ou les messages</li>
+    <li><strong>Installe un antivirus</strong> (Windows Defender est intégré, suffit pour la plupart des usages)</li>
+</ul>
+
+<h4>2. Les arnaques (phishing)</h4>
+<p>Le <strong>phishing</strong> (ou « hameçonnage »), c'est quand quelqu'un se fait passer pour une banque, un service, un site connu, et te demande tes identifiants (mot de passe, numéro de carte bancaire) pour te voler.</p>
+<p><strong>Comment se protéger :</strong></p>
+<ul>
+    <li><strong>Ne donne JAMAIS</strong> ton mot de passe par e-mail ou message</li>
+    <li><strong>Méfie-toi</strong> des e-mails qui te demandent de « vérifier ton compte » en urgence</li>
+    <li><strong>Regarde l'adresse</strong> de l'expéditeur (une vraie banque n'écrit pas avec une adresse en @gmail.com)</li>
+</ul>
+
+<h4>3. Les informations personnelles</h4>
+<p>Ne partage <strong>jamais</strong> publiquement : ton adresse, ton numéro de téléphone, ton mot de passe, ton numéro de carte bancaire, tes photos personnelles.</p>
+
+<h4>4. Le cyberharcèlement</h4>
+<p>Les messages méchants en ligne, c'est du cyberharcèlement. Ce n'est pas normal et c'est interdit. Si tu es victime ou témoin, préviens un adulte de confiance ou la plateforme concernée.</p>
+
+<div class="warning-note">
+    <strong>Règle d'or :</strong> Sur Internet, ne donne jamais tes informations personnelles à quelqu'un que tu ne connais pas dans la vraie vie. Ne clique pas sur les liens bizarres. Et si tu as un doute, demande à un adulte.
+</div>
+
+<h3>Se déconnecter d'un site</h3>
+<p>Quand tu te connectes à un site avec ton compte (par exemple Gmail, Facebook, un site de banque), tu es « connecté » jusqu'à ce que tu te déconnectes. Il est important de <strong>te déconnecter</strong> quand tu utilises un ordinateur public (cybercafé, école, bibliothèque), pour que personne ne puisse utiliser ton compte après toi.</p>
+<p>Pour te déconnecter : cherche le bouton « Se déconnecter » (ou <em>Sign out</em>, <em>Log out</em>) dans le menu en haut à droite de la page.</p>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Internet est un très grand réseau qui relie des milliards d'appareils dans le monde. Pour y accéder, il faut une connexion (WiFi, câble, 4G/5G) et un navigateur (Chrome, Firefox, Edge, Safari). Pour chercher : moteur de recherche (Google, Bing). Fais attention aux virus, arnaques (phishing), et ne partage jamais tes informations personnelles. Déconnecte-toi quand tu utilises un ordinateur public.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Qu\'est-ce qu\'Internet ?',
+                    options: [
+                        'Un programme installé sur l\'ordinateur',
+                        'Un très grand réseau qui relie des milliards d\'appareils dans le monde',
+                        'Une marque d\'ordinateur',
+                        'Un type de clavier',
+                        'Un jeu vidéo'
+                    ],
+                    bonne: 1,
+                    explication: 'Internet est un très grand réseau mondial qui relie des milliards d\'ordinateurs, téléphones et tablettes. C\'est grâce à lui qu\'on peut envoyer des messages, voir des vidéos, chercher des informations, parler à des gens à l\'autre bout du monde. Ce n\'est pas un programme, ni un objet : c\'est un réseau.'
+                },
+                {
+                    question: 'Quel est le programme qui permet d\'afficher les pages web ?',
+                    options: [
+                        'Le traitement de texte',
+                        'Le navigateur (Chrome, Firefox, Edge, Safari)',
+                        'Le bloc-notes',
+                        'Le lecteur de musique',
+                        'La calculatrice'
+                    ],
+                    bonne: 1,
+                    explication: 'Le NAVIGATEUR (ou "browser" en anglais) est le programme qui permet de visiter les sites web : il affiche les pages, les images, les vidéos. Les plus connus sont Google Chrome, Mozilla Firefox, Microsoft Edge, Safari. C\'est ta "fenêtre" sur Internet.'
+                },
+                {
+                    question: 'Que fait un moteur de recherche ?',
+                    options: [
+                        'Il cherche un objet perdu dans ta chambre',
+                        'Il permet de chercher des informations sur Internet (ex : Google, Bing)',
+                        'Il répare l\'ordinateur',
+                        'Il éteint l\'ordinateur',
+                        'Il imprime des documents'
+                    ],
+                    bonne: 1,
+                    explication: 'Un moteur de recherche est un site web qui permet de CHERCHER sur Internet. Tu tapes ce que tu cherches (une question, un mot), il parcourt des milliards de pages et t\'affiche les résultats les plus pertinents. Les plus connus : Google, Bing, DuckDuckGo.'
+                },
+                {
+                    question: 'Que signifie "phishing" (hameçonnage) ?',
+                    options: [
+                        'Un jeu vidéo de pêche',
+                        'Une technique d\'arnaque où quelqu\'un se fait passer pour une banque/un site connu pour voler tes identifiants',
+                        'Un virus informatique',
+                        'Un type de navigateur',
+                        'Un message de bienvenue'
+                    ],
+                    bonne: 1,
+                    explication: 'Le phishing (ou "hameçonnage") est une technique d\'arnaque : un escroc se fait passer pour une banque, un service connu, un site de confiance, pour te demander tes identifiants (mot de passe, numéro de carte bancaire, etc.) afin de te les voler. La règle : ne donne JAMAIS ton mot de passe par e-mail ou message, même si le message semble officiel.'
+                },
+                {
+                    question: 'Pourquoi faut-il se déconnecter d\'un site quand on utilise un ordinateur public ?',
+                    options: [
+                        'Pour faire joli',
+                        'Pour que la personne suivante ne puisse pas utiliser ton compte',
+                        'Pour éteindre l\'ordinateur',
+                        'Pour imprimer',
+                        'Ce n\'est pas nécessaire'
+                    ],
+                    bonne: 1,
+                    explication: 'Quand tu te connectes à un site (Gmail, Facebook, banque...) sur un ordinateur public (école, cybercafé, bibliothèque), ta session reste ouverte. Si tu ne te déconnectes pas, la personne suivante peut accéder à ton compte et faire n\'importe quoi. Il faut donc TOUJOURS cliquer sur "Se déconnecter" avant de partir.'
+                }
+            ]
+        },
+        {
+            id: 'chM2_l7',
+            titre: 'Les mots de passe et la sécurité',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 7',
+            contenu: `
+<h3>Pourquoi un mot de passe ?</h3>
+<p>Un <strong>mot de passe</strong>, c'est comme la <strong>clé de ta maison</strong>. Il protège tes comptes (e-mail, réseaux sociaux, banque en ligne, comptes de jeux, sites d'achat…) pour que personne d'autre que toi ne puisse y accéder.</p>
+
+<p>Sans mot de passe, n'importe qui pourrait :</p>
+<ul>
+    <li><strong>Lire tes e-mails</strong> (et donc toutes tes informations personnelles)</li>
+    <li><strong>Prendre le contrôle de tes comptes</strong></li>
+    <li><strong>Dépenser ton argent</strong> (si c'est un compte bancaire ou de jeu)</li>
+    <li><strong>Ennuyer tes amis</strong> en se faisant passer pour toi</li>
+    <li><strong>Supprimer tes données</strong></li>
+</ul>
+
+<h3>Un bon mot de passe, c'est quoi ?</h3>
+<p>Un bon mot de passe doit être :</p>
+<ul>
+    <li><strong>Long</strong> : au moins 8 caractères, idéalement 12 ou plus</li>
+    <li><strong>Complexe</strong> : un mélange de majuscules, minuscules, chiffres et symboles</li>
+    <li><strong>Unique</strong> : un mot de passe DIFFÉRENT pour chaque compte (ne réutilise JAMAIS le même)</li>
+    <li><strong>Pas devinable</strong> : ni ton prénom, ni ta date de naissance, ni « 123456 », ni « password »</li>
+</ul>
+
+<h3>Les mauvais mots de passe (à ne JAMAIS utiliser)</h3>
+<p>Voici les mots de passe les plus utilisés au monde (et donc les plus volés !) :</p>
+<ul>
+    <li><strong>123456</strong></li>
+    <li><strong>password</strong></li>
+    <li><strong>azerty</strong> ou <strong>qwerty</strong></li>
+    <li><strong>123456789</strong></li>
+    <li><strong>admin</strong></li>
+    <li><strong>iloveyou</strong></li>
+    <li>Ton prénom, ta date de naissance, ton numéro de téléphone</li>
+</ul>
+
+<p>Ces mots de passe sont <strong>craqués en quelques secondes</strong> par les pirates. Ne les utilise JAMAIS.</p>
+
+<h3>Comment créer un bon mot de passe ?</h3>
+<p>Voici une méthode simple et efficace :</p>
+
+<h4>Méthode 1 : la phrase secrète</h4>
+<p>Prends une phrase facile à retenir pour toi, et garde seulement les premières lettres de chaque mot, en ajoutant des chiffres et des symboles.</p>
+<p><strong>Exemple :</strong> « J'aime manger des pommes le matin » → <code>Jm3dP!m</code> (les premières lettres + 3 pour "manger" + ! + P majuscule + m minuscule).</p>
+
+<h4>Méthode 2 : le gestionnaire de mots de passe</h4>
+<p>Un <strong>gestionnaire de mots de passe</strong> est un programme (ou une application) qui génère et retient TOUS tes mots de passe à ta place. Tu n'as plus qu'à retenir UN SEUL mot de passe (celui du gestionnaire).</p>
+<p>Les plus connus : <strong>Bitwarden</strong> (gratuit, très bien), <strong>1Password</strong> (payant), <strong>KeePass</strong> (gratuit, hors ligne).</p>
+
+<h3>Ne partage jamais ton mot de passe</h3>
+<p>Même avec tes amis, même avec ta famille, même avec quelqu'un qui prétend être un « administrateur » ou un « service technique ». Une banque, un site sérieux, un opérateur ne te demandera JAMAIS ton mot de passe par e-mail, SMS ou téléphone.</p>
+
+<p><strong>Règle d'or :</strong> ton mot de passe ne se partage avec PERSONNE. Si quelqu'un te demande ton mot de passe, c'est une arnaque.</p>
+
+<div class="warning-note">
+    <strong>Attention :</strong> Ne note pas tes mots de passe sur un papier collé sur ton écran ! Si tu dois vraiment les noter quelque part, utilise un carnet gardé dans un endroit privé, ou mieux, un gestionnaire de mots de passe sécurisé.
+</div>
+
+<h3>Les doubles authentifications (2FA)</h3>
+<p>La <strong>double authentification</strong> (ou <em>2FA</em>) est une sécurité supplémentaire : en plus de ton mot de passe, un deuxième code est demandé (souvent envoyé par SMS ou généré par une application). C'est comme avoir une deuxième serrure à ta porte.</p>
+<p>De plus en plus de services proposent la 2FA : e-mail, banque, réseaux sociaux, comptes de jeux. <strong>Active-la</strong> partout où c'est possible : ça protège énormément.</p>
+
+<h3>Que faire si tu penses qu'on a volé ton mot de passe ?</h3>
+<ol>
+    <li><strong>Change-le immédiatement</strong> sur le compte concerné</li>
+    <li><strong>Si tu utilises le même mot de passe ailleurs, change-le partout</strong> (car les pirates essaient souvent le même mot de passe sur plein de sites)</li>
+    <li><strong>Vérifie tes comptes</strong> : est-ce que quelqu'un a envoyé des messages, fait des achats, modifié des informations ?</li>
+    <li><strong>Active la double authentification</strong> si ce n'est pas déjà fait</li>
+    <li><strong>Préviens</strong> tes contacts si des messages bizarres ont été envoyés depuis ton compte</li>
+    <li><strong>Contacte le support</strong> du service pour signaler l'incident</li>
+</ol>
+
+<h3>Les autres règles de sécurité</h3>
+<ul>
+    <li><strong>Verrouille ton écran</strong> quand tu quittes ton ordinateur (touches <strong>Windows + L</strong>)</li>
+    <li><strong>Ne clique pas</strong> sur les liens dans les e-mails suspects</li>
+    <li><strong>Ne donne pas</strong> ton numéro de carte bancaire sur un site inconnu</li>
+    <li><strong>Vérifie toujours l'adresse du site</strong> avant d'acheter (regarde que c'est bien <em>https://</em> et que le nom de domaine correspond bien à l'enseigne)</li>
+    <li><strong>Mets à jour</strong> ton système et tes programmes : les mises à jour corrigent souvent des failles de sécurité</li>
+    <li><strong>Fais attention aux WiFi publics</strong> (hôtels, cafés, aéroports) : évite les sites sensibles (banque) sur ces réseaux</li>
+</ul>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Un <strong>mot de passe</strong> protège tes comptes comme une clé de maison. Un bon mot de passe est <strong>long, complexe, unique</strong> et <strong>non devinable</strong>. Ne l'utilise JAMAIS pour plusieurs comptes à la fois. N'utilise JAMAIS 123456, password, azerty, ton prénom. Ne le partage avec personne. Active la <strong>double authentification (2FA)</strong> quand c'est possible. Si on te le vole, change-le immédiatement et partout où tu l'utilisais.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Pourquoi faut-il un mot de passe différent pour chaque compte ?',
+                    options: [
+                        'Parce que c\'est obligatoire',
+                        'Parce que si un compte est piraté, les pirates essaieront le même mot de passe sur tous tes autres comptes',
+                        'Parce que ça fait joli',
+                        'Parce que Windows l\'exige',
+                        'Ce n\'est pas nécessaire'
+                    ],
+                    bonne: 1,
+                    explication: 'Si tu utilises le MÊME mot de passe partout et qu\'un seul de tes comptes est piraté (par exemple un forum, un site de jeu), les pirates essaient IMMÉDIATEMENT ce mot de passe sur tous les autres services (e-mail, banque, réseaux sociaux). C\'est ce qu\'on appelle le "credential stuffing". Si chaque compte a son propre mot de passe, une fuite ne met en danger qu\'un seul compte.'
+                },
+                {
+                    question: 'Lequel de ces mots de passe est le plus sûr ?',
+                    options: ['123456', 'password', 'azerty', 'Jm3dP!m-2019', 'iloveyou'],
+                    bonne: 3,
+                    explication: 'Un bon mot de passe est LONG, COMPLEXE (majuscules + minuscules + chiffres + symboles), UNIQUE et NON DEVINABLE. "Jm3dP!m-2019" mélange majuscules, minuscules, chiffres et symboles, et il est long. Les autres (123456, password, azerty, iloveyou) sont dans les listes des mots de passe les plus utilisés au monde : ils sont craqués en quelques secondes.'
+                },
+                {
+                    question: 'Que fait la double authentification (2FA) ?',
+                    options: [
+                        'Elle demande deux mots de passe identiques',
+                        'Elle ajoute une deuxième sécurité : en plus du mot de passe, un code supplémentaire est demandé',
+                        'Elle divise ton mot de passe en deux',
+                        'Elle copie ton mot de passe ailleurs',
+                        'Elle supprime ton mot de passe'
+                    ],
+                    bonne: 1,
+                    explication: 'La double authentification (2FA = Two-Factor Authentication) ajoute une DEUXIÈME couche de sécurité : en plus de ton mot de passe, un code supplémentaire est demandé (souvent envoyé par SMS ou généré par une application). C\'est comme avoir une deuxième serrure à ta porte : même si quelqu\'un vole ta clé, il ne peut pas entrer sans la deuxième.'
+                },
+                {
+                    question: 'Que faire si tu penses qu\'on a volé ton mot de passe ?',
+                    options: [
+                        'Ne rien faire, ça va passer',
+                        'Le changer immédiatement, et partout où tu l\'utilises',
+                        'L\'écrire sur un papier',
+                        'Le donner à un ami',
+                        'Éteindre l\'ordinateur'
+                    ],
+                    bonne: 1,
+                    explication: 'Si tu penses qu\'on a volé ton mot de passe : 1) Change-le IMMÉDIATEMENT sur le compte concerné ; 2) Change-le aussi PARTOUT où tu l\'utilises (car les pirates vont essayer le même partout) ; 3) Vérifie tes comptes ; 4) Active la double authentification ; 5) Préviens tes contacts si des messages bizarres ont été envoyés depuis ton compte.'
+                },
+                {
+                    question: 'Une banque peut-elle te demander ton mot de passe par e-mail ?',
+                    options: [
+                        'Oui, toujours',
+                        'Non, JAMAIS : une banque ou un service sérieux ne te demandera jamais ton mot de passe par e-mail ou message',
+                        'Oui, en cas d\'urgence',
+                        'Oui, si c\'est ton conseiller',
+                        'Oui, une fois par an'
+                    ],
+                    bonne: 1,
+                    explication: 'Une banque, un service sérieux, un opérateur ne te demanderont JAMAIS ton mot de passe par e-mail, SMS ou téléphone. Si quelqu\'un te demande ton mot de passe en se faisant passer pour ta banque, c\'est une ARNAQUE (phishing). Il faut toujours vérifier en te connectant directement sur le site officiel de la banque (jamais via un lien reçu par e-mail).'
+                }
+            ]
+        },
+        {
+            id: 'chM2_l8',
+            titre: 'Les outils de tous les jours (traitement de texte, e-mail, calculatrice)',
+            sousTitre: 'Chapitre mémoire 2 — Leçon 8',
+            contenu: `
+<h3>Le traitement de texte (Word, LibreOffice Writer, Google Docs)</h3>
+<p>Le <strong>traitement de texte</strong> est un programme qui permet d'<strong>écrire des documents</strong> : lettres, devoirs, rapports, mémoires, articles, CV, etc. C'est l'un des programmes les plus utilisés au quotidien.</p>
+
+<h3>Les principaux traitements de texte</h3>
+<ul>
+    <li><strong>Microsoft Word</strong> : le plus connu, payant (inclus dans Office)</li>
+    <li><strong>LibreOffice Writer</strong> : gratuit et libre (à installer)</li>
+    <li><strong>Google Docs</strong> : gratuit, en ligne, accessible depuis un navigateur</li>
+    <li><strong>Pages</strong> : sur Mac, gratuit avec Apple</li>
+</ul>
+
+<h3>Ce que tu peux faire dans un traitement de texte</h3>
+<ul>
+    <li><strong>Écrire</strong> du texte, avec un clavier (ou en dictée vocale)</li>
+    <li><strong>Mettre en forme</strong> : gras, italique, souligné, taille de police, couleur</li>
+    <li><strong>Ajouter</strong> des titres, des listes, des tableaux</li>
+    <li><strong>Insérer</strong> des images, des photos, des captures d'écran</li>
+    <li><strong>Numéroter</strong> les pages automatiquement</li>
+    <li><strong>Vérifier</strong> l'orthographe et la grammaire (F7)</li>
+    <li><strong>Enregistrer</strong> le document au format .docx (Word), .odt (LibreOffice) ou .pdf (pour partager sans que ça change)</li>
+    <li><strong>Imprimer</strong> le document (Ctrl+P)</li>
+</ul>
+
+<h3>Les raccourcis essentiels en traitement de texte</h3>
+<ul>
+    <li><strong>Ctrl + G</strong> : mettre en <strong>G</strong>ras</li>
+    <li><strong>Ctrl + I</strong> : mettre en <strong>I</strong>talique</li>
+    <li><strong>Ctrl + U</strong> : <strong>U</strong>nderline (souligné)</li>
+    <li><strong>Ctrl + C</strong> / <strong>Ctrl + V</strong> : copier / coller</li>
+    <li><strong>Ctrl + X</strong> : couper</li>
+    <li><strong>Ctrl + Z</strong> : annuler la dernière action</li>
+    <li><strong>Ctrl + S</strong> : enregistrer</li>
+    <li><strong>Ctrl + P</strong> : imprimer</li>
+    <li><strong>Ctrl + A</strong> : tout sélectionner</li>
+    <li><strong>Ctrl + F</strong> : rechercher un mot dans le document</li>
+</ul>
+
+<h3>L'e-mail (courrier électronique)</h3>
+<p>L'<strong>e-mail</strong> (ou <strong>courriel</strong> en français) est un <strong>message électronique</strong> envoyé par Internet. C'est le courrier d'autrefois, mais instantané, gratuit, et qui peut transporter des fichiers (photos, documents, vidéos).</p>
+
+<h3>Une adresse e-mail, c'est quoi ?</h3>
+<p>Une adresse e-mail ressemble à ceci : <code>nom@domaine.com</code></p>
+<ul>
+    <li><strong>nom</strong> : ton identifiant (par exemple ton prénom.nom)</li>
+    <li><strong>@</strong> : arobase, qui sépare le nom du domaine</li>
+    <li><strong>domaine</strong> : le service (gmail.com pour Google, yahoo.fr pour Yahoo, outlook.com pour Microsoft…)</li>
+</ul>
+
+<h3>Les principaux services d'e-mail</h3>
+<ul>
+    <li><strong>Gmail</strong> (Google)</li>
+    <li><strong>Outlook</strong> (Microsoft)</li>
+    <li><strong>Yahoo Mail</strong></li>
+    <li><strong>ProtonMail</strong> (sécurisé)</li>
+</ul>
+
+<h3>Les parties d'un e-mail</h3>
+<ul>
+    <li><strong>Destinataire</strong> (ou « À ») : l'adresse e-mail de la personne à qui tu écris</li>
+    <li><strong>Objet</strong> : un titre court qui résume le message (ex. « Devoir de mathématiques »)</li>
+    <li><strong>Corps</strong> : le contenu du message</li>
+    <li><strong>Pièces jointes</strong> : des fichiers attachés au message (photos, documents…)</li>
+    <li><strong>Cc</strong> (copie carbone) : pour envoyer une copie à d'autres personnes</li>
+    <li><strong>Cci</strong> (copie carbone invisible) : pour envoyer une copie cachée (les autres destinataires ne voient pas)</li>
+</ul>
+
+<h3>Comment écrire un e-mail ?</h3>
+<ol>
+    <li><strong>Ouvre</strong> ton service d'e-mail</li>
+    <li><strong>Clique</strong> sur « Nouveau message » (ou « Rédiger »)</li>
+    <li><strong>Dans « À »</strong>, tape l'adresse du destinataire</li>
+    <li><strong>Dans « Objet »</strong>, tape un titre court</li>
+    <li><strong>Dans le corps</strong>, écris ton message</li>
+    <li><strong>Ajoute</strong> une pièce jointe si besoin (icône de trombone)</li>
+    <li><strong>Relis</strong> ton message (vérifie les fautes, le ton, les informations)</li>
+    <li><strong>Clique</strong> sur « Envoyer »</li>
+</ol>
+
+<h3>Les règles de politesse d'un e-mail</h3>
+<ul>
+    <li><strong>Commence</strong> par une formule de politesse (Bonjour, Madame, Monsieur…)</li>
+    <li><strong>Termine</strong> par une formule de politesse (Cordialement, Bien à vous, Merci…)</li>
+    <li><strong>Écris</strong> ton nom à la fin</li>
+    <li><strong>Relis</strong> avant d'envoyer : les fautes, l'orthographe du nom du destinataire</li>
+    <li><strong>Évite</strong> les abréviations de SMS (« slt », « koi29 ») dans un e-mail professionnel ou scolaire</li>
+    <li><strong>Mets</strong> un objet clair : ça permet au destinataire de savoir de quoi il s'agit</li>
+</ul>
+
+<h3>La calculatrice</h3>
+<p>La <strong>calculatrice</strong> est un programme (ou un appareil séparé) qui permet de faire des calculs : addition, soustraction, multiplication, division, pourcentages, racines carrées…</p>
+<p>Sur Windows, tu peux ouvrir la calculatrice :</p>
+<ul>
+    <li><strong>En cliquant</strong> sur Démarrer → chercher « Calculatrice »</li>
+    <li><strong>En appuyant</strong> sur la touche <strong>Windows</strong>, puis en tapant « calc » et Entrée</li>
+</ul>
+<p>La calculatrice de Windows propose plusieurs modes : Standard, Scientifique, Programmeur, Conversions (devises, unités…).</p>
+
+<h3>Les autres outils utiles au quotidien</h3>
+<ul>
+    <li><strong>Le lecteur PDF</strong> (Adobe Reader, SumatraPDF, navigateur) : pour lire les documents .pdf</li>
+    <li><strong>Le lecteur multimédia</strong> (VLC, Media Player) : pour lire vidéos et musiques</li>
+    <li><strong>Le compresseur/décompresseur d'archives</strong> (7-Zip, WinRAR) : pour ouvrir les fichiers .zip et .rar</li>
+    <li><strong>Le lecteur d'images</strong> (Photos, Aperçu) : pour voir les photos</li>
+    <li><strong>Le gestionnaire de tâches</strong> (Ctrl+Maj+Échap) : pour voir et fermer les programmes qui ne répondent plus</li>
+</ul>
+
+<div class="key-point">
+    <strong>À retenir :</strong> Le <strong>traitement de texte</strong> (Word, LibreOffice, Google Docs) permet d'écrire des documents (lettres, devoirs, rapports). Les raccourcis essentiels : Ctrl+G (gras), Ctrl+I (italique), Ctrl+U (souligné), Ctrl+S (enregistrer), Ctrl+P (imprimer). L'<strong>e-mail</strong> est le courrier électronique : écris ton message, mets un objet clair, relis avant d'envoyer, termine par une formule de politesse. La <strong>calculatrice</strong> est un programme (Démarrer → Calculatrice). Les autres outils utiles : lecteur PDF, VLC, 7-Zip.
+</div>
+            `,
+            quiz: [
+                {
+                    question: 'Quel raccourci clavier met le texte en gras dans un traitement de texte ?',
+                    options: ['Ctrl + G', 'Ctrl + I', 'Ctrl + U', 'Ctrl + B', 'Ctrl + S'],
+                    bonne: 0,
+                    explication: 'En français, Ctrl + G (comme "Gras") met le texte sélectionné en GRAS. En anglais, c\'est Ctrl + B (comme "Bold"). Les autres raccourcis : Ctrl + I (Italique), Ctrl + U (Underline = souligné), Ctrl + S (Save = enregistrer).'
+                },
+                {
+                    question: 'Que faut-il toujours mettre dans un e-mail pour que le destinataire comprenne le sujet ?',
+                    options: [
+                        'Rien, ce n\'est pas utile',
+                        'Un objet clair et court (résumé du message)',
+                        'Des emojis',
+                        'Le mot de passe',
+                        'Une pièce jointe obligatoire'
+                    ],
+                    bonne: 1,
+                    explication: 'L\'OBJET d\'un e-mail est un titre court qui résume le message. Il permet au destinataire de savoir immédiatement de quoi il s\'agit, avant même d\'ouvrir le message. Un bon objet : "Devoir de mathématiques - Jean Dupont" est clair et utile. Évite les objets vides ou flous comme "salut" ou "coucou".'
+                },
+                {
+                    question: 'À quoi sert une pièce jointe dans un e-mail ?',
+                    options: [
+                        'À faire joli',
+                        'À envoyer un fichier (photo, document, vidéo) avec le message',
+                        'À supprimer le message',
+                        'À cacher l\'adresse du destinataire',
+                        'À faire une blague'
+                    ],
+                    bonne: 1,
+                    explication: 'Une PIÈCE JOINTE (ou "attachment" en anglais) permet d\'envoyer UN FICHIER avec un e-mail : une photo, un document Word, un PDF, une vidéo, etc. On l\'ajoute en cliquant sur l\'icône de trombone 📎 dans la fenêtre de rédaction. Attention à la taille : la plupart des services limitent les pièces jointes à 20-25 Mo.'
+                },
+                {
+                    question: 'Comment ouvrir la calculatrice sur Windows ?',
+                    options: [
+                        'En appuyant sur Ctrl + Alt + Suppr',
+                        'En cliquant sur Démarrer, puis en cherchant « Calculatrice »',
+                        'En éteignant et rallumant',
+                        'En appuyant sur Échap',
+                        'En branchant un câble'
+                    ],
+                    bonne: 1,
+                    explication: 'Sur Windows, pour ouvrir la calculatrice : 1) Clique sur le bouton DÉMARRER (en bas à gauche, en forme de fenêtre) ; 2) Tape « Calculatrice » dans la barre de recherche ; 3) Clique sur l\'icône dans les résultats. Tu peux aussi appuyer sur la touche Windows, taper « calc » et Entrée.'
+                },
+                {
+                    question: 'Quelle est la bonne formule de politesse pour un e-mail ?',
+                    options: [
+                        '« slt » au début',
+                        '« Bonjour, ... Cordialement » (avec un début et une fin)',
+                        'Aucune, ce n\'est pas nécessaire',
+                        'Uniquement des emojis',
+                        'Le mot de passe'
+                    ],
+                    bonne: 1,
+                    explication: 'Un e-mail sérieux (à un professeur, un employeur, une administration, une entreprise) commence par une formule de politesse ("Bonjour", "Madame, Monsieur"...) et se termine par une formule de politesse ("Cordialement", "Bien à vous", "Merci"...), suivi de ton nom. Évite les abréviations de SMS comme "slt", "koi29", "stp" dans ces situations.'
+                }
+            ]
+        }
+    ],
+    examen: [
+        { type: 'quiz', question: 'Un ordinateur peut-il faire quelque chose tout seul sans qu\'on lui dise ?', options: ['Oui, toujours', 'Non, il attend toujours des ordres', 'Oui, la nuit', 'Oui, s\'il est neuf', 'Seulement s\'il est branché'], bonne: 1 },
+        { type: 'quiz', question: 'Lequel de ces objets est un ordinateur ?', options: ['Un grille-pain', 'Un téléphone portable moderne', 'Une chaise', 'Un ballon', 'Une cuillère'], bonne: 1 },
+        { type: 'quiz', question: 'L\'écran sert à :', options: ['Écrire', 'Montrer les textes, images, vidéos et interfaces', 'Faire du bruit', 'Imprimer', 'Refroidir'], bonne: 1 },
+        { type: 'quiz', question: 'Pour ouvrir un programme, on fait :', options: ['Un clic n\'importe où', 'Un double-clic sur l\'icône', 'Rien', 'Une pression sur Échap', 'Ctrl + Alt + Suppr'], bonne: 1 },
+        { type: 'quiz', question: 'Que fait Ctrl+C ?', options: ['Éteint', 'Copie', 'Ferme la fenêtre', 'Change la couleur', 'Augmente le son'], bonne: 1 },
+        { type: 'quiz', question: 'Que fait Ctrl+V ?', options: ['Copie', 'Colle ce qui a été copié', 'Annule', 'Enregistre', 'Ferme'], bonne: 1 },
+        { type: 'quiz', question: 'Qu\'est-ce qu\'un fichier ?', options: ['Un objet physique', 'Un paquet d\'informations enregistré sur l\'ordinateur', 'Un bouton du clavier', 'Une icône', 'Une marque'], bonne: 1 },
+        { type: 'quiz', question: 'À quoi sert un dossier ?', options: ['À ranger plusieurs fichiers ensemble', 'À imprimer', 'À jouer de la musique', 'À éteindre', 'À calculer'], bonne: 0 },
+        { type: 'quiz', question: 'L\'extension d\'un document Word est :', options: ['.txt', '.docx', '.jpg', '.mp3', '.exe'], bonne: 1 },
+        { type: 'quiz', question: 'Quand on supprime un fichier, il va :', options: ['Au paradis', 'Dans la corbeille (on peut encore le récupérer)', 'Dans le cloud', 'À l\'imprimante', 'En musique'], bonne: 1 },
+        { type: 'quiz', question: 'Comment éteindre correctement un ordinateur ?', options: ['Bouton maintenu', 'Débrancher', 'Démarrer → Alimentation → Arrêter', 'Fermer l\'écran', 'Échap'], bonne: 2 },
+        { type: 'quiz', question: 'Ctrl + Alt + Suppr sert à :', options: ['Éteindre immédiatement', 'Ouvrir un menu de secours (fermer un programme bloqué, redémarrer)', 'Effacer le disque', 'Imprimer', 'Augmenter le son'], bonne: 1 },
+        { type: 'quiz', question: 'Que fait la mise en veille ?', options: ['Éteint complètement', 'Éteint l\'écran mais garde la mémoire : se rallume vite', 'Met à jour', 'Imprime', 'Fait du café'], bonne: 1 },
+        { type: 'quiz', question: 'À quoi sert la dictée vocale ?', options: ['À écouter de la musique', 'À parler à l\'ordinateur pour qu\'il écrive ce qu\'on dit', 'À imprimer', 'À éteindre', 'À jouer'], bonne: 1 },
+        { type: 'quiz', question: 'Sur Windows, quelle combinaison lance la dictée vocale ?', options: ['Ctrl+C', 'Windows + H', 'Alt+F4', 'Ctrl+Alt+Suppr', 'Échap'], bonne: 1 },
+        { type: 'quiz', question: 'Qu\'est-ce qu\'Internet ?', options: ['Un programme', 'Un très grand réseau qui relie des milliards d\'appareils dans le monde', 'Une marque', 'Un clavier', 'Un jeu'], bonne: 1 },
+        { type: 'quiz', question: 'Le programme qui affiche les pages web s\'appelle :', options: ['Traitement de texte', 'Navigateur (Chrome, Firefox, Edge, Safari)', 'Bloc-notes', 'Lecteur de musique', 'Calculatrice'], bonne: 1 },
+        { type: 'quiz', question: 'Un moteur de recherche sert à :', options: ['Chercher un objet perdu', 'Chercher des informations sur Internet (Google, Bing)', 'Réparer', 'Éteindre', 'Imprimer'], bonne: 1 },
+        { type: 'quiz', question: 'Le phishing (hameçonnage) est :', options: ['Un jeu', 'Une arnaque où quelqu\'un se fait passer pour un service connu pour voler tes identifiants', 'Un virus', 'Un navigateur', 'Un message de bienvenue'], bonne: 1 },
+        { type: 'quiz', question: 'Pourquoi se déconnecter sur un ordinateur public ?', options: ['Pour faire joli', 'Pour que la personne suivante ne puisse pas utiliser ton compte', 'Pour éteindre', 'Pour imprimer', 'Ce n\'est pas nécessaire'], bonne: 1 },
+        { type: 'quiz', question: 'Pourquoi un mot de passe différent pour chaque compte ?', options: ['Parce que c\'est obligatoire', 'Parce que si un compte est piraté, les pirates essaieront le même partout ailleurs', 'Pour faire joli', 'Parce que Windows l\'exige', 'Ce n\'est pas nécessaire'], bonne: 1 },
+        { type: 'quiz', question: 'Lequel de ces mots de passe est le plus sûr ?', options: ['123456', 'password', 'azerty', 'Jm3dP!m-2019', 'iloveyou'], bonne: 3 },
+        { type: 'quiz', question: 'Une banque peut-elle demander ton mot de passe par e-mail ?', options: ['Oui', 'Non, jamais : c\'est toujours une arnaque', 'Oui, en urgence', 'Oui, une fois par an', 'Oui, si c\'est le conseiller'], bonne: 1 },
+        { type: 'quiz', question: 'Quel raccourci met le texte en gras ?', options: ['Ctrl+G', 'Ctrl+I', 'Ctrl+U', 'Ctrl+B', 'Ctrl+S'], bonne: 0 },
+        { type: 'quiz', question: 'Un e-mail doit toujours contenir :', options: ['Rien de spécial', 'Un objet clair et court', 'Des emojis', 'Le mot de passe', 'Une pièce jointe obligatoire'], bonne: 1 },
+        { type: 'quiz', question: 'Une pièce jointe dans un e-mail sert à :', options: ['À faire joli', 'À envoyer un fichier avec le message', 'À supprimer', 'À cacher l\'adresse', 'À faire une blague'], bonne: 1 }
+    ]
+}
 
 ]; /* Fin de COURS_DATA */
 /* ============================================================
