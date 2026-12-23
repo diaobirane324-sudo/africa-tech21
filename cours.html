@@ -8082,6 +8082,453 @@ window.voiceEtatParcours = voiceEtatParcours;
 window.fermerOverlayGenerique = fermerOverlayGenerique;
 
 /* ============================================================
+   RAFRAÎCHIR LA MÉMOIRE — LOGIQUE DÉBUTANT / VÉTÉRAN
+   ============================================================ */
+
+/* Détection d'un débutant : ID commence par AT21_DBT */
+function estDebutant() {
+    if (!membreActuel) return false;
+    const id = String(membreActuel.id || '').toUpperCase();
+    return id.startsWith('AT21_DBT');
+}
+
+/* Renvoie les chapitres "mémoire" (M1, M2) */
+function chapitresMemoire() {
+    return COURS_DATA.filter(c => c.memoire === true);
+}
+
+/* Renvoie les chapitres normaux (parcours principal + approfondissement) */
+function chapitresNormaux() {
+    return COURS_DATA.filter(c => c.memoire !== true);
+}
+
+/* Moyenne des chapitres mémoire réussis (uniquement) */
+function moyenneMemoire() {
+    const memoire = chapitresMemoire();
+    let total = 0, n = 0;
+    memoire.forEach(ch => {
+        const examsCh = examensMembre.filter(e => e.chapitre_id === ch.id && e.reussi && !e.annule);
+        if (examsCh.length) {
+            total += Math.max(...examsCh.map(e => Number(e.note) || 0));
+            n++;
+        }
+    });
+    return n ? total / n : null;
+}
+
+/* Les 2 chapitres mémoire sont-ils tous réussis avec moyenne ≥ 15 ? */
+function memoireValidee() {
+    const memoire = chapitresMemoire();
+    if (memoire.length === 0) return true;
+    const tousReussis = memoire.every(ch => {
+        const examsCh = examensMembre.filter(e => e.chapitre_id === ch.id && e.reussi && !e.annule);
+        if (!examsCh.length) return false;
+        const best = Math.max(...examsCh.map(e => Number(e.note) || 0));
+        return best >= ch.noteRequise; // 15
+    });
+    if (!tousReussis) return false;
+    const moy = moyenneMemoire();
+    return moy !== null && moy >= 15;
+}
+
+/* Détection : un débutant est-il autorisé à accéder aux chapitres normaux ? */
+function debutantAutoriseSuite() {
+    return memoireValidee();
+}
+
+/* Vérifie si un chapitre donné est verrouillé pour le membre actuel */
+function chapitreVerrouillePourMoi(chapitreId) {
+    const ch = getChapitre(chapitreId);
+    if (!ch) return true;
+
+    // Les chapitres mémoire : toujours accessibles (débutant ET non débutant)
+    if (ch.memoire) return false;
+
+    // Pour les non-débutants : accès normal (règle habituelle)
+    if (!estDebutant()) return false;
+
+    // Pour les débutants : les chapitres normaux sont verrouillés tant que
+    // les chapitres mémoire ne sont pas validés avec moyenne >= 15
+    return !debutantAutoriseSuite();
+}
+
+/* Statut d'un chapitre pour le membre actuel (en tenant compte de la logique débutant) */
+function getStatutChapitrePourMoi(chapitreId) {
+    const ch = getChapitre(chapitreId);
+    if (!ch) return 'locked';
+
+    // Priorité : verrouillage débutant
+    if (chapitreVerrouillePourMoi(chapitreId)) return 'locked';
+
+    // Sinon, logique normale
+    const prog = progressionMembre[chapitreId];
+    if (!prog) {
+        // Si c'est un chapitre mémoire, il est toujours "current" pour un débutant
+        if (ch.memoire && estDebutant()) return 'current';
+        // Comportement normal pour les autres chapitres
+        const normaux = chapitresNormaux();
+        const idx = normaux.findIndex(c => c.id === chapitreId);
+        if (idx === 0) return 'current';
+        const prev = normaux[idx - 1];
+        if (prev && progressionMembre[prev.id] && progressionMembre[prev.id].statut === 'examen_reussi') return 'current';
+        return 'locked';
+    }
+    if (prog.statut === 'examen_reussi') return 'completed';
+    if (prog.statut === 'examen_echoue') return 'failed';
+    return 'current';
+}
+
+/* ============================================================
+   RENDU SECTION « RAFRAÎCHIR LA MÉMOIRE »
+   ============================================================ */
+function renderSectionMemoire() {
+    // Cherche ou crée la section
+    let section = $('memoireSection');
+    const mainScreen = $('mainScreen');
+    if (!mainScreen) return;
+
+    if (!section) {
+        section = document.createElement('div');
+        section.id = 'memoireSection';
+        section.style.cssText = 'margin-bottom: 36px;';
+
+        // Insertion : juste avant la section "Parcours principal"
+        const firstBlockHead = mainScreen.querySelector('.block-head');
+        if (firstBlockHead && firstBlockHead.parentNode) {
+            firstBlockHead.parentNode.insertBefore(section, firstBlockHead);
+        } else {
+            mainScreen.appendChild(section);
+        }
+    }
+
+    const memoire = chapitresMemoire();
+    if (memoire.length === 0) { section.style.display = 'none'; return; }
+
+    const debutant = estDebutant();
+    const validee = memoireValidee();
+
+    // Décide si la section est visible :
+    // - pour un débutant : TOUJOURS visible (obligatoire)
+    // - pour un non-débutant : visible seulement s'il a cliqué sur "Rafraîchir la mémoire"
+    const cache = localStorage.getItem('cours_memoire_visible');
+    const visible = debutant || cache === '1';
+
+    if (!visible) { section.style.display = 'none'; return; }
+    section.style.display = '';
+
+    // Construit le HTML
+    const intro = debutant
+        ? `<div class="block-title">📚 Rafraîchir la mémoire — Parcours obligatoire</div>
+           <div class="block-sub">Bienvenue ! En tant que débutant, vous devez d'abord valider ces 2 chapitres avec une moyenne de <strong>15/20 minimum</strong> pour débloquer le parcours principal.</div>`
+        : `<div class="block-title">📚 Rafraîchir la mémoire</div>
+           <div class="block-sub">Replongez dans les bases de l'ordinateur et de l'informatique. Ces chapitres sont optionnels pour vous.</div>`;
+
+    const cards = memoire.map(ch => renderChapitreCardPourMoi(ch)).join('');
+
+    const statutMsg = debutant
+        ? (validee
+            ? `<div class="bilan-zone visible" style="margin-top:16px;">
+                   <div>
+                       <h3>✅ Bases validées !</h3>
+                       <p>Vous avez réussi les chapitres mémoire avec une moyenne ≥ 15/20. Le parcours principal est maintenant débloqué.</p>
+                   </div>
+               </div>`
+            : `<div class="bilan-zone visible" style="margin-top:16px; border-color: rgba(255,180,84,0.4); background: linear-gradient(135deg, rgba(255,180,84,0.1), rgba(92,200,255,0.04));">
+                   <div>
+                       <h3>🔒 Parcours principal verrouillé</h3>
+                       <p>Validez les 2 chapitres ci-dessus avec une moyenne de <strong>15/20 minimum</strong> pour accéder au parcours principal.</p>
+                   </div>
+               </div>`)
+        : '';
+
+    section.innerHTML = `
+        <div class="block-head">
+            <div>${intro}</div>
+            <span class="track-pill"><i class="fas fa-brain"></i> Rafraîchir la mémoire</span>
+        </div>
+        <div class="chapitres-grid">${cards}</div>
+        ${statutMsg}
+    `;
+}
+
+/* Variante de renderChapitreCard qui utilise le statut "pour moi" */
+function renderChapitreCardPourMoi(ch) {
+    const statut = getStatutChapitrePourMoi(ch.id);
+    const prog = progressionMembre[ch.id] || {};
+    const classes = ['chapitre-card'];
+    if (statut === 'locked') classes.push('locked');
+    if (statut === 'completed') classes.push('completed');
+    if (statut === 'failed') classes.push('failed');
+    if (statut === 'current' && !prog.lecon_id) classes.push('current');
+
+    let badge, badgeClass, badgeIcon;
+    if (statut === 'completed') { badge = 'Validé'; badgeClass = 'completed'; badgeIcon = 'fa-circle-check'; }
+    else if (statut === 'failed') { badge = 'À repasser'; badgeClass = 'failed'; badgeIcon = 'fa-rotate-right'; }
+    else if (statut === 'current') { badge = 'En cours'; badgeClass = 'current'; badgeIcon = 'fa-play'; }
+    else { badge = 'Verrouillé'; badgeClass = 'locked'; badgeIcon = 'fa-lock'; }
+
+    const examsCh = examensMembre.filter(e => e.chapitre_id === ch.id && e.reussi && !e.annule);
+    const bestNote = examsCh.length ? Math.max(...examsCh.map(e => Number(e.note) || 0)) : null;
+
+    const leconsTotal = ch.lecons.length;
+    let leconsFaites = 0;
+    if (statut === 'completed') leconsFaites = leconsTotal;
+    else if (prog.lecon_id) {
+        const idx = ch.lecons.findIndex(l => l.id === prog.lecon_id);
+        if (idx >= 0) leconsFaites = idx + 1;
+    }
+    const pct = leconsTotal ? Math.round((leconsFaites / leconsTotal) * 100) : 0;
+
+    const clickAttr = statut === 'locked' ? '' : `onclick="ouvrirChapitre('${ch.id}')"`;
+    const bestClass = bestNote !== null ? (bestNote >= ch.noteRequise ? 'best' : 'best req') : '';
+
+    return `
+        <div class="${classes.join(' ')}" ${clickAttr}>
+            <div class="chap-top">
+                <span class="chap-num">Chapitre ${ch.numero}</span>
+                <span class="chap-badge ${badgeClass}"><i class="fas ${badgeIcon}"></i> ${badge}</span>
+            </div>
+            <h3 class="chap-title">${esc(ch.titre)}</h3>
+            <p class="chap-desc">${esc(ch.description)}</p>
+            <div class="chap-progress">
+                <div class="chap-bar"><i style="width:${pct}%"></i></div>
+                <span>${leconsFaites}/${leconsTotal}</span>
+            </div>
+            <div class="chap-meta">
+                <span><i class="fas fa-book"></i> ${leconsTotal} leçons</span>
+                <span><i class="fas fa-bullseye"></i> Min ${ch.noteRequise}/20</span>
+                ${bestNote !== null ? `<span class="${bestClass}"><i class="fas fa-star"></i> ${bestNote.toFixed(1)}/20</span>` : ''}
+            </div>
+        </div>
+    `;
+}
+
+/* ============================================================
+   MODIFICATION DU RENDU NORMAL (pour exclure les chapitres mémoire
+   et tenir compte du verrouillage débutant)
+   ============================================================ */
+/* On surcharge renderChapitres pour :
+   - rendre la section mémoire
+   - n'afficher dans "Parcours principal" et "Approfondissement" que les chapitres normaux
+   - utiliser getStatutChapitrePourMoi partout
+*/
+function renderChapitres() {
+    const gridParcours = $('chapitresGrid');
+    const gridCh9 = $('ch9Grid');
+    if (!gridParcours) return;
+
+    // 1) Section mémoire
+    renderSectionMemoire();
+
+    // 2) Chapitres normaux
+    const normaux = chapitresNormaux();
+    const parcours = normaux.filter(c => !c.avance);
+    const avances = normaux.filter(c => c.avance);
+
+    gridParcours.innerHTML = parcours.map(ch => renderChapitreCardPourMoi(ch)).join('');
+    if (gridCh9) gridCh9.innerHTML = avances.map(ch => renderChapitreCardPourMoi(ch)).join('');
+
+    // 3) Bouton bilan : visible si tous les chapitres normaux sont réussis
+    //    (les chapitres mémoire ne bloquent pas le bilan)
+    const normauxReussis = normaux.every(ch => progressionMembre[ch.id] && progressionMembre[ch.id].statut === 'examen_reussi');
+    const zone = $('bilanZone');
+    if (zone) zone.classList.toggle('visible', normauxReussis);
+
+    // 4) Stats : on compte les chapitres normaux (pas les chapitres mémoire)
+    majStatsPourMoi();
+}
+
+function majStatsPourMoi() {
+    const normaux = chapitresNormaux();
+    const reussis = normaux.filter(c => progressionMembre[c.id] && progressionMembre[c.id].statut === 'examen_reussi').length;
+    const total = normaux.length;
+    const pct = total ? Math.round((reussis / total) * 100) : 0;
+
+    const elProg = $('progressDisplay'); if (elProg) elProg.textContent = reussis + ' / ' + total;
+    const elStProg = $('stProgress'); if (elStProg) elStProg.textContent = reussis + ' / ' + total;
+    const elStTemps = $('stTemps'); if (elStTemps) elStTemps.textContent = formaterTemps(tempsTotalSecondes);
+    const elTime = $('timeOnCours'); if (elTime) elTime.textContent = formaterTemps(tempsTotalSecondes);
+    const elStAnnules = $('stAnnules'); if (elStAnnules) elStAnnules.textContent = examensAnnulesCount;
+
+    const moy = moyenneGenerale();
+    const elStMoy = $('stMoyenne'); if (elStMoy) elStMoy.textContent = moy === null ? '—' : moy.toFixed(1) + '/20';
+
+    const ring = $('heroRing');
+    if (ring) {
+        const C = 2 * Math.PI * 52;
+        ring.style.strokeDasharray = C.toFixed(1);
+        ring.style.strokeDashoffset = (C * (1 - pct / 100)).toFixed(1);
+    }
+    const elHeroPct = $('heroPct'); if (elHeroPct) elHeroPct.textContent = pct + '%';
+    const elHeroNote = $('heroRingNote');
+    if (elHeroNote) elHeroNote.textContent = reussis + (reussis > 1 ? ' chapitres validés' : ' chapitre validé');
+
+    majHeroPourMoi();
+}
+
+function majHeroPourMoi() {
+    const next = prochainChapitrePourMoi();
+    const btn = $('heroContinueBtn');
+    const lbl = $('heroContinueLabel');
+    const desc = $('heroDesc');
+    if (!btn) return;
+
+    if (!next) {
+        if (lbl) lbl.textContent = 'Voir mon bilan';
+        btn.onclick = () => afficherBilan();
+        if (desc) desc.textContent = 'Tous les chapitres sont validés. Consultez votre bilan de formation.';
+        return;
+    }
+    btn.onclick = () => ouvrirChapitre(next.chapitre.id);
+    if (lbl) {
+        lbl.textContent = next.statut === 'failed'
+            ? 'Repasser l\'examen — Ch. ' + next.chapitre.numero
+            : (next.statut === 'current' && next.enCours
+                ? 'Reprendre — Ch. ' + next.chapitre.numero
+                : 'Commencer — Ch. ' + next.chapitre.numero);
+    }
+    if (desc) {
+        if (next.statut === 'current' && next.enCours) {
+            desc.textContent = 'Vous étiez sur « ' + next.chapitre.titre + ' », leçon ' + next.leconNum + ' : ' + next.leconTitre + '.';
+        } else if (next.statut === 'failed') {
+            desc.textContent = 'Le chapitre « ' + next.chapitre.titre + ' » est à repasser. Révisez puis retentez l\'examen.';
+        } else {
+            desc.textContent = 'Prochaine étape : « ' + next.chapitre.titre + ' » — ' + next.chapitre.lecons.length + ' leçons, examen à partir de ' + next.chapitre.noteRequise + '/20.';
+        }
+    }
+}
+
+/* Prochain chapitre en tenant compte de la logique débutant */
+function prochainChapitrePourMoi() {
+    // Priorité : si débutant et mémoire non validée → on pointe sur le prochain chapitre mémoire
+    if (estDebutant() && !memoireValidee()) {
+        const memoire = chapitresMemoire();
+        for (const ch of memoire) {
+            const prog = progressionMembre[ch.id];
+            if (!prog || prog.statut !== 'examen_reussi') {
+                let enCours = false, leconNum = 1, leconTitre = ch.lecons[0] ? ch.lecons[0].titre : '';
+                if (prog && prog.lecon_id) {
+                    const idx = ch.lecons.findIndex(l => l.id === prog.lecon_id);
+                    if (idx >= 0) { enCours = true; leconNum = idx + 1; leconTitre = ch.lecons[idx].titre; }
+                }
+                const statut = prog && prog.statut === 'examen_echoue' ? 'failed' : 'current';
+                return { chapitre: ch, statut, enCours, leconNum, leconTitre };
+            }
+        }
+    }
+
+    // Sinon : parcours normal (chapitres normaux uniquement)
+    const normaux = chapitresNormaux();
+    for (let i = 0; i < normaux.length; i++) {
+        const ch = normaux[i];
+        const statut = getStatutChapitrePourMoi(ch.id);
+        if (statut === 'completed') continue;
+        if (statut === 'locked') return null;
+        const prog = progressionMembre[ch.id];
+        let enCours = false, leconNum = 1, leconTitre = ch.lecons[0] ? ch.lecons[0].titre : '';
+        if (prog && prog.lecon_id) {
+            const idx = ch.lecons.findIndex(l => l.id === prog.lecon_id);
+            if (idx >= 0) { enCours = true; leconNum = idx + 1; leconTitre = ch.lecons[idx].titre; }
+        }
+        return { chapitre: ch, statut, enCours, leconNum, leconTitre };
+    }
+    return null;
+}
+
+/* ============================================================
+   BOUTON « RAFRAÎCHIR LA MÉMOIRE » (pour non-débutants)
+   ============================================================ */
+function activerBoutonMemoire() {
+    if (estDebutant()) return; // les débutants voient déjà la section
+
+    const btn = $('btnRafraichirMemoire');
+    if (!btn) return;
+
+    // Restaure l'état visuel si déjà activé
+    if (localStorage.getItem('cours_memoire_visible') === '1') {
+        btn.innerHTML = '<i class="fas fa-eye-slash"></i> Masquer la mémoire';
+    }
+
+    btn.onclick = () => {
+        const visible = localStorage.getItem('cours_memoire_visible') === '1';
+        if (visible) {
+            localStorage.removeItem('cours_memoire_visible');
+            btn.innerHTML = '<i class="fas fa-brain"></i> Rafraîchir la mémoire';
+        } else {
+            localStorage.setItem('cours_memoire_visible', '1');
+            btn.innerHTML = '<i class="fas fa-eye-slash"></i> Masquer la mémoire';
+        }
+        renderChapitres();
+    };
+}
+
+/* ============================================================
+   REDIRECTION / VERROUILLAGE À L'OUVERTURE D'UN CHAPITRE
+   ============================================================ */
+function ouvrirChapitrePourMoi(chapitreId) {
+    const ch = getChapitre(chapitreId);
+    if (!ch) return;
+
+    // Verrouillage débutant
+    if (chapitreVerrouillePourMoi(chapitreId)) {
+        afficherOverlay(
+            'Parcours principal verrouillé',
+            `En tant que débutant, vous devez d'abord valider les 2 chapitres « Rafraîchir la mémoire » avec une moyenne de <strong>15/20 minimum</strong> avant d'accéder au parcours principal.<br><br>
+             <em>Votre moyenne actuelle sur les chapitres mémoire : ${moyenneMemoire() !== null ? moyenneMemoire().toFixed(2) + '/20' : '—'}</em>`,
+            'warning',
+            [{ label: 'Compris', class: 'primary', onClick: fermerOverlayGenerique }]
+        );
+        return;
+    }
+
+    // Sinon, logique normale
+    const statut = getStatutChapitrePourMoi(chapitreId);
+    if (statut === 'locked') {
+        afficherOverlay('Chapitre verrouillé', 'Vous devez d\'abord réussir le chapitre précédent.', 'warning', [
+            { label: 'Compris', class: 'primary', onClick: fermerOverlayGenerique }
+        ]);
+        return;
+    }
+
+    // Appelle la fonction existante
+    ouvrirChapitre(chapitreId);
+}
+
+/* ============================================================
+   RAPPEL : redéfinition de reprendreParcours pour utiliser
+   prochainChapitrePourMoi
+   ============================================================ */
+function reprendreParcoursPourMoi() {
+    const next = prochainChapitrePourMoi();
+    if (!next) {
+        afficherBilan();
+        return;
+    }
+    ouvrirChapitrePourMoi(next.chapitre.id);
+}
+
+/* ============================================================
+   EXPOSITION GLOBALE (remplace les versions d'origine)
+   ============================================================ */
+window.renderChapitres = renderChapitres;
+window.ouvrirChapitre = ouvrirChapitrePourMoi;
+window.reprendreParcours = reprendreParcoursPourMoi;
+window.majStats = majStatsPourMoi;
+
+/* ============================================================
+   INIT APRÈS IDENTIFICATION : activer les fonctions débutant
+   ============================================================ */
+window.addEventListener('load', () => {
+    // Après identification, on active le bouton mémoire et on rafraîchit
+    const observer = new MutationObserver(() => {
+        if (membreActuel && $('mainScreen').classList.contains('active')) {
+            activerBoutonMemoire();
+            renderChapitres();
+        }
+    });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+});
+/* ============================================================
    FIN DU SCRIPT
    ============================================================ */
 </script>
