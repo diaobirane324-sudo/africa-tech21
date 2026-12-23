@@ -6395,7 +6395,7 @@ function retourDashboard() {
 }
 
 function reprendreParcours() {
-    const next = prochainChapitre();
+    const next = prochainChapitrePourMoi()
     if (!next) {
         afficherBilan();
         return;
@@ -7240,7 +7240,7 @@ function renderSuivi() {
     }).join('');
 
     // Prochaine étape
-    const next = prochainChapitre();
+    const next = prochainChapitrePourMoi()
     if (next) {
         $('suiviNextTitle').textContent = 'Chapitre ' + next.chapitre.numero + ' — ' + next.chapitre.titre;
         if (next.statut === 'failed') {
@@ -7709,7 +7709,7 @@ function genererReponse(texte, texteOriginal) {
     // Chapitre en cours
     if (/(chapitre en cours|sur quel chapitre)/.test(texte)) {
         if (chapitreActuel) return `Vous êtes actuellement sur le chapitre ${chapitreActuel.numero}, ${chapitreActuel.titre}.`;
-        const next = prochainChapitre();
+        const next = prochainChapitrePourMoi()
         if (next) return `Votre prochain chapitre est le chapitre ${next.chapitre.numero}, ${next.chapitre.titre}.`;
         return 'Vous avez terminé tous les chapitres. Félicitations !';
     }
@@ -7754,7 +7754,7 @@ function reponseProgression() {
     const total = totalChapitres();
     const pct = total ? Math.round((reussis / total) * 100) : 0;
 
-    const next = prochainChapitre();
+    const next = prochainChapitrePourMoi()
     let suite = '';
     if (next) {
         suite = ` Votre prochaine étape est le chapitre ${next.chapitre.numero}, ${next.chapitre.titre}.`;
@@ -7771,7 +7771,7 @@ function reponseMoyenne() {
 }
 
 function reponseProchaine() {
-    const next = prochainChapitre();
+    const next = prochainChapitrePourMoi()
     if (!next) return 'Vous avez terminé tous les chapitres. Pensez à consulter votre bilan ou à contacter le Major.';
     if (next.statut === 'failed') {
         return `Le chapitre ${next.chapitre.numero}, ${next.chapitre.titre}, est à repasser. Révisez les leçons puis retentez l'examen (minimum ${next.chapitre.noteRequise} sur 20).`;
@@ -7925,7 +7925,7 @@ function planifierRappels() {
         dernierRappelTs = Date.now();
 
         // Rappel selon état
-        const next = prochainChapitre();
+        const next = prochainChapitrePourMoi()
         if (!next) {
             afficherToast('🎓 Parcours terminé', 'Pensez à contacter le Major pour vos examens pratiques.', 8000);
         } else if (next.statut === 'failed') {
