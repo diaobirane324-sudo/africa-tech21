@@ -8155,7 +8155,7 @@ function getStatutChapitrePourMoi(chapitreId) {
     const prog = progressionMembre[chapitreId];
     if (!prog) {
         // Si c'est un chapitre mémoire, il est toujours "current" pour un débutant
-        if (ch.memoire && estDebutant()) return 'current';
+       if (ch.memoire) return 'current';
         // Comportement normal pour les autres chapitres
         const normaux = chapitresNormaux();
         const idx = normaux.findIndex(c => c.id === chapitreId);
