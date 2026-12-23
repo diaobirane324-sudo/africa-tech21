@@ -1115,7 +1115,7 @@ function stripHtml(html) {
 /* ============================================================
    CHAPITRES : parcours principal vs approfondissement
    ============================================================ */
-function chapitresParcours() { return COURS_DATA.filter(c => !c.avance); }
+function chapitresParcours() { return COURS_DATA.filter(c => !c.avance && !c.memoire); }
 function chapitresAvances() { return COURS_DATA.filter(c => c.avance); }
 function totalChapitres() { return COURS_DATA.length; }
 function chapitresReussis() {
