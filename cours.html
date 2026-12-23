@@ -7975,6 +7975,7 @@ window.addEventListener('load', async () => {
             statut: membre.statut || membre.type_membre || membre.categorie || '',
             track: membre.track || membre.formation || membre.parcours || ''
         };
+       membreActuel.member_id = membre.member_id || membre.id || savedId;
 
         await chargerProgression();
 
