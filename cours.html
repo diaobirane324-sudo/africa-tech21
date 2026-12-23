@@ -6320,7 +6320,7 @@ function renderChapitres() {
 }
 
 function renderChapitreCard(ch) {
-    const statut = getStatutChapitre(ch.id);
+    const statut = getStatutChapitrePourMoi(ch.id);
     const prog = progressionMembre[ch.id] || {};
     const classes = ['chapitre-card'];
     if (statut === 'locked') classes.push('locked');
