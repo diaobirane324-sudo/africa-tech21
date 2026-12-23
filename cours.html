@@ -7195,7 +7195,7 @@ function renderSuivi() {
     if (!rowsEl) return;
 
     rowsEl.innerHTML = COURS_DATA.map(ch => {
-        const statut = getStatutChapitre(ch.id);
+        const statut = getStatutChapitrePourMoi(ch.id);
         const prog = progressionMembre[ch.id] || {};
         const examsCh = examensMembre.filter(e => e.chapitre_id === ch.id && e.reussi && !e.annule);
         const best = examsCh.length ? Math.max(...examsCh.map(e => Number(e.note) || 0)) : null;
