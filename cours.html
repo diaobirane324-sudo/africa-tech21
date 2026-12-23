@@ -1144,7 +1144,7 @@ function getStatutChapitre(chapitreId) {
 function prochainChapitre() {
     for (let i = 0; i < COURS_DATA.length; i++) {
         const ch = COURS_DATA[i];
-        const statut = getStatutChapitre(ch.id);
+        const statut = getStatutChapitrePourMoi(ch.id);
         if (statut === 'completed') continue;
         if (statut === 'locked') return null;
         const prog = progressionMembre[ch.id];
