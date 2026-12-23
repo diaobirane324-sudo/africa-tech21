@@ -7101,7 +7101,7 @@ async function afficherBilan() {
        const nombreParcoursReussis = parcoursReussis();
         const totalCh = COURS_DATA.length;
 
-        const parcoursComplet = parcoursReussis === parcoursTotal;
+       const parcoursComplet = nombreParcoursReussis === parcoursTotal;
         const toutComplet = chapitresReussis === totalCh;
         const apte = toutComplet && moyenne >= 14;
 
