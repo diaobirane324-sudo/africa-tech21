@@ -1,650 +1,2038 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Examen FFAM | AFRICA.TECH21</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Exo 2','Segoe UI',sans-serif; }
-        :root{
-            --neon-blue:#00f0ff; --neon-purple:#7b2cbf; --neon-green:#00ff88;
-            --neon-pink:#ff00ff; --dark-space:#0a0a12; --deep-space:#050510;
-            --text-primary:#ffffff; --text-secondary:#a0a8c0;
-            --glass:rgba(255,255,255,0.05); --glass-border:rgba(255,255,255,0.1);
-            --panel-glow:0 0 30px rgba(0,240,255,0.2);
-        }
-        body{
-            background:linear-gradient(135deg,var(--deep-space) 0%,var(--dark-space) 50%,#0f0f1f 100%);
-            color:var(--text-primary); min-height:100vh; padding:2rem;
-        }
-        .hologram-grid{
-            position:fixed; top:0; left:0; width:100%; height:100%;
-            background:linear-gradient(90deg,rgba(0,240,255,0.02) 1px,transparent 1px),
-                       linear-gradient(180deg,rgba(0,240,255,0.02) 1px,transparent 1px);
-            background-size:50px 50px; animation:gridScan 20s linear infinite;
-            pointer-events:none; z-index:-2;
-        }
-        @keyframes gridScan{0%{transform:translate(0,0)}100%{transform:translate(50px,50px)}}
-        .back-btn{
-            display:inline-block; padding:0.8rem 2rem; margin-bottom:2rem;
-            background:rgba(0,240,255,0.1); border:1px solid var(--neon-blue);
-            border-radius:10px; color:var(--neon-blue); text-decoration:none;
-            font-weight:600; transition:all 0.3s ease;
-        }
-        .back-btn:hover{background:rgba(0,240,255,0.2); box-shadow:0 0 20px rgba(0,240,255,0.3)}
-        .page-container{max-width:1000px; margin:0 auto}
-        .page-header{
-            background:var(--glass); backdrop-filter:blur(15px);
-            border:1px solid var(--glass-border); border-radius:25px;
-            padding:2rem; margin-bottom:2rem; text-align:center;
-            box-shadow:var(--panel-glow);
-        }
-        .page-header h1{
-            font-family:'Orbitron',sans-serif; font-size:2.2rem;
-            background:linear-gradient(45deg,var(--neon-blue),var(--neon-green));
-            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-            background-clip:text;
-        }
-        .page-header .subtitle{color:var(--text-secondary); margin-top:0.3rem}
-        .exam-info{
-            display:flex; justify-content:space-between; align-items:center;
-            flex-wrap:wrap; gap:1rem; margin-top:1rem; padding:1rem;
-            background:rgba(0,0,0,0.3); border-radius:12px;
-        }
-        .exam-info .timer{font-family:'Orbitron',monospace; font-size:1.8rem; color:var(--neon-blue)}
-        .exam-info .timer.danger{color:#ff4757; animation:blink 0.5s infinite}
-        @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-        .exam-info .candidate{color:var(--neon-green); font-weight:700}
-        .exam-box{
-            background:var(--glass); backdrop-filter:blur(15px);
-            border:1px solid var(--glass-border); border-radius:25px;
-            padding:2rem; box-shadow:var(--panel-glow); min-height:400px;
-        }
-        .question-block{margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.05)}
-        .question-block:last-child{border-bottom:none}
-        .question-title{font-weight:600; font-size:1.15rem; margin-bottom:0.8rem}
-        .question-title .qnum{color:var(--neon-blue); margin-right:0.5rem}
-        .options-group{display:flex; flex-direction:column; gap:0.5rem; padding-left:1.5rem}
-        .options-group label{
-            display:flex; align-items:center; gap:0.8rem; cursor:pointer;
-            color:var(--text-secondary); transition:0.3s; padding:0.3rem 0;
-        }
-        .options-group label:hover{color:var(--text-primary)}
-        .options-group input[type="checkbox"]{
-            width:18px; height:18px; accent-color:var(--neon-blue);
-            cursor:pointer; flex-shrink:0;
-        }
-        .redaction-area{margin-top:1.5rem}
-        .redaction-area textarea{
-            width:100%; min-height:150px; padding:1rem;
-            background:rgba(255,255,255,0.05); border:1px solid var(--glass-border);
-            border-radius:12px; color:var(--text-primary); font-size:1rem;
-            resize:vertical; outline:none; transition:0.3s;
-        }
-        .redaction-area textarea:focus{
-            border-color:var(--neon-blue); box-shadow:0 0 20px rgba(0,240,255,0.1);
-        }
-        .btn-submit-exam{
-            width:100%; padding:1rem; margin-top:2rem;
-            background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
-            border:none; border-radius:12px; color:white; font-weight:700;
-            font-size:1.2rem; cursor:pointer; transition:0.3s;
-            box-shadow:0 4px 15px rgba(123,44,191,0.4);
-        }
-        .btn-submit-exam:hover{transform:translateY(-2px); box-shadow:0 6px 25px rgba(123,44,191,0.6)}
-        .btn-submit-exam:disabled{opacity:0.5; cursor:not-allowed; transform:none}
-        .result-box{
-            margin-top:2rem; padding:2rem; background:rgba(0,0,0,0.4);
-            border-radius:15px; border-left:4px solid var(--neon-green); display:none;
-        }
-        .result-box.active{display:block}
-        .result-box .note-finale{font-size:2.5rem; font-weight:900; color:var(--neon-blue)}
-        .result-box .mention{font-size:1.2rem; font-weight:700; margin:0.5rem 0}
-        .result-box .mention.reussite{color:var(--neon-green)}
-        .result-box .mention.echec{color:#ff4757}
-        .loading-text{text-align:center; color:var(--text-secondary); padding:2rem; display:none}
-        .loading-text.active{display:block}
-        .loading-spinner{
-            display:inline-block; width:40px; height:40px;
-            border:4px solid var(--glass-border); border-top:4px solid var(--neon-blue);
-            border-radius:50%; animation:spin 0.8s linear infinite; margin-bottom:1rem;
-        }
-        @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-        .toast-message{
-            position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
-            background:rgba(255,71,87,0.95); color:white; padding:1rem 2rem;
-            border-radius:12px; font-weight:700; font-size:1.1rem;
-            z-index:9999; box-shadow:0 4px 20px rgba(255,71,87,0.4);
-            animation:fadeInUp 0.3s ease; max-width:90%; text-align:center;
-        }
-        .toast-message.success{background:rgba(0,255,136,0.9); color:#050510}
-        @keyframes fadeInUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-        .progress-bar-container{
-            width:100%; height:8px; background:rgba(0,0,0,0.4);
-            border-radius:10px; overflow:hidden; margin-top:1rem;
-            border:1px solid rgba(0,240,255,0.15);
-        }
-        .progress-bar-fill{
-            height:100%; background:linear-gradient(90deg,var(--neon-blue),var(--neon-green));
-            border-radius:10px; transition:width 0.4s ease;
-            box-shadow:0 0 15px rgba(0,255,136,0.5);
-        }
-        .access-card{
-            text-align:center; padding:3rem 2rem;
-            background:rgba(0,0,0,0.3); border-radius:20px;
-            border:1px solid var(--glass-border);
-        }
-        .access-card i{font-size:3rem; margin-bottom:1rem}
-        .access-card h2{font-family:'Orbitron',sans-serif; font-size:1.6rem; margin-bottom:1rem}
-        .access-card p{color:var(--text-secondary); line-height:1.7; margin-bottom:1.5rem}
-        .access-card a{
-            display:inline-block; padding:0.8rem 1.6rem;
-            background:rgba(0,240,255,0.1); border:1px solid var(--neon-blue);
-            border-radius:10px; color:var(--neon-blue); text-decoration:none;
-            font-weight:600; transition:0.3s;
-        }
-        .access-card a:hover{background:rgba(0,240,255,0.2)}
-        @media(max-width:768px){
-            body{padding:1rem}
-            .page-header h1{font-size:1.8rem}
-            .exam-info{flex-direction:column; align-items:stretch; text-align:center}
-            .exam-info .timer{font-size:1.5rem}
-            .question-title{font-size:1rem}
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Examen FFAM - AFRICA.TECH21</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+ --bg:#060b16;
+ --panel:#101b2d;
+ --line:#263c55;
+ --cyan:#45e6ff;
+ --blue:#5790ff;
+ --green:#56efbb;
+ --text:#f4f8ff;
+ --muted:#a4b5cc;
+ --red:#ff667d;
+}
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ background:
+ radial-gradient(circle at 85% 0%,
+ #163357,transparent 35%),
+ var(--bg);
+ color:var(--text);
+ font-family:'Exo 2',sans-serif;
+ min-height:100vh;
+}
+
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:25px 18px 60px;
+}
+
+a{
+ color:var(--cyan);
+ text-decoration:none;
+}
+
+.hero,.panel,.question,.result{
+ background:linear-gradient(145deg,
+ #122138,#0a1424);
+ border:1px solid var(--line);
+ border-radius:22px;
+}
+
+.hero{
+ padding:28px;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:after{
+ content:"FFAM";
+ position:absolute;
+ right:12px;
+ top:5px;
+ font:900 clamp(60px,14vw,145px)
+ Orbitron;
+ color:#ffffff06;
+ pointer-events:none;
+}
+
+.eyebrow{
+ color:var(--green);
+ font-size:12px;
+ letter-spacing:3px;
+ font-weight:700;
+}
+
+h1{
+ font:900 clamp(28px,5vw,48px)
+ Orbitron;
+ margin:15px 0 10px;
+}
+
+.hero p{
+ color:var(--muted);
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-top:25px;
+ position:relative;
+ z-index:1;
+}
+
+.stat{
+ background:#060d19;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:14px;
+}
+
+.stat small{
+ display:block;
+ color:var(--muted);
+}
+
+.stat strong{
+ display:block;
+ margin-top:8px;
+ font-size:20px;
+ overflow-wrap:anywhere;
+}
+
+.timer strong{
+ color:var(--cyan);
+ font-family:Orbitron;
+}
+
+.danger strong{
+ color:var(--red);
+}
+
+.progress{
+ height:8px;
+ background:#060d19;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:18px;
+}
+
+.progress div{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,
+ var(--blue),var(--cyan),var(--green));
+ transition:width .3s;
+}
+
+.panel{
+ padding:24px;
+ margin-top:18px;
+}
+
+.instructions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-bottom:20px;
+}
+
+.instructions span{
+ border:1px solid var(--line);
+ border-radius:30px;
+ padding:8px 12px;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.questions{
+ display:grid;
+ gap:16px;
+}
+
+.question{
+ padding:22px;
+}
+
+.question-head{
+ display:flex;
+ gap:14px;
+ align-items:flex-start;
+}
+
+.qnum{
+ background:#45e6ff15;
+ color:var(--cyan);
+ padding:8px 12px;
+ border-radius:10px;
+ font-weight:700;
+}
+
+.question h2{
+ font-size:18px;
+ line-height:1.5;
+ margin:4px 0 20px;
+}
+
+.options{
+ display:grid;
+ gap:9px;
+}
+
+.option{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:#080f1d;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:14px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.option:hover{
+ border-color:var(--blue);
+ background:#13243b;
+}
+
+.option:has(input:checked){
+ border-color:var(--cyan);
+ background:#45e6ff15;
+ color:var(--cyan);
+}
+
+.option input{
+ width:18px;
+ height:18px;
+ accent-color:var(--cyan);
+ flex:none;
+}
+
+.option b{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.submit-area{
+ position:sticky;
+ bottom:10px;
+ background:#0a1424;
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:16px;
+ margin-top:22px;
+ box-shadow:0 10px 35px #0008;
+}
+
+.submit-area p{
+ color:var(--muted);
+ margin:0 0 12px;
+}
+
+button{
+ font:700 15px 'Exo 2',sans-serif;
+ cursor:pointer;
+ border:0;
+ border-radius:12px;
+ padding:15px;
+}
+
+.primary{
+ width:100%;
+ background:linear-gradient(110deg,
+ #4e83ff,#35d9ec);
+ color:#061322;
+}
+
+.secondary{
+ background:#17263a;
+ color:white;
+ border:1px solid var(--line);
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.dialog{
+ position:fixed;
+ inset:0;
+ background:#020611cc;
+ display:grid;
+ place-items:center;
+ padding:18px;
+ z-index:100;
+}
+
+.dialog[hidden]{
+ display:none;
+}
+
+.dialog-card{
+ width:min(100%,480px);
+ padding:28px;
+ background:#101d31;
+ border:1px solid var(--cyan);
+ border-radius:24px;
+}
+
+.dialog-card p{
+ color:var(--muted);
+ line-height:1.6;
+}
+
+.dialog-actions{
+ display:grid;
+ gap:10px;
+}
+
+.access-card{
+ text-align:center;
+ padding:35px 15px;
+}
+
+.access-card p{
+ color:var(--muted);
+ line-height:1.7;
+}
+
+.result{
+ text-align:center;
+ padding:40px 20px;
+ margin-top:20px;
+}
+
+.note{
+ font:900 clamp(38px,9vw,68px)
+ Orbitron;
+ color:var(--cyan);
+ margin:25px 0;
+}
+
+.success{
+ color:var(--green);
+}
+
+.fail,.error{
+ color:var(--red);
+}
+
+.result p{
+ color:var(--muted);
+ line-height:1.7;
+}
+
+@media(max-width:600px){
+ main{padding:15px 12px 45px}
+ .hero{padding:20px}
+ .stats{gap:7px}
+ .stat{padding:10px}
+ .stat strong{font-size:15px}
+ .stat small{font-size:10px}
+ .panel{padding:15px}
+ .question{padding:15px}
+ .question h2{font-size:16px}
+ .option{padding:12px 10px;
+ font-size:14px}
+}
+
+</style>
 </head>
+
 <body>
-    <div class="hologram-grid"></div>
-    <div class="page-container">
-        <a href="dashboard.html" class="back-btn">
-            <i class="fas fa-arrow-left"></i> RETOUR AU DASHBOARD
-        </a>
-        <header class="page-header">
-            <h1><i class="fas fa-graduation-cap"></i> EXAMEN FFAM</h1>
-            <p class="subtitle">Formation Future Members – Évaluation technique</p>
-            <div class="exam-info">
-                <span class="candidate" id="candidateName">👤 Chargement...</span>
-                <span class="timer" id="timerDisplay">⏱️ 30:00</span>
-                <span id="questionCounter">📝 Question 1 / 50</span>
-            </div>
-            <div class="progress-bar-container">
-                <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
-            </div>
-        </header>
-        <div class="exam-box" id="examBox">
-            <div id="examContent"></div>
-            <button class="btn-submit-exam" id="submitExamBtn" style="display:none;">
-                📤 SOUMETTRE L'EXAMEN
-            </button>
-        </div>
-        <div class="loading-text" id="loadingArea">
-            <div class="loading-spinner"></div>
-            <p>Le système corrige votre rédaction...</p>
-        </div>
-        <div class="result-box" id="resultBox">
-            <h2>📋 RÉSULTAT DE L'EXAMEN</h2>
-            <div id="resultContent"></div>
-        </div>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://olgrpycxudzuxtzjxoma.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<main>
 
-        const GROQ_API_KEY = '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';
-        const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-        const SCRIPT_URL_EVAL = 'https://script.google.com/macros/s/AKfycbzdreoJkj4zaCzN1QiLJA6cipZw64YafOqbBGJh-GUuhm9T0p7zzzT0Imy8BrufkXo/exec';
+<a href="dashboard.html">
+← Retour au dashboard
+</a>
 
-        let memberId = '';
-        let memberNom = '';
-        let memberPrenom = '';
-        let sessionFFAM = null;
-        let examQuestions = [];
-        let reponses = {};
-        let tempsRestant = 1800;
-        let examenTermine = false;
-        let timerInterval = null;
-        let redaction = '';
+<header class="hero">
 
-        const examContent = document.getElementById('examContent');
-        const timerDisplay = document.getElementById('timerDisplay');
-        const questionCounter = document.getElementById('questionCounter');
-        const submitBtn = document.getElementById('submitExamBtn');
-        const loadingArea = document.getElementById('loadingArea');
-        const resultBox = document.getElementById('resultBox');
-        const resultContent = document.getElementById('resultContent');
-        const progressFill = document.getElementById('progressFill');
+<div class="eyebrow">
+AFRICA.TECH21 · ÉVALUATION TECHNIQUE
+</div>
 
-        if (localStorage.getItem('memberLoggedIn') !== 'true') {
-            window.location.href = 'espace-membres.html';
-        }
-        memberId = localStorage.getItem('memberId') || '';
-        memberNom = localStorage.getItem('memberNom') || '';
-        memberPrenom = localStorage.getItem('memberPrenom') || '';
-        document.getElementById('candidateName').textContent = `👤 ${memberPrenom} ${memberNom} (${memberId})`;
+<h1>EXAMEN FFAM</h1>
 
-        const QUESTIONS = [
-            { q: "Le courant électrique est défini comme :", opts: ["Un flux d'électrons", "Une différence de potentiel", "Une résistance au passage du courant", "Une puissance dissipée"], correct: [0] },
-            { q: "L'unité de mesure de la résistance est :", opts: ["L'ohm (Ω)", "Le volt (V)", "L'ampère (A)", "Le watt (W)"], correct: [0] },
-            { q: "En Afrique, la tension standard du secteur est :", opts: ["110 V / 60 Hz", "220-240 V / 50 Hz", "12 V / 60 Hz", "5 V / 50 Hz"], correct: [1] },
-            { q: "Un condensateur permet de :", opts: ["Stocker de l'énergie électrique", "Amplifier un signal", "Réduire le courant", "Commuter un circuit"], correct: [0] },
-            { q: "Un transistor peut fonctionner comme :", opts: ["Un interrupteur commandé", "Un amplificateur de signal", "Une résistance variable", "Un condensateur"], correct: [0,1] },
-            { q: "La loi d'Ohm s'exprime par la relation :", opts: ["U = R × I", "R = U × I", "I = U × R", "U = I / R"], correct: [0] },
-            { q: "Une diode idéale conduit le courant :", opts: ["Dans les deux sens", "Uniquement de l'anode vers la cathode", "Uniquement de la cathode vers l'anode", "Jamais"], correct: [1] },
-            { q: "Quel composant est utilisé pour lisser une tension redressée ?", opts: ["Un condensateur", "Une résistance", "Une diode", "Un transistor"], correct: [0] },
-            { q: "Que signifie l'acronyme LED ?", opts: ["Light Emitting Diode", "Light Emitting Device", "Laser Emitting Diode", "Low Energy Diode"], correct: [0] },
-            { q: "Un MOSFET est un type de :", opts: ["Transistor à effet de champ", "Diode", "Condensateur", "Résistance"], correct: [0] },
-            { q: "La fréquence du courant alternatif en Afrique est de :", opts: ["50 Hz", "60 Hz", "100 Hz", "200 Hz"], correct: [0] },
-            { q: "Le rôle d'un redresseur est de :", opts: ["Transformer le courant alternatif en courant continu", "Transformer le courant continu en alternatif", "Stocker l'énergie", "Amplifier la tension"], correct: [0] },
-            { q: "Un condensateur électrochimique se caractérise par :", opts: ["Une forme cylindrique", "Une capacité élevée", "Une faible tension de claquage", "Une résistance interne nulle"], correct: [0,1] },
-            { q: "Les diodes Zener sont utilisées pour :", opts: ["Réguler la tension", "Détecter la lumière", "Stocker l'énergie", "Amplifier le signal"], correct: [0] },
-            { q: "Un transistor bipolaire (BJT) possède :", opts: ["Trois bornes", "Deux jonctions PN", "Une plaque thermique", "Une tension de seuil"], correct: [0,1] },
-            { q: "La résistance d'un potentiomètre est :", opts: ["Variable", "Fixe", "Négative", "Infinie"], correct: [0] },
-            { q: "Un transformateur permet de :", opts: ["Modifier la tension alternative", "Modifier la fréquence", "Redresser le courant", "Stocker l'énergie"], correct: [0] },
-            { q: "Un pont de diodes sert à :", opts: ["Redresser le courant", "Amplifier la tension", "Filtrer les interférences", "Stocker l'énergie"], correct: [0] },
-            { q: "Le MOSFET est généralement utilisé pour :", opts: ["La commutation rapide", "L'amplification de puissance", "La régulation de tension", "Le filtrage"], correct: [0,1] },
-            { q: "Un relais est un :", opts: ["Commutateur électromécanique", "Composant semiconducteur", "Capteur", "Actionneur"], correct: [0] },
-            { q: "Un moteur à courant continu (CC) utilise :", opts: ["Des balais en graphite", "Un collecteur", "Des aimants permanents", "Un rotor bobiné"], correct: [0,1] },
-            { q: "Un moteur pas à pas est privilégié pour :", opts: ["Sa précision de positionnement", "Sa vitesse élevée", "Son couple important", "Sa faible consommation"], correct: [0] },
-            { q: "Un moteur brushless se distingue par :", opts: ["L'absence de balais", "Une grande vitesse", "Un rendement élevé", "Un entretien facile"], correct: [0,1,2] },
-            { q: "Un moteur asynchrone est également appelé :", opts: ["Moteur à induction", "Moteur synchrone", "Moteur CC", "Moteur pas à pas"], correct: [0] },
-            { q: "Un moteur à engrenages permet de :", opts: ["Réduire la vitesse et augmenter le couple", "Augmenter la vitesse", "Réduire le couple", "Améliorer la précision"], correct: [0] },
-            { q: "Les moteurs Inrunner sont utilisés dans :", opts: ["Les voitures télécommandées", "Les drones", "Les imprimantes 3D", "Les ventilateurs"], correct: [0] },
-            { q: "Un moteur pas à pas peut fonctionner :", opts: ["En courant continu", "En courant alternatif", "Avec une tension stabilisée", "Avec une tension variable"], correct: [0,1] },
-            { q: "La principale caractéristique d'un moteur synchrone est :", opts: ["Sa vitesse de rotation est fixée par la fréquence du réseau", "Son rotor tourne plus vite que le stator", "Il nécessite un démarrage assisté", "Il est toujours triphasé"], correct: [0,2] },
-            { q: "Le langage de programmation d'Arduino est basé sur :", opts: ["C / C++", "Python", "Java", "JavaScript"], correct: [0] },
-            { q: "Une broche numérique d'Arduino peut être configurée comme :", opts: ["Entrée ou sortie", "Uniquement sortie", "Uniquement entrée", "Pas configurable"], correct: [0] },
-            { q: "La fonction digitalWrite() permet de :", opts: ["Écrire une valeur sur une broche numérique", "Lire une valeur sur une broche numérique", "Écrire sur une broche analogique", "Lire sur une broche analogique"], correct: [0] },
-            { q: "Le microcontrôleur de l'Arduino Uno est :", opts: ["Le cerveau de la carte", "L'alimentation", "L'horloge", "La mémoire"], correct: [0] },
-            { q: "Un programme Arduino commence par :", opts: ["La fonction setup()", "La fonction loop()", "La fonction main()", "La fonction begin()"], correct: [0,1] },
-            { q: "La fonction analogRead() retourne une valeur :", opts: ["Comprise entre 0 et 1023", "Comprise entre 0 et 255", "Comprise entre 0 et 4095", "Binaire (0 ou 1)"], correct: [0] },
-            { q: "L'IDE Arduino est :", opts: ["Un environnement de développement intégré", "Un compilateur", "Un débogueur", "Un simulateur"], correct: [0] },
-            { q: "Une résistance de pull-up sert à :", opts: ["Maintenir une broche à l'état HIGH par défaut", "Maintenir une broche à LOW", "Protéger la broche", "Augmenter le courant"], correct: [0] },
-            { q: "Le capteur HC-SR04 mesure :", opts: ["La distance", "La température", "L'humidité", "La lumière"], correct: [0] },
-            { q: "Un capteur DHT22 permet de mesurer :", opts: ["La température et l'humidité", "La pression", "La distance", "La lumière"], correct: [0] },
-            { q: "Le capteur infrarouge a une portée :", opts: ["Plus courte que l'ultrasonique", "Plus longue que l'ultrasonique", "Identique", "Variable"], correct: [0] },
-            { q: "Un capteur de niveau d'eau permet :", opts: ["De connaître le niveau d'eau", "De mesurer la température", "De détecter des obstacles", "De suivre une ligne"], correct: [0] },
-            { q: "Le capteur suiveur de ligne est utilisé pour :", opts: ["Suivre un marquage au sol", "Mesurer la distance", "Détecter les gaz", "Mesurer l'humidité"], correct: [0] },
-            { q: "Un module PIR détecte :", opts: ["Les mouvements", "La température", "L'humidité", "La lumière"], correct: [0] },
-            { q: "Le capteur ultrasonique possède 4 broches :", opts: ["VCC, GND, TRIG, ECHO", "VCC, GND, OUT, DATA", "VCC, GND, SDA, SCL", "VCC, GND, RX, TX"], correct: [0] },
-            { q: "Un capteur de lumière LDR est :", opts: ["Une résistance variable avec la lumière", "Une diode", "Un condensateur", "Un transistor"], correct: [0] },
-            { q: "Le projet OXY vise à :", opts: ["Produire de l'oxygène", "Arroser les plantes", "Détecter les gaz", "Contrôler un robot"], correct: [0] },
-            { q: "Le projet IRRITECH est un système d' :", opts: ["Arrosage automatique", "Alerte au gaz", "Production d'oxygène", "Assistance respiratoire"], correct: [0] },
-            { q: "Le projet MK-40 est une :", opts: ["Couveuse automatique", "Imprimante 3D", "Machine à café", "Station météo"], correct: [0] },
-            { q: "Le projet SAGAF est un système d' :", opts: ["Alerte au gaz", "Arrosage", "Production d'oxygène", "Robotique"], correct: [0] },
-            { q: "Le projet BINV est un :", opts: ["Bâton intelligent pour non-voyants", "Robot sous-marin", "Système d'arrosage", "Détecteur de gaz"], correct: [0] },
-            { q: "Le projet RGA est un :", opts: ["Robot de guide", "Robot sous-marin", "Système d'alarme", "Capteur de gaz"], correct: [0] }
-        ];
+<p>
+Formation Future Members ·
+Électronique & robotique
+</p>
 
-        document.addEventListener('copy', e => { e.preventDefault(); showToast('⚠️ Copier-coller interdit.'); });
-        document.addEventListener('paste', e => { e.preventDefault(); showToast('⚠️ Copier-coller interdit.'); });
-        window.addEventListener('beforeunload', e => {
-            if (!examenTermine && sessionFFAM) {
-                e.preventDefault();
-                e.returnValue = '⚠️ Si vous quittez, l\'examen sera terminé.';
-            }
-        });
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden && !examenTermine && sessionFFAM) {
-                examenTermine = true;
-                clearInterval(timerInterval);
-                showToast('❌ Vous avez quitté la page. Examen terminé.');
-                submitBtn.style.display = 'none';
-                enregistrerEchec('abandon');
-                showResult('abandon');
-            }
-        });
+<div class="stats">
 
-        function showToast(message, type = '') {
-            const old = document.querySelector('.toast-message');
-            if (old) old.remove();
-            const toast = document.createElement('div');
-            toast.className = 'toast-message ' + type;
-            toast.textContent = message;
-            document.body.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.5s';
-                setTimeout(() => toast.remove(), 500);
-            }, 4000);
-        }
+<div class="stat">
+<small>CANDIDAT</small>
+<strong id="candidateName">
+Chargement…
+</strong>
+</div>
 
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
+<div class="stat timer" id="timerCard">
+<small>TEMPS RESTANT</small>
+<strong id="timerDisplay">35:00</strong>
+</div>
 
-        async function verifierAccesFFAM() {
-            examContent.innerHTML = `
-                <div class="access-card">
-                    <div class="loading-spinner"></div>
-                    <p style="margin-top:1rem;">Vérification de votre accès à l'examen...</p>
-                </div>
-            `;
+<div class="stat">
+<small>RÉPONSES</small>
+<strong id="questionCounter">0 / 60</strong>
+</div>
 
-            const { data: prog, error: e1 } = await supabaseClient
-                .from('cours_progression')
-                .select('chapitre_id, statut')
-                .eq('member_id', memberId)
-                .eq('statut', 'examen_reussi');
+</div>
 
-            if (e1) {
-                examContent.innerHTML = `<div class="access-card"><i class="fas fa-exclamation-triangle" style="color:#ff4757"></i><h2 style="color:#ff4757">Erreur</h2><p>${e1.message}</p></div>`;
-                return false;
-            }
+<div class="progress">
+<div id="progressFill"></div>
+</div>
 
-            const chapitresValides = (prog || []).filter(p => /^ch[1-9]$/.test(p.chapitre_id)).length;
-            console.log('Chapitres validés :', chapitresValides, prog);
+</header>
 
-            if (chapitresValides < 8) {
-                examContent.innerHTML = `
-                    <div class="access-card">
-                        <i class="fas fa-lock" style="color:#ff4757"></i>
-                        <h2 style="color:#ff4757">NON ÉLIGIBLE</h2>
-                        <p>Vous devez valider au moins <strong>8 chapitres sur 9</strong> dans l'espace cours.<br>
-                        Vous en avez validé <strong>${chapitresValides}/9</strong>.</p>
-                        <a href="cours.html">Aller aux cours</a>
-                    </div>
-                `;
-                return false;
-            }
+<section class="panel" id="examBox">
 
-            const { data: sess, error: e2 } = await supabaseClient
-                .from('ffam_sessions')
-                .select('*')
-                .eq('member_id', memberId)
-                .in('statut', ['planifie', 'en_cours'])
-                .order('date_planifiee', { ascending: true })
-                .limit(1);
+<div id="examContent"></div>
 
-            if (e2) {
-                examContent.innerHTML = `<div class="access-card"><i class="fas fa-exclamation-triangle" style="color:#ff4757"></i><h2 style="color:#ff4757">Erreur</h2><p>${e2.message}</p></div>`;
-                return false;
-            }
+<div class="submit-area"
+id="submitArea" hidden>
 
-            if (!sess || sess.length === 0) {
-                examContent.innerHTML = `
-                    <div class="access-card">
-                        <i class="fas fa-clock" style="color:#ffd700"></i>
-                        <h2 style="color:#ffd700">AUCUN EXAMEN PLANIFIÉ</h2>
-                        <p>Le MAJOR ne vous a pas encore planifié d'examen.<br>Contactez l'administration.</p>
-                        <a href="dashboard.html">Retour au Dashboard</a>
-                    </div>
-                `;
-                return false;
-            }
+<p id="submitStatus">
+0 question sur 60 répondue
+</p>
 
-            const s = sess[0];
-            const datePlan = new Date(s.date_planifiee);
-            const nowDate = new Date();
+<button class="primary"
+id="submitExamBtn">
+Vérifier et soumettre l’examen →
+</button>
 
-            if (nowDate < datePlan) {
-                const diff = Math.ceil((datePlan - nowDate) / 1000 / 60);
-                examContent.innerHTML = `
-                    <div class="access-card">
-                        <i class="fas fa-hourglass-half" style="color:#ffd700"></i>
-                        <h2 style="color:#ffd700">TROP TÔT</h2>
-                        <p>Votre examen est planifié pour le<br>
-                        <strong style="color:var(--neon-blue); font-size:1.1rem;">${datePlan.toLocaleString('fr-FR')}</strong><br>
-                        Il reste <strong>${diff} minute${diff > 1 ? 's' : ''}</strong>.</p>
-                        <a href="dashboard.html">Retour au Dashboard</a>
-                    </div>
-                `;
-                return false;
-            }
+</div>
 
-            if (s.statut === 'en_cours') {
-                sessionFFAM = s;
-                return true;
-            }
+</section>
 
-            const { error: e3 } = await supabaseClient
-                .from('ffam_sessions')
-                .update({ statut: 'en_cours', date_debut: new Date().toISOString() })
-                .eq('id', s.id);
+<section id="resultBox" hidden>
+</section>
 
-            if (e3) {
-                examContent.innerHTML = `<div class="access-card"><i class="fas fa-exclamation-triangle" style="color:#ff4757"></i><h2 style="color:#ff4757">Erreur</h2><p>${e3.message}</p></div>`;
-                return false;
-            }
+</main>
 
-            await supabaseClient.from('ffam_notifications').insert([{
-                member_id: memberId,
-                membre_nom: `${memberPrenom} ${memberNom}`.trim(),
-                type: 'demarrage',
-                message: `${memberPrenom} ${memberNom} a commencé son examen FFAM.`,
-                session_id: s.id
-            }]);
+<div class="dialog" id="confirmDialog"
+hidden>
 
-            sessionFFAM = s;
-            return true;
-        }
+<div class="dialog-card">
 
-        async function enregistrerEchec(motif) {
-            if (!sessionFFAM) return;
-            await supabaseClient
-                .from('ffam_sessions')
-                .update({
-                    statut: 'echoue',
-                    date_fin: new Date().toISOString(),
-                    note: 0,
-                    reussi: false,
-                    details: { motif: motif }
-                })
-                .eq('id', sessionFFAM.id);
-        }
+<h2>Dernière vérification</h2>
 
-        function afficherExamen() {
-            const shuffled = shuffleArray([...QUESTIONS]);
-            examQuestions = shuffled;
-            let html = '';
-            examQuestions.forEach((q, idx) => {
-                const num = idx + 1;
-                html += `<div class="question-block">`;
-                html += `<div class="question-title"><span class="qnum">${num}.</span> ${q.q}</div>`;
-                html += `<div class="options-group">`;
-                q.opts.forEach((opt, oi) => {
-                    const id = `q${num}_${oi}`;
-                    html += `<label><input type="checkbox" id="${id}" name="q${num}" value="${oi}" onchange="enregistrerReponse(${idx}, ${oi}, this.checked)"> ${opt}</label>`;
-                });
-                html += `</div></div>`;
-            });
-            html += `
-                <div class="question-block redaction-area">
-                    <div class="question-title"><span class="qnum">51.</span> Rédaction : Comment faire pour allumer une LED avec une carte ARDUINO et la faire clignoter ?</div>
-                    <textarea id="redactionInput" placeholder="Écrivez votre réponse ici..." oninput="enregistrerRedaction(this.value)"></textarea>
-                </div>
-            `;
-            examContent.innerHTML = html;
-            submitBtn.style.display = 'block';
-            questionCounter.textContent = `📝 Question 1 / 50`;
-        }
+<p id="dialogText">
+Vérifiez bien vos réponses avant
+de soumettre votre examen.
+Après validation, vous ne pourrez
+plus les modifier.
+</p>
 
-        function enregistrerReponse(qIndex, optIndex, checked) {
-            if (examenTermine) return;
-            if (!reponses[qIndex]) reponses[qIndex] = [];
-            if (checked) {
-                if (!reponses[qIndex].includes(optIndex)) reponses[qIndex].push(optIndex);
-            } else {
-                reponses[qIndex] = reponses[qIndex].filter(v => v !== optIndex);
-            }
-            const done = Object.keys(reponses).filter(k => reponses[k].length > 0).length;
-            progressFill.style.width = Math.min(100, (done / 50) * 100) + '%';
-        }
+<div class="dialog-actions">
 
-        function enregistrerRedaction(value) {
-            if (examenTermine) return;
-            redaction = value;
-        }
+<button class="primary"
+id="confirmSubmit">
+Confirmer la soumission
+</button>
 
-        function demarrerChronometre() {
-            timerInterval = setInterval(() => {
-                tempsRestant--;
-                if (tempsRestant <= 0) {
-                    clearInterval(timerInterval);
-                    examenTermine = true;
-                    showToast('⏰ Temps écoulé !');
-                    submitExam('timeout');
-                    return;
-                }
-                const mins = Math.floor(tempsRestant / 60);
-                const secs = tempsRestant % 60;
-                timerDisplay.textContent = `⏱️ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-                if (tempsRestant < 300) timerDisplay.classList.add('danger');
-            }, 1000);
-        }
+<button class="secondary"
+id="cancelSubmit">
+Retour aux questions
+</button>
 
-        async function submitExam(reason = 'normal') {
-            if (examenTermine && reason !== 'timeout') return;
-            examenTermine = true;
-            clearInterval(timerInterval);
-            submitBtn.disabled = true;
-            submitBtn.style.display = 'none';
-            document.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
+</div>
+</div>
+</div>
 
-            loadingArea.classList.add('active');
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
 
-            let scoreQCM = 0;
-            examQuestions.forEach((q, idx) => {
-                const rep = (reponses[idx] || []).slice().sort();
-                const correct = q.correct.slice().sort();
-                if (JSON.stringify(rep) === JSON.stringify(correct)) scoreQCM++;
-            });
+<script>
 
-            let noteRedaction = 0;
-            let commentaireRedaction = '';
-            if (redaction.trim().length < 20) {
-                noteRedaction = 0;
-                commentaireRedaction = 'Rédaction trop courte ou vide.';
-            } else {
-                try {
-                    const sysPrompt = `Tu es un examinateur technique strict. Évalue la réponse du candidat sur 10 points. Critères : rigueur technique (4 pts), clarté (3 pts), exhaustivité (3 pts). Retourne uniquement : "NOTE: X/10" suivi d'un court commentaire.`;
-                    const response = await fetch(GROQ_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${GROQ_API_KEY}` },
-                        body: JSON.stringify({
-                            model: 'llama-3.3-70b-versatile',
-                            messages: [
-                                { role: 'system', content: sysPrompt },
-                                { role: 'user', content: `Rédaction : ${redaction}` }
-                            ],
-                            temperature: 0.2, max_tokens: 300
-                        })
-                    });
-                    const data = await response.json();
-                    const reponseIA = data.choices[0].message.content;
-                    const noteMatch = reponseIA.match(/NOTE:\s*(\d+)\/10/);
-                    noteRedaction = noteMatch ? parseInt(noteMatch[1]) : 5;
-                    commentaireRedaction = reponseIA.replace(/NOTE:\s*\d+\/10\s*/, '').trim();
-                } catch (error) {
-                    noteRedaction = 5;
-                    commentaireRedaction = 'Erreur de correction IA. Note moyenne attribuée.';
-                }
-            }
+const SUPABASE_URL =
+'https://olgrpycxudzuxtzjxoma.supabase.co';
 
-            loadingArea.classList.remove('active');
+const SUPABASE_KEY =
+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
 
-            const totalPoints = scoreQCM + noteRedaction;
-            const noteFinale = (totalPoints / 60) * 20;
-            const noteArrondie = Math.round(noteFinale * 10) / 10;
-            const reussite = noteArrondie >= 12;
-            const mention = reussite ? '✅ Réussi' : '❌ Échec';
+const supabaseClient =
+window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
-            if (sessionFFAM) {
-                await supabaseClient.from('ffam_sessions').update({
-                    statut: 'termine',
-                    date_fin: new Date().toISOString(),
-                    note: noteArrondie,
-                    reussi: reussite,
-                    details: { scoreQCM, noteRedaction, commentaire: commentaireRedaction }
-                }).eq('id', sessionFFAM.id);
-            }
+const DUREE=35*60;
+const TOTAL=60;
+const SEUIL=12;
 
-            await supabaseClient.from('cours_examens').insert([{
-                member_id: memberId,
-                chapitre_id: 'FFAM',
-                note: noteArrondie,
-                note_requise: 12,
-                reussi: reussite,
-                annule: false,
-                date_examen: new Date().toLocaleString('fr-FR'),
-                duree_secondes: 1800 - tempsRestant,
-                details: { scoreQCM, noteRedaction, commentaire: commentaireRedaction },
-                timestamp: Date.now()
-            }]);
+let memberId=
+localStorage.getItem('memberId')||'';
 
-            if (sessionFFAM) {
-                await supabaseClient.from('ffam_notifications').insert([{
-                    member_id: memberId,
-                    membre_nom: `${memberPrenom} ${memberNom}`.trim(),
-                    type: 'termine',
-                    message: `${memberPrenom} ${memberNom} a terminé : ${noteArrondie}/20 (${reussite ? 'réussi' : 'échoué'}).`,
-                    session_id: sessionFFAM.id
-                }]);
-            }
+let memberNom=
+localStorage.getItem('memberNom')||'';
 
-            try {
-                await fetch(SCRIPT_URL_EVAL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        membre: `${memberPrenom} ${memberNom} (${memberId})`,
-                        fichier: `Examen FFAM - ${new Date().toLocaleDateString()}`,
-                        commentaire: `QCM: ${scoreQCM}/50, Rédaction: ${noteRedaction}/10`,
-                        note: noteArrondie, mention: mention,
-                        rapport: `QCM: ${scoreQCM}/50 | Rédaction: ${noteRedaction}/10 | Note: ${noteArrondie}/20`,
-                        date: new Date().toLocaleString('fr-FR')
-                    })
-                });
-            } catch (e) { console.warn(e); }
+let memberPrenom=
+localStorage.getItem('memberPrenom')||'';
 
-            showResult('termine', { note: noteArrondie, mention, scoreQCM, noteRedaction, commentaireRedaction });
-        }
+let sessionFFAM=null;
+let examQuestions=[];
+let reponses={};
+let tempsRestant=DUREE;
+let examenTermine=false;
+let timerInterval=null;
+let deadline=0;
+let submitting=false;
 
-        function showResult(type, data = null) {
-            if (type === 'abandon') {
-                resultContent.innerHTML = `<p style="color:#ff4757; font-size:1.5rem;">❌ EXAMEN ABANDONNÉ</p><p>Vous avez quitté la page.</p>`;
-                resultBox.classList.add('active');
-                return;
-            }
-            if (type === 'timeout') {
-                resultContent.innerHTML = `<p style="color:#ff4757; font-size:1.5rem;">⏰ TEMPS ÉCOULÉ</p>`;
-                resultBox.classList.add('active');
-                return;
-            }
-            if (data) {
-                const mentionClass = data.mention.includes('Réussi') ? 'reussite' : 'echec';
-                resultContent.innerHTML = `
-                    <div style="text-align:center; padding:1rem;">
-                        <div class="note-finale">${data.note} / 20</div>
-                        <div class="mention ${mentionClass}">${data.mention}</div>
-                        <div style="margin:1rem 0; color:var(--text-secondary);">
-                            <p>QCM : ${data.scoreQCM} / 50</p>
-                            <p>Rédaction : ${data.noteRedaction} / 10</p>
-                            <p style="margin-top:0.5rem; font-style:italic;">${data.commentaireRedaction}</p>
-                        </div>
-                    </div>
-                `;
-                resultBox.classList.add('active');
-            }
-        }
+const examContent=
+document.getElementById('examContent');
 
-        (async () => {
-            const ok = await verifierAccesFFAM();
-            if (!ok) return;
-            afficherExamen();
-            demarrerChronometre();
-            document.getElementById('submitExamBtn').addEventListener('click', () => {
-                if (confirm('⚠️ Soumettre l\'examen ? Vous ne pourrez plus modifier.')) submitExam('normal');
-            });
-        })();
-    </script>
+const timerDisplay=
+document.getElementById('timerDisplay');
+
+const questionCounter=
+document.getElementById('questionCounter');
+
+const submitBtn=
+document.getElementById('submitExamBtn');
+
+const resultBox=
+document.getElementById('resultBox');
+
+const progressFill=
+document.getElementById('progressFill');
+
+document.getElementById('candidateName')
+.textContent=
+(memberPrenom+' '+memberNom).trim()
+||memberId;
+
+if(
+ localStorage.getItem('memberLoggedIn')
+ !=='true'||
+ !/^[A-Za-z0-9_-]{3,64}$/.test(memberId)
+){
+ location.replace('espace-membres.html');
+}
+
+function Q(q,a,b,c,d,e,correct){
+ return {
+  q,
+  opts:[a,b,c,d,e],
+  correct
+ };
+}
+    const QUESTIONS=[
+
+Q(
+"Qu'est-ce que l'électronique étudie principalement ?",
+"Le comportement des protons",
+"Le comportement des électrons",
+"Le comportement des neutrons",
+"La structure des noyaux",
+"La composition chimique",
+1),
+
+Q(
+"Dans un robot, quel est le rôle principal de l'électronique ?",
+"Uniquement alimenter les moteurs",
+"Remplacer la mécanique",
+"Faire communiquer et agir les composants",
+"Uniquement transmettre l'énergie",
+"Uniquement mesurer",
+2),
+
+Q(
+"Quelle est l'unité du courant électrique ?",
+"Volt",
+"Ohm",
+"Ampère",
+"Watt",
+"Joule",
+2),
+
+Q(
+"Quelle est la différence entre courant continu et alternatif ?",
+"Le continu est plus dangereux",
+"L'alternatif ne transporte pas d'énergie",
+"Le continu garde le même sens, l'alternatif change de sens",
+"Le continu existe seulement en Afrique",
+"L'alternatif est plus lent",
+2),
+
+Q(
+"Quel courant sort d'une pile ?",
+"Courant alternatif",
+"Courant continu",
+"Courant triphasé",
+"Courant sinusoïdal",
+"Courant variable",
+1),
+
+Q(
+"Quelle fréquence du secteur est utilisée dans le cours ?",
+"16,67 Hz",
+"50 Hz",
+"60 Hz",
+"100 Hz",
+"25 Hz",
+1),
+
+Q(
+"Si U=12 V et R=4 Ω, combien vaut I ?",
+"0,33 A",
+"3 A",
+"48 A",
+"8 A",
+"16 A",
+1),
+
+Q(
+"La tension électrique est comparable à :",
+"La quantité d'eau",
+"Le débit d'eau",
+"La pression de l'eau",
+"La résistance du tuyau",
+"La vitesse de l'eau",
+2),
+
+Q(
+"Une résistance de 220 Ω traversée par 0,02 A possède quelle tension ?",
+"4,4 V",
+"2,2 V",
+"22 V",
+"0,44 V",
+"220 V",
+0),
+
+Q(
+"Rouge-Rouge-Marron représente :",
+"22 Ω",
+"220 Ω",
+"2 200 Ω",
+"22 000 Ω",
+"220 000 Ω",
+1),
+
+Q(
+"Quel est le rôle principal d'une résistance ?",
+"Stocker l'énergie",
+"Amplifier le courant",
+"Limiter le courant",
+"Redresser le courant",
+"Mesurer la fréquence",
+2),
+
+Q(
+"Une fonction principale du condensateur est de :",
+"Limiter le courant",
+"Amplifier le signal",
+"Stocker de l'énergie",
+"Redresser le courant",
+"Mesurer la tension",
+2),
+
+Q(
+"Que risque-t-on en inversant un condensateur électrolytique ?",
+"Rien",
+"Il fonctionne mieux",
+"Il peut exploser",
+"Il devient une résistance",
+"Sa capacité double",
+2),
+
+Q(
+"Le condensateur de lissage permet de :",
+"Augmenter la fréquence",
+"Réduire les variations de tension",
+"Redresser le courant",
+"Amplifier la tension",
+"Inverser la polarité",
+1),
+
+Q(
+"Une diode classique laisse passer le courant dans :",
+"Les deux sens",
+"Le sens anode vers cathode",
+"Le sens cathode vers anode",
+"Aucun sens",
+"Selon sa couleur",
+1),
+
+Q(
+"Une LED est :",
+"Une diode qui absorbe la lumière",
+"Une diode qui émet de la lumière",
+"Une diode qui stocke l'énergie",
+"Une diode de redressement uniquement",
+"Un capteur de température",
+1),
+
+Q(
+"Un moteur à courant continu convertit :",
+"L'énergie mécanique en électrique",
+"L'énergie électrique en mécanique",
+"La lumière en électricité",
+"La chaleur en électricité",
+"Le son en électricité",
+1),
+
+Q(
+"La partie tournante d'un moteur s'appelle :",
+"Le stator",
+"Le rotor",
+"Le carter",
+"Le support",
+"Le noyau fixe",
+1),
+
+Q(
+"Comment inverser la rotation d'un moteur CC ?",
+"Augmenter la tension",
+"Changer les balais",
+"Inverser la polarité",
+"Réduire le courant",
+"Ajouter une résistance",
+2),
+
+Q(
+"Quel est un inconvénient du moteur à balais ?",
+"Sa polarité ne peut pas être inversée",
+"Il exige du courant alternatif",
+"Ses balais s'usent",
+"Il ne fonctionne pas sur pile",
+"Il ne produit aucun couple",
+2),
+
+Q(
+"Un moteur pas à pas tourne :",
+"Sans commande",
+"Par incréments précis",
+"De manière aléatoire",
+"Dans un seul sens",
+"Par oscillations uniquement",
+1),
+
+Q(
+"Le moteur pas à pas est généralement :",
+"Rapide et imprécis",
+"Lent et imprécis",
+"Relativement lent et précis",
+"Rapide et imprécis",
+"Impossible à positionner",
+2),
+
+Q(
+"Un moteur pas à pas typique de 1,8° effectue un tour en :",
+"20 pas",
+"100 pas",
+"200 pas",
+"1000 pas",
+"10 000 pas",
+2),
+
+Q(
+"Où utilise-t-on les moteurs pas à pas ?",
+"Alternateurs uniquement",
+"Imprimantes 3D et CNC",
+"Transformateurs",
+"Redresseurs",
+"Condensateurs",
+1),
+
+Q(
+"Arduino est :",
+"Un microcontrôleur seul",
+"Une carte électronique programmable open-source",
+"Un environnement logiciel uniquement",
+"Un ordinateur Linux complet",
+"Un capteur",
+1),
+
+Q(
+"Que signifie open-source dans le contexte Arduino ?",
+"Seul le logiciel est libre",
+"Le code et les schémas sont ouverts",
+"Seul le schéma est ouvert",
+"Le code est secret",
+"Aucun programme n'est nécessaire",
+1),
+
+Q(
+"Quel est le cerveau d'Arduino ?",
+"Le port USB",
+"Le microcontrôleur",
+"Le bouton RESET",
+"L'horloge",
+"Les broches",
+1),
+
+Q(
+"Sur un Arduino Uno classique, les états numériques sont :",
+"0 ou 1023",
+"HIGH et LOW",
+"0 à 255 uniquement",
+"Toujours 3,3 V",
+"Une tension analogique",
+1),
+
+Q(
+"Combien d'entrées analogiques possède un Arduino Uno ?",
+"2",
+"4",
+"6",
+"8",
+"14",
+2),
+
+Q(
+"Le port USB permet de :",
+"Alimenter uniquement",
+"Téléverser le code et alimenter",
+"Lire les capteurs directement",
+"Produire du PWM",
+"Remplacer le microcontrôleur",
+1),
+
+Q(
+"Quelle fonction Arduino se répète en permanence ?",
+"setup()",
+"loop()",
+"start()",
+"run()",
+"begin()",
+1),
+
+Q(
+"Un capteur transforme :",
+"Un signal en mouvement",
+"Une grandeur physique en signal exploitable",
+"Une grandeur en énergie stockée",
+"Une tension en courant amplifié",
+"Un signal en commande moteur",
+1),
+
+Q(
+"Un capteur analogique délivre généralement :",
+"Seulement HIGH ou LOW",
+"Un signal pouvant varier progressivement",
+"Une image",
+"Un texte",
+"Une commande moteur",
+1),
+
+Q(
+"La plage de mesure d'un capteur correspond à :",
+"La valeur moyenne",
+"L'intervalle minimum-maximum mesurable",
+"La résolution",
+"Le temps de réponse",
+"La tension d'alimentation",
+1),
+
+Q(
+"Quel capteur mesure une distance ?",
+"Photorésistance",
+"DHT11",
+"HC-SR04",
+"Capteur d'humidité",
+"Accéléromètre",
+2),
+
+Q(
+"Le HC-SR04 utilise :",
+"Un laser",
+"Des ultrasons",
+"Un champ magnétique",
+"Un infrarouge",
+"Le GPS",
+1),
+
+Q(
+"La broche TRIG sert à :",
+"Recevoir l'écho",
+"Déclencher la mesure",
+"Mesurer la durée du retour",
+"Alimenter le capteur",
+"Relier la masse",
+1),
+
+Q(
+"Pourquoi divise-t-on par deux le temps de trajet ?",
+"Le signal est amplifié",
+"Le son effectue un aller-retour",
+"La vitesse du son est divisée",
+"La tension est doublée",
+"Deux obstacles sont détectés",
+1),
+
+Q(
+"La portée typique du HC-SR04 est :",
+"0 à 10 cm",
+"2 cm à 4 m",
+"10 cm à 10 m",
+"1 m à 100 m",
+"0 à 1 m",
+1),
+
+Q(
+"Quel capteur est utilisé pour éviter les obstacles dans ce projet ?",
+"LDR",
+"HC-SR04",
+"PIR",
+"DS18B20",
+"MPU-6050",
+1),
+
+Q(
+"Quel composant pilote les moteurs depuis Arduino ?",
+"Un condensateur",
+"Une résistance",
+"Un driver L298N",
+"Un capteur ultrason",
+"Un régulateur seul",
+2),
+
+Q(
+"Dans le projet, si la distance est inférieure à 30 cm, le robot :",
+"Continue tout droit",
+"Recule et tourne",
+"S'arrête définitivement",
+"Accélère",
+"Éteint le capteur",
+1),
+
+Q(
+"Ce projet combine principalement :",
+"Capteurs et moteurs",
+"Arduino et moteurs",
+"Capteurs, moteurs, Arduino et programmation",
+"Arduino et capteurs",
+"Moteurs et alimentation",
+2),
+
+Q(
+"Quelle plateforme est une référence en robotique avancée ?",
+"Arduino IDE",
+"ROS",
+"Python seul",
+"Linux seul",
+"OpenCV seul",
+1),
+
+Q(
+"OpenCV est une bibliothèque de :",
+"Simulation électrique",
+"Vision par ordinateur",
+"Commande moteur",
+"Communication série",
+"Mesure inertielle",
+1),
+
+Q(
+"Le SLAM permet de :",
+"Mesurer uniquement la distance",
+"Se localiser et cartographier simultanément",
+"Cartographier sans localisation",
+"Se localiser sans cartographie",
+"Commander les moteurs",
+1),
+
+Q(
+"Que signifie IMU ?",
+"Internal Measurement Unit",
+"Inertial Measurement Unit",
+"Integrated Motion Utility",
+"Inertial Motor Unit",
+"Intelligent Motion Unit",
+1),
+
+Q(
+"Un accéléromètre mesure :",
+"La vitesse angulaire",
+"L'accélération",
+"Le champ magnétique",
+"La lumière",
+"L'humidité",
+1),
+
+Q(
+"Un gyroscope mesure :",
+"La vitesse angulaire",
+"La température",
+"Le champ magnétique",
+"La lumière",
+"L'humidité",
+0),
+
+Q(
+"Combien d'axes possède le MPU-6050 ?",
+"3",
+"6",
+"9",
+"12",
+"1",
+1),
+
+Q(
+"Un LiDAR utilise généralement :",
+"Un laser",
+"Des ultrasons",
+"Une caméra seule",
+"Un GPS",
+"Un accéléromètre",
+0),
+
+Q(
+"Un LiDAR rotatif produit :",
+"Une image matricielle",
+"Un nuage de points",
+"Un signal audio",
+"Une tension analogique",
+"Une trame vidéo",
+1),
+
+Q(
+"Quel capteur miniature est utilisé pour la mesure de distance par lumière ?",
+"VL53L0X",
+"MPU-6050",
+"HC-SR04",
+"L298N",
+"DS18B20",
+0),
+
+Q(
+"Un servomoteur contient généralement :",
+"Moteur et réducteur",
+"Moteur, réducteur, capteur et contrôleur",
+"Moteur et capteur",
+"Moteur et contrôleur",
+"Réducteur et capteur",
+1),
+
+Q(
+"Un servomoteur standard possède souvent une course de :",
+"0 à 90°",
+"0 à 180°",
+"0 à 360°",
+"0 à 720°",
+"Sans limite",
+1),
+
+Q(
+"Quel signal commande généralement un servomoteur ?",
+"Une tension analogique seule",
+"Des impulsions de commande",
+"Un signal I2C obligatoire",
+"Un signal SPI obligatoire",
+"Un signal radio obligatoire",
+1),
+
+Q(
+"Pourquoi éviter d'alimenter un servomoteur directement par la broche 5 V d'Arduino ?",
+"Il exige une tension alternative",
+"Son courant peut être trop élevé",
+"Il fonctionne uniquement en 12 V",
+"Il exige 1 kHz",
+"Il ne partage jamais la masse",
+1),
+
+Q(
+"Un moteur brushless possède-t-il des balais ?",
+"Oui, toujours",
+"Non",
+"Seulement à basse vitesse",
+"Seulement au démarrage",
+"Uniquement sur les petits modèles",
+1),
+
+Q(
+"Quel contrôleur utilise-t-on généralement avec un brushless ?",
+"Pont de diodes",
+"ESC",
+"Relais",
+"Régulateur linéaire",
+"L298N",
+1),
+
+Q(
+"Un vérin hydraulique utilise généralement :",
+"De l'eau uniquement",
+"Un liquide sous pression",
+"De l'air comprimé",
+"De la vapeur",
+"Du vide",
+1)
+
+];
+    
+async function verifierAccesFFAM(){
+
+ examContent.innerHTML=`
+ <div class="access-card">
+ <h2>Vérification en cours...</h2>
+ <p>Vérification de votre accès à l'examen.</p>
+ </div>
+ `;
+
+ const {data:prog,error:e1}=
+ await supabaseClient
+ .from('cours_progression')
+ .select('chapitre_id, statut')
+ .eq('member_id',memberId)
+ .eq('statut','examen_reussi');
+
+ if(e1){
+  afficherErreur();
+  return false;
+ }
+
+ const chapitresValides=
+ new Set(
+ (prog||[])
+ .filter(p=>/^ch[1-8]$/
+ .test(p.chapitre_id))
+ .map(p=>p.chapitre_id)
+ ).size;
+
+ if(chapitresValides<8){
+
+  examContent.innerHTML=`
+  <div class="access-card">
+  <h2 class="fail">
+  NON ÉLIGIBLE
+  </h2>
+
+  <p>
+  Vous devez valider les
+  8 chapitres.
+  <br>
+  Progression :
+  ${chapitresValides}/8
+  </p>
+
+  <a href="cours.html">
+  Aller aux cours
+  </a>
+  </div>
+  `;
+
+  return false;
+ }
+
+ const {data:sess,error:e2}=
+ await supabaseClient
+ .from('ffam_sessions')
+ .select('*')
+ .eq('member_id',memberId)
+ .in('statut',
+ ['planifie','en_cours'])
+ .order('date_planifiee',
+ {ascending:true})
+ .limit(1);
+
+ if(e2){
+  afficherErreur();
+  return false;
+ }
+
+ if(!sess||sess.length===0){
+
+  examContent.innerHTML=`
+  <div class="access-card">
+  <h2>AUCUN EXAMEN PLANIFIÉ</h2>
+
+  <p>
+  Le MAJOR ne vous a pas encore
+  planifié d'examen.
+  </p>
+
+  <a href="dashboard.html">
+  Retour au dashboard
+  </a>
+  </div>
+  `;
+
+  return false;
+ }
+
+ const s=sess[0];
+
+ const datePlan=
+ new Date(s.date_planifiee);
+
+ if(new Date()<datePlan){
+
+  const diff=Math.ceil(
+  (datePlan-Date.now())/60000
+  );
+
+  examContent.innerHTML=`
+  <div class="access-card">
+  <h2>TROP TÔT</h2>
+
+  <p>
+  Votre examen est planifié
+  pour le :
+  <br>
+  ${datePlan.toLocaleString('fr-FR')}
+  <br>
+  Il reste ${diff} minute(s).
+  </p>
+
+  <a href="dashboard.html">
+  Retour au dashboard
+  </a>
+  </div>
+  `;
+
+  return false;
+ }
+
+ if(s.statut==='en_cours'){
+  sessionFFAM=s;
+  return true;
+ }
+
+ const dateDebut=
+ new Date().toISOString();
+
+ const {error:e3}=
+ await supabaseClient
+ .from('ffam_sessions')
+ .update({
+  statut:'en_cours',
+  date_debut:dateDebut
+ })
+ .eq('id',s.id);
+
+ if(e3){
+  afficherErreur();
+  return false;
+ }
+
+ await supabaseClient
+ .from('ffam_notifications')
+ .insert([{
+  member_id:memberId,
+  membre_nom:
+  `${memberPrenom} ${memberNom}`
+  .trim(),
+  type:'demarrage',
+  message:
+  `${memberPrenom} ${memberNom} a commencé son examen FFAM.`,
+  session_id:s.id
+ }]);
+
+ sessionFFAM={
+  ...s,
+  statut:'en_cours',
+  date_debut:dateDebut
+ };
+
+ return true;
+}
+
+
+function afficherErreur(){
+
+ examContent.innerHTML=`
+ <div class="access-card">
+ <h2 class="fail">ERREUR</h2>
+
+ <p>
+ Vérifiez votre connexion
+ puis réessayez.
+ </p>
+ </div>
+ `;
+
+}
+
+
+function escapeHTML(s){
+
+ return String(s).replace(
+ /[&<>"']/g,
+ c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+ }[c])
+ );
+
+}
+
+
+function shuffle(array){
+
+ const a=[...array];
+
+ for(let i=a.length-1;i>0;i--){
+
+  const j=Math.floor(
+  Math.random()*(i+1)
+  );
+
+  [a[i],a[j]]=[a[j],a[i]];
+
+ }
+
+ return a;
+
+}
+
+
+function storageKey(){
+
+ return 'ffam_v2_'+
+ memberId+'_'+sessionFFAM.id;
+
+}
+
+
+function saveState(){
+
+ try{
+
+  localStorage.setItem(
+  storageKey(),
+  JSON.stringify({
+   order:examQuestions.map(
+   q=>({
+    id:q.id,
+    order:q.order
+   })
+   ),
+   answers:reponses,
+   deadline
+  })
+  );
+
+ }catch(e){
+  console.warn(e);
+ }
+
+}
+
+
+function initQuestions(){
+
+ let stored=null;
+
+ try{
+
+  stored=JSON.parse(
+  localStorage.getItem(
+  storageKey()
+  )
+  );
+
+ }catch(e){}
+
+ if(
+ stored&&
+ Array.isArray(stored.order)&&
+ stored.order.length===TOTAL&&
+ stored.deadline>Date.now()-86400000
+ ){
+
+  examQuestions=
+  stored.order.map(x=>{
+
+   const q=QUESTIONS[x.id];
+
+   return q&&{
+    ...q,
+    id:x.id,
+    order:x.order
+   };
+
+  });
+
+  if(examQuestions.some(q=>!q)){
+
+   examQuestions=[];
+
+  }else{
+
+   reponses=stored.answers||{};
+   deadline=stored.deadline;
+
+  }
+
+ }
+
+ if(!examQuestions.length){
+
+  examQuestions=shuffle(
+  QUESTIONS.map((q,id)=>({
+   ...q,
+   id,
+   order:shuffle([0,1,2,3,4])
+  }))
+  );
+
+  const start=
+  Date.parse(
+  sessionFFAM.date_debut
+  )||Date.now();
+
+  deadline=start+DUREE*1000;
+
+  saveState();
+
+ }
+
+}
+
+
+function afficherExamen(){
+
+ const questionsHTML=
+ examQuestions.map((q,i)=>{
+
+  const optionsHTML=
+  q.order.map((oi,j)=>{
+
+   const checked=
+   reponses[i]!==undefined&&
+   Number(reponses[i])===oi
+   ?'checked':'';
+
+   return `
+   <label class="option">
+
+   <input type="radio"
+   name="q${i}"
+   value="${oi}"
+   ${checked}>
+
+   <b>${'ABCDE'[j]}</b>
+
+   <span>
+   ${escapeHTML(q.opts[oi])}
+   </span>
+
+   </label>
+   `;
+
+  }).join('');
+
+  return `
+  <article class="question">
+
+  <div class="question-head">
+
+  <span class="qnum">
+  ${String(i+1).padStart(2,'0')}
+  </span>
+
+  <h2>${escapeHTML(q.q)}</h2>
+
+  </div>
+
+  <div class="options">
+  ${optionsHTML}
+  </div>
+
+  </article>
+  `;
+
+ }).join('');
+
+ examContent.innerHTML=`
+
+ <div class="instructions">
+
+ <span>60 questions</span>
+
+ <span>5 propositions</span>
+
+ <span>1 seule réponse</span>
+
+ <span>35 minutes</span>
+
+ <span>Chapitres 1 à 8</span>
+
+ </div>
+
+ <div class="questions">
+
+ ${questionsHTML}
+
+ </div>
+
+ `;
+
+ document.getElementById('submitArea')
+ .hidden=false;
+
+ examContent
+ .querySelectorAll('input')
+ .forEach(el=>{
+
+  el.addEventListener('change',()=>{
+
+   if(examenTermine)return;
+
+   const index=Number(
+   el.name.slice(1)
+   );
+
+   reponses[index]=
+   Number(el.value);
+
+   saveState();
+   updateProgress();
+
+  });
+
+ });
+
+ updateProgress();
+
+}
+
+
+function updateProgress(){
+
+ const n=Object.keys(reponses).length;
+
+ questionCounter.textContent=
+ n+' / '+TOTAL;
+
+ progressFill.style.width=
+ (n/TOTAL*100)+'%';
+
+ document.getElementById('submitStatus')
+ .textContent=
+
+ n+' / '+TOTAL+
+ ' questions répondues · '+
+ (TOTAL-n)+' restantes';
+
+}
+
+
+function tick(){
+
+ tempsRestant=Math.max(
+ 0,
+ Math.ceil(
+ (deadline-Date.now())/1000
+ )
+ );
+
+ const minutes=
+ String(
+ Math.floor(tempsRestant/60)
+ ).padStart(2,'0');
+
+ const secondes=
+ String(
+ tempsRestant%60
+ ).padStart(2,'0');
+
+ timerDisplay.textContent=
+ minutes+':'+secondes;
+
+ document.getElementById('timerCard')
+ .classList.toggle(
+ 'danger',
+ tempsRestant<=300
+ );
+
+ if(
+ tempsRestant<=0&&
+ !examenTermine
+ ){
+
+  submitExam('timeout');
+
+ }
+
+}
+
+
+function demarrerChronometre(){
+
+ tick();
+
+ if(!examenTermine){
+
+  timerInterval=
+  setInterval(tick,1000);
+
+ }
+
+}
+
+
+function parlerVerification(){
+
+ if(!('speechSynthesis' in window)){
+  return;
+ }
+
+ try{
+
+  const message=
+  new SpeechSynthesisUtterance(
+  'Vérifiez bien vos réponses avant de soumettre votre examen.'
+  );
+
+  message.lang='fr-FR';
+
+  message.rate=.95;
+
+  window.speechSynthesis.cancel();
+
+  window.speechSynthesis.speak(
+  message
+  );
+
+ }catch(e){
+  console.warn(e);
+ }
+
+}
+
+
+const dialog=
+document.getElementById(
+'confirmDialog'
+);
+
+
+submitBtn.addEventListener(
+'click',
+()=>{
+
+ if(examenTermine||submitting){
+  return;
+ }
+
+ parlerVerification();
+
+ const nombre=
+ Object.keys(reponses).length;
+
+ document.getElementById('dialogText')
+ .textContent=
+
+ 'Vous avez répondu à '+
+ nombre+
+ ' questions sur 60. '+
+ 'Vérifiez bien vos réponses avant '+
+ 'de soumettre votre examen. '+
+ 'Après validation, vous ne pourrez '+
+ 'plus les modifier.';
+
+ dialog.hidden=false;
+
+ document.getElementById('confirmSubmit')
+ .focus();
+
+}
+);
+
+
+document.getElementById('cancelSubmit')
+.addEventListener('click',()=>{
+
+ dialog.hidden=true;
+
+ submitBtn.focus();
+
+});
+
+
+document.getElementById('confirmSubmit')
+.addEventListener('click',()=>{
+
+ dialog.hidden=true;
+
+ submitExam('normal');
+
+});
+
+
+async function submitExam(
+ reason='normal'
+){
+
+ if(examenTermine||submitting){
+  return;
+ }
+
+ if(
+ reason==='normal'&&
+ Date.now()>=deadline
+ ){
+  reason='timeout';
+ }
+
+ tempsRestant=Math.max(
+ 0,
+ Math.ceil(
+ (deadline-Date.now())/1000
+ )
+ );
+
+ submitting=true;
+ examenTermine=true;
+
+ clearInterval(timerInterval);
+
+ dialog.hidden=true;
+
+ submitBtn.disabled=true;
+
+ document.querySelectorAll('input')
+ .forEach(el=>el.disabled=true);
+
+ const score=
+ examQuestions.reduce(
+ (n,q,i)=>
+
+ n+(
+ reponses[i]===q.correct
+ ?1:0
+ ),
+
+ 0
+ );
+
+ const note=
+ Math.round(
+ score/TOTAL*200
+ )/10;
+
+ const reussi=note>=SEUIL;
+
+ examContent.innerHTML=`
+ <div class="access-card">
+ <h2>Correction en cours...</h2>
+ <p>Enregistrement du résultat.</p>
+ </div>
+ `;
+
+ document.getElementById('submitArea')
+ .hidden=true;
+
+ let saved=false;
+ let historySaved=false;
+
+ try{
+
+  const details={
+
+   scoreQCM:score,
+
+   total:TOTAL,
+
+   reponses:
+   Object.keys(reponses).length,
+
+   duree_secondes:
+   DUREE-tempsRestant,
+
+   motif:reason
+
+  };
+
+  const r=await supabaseClient
+  .from('ffam_sessions')
+  .update({
+
+   statut:'termine',
+
+   date_fin:
+   new Date().toISOString(),
+
+   note,
+
+   reussi,
+
+   details
+
+  })
+
+  .eq('id',sessionFFAM.id)
+
+  .eq('member_id',memberId);
+
+  if(r.error){
+   throw r.error;
+  }
+
+  saved=true;
+
+  const h=await supabaseClient
+  .from('cours_examens')
+  .insert([{
+
+   member_id:memberId,
+
+   chapitre_id:'FFAM',
+
+   note,
+
+   note_requise:SEUIL,
+
+   reussi,
+
+   annule:false,
+
+   date_examen:
+   new Date()
+   .toLocaleString('fr-FR'),
+
+   duree_secondes:
+   DUREE-tempsRestant,
+
+   details,
+
+   timestamp:Date.now()
+
+  }]);
+
+  historySaved=!h.error;
+
+  if(h.error){
+   console.error(h.error);
+  }
+
+  await supabaseClient
+  .from('ffam_notifications')
+  .insert([{
+
+   member_id:memberId,
+
+   membre_nom:
+   (memberPrenom+' '+memberNom)
+   .trim(),
+
+   type:'termine',
+
+   message:
+
+   (memberPrenom+' '+memberNom)
+   .trim()+
+   ' a terminé : '+
+   note+'/20 ('+
+
+   (reussi?'réussi':'échoué')+
+   ').',
+
+   session_id:sessionFFAM.id
+
+  }]);
+
+ }catch(e){
+
+  console.error(
+  'Erreur de sauvegarde',
+  e
+  );
+
+ }
+
+ try{
+
+  if(saved){
+
+   localStorage.removeItem(
+   storageKey()
+   );
+
+  }
+
+ }catch(e){}
+
+ showResult(
+
+ note,
+
+ score,
+
+ reussi,
+
+ reason,
+
+ saved,
+
+ historySaved
+
+ );
+
+}
+
+
+function showResult(
+
+ note,
+
+ score,
+
+ reussi,
+
+ reason,
+
+ saved,
+
+ historySaved
+
+){
+
+ examContent.innerHTML='';
+
+ document.getElementById('examBox')
+ .hidden=true;
+
+ resultBox.hidden=false;
+
+ resultBox.className='result';
+
+ const messageSauvegarde=
+
+ !saved?
+
+ '<p class="error">Résultat non enregistré. Contactez l’administration.</p>'
+
+ :
+
+ !historySaved?
+
+ '<p class="error">Historique non confirmé.</p>'
+
+ :
+
+ '';
+
+ resultBox.innerHTML=`
+
+ <div class="eyebrow">
+
+ ÉVALUATION TERMINÉE
+
+ </div>
+
+ <div class="note">
+
+ ${note.toFixed(1)} / 20
+
+ </div>
+
+ <h2 class="${reussi?'success':'fail'}">
+
+ ${reussi
+ ?'EXAMEN RÉUSSI'
+ :'EXAMEN NON RÉUSSI'}
+
+ </h2>
+
+ <p>
+
+ ${score} / 60 réponses correctes
+
+ <br>
+
+ Seuil de réussite : 12 / 20
+
+ </p>
+
+ ${reason==='timeout'
+
+ ?'<p>Temps écoulé : correction automatique.</p>'
+
+ :''}
+
+ <p>
+
+ Les réponses et le corrigé
+ ne sont pas affichés.
+
+ </p>
+
+ ${messageSauvegarde}
+
+ <a href="dashboard.html">
+
+ Retour au dashboard
+
+ </a>
+
+ `;
+
+ resultBox.scrollIntoView({
+
+  behavior:'smooth'
+
+ });
+
+}
+
+
+(async()=>{
+
+ if(!memberId)return;
+
+ if(QUESTIONS.length!==TOTAL){
+
+  examContent.innerHTML=
+
+  '<h2>Erreur : nombre de questions incorrect.</h2>';
+
+  return;
+
+ }
+
+ try{
+
+  const ok=
+  await verifierAccesFFAM();
+
+  if(!ok)return;
+
+  initQuestions();
+
+  afficherExamen();
+
+  demarrerChronometre();
+
+ }catch(e){
+
+  console.error(e);
+
+  afficherErreur();
+
+ }
+
+})();
+
+</script>
+
 </body>
+
 </html>
