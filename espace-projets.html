@@ -1,2310 +1,56 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Espace Responsable Projets | AFRICA.TECH21</title>
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <style>
-
-    /* =========================================
-       AFRICA.TECH21 — PROJECT COMMAND CENTER
-       ========================================= */
-
-    :root {
-        --blood-red: #8b0000;
-        --dark-red: #3d0000;
-        --neon-red: #ff0033;
-        --neon-gold: #ffd700;
-        --neon-blue: #0044ff;
-        --neon-cyan: #00f0ff;
-        --neon-green: #00ff88;
-        --dark-blue: #001a4d;
-        --deep-black: #0a0000;
-        --text-primary: #ffffff;
-        --text-secondary: #a08080;
-        --cmd-bg: #080b13;
-        --cmd-panel: #111722;
-        --cmd-line: #273143;
-        --cmd-text: #f2f5fb;
-        --cmd-muted: #a3afc1;
-        --cmd-red: #ff3556;
-        --cmd-gold: #f4c96c;
-        --cmd-cyan: #71d9e8;
-    }
-
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Exo 2', 'Segoe UI', sans-serif;
-    }
-
-    body {
-        background:
-            radial-gradient(
-                ellipse at 85% 0%,
-                #35121d 0%,
-                transparent 45%
-            ),
-            var(--cmd-bg);
-
-        color: var(--cmd-text);
-        min-height: 100vh;
-        padding: 26px;
-        overflow-x: hidden;
-    }
-
-    .hologram-grid,
-    .particles {
-        display: none;
-    }
-
-    .page-container {
-        max-width: 1480px;
-        margin: 0 auto;
-    }
-
-    /* RETOUR DIRECTION */
-
-    .back-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 22px;
-        margin-bottom: 24px;
-        border: 1px solid #5b3440;
-        border-radius: 10px;
-        color: #f4a4b0;
-        background: rgba(255, 53, 86, 0.05);
-        text-decoration: none;
-        font-weight: 600;
-        transition: .3s;
-    }
-
-    .back-btn:hover {
-        border-color: var(--cmd-red);
-        background: #351824;
-        transform: translateX(-3px);
-    }
-
-    /* EN-TÊTE */
-
-    .page-header {
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(
-            125deg,
-            #18141d,
-            #111a29
-        );
-        border: 1px solid #58303b;
-        border-radius: 20px;
-        padding: 34px;
-        margin-bottom: 25px;
-        box-shadow: 0 24px 70px #0005;
-    }
-
-    .page-header::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: linear-gradient(
-            90deg,
-            transparent,
-            var(--cmd-red),
-            var(--cmd-gold),
-            transparent
-        );
-    }
-
-    .crown-icon {
-        color: var(--cmd-gold);
-        font-size: 2.6rem;
-        margin-bottom: 12px;
-        filter: drop-shadow(
-            0 0 15px rgba(244, 201, 108, .35)
-        );
-    }
-
-    .page-header h1 {
-        font-family: 'Orbitron', sans-serif;
-        font-size: clamp(1.6rem, 4vw, 2.8rem);
-        color: var(--cmd-text);
-        letter-spacing: 1px;
-    }
-
-    .page-header .subtitle {
-        color: var(--cmd-muted);
-        margin-top: 10px;
-        font-size: 1rem;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-    }
-
-    .header-badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 22px;
-    }
-
-    .header-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 14px;
-        border: 1px solid #5b4a29;
-        border-radius: 20px;
-        color: var(--cmd-gold);
-        background: rgba(244, 201, 108, .07);
-        font-size: .75rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-    }
-
-    .header-badge.cyan {
-        color: var(--cmd-cyan);
-        border-color: #31525a;
-        background: rgba(113, 217, 232, .06);
-    }
-
-    .header-badge.green {
-        color: #73e5a9;
-        border-color: #31543f;
-        background: rgba(115, 229, 169, .06);
-    }
-
-    /* NAVIGATION PRINCIPALE */
-
-    .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 22px 0;
-        padding: 8px;
-        background: #0d131e;
-        border: 1px solid var(--cmd-line);
-        border-radius: 15px;
-    }
-
-    .tab {
-        flex: 1;
-        min-width: 135px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 12px 15px;
-        border: 1px solid var(--cmd-line);
-        border-radius: 10px;
-        background: #121925;
-        color: var(--cmd-muted);
-        cursor: pointer;
-        font-weight: 700;
-        font-size: .76rem;
-        letter-spacing: .5px;
-        transition: .25s;
-        text-align: center;
-    }
-
-    .tab:hover {
-        color: #fff;
-        border-color: var(--cmd-red);
-        transform: translateY(-2px);
-    }
-
-    .tab.active {
-        background: #3b1925;
-        color: #fff;
-        border-color: var(--cmd-red);
-        box-shadow: 0 4px 20px rgba(255, 53, 86, .15);
-    }
-
-    .section,
-    .cmd-section {
-        display: none;
-        animation: sectionAppear .35s ease;
-    }
-
-    .section.active,
-    .cmd-section.active {
-        display: block;
-    }
-
-    @keyframes sectionAppear {
-        from {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    /* TABLEAU DE BORD */
-
-    .cmd-hero {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 18px;
-        margin-bottom: 18px;
-    }
-
-    .cmd-panel {
-        background: linear-gradient(
-            145deg,
-            #161d2a,
-            #101620
-        );
-        border: 1px solid var(--cmd-line);
-        border-radius: 18px;
-        padding: 24px;
-    }
-
-    .cmd-kicker {
-        color: var(--cmd-gold);
-        font-size: .73rem;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-    }
-
-    .cmd-panel h2 {
-        font-size: clamp(1.5rem, 3vw, 2.3rem);
-        margin: 12px 0;
-        color: var(--cmd-text);
-    }
-
-    .cmd-panel p {
-        color: var(--cmd-muted);
-        line-height: 1.6;
-    }
-
-    .cmd-time {
-        color: var(--cmd-gold);
-        font-size: 1.6rem;
-        font-weight: 700;
-        margin-top: 14px;
-    }
-
-    .cmd-stats {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        margin: 16px 0;
-    }
-
-    .cmd-stat {
-        background: var(--cmd-panel);
-        border: 1px solid var(--cmd-line);
-        padding: 19px;
-        border-radius: 14px;
-        transition: .25s;
-    }
-
-    .cmd-stat:hover {
-        border-color: var(--cmd-gold);
-        transform: translateY(-3px);
-    }
-
-    .cmd-stat small {
-        color: var(--cmd-muted);
-        font-size: .83rem;
-    }
-
-    .cmd-stat strong {
-        display: block;
-        font-size: 2rem;
-        margin-top: 8px;
-        color: var(--cmd-gold);
-    }
-
-    .cmd-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-    }
-
-    .cmd-link {
-        display: block;
-        text-align: left;
-        background: #141c29;
-        border: 1px solid var(--cmd-line);
-        border-radius: 13px;
-        color: var(--cmd-text);
-        padding: 20px;
-        cursor: pointer;
-        transition: .25s;
-    }
-
-    .cmd-link:hover {
-        border-color: var(--cmd-red);
-        background: #1b202e;
-        transform: translateY(-3px);
-    }
-
-    .cmd-link i {
-        display: block;
-        color: var(--cmd-gold);
-        font-size: 1.3rem;
-        margin-bottom: 12px;
-    }
-
-    .cmd-link b,
-    .cmd-link small {
-        display: block;
-    }
-
-    .cmd-link small {
-        color: var(--cmd-muted);
-        margin-top: 7px;
-        line-height: 1.4;
-    }
-
-    .cmd-primary {
-        border: 0;
-        border-radius: 10px;
-        background: var(--cmd-red);
-        color: white;
-        padding: 12px 18px;
-        cursor: pointer;
-        font-weight: 700;
-        margin-top: 14px;
-        transition: .25s;
-    }
-
-    .cmd-primary:hover {
-        background: #e52d4b;
-        box-shadow: 0 5px 22px rgba(255,53,86,.3);
-    }
-
-    .cmd-status {
-        font-size: .82rem;
-        color: var(--cmd-muted);
-        margin-top: 8px;
-    }
-
-    /* NOVA — ASSISTANT VOCAL */
-
-    .cmd-chat {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-    }
-
-    .cmd-log {
-        min-height: 160px;
-        max-height: 320px;
-        overflow: auto;
-        background: #0b111b;
-        border: 1px solid var(--cmd-line);
-        border-radius: 12px;
-        padding: 15px;
-    }
-
-    .cmd-log p {
-        margin: 0 0 12px;
-        color: var(--cmd-text);
-        white-space: pre-wrap;
-    }
-
-    .cmd-input {
-        display: flex;
-        gap: 8px;
-        margin-top: 10px;
-    }
-
-    .cmd-input input {
-        min-width: 0;
-        flex: 1;
-        background: #0b111b;
-        color: white;
-        border: 1px solid var(--cmd-line);
-        border-radius: 8px;
-        padding: 12px;
-        outline: none;
-    }
-
-    .cmd-input input:focus {
-        border-color: var(--cmd-cyan);
-    }
-
-    .cmd-input button {
-        margin: 0;
-    }
-
-    .cmd-voice {
-        background: #1c2837;
-        color: #fff;
-    }
-
-    /* MODULES DE TRAVAIL */
-
-    .card-box {
-        background: var(--cmd-panel);
-        border: 1px solid var(--cmd-line);
-        border-radius: 16px;
-        padding: 26px;
-        margin-bottom: 20px;
-    }
-
-    .card-box h2 {
-        color: var(--cmd-text);
-        margin-bottom: 22px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .card-box h2 i {
-        color: var(--cmd-gold);
-    }
-
-    .input-full,
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-        width: 100%;
-        padding: 12px 15px;
-        background: #0b111b;
-        border: 1px solid var(--cmd-line);
-        border-radius: 10px;
-        color: #fff;
-        outline: none;
-        margin-bottom: 14px;
-    }
-
-    .input-full:focus,
-    .form-group input:focus,
-    .form-group textarea:focus {
-        border-color: var(--cmd-gold);
-    }
-
-    .form-row {
-        display: grid;
-        grid-template-columns:
-            repeat(auto-fit, minmax(200px, 1fr));
-        gap: 15px;
-    }
-
-    .form-group label {
-        display: block;
-        color: var(--cmd-muted);
-        font-weight: 600;
-        margin-bottom: 8px;
-    }
-
-    .editor-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-        padding: 12px;
-        margin-bottom: 12px;
-        background: #0b111b;
-        border: 1px solid var(--cmd-line);
-        border-radius: 10px;
-    }
-
-    .editor-toolbar button {
-        padding: 9px 13px;
-        background: #182233;
-        border: 1px solid #344052;
-        border-radius: 7px;
-        color: #fff;
-        cursor: pointer;
-    }
-
-    .editor-toolbar button:hover {
-        color: var(--cmd-gold);
-        border-color: var(--cmd-gold);
-    }
-
-    #editorContent {
-        min-height: 400px;
-        width: 100%;
-        padding: 20px;
-        background: #0b111b;
-        border: 1px solid var(--cmd-line);
-        border-radius: 12px;
-        color: #fff;
-        line-height: 1.7;
-        outline: none;
-    }
-
-    #editorContent:focus {
-        border-color: var(--cmd-gold);
-    }
-
-    #editorContent img {
-        max-width: 100%;
-    }
-
-    #editorContent table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    #editorContent td,
-    #editorContent th {
-        border: 1px solid #435064;
-        padding: 8px;
-    }
-
-    .editor-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 15px;
-    }
-
-    /* BOUTONS */
-
-    .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 12px 19px;
-        border: 0;
-        border-radius: 9px;
-        color: white;
-        cursor: pointer;
-        font-weight: 700;
-        transition: .25s;
-    }
-
-    .btn:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.12);
-    }
-
-    .btn-danger,
-    .btn-rejeter {
-        background: #c92c47;
-    }
-
-    .btn-blue {
-        background: #2459b9;
-    }
-
-    .btn-dark {
-        background: #263143;
-    }
-
-    .btn-green,
-    .btn-valider {
-        background: #21875c;
-    }
-
-    .btn-gold {
-        background: var(--cmd-gold);
-        color: #211900;
-    }
-
-    .btn-modele-rapport {
-        background: var(--cmd-gold);
-        color: #211900;
-        border: 0;
-        border-radius: 10px;
-        padding: 14px 20px;
-        cursor: pointer;
-        font-weight: 700;
-        margin-bottom: 18px;
-    }
-
-    /* CARTES ET LISTES */
-
-    .list-item,
-    .rapport-card,
-    .membre-surv-card {
-        background: #0d1521;
-        border: 1px solid var(--cmd-line);
-        border-radius: 14px;
-        padding: 18px;
-        margin-bottom: 12px;
-        transition: .25s;
-    }
-
-    .list-item:hover,
-    .rapport-card:hover,
-    .membre-surv-card:hover {
-        border-color: #6c4550;
-        transform: translateY(-2px);
-    }
-
-    .list-item .title,
-    .rapport-titre,
-    .membre-surv-name {
-        color: var(--cmd-gold);
-        font-weight: 700;
-        font-size: 1.08rem;
-        margin-bottom: 8px;
-    }
-
-    .list-item .meta,
-    .rapport-meta,
-    .membre-surv-fonction {
-        color: var(--cmd-muted);
-        font-size: .86rem;
-        line-height: 1.6;
-    }
-
-    .list-item .actions,
-    .rapport-actions,
-    .membre-surv-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 14px;
-    }
-
-    .list-item .actions button,
-    .membre-surv-actions button {
-        padding: 8px 13px;
-        background: #1b2738;
-        border: 1px solid #36465d;
-        border-radius: 8px;
-        color: #fff;
-        cursor: pointer;
-    }
-
-    .list-item .actions button:hover {
-        border-color: var(--cmd-cyan);
-    }
-
-    .list-item .actions button.delete {
-        color: #ff7287;
-        border-color: #703447;
-    }
-
-    .list-item .actions button.corriger {
-        color: #73e5a9;
-    }
-
-    .list-item .actions button.voir {
-        color: var(--cmd-cyan);
-    }
-
-    .statut-badge {
-        display: inline-block;
-        padding: 5px 12px;
-        margin-top: 8px;
-        border-radius: 20px;
-        font-size: .78rem;
-        font-weight: 700;
-        background: #263143;
-    }
-
-    .statut-en_attente,
-    .statut-brouillon {
-        color: #f4c96c;
-    }
-
-    .statut-corrige,
-    .statut-valide {
-        color: #73e5a9;
-    }
-
-    .statut-rejete {
-        color: #ff7287;
-    }
-
-    .rapport-apercu {
-        margin-top: 10px;
-        padding: 12px;
-        color: var(--cmd-muted);
-        border-left: 3px solid var(--cmd-red);
-        background: #101b29;
-        border-radius: 6px;
-    }
-
-    /* ALERTES */
-
-    .alerte-banner {
-        display: none;
-        background: #66172b;
-        border: 1px solid var(--cmd-red);
-        border-radius: 14px;
-        padding: 18px;
-        margin-bottom: 18px;
-        text-align: center;
-        color: #fff;
-    }
-
-    .alerte-banner.active {
-        display: block;
-    }
-
-    .alerte-content {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .btn-stop-son {
-        padding: 8px 12px;
-        background: #111722;
-        border: 1px solid #fff;
-        border-radius: 8px;
-        color: #fff;
-        cursor: pointer;
-    }
-
-    .badge-rapport,
-    .badge-alerte {
-        display: inline-block;
-        min-width: 22px;
-        padding: 3px 7px;
-        margin-left: 6px;
-        border-radius: 20px;
-        background: var(--cmd-red);
-        color: white;
-        font-size: .75rem;
-    }
-
-    /* MODALES */
-
-    .modal-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        align-items: center;
-        justify-content: center;
-        background: rgba(0,0,0,.88);
-        padding: 20px;
-    }
-
-    .modal-overlay.active {
-        display: flex;
-    }
-
-    .modal-content {
-        width: 100%;
-        max-width: 750px;
-        max-height: 92vh;
-        overflow-y: auto;
-        padding: 28px;
-        background: #111722;
-        border: 1px solid #58303b;
-        border-radius: 20px;
-        box-shadow: 0 20px 80px #0009;
-    }
-
-    .modal-content h2 {
-        margin-bottom: 20px;
-        color: var(--cmd-gold);
-    }
-
-    /* SURVEILLANCE */
-
-    .surv-stats {
-        display: grid;
-        grid-template-columns:
-            repeat(auto-fit, minmax(150px, 1fr));
-        gap: 12px;
-        margin-bottom: 22px;
-    }
-
-    .surv-stat {
-        background: #121b29;
-        border: 1px solid var(--cmd-line);
-        border-radius: 14px;
-        padding: 20px;
-        text-align: center;
-    }
-
-    .surv-stat .num {
-        color: var(--cmd-gold);
-        font-size: 2rem;
-        font-weight: 700;
-    }
-
-    .surv-stat .label {
-        color: var(--cmd-muted);
-        font-size: .78rem;
-        margin-top: 8px;
-    }
-
-    .membre-surv-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 14px;
-    }
-
-    .membre-surv-avatar {
-        width: 48px;
-        height: 48px;
-        display: grid;
-        place-items: center;
-        background: var(--cmd-red);
-        color: white;
-        border-radius: 50%;
-        font-weight: 700;
-    }
-
-    .membre-surv-note {
-        padding: 12px 20px;
-        border: 1px solid var(--cmd-gold);
-        border-radius: 12px;
-        text-align: center;
-    }
-
-    .membre-surv-note .note-val {
-        color: var(--cmd-gold);
-        font-size: 1.8rem;
-        font-weight: 700;
-    }
-
-    .note-excellent .note-val {
-        color: #73e5a9;
-    }
-
-    .note-moyen .note-val {
-        color: #ffae55;
-    }
-
-    .note-faible .note-val {
-        color: #ff7287;
-    }
-
-    .membre-surv-criteres {
-        display: grid;
-        grid-template-columns:
-            repeat(auto-fit, minmax(140px, 1fr));
-        gap: 10px;
-        margin-top: 18px;
-    }
-
-    .critere-item {
-        background: #101b29;
-        border-radius: 9px;
-        padding: 10px;
-    }
-
-    .critere-label {
-        color: var(--cmd-muted);
-        font-size: .78rem;
-        margin-bottom: 8px;
-    }
-
-    .critere-bar {
-        height: 6px;
-        background: #263143;
-        border-radius: 10px;
-        overflow: hidden;
-    }
-
-    .critere-fill {
-        height: 100%;
-        background: var(--cmd-gold);
-        border-radius: 10px;
-    }
-
-    .critere-val {
-        color: var(--cmd-gold);
-        font-size: .75rem;
-        margin-top: 5px;
-        text-align: right;
-    }
-
-    .btn-feliciter {
-        color: #73e5a9 !important;
-    }
-
-    .btn-recompenser {
-        color: var(--cmd-gold) !important;
-    }
-
-    .btn-avertir {
-        color: #ffae55 !important;
-    }
-
-    .filtre-surv {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 18px;
-    }
-
-    .filtre-btn {
-        padding: 9px 14px;
-        border: 1px solid var(--cmd-line);
-        background: #151e2c;
-        border-radius: 8px;
-        color: var(--cmd-muted);
-        cursor: pointer;
-    }
-
-    .filtre-btn.active {
-        background: #3b1925;
-        border-color: var(--cmd-red);
-        color: white;
-    }
-
-    /* NOTIFICATIONS */
-
-    .toast {
-        position: fixed;
-        bottom: 25px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 10001;
-        background: #c92c47;
-        color: white;
-        padding: 14px 24px;
-        border-radius: 10px;
-        box-shadow: 0 8px 30px #0008;
-    }
-
-    .toast.success {
-        background: #21875c;
-    }
-
-    .toast.warning {
-        background: #b88925;
-    }
-
-    .empty-state,
-    .loading-text {
-        text-align: center;
-        color: var(--cmd-muted);
-        padding: 30px;
-    }
-
-    .loading-spinner {
-        display: inline-block;
-        width: 28px;
-        height: 28px;
-        border: 3px solid #273143;
-        border-top-color: var(--cmd-gold);
-        border-radius: 50%;
-        animation: spin .8s linear infinite;
-    }
-
-    @keyframes spin {
-        to {
-            transform: rotate(360deg);
-        }
-    }
-
-    /* ADAPTATION MOBILE */
-
-    @media (max-width: 850px) {
-        .cmd-hero,
-        .cmd-chat {
-            grid-template-columns: 1fr;
-        }
-
-        .cmd-stats {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .cmd-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (max-width: 520px) {
-        body {
-            padding: 12px;
-        }
-
-        .page-header {
-            padding: 20px;
-        }
-
-        .page-header h1 {
-            font-size: 1.5rem;
-        }
-
-        .tabs {
-            flex-direction: column;
-        }
-
-        .cmd-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .cmd-input {
-            flex-wrap: wrap;
-        }
-
-        .cmd-input input {
-            flex-basis: 100%;
-        }
-
-        .card-box {
-            padding: 16px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        * {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-
-    </style>
-</head>
-<body>
-
-<div class="hologram-grid"></div>
-<div class="particles" id="particles"></div>
-
-<div class="page-container">
-
-    <a href="direction.html" class="back-btn">
-        <i class="fas fa-arrow-left"></i>
-        RETOUR ESPACE DIRECTION
-    </a>
-
-    <div class="alerte-banner" id="alerteBanner">
-        <div class="alerte-content">
-
-            <i class="fas fa-exclamation-triangle"></i>
-
-            <span id="alerteTexte">
-                VOUS AVEZ DES DOSSIERS À TRAITER !
-            </span>
-
-            <button class="btn-stop-son"
-                    id="btnStopSon"
-                    onclick="toggleSon(event)">
-
-                <i class="fas fa-volume-up"></i>
-                ARRÊTER LE SON
-
-            </button>
-        </div>
-    </div>
-
-    <header class="page-header">
-
-        <i class="fas fa-crown crown-icon"></i>
-
-        <h1>
-            <i class="fas fa-project-diagram"></i>
-            ESPACE RESPONSABLE PROJETS
-        </h1>
-
-        <p class="subtitle">
-            Gestion · Évaluation · Surveillance · Excellence
-        </p>
-
-        <div class="header-badges">
-
-            <span class="header-badge gold">
-                <i class="fas fa-star"></i>
-                PÔLE STRATÉGIQUE
-            </span>
-
-            <span class="header-badge cyan">
-                <i class="fas fa-shield-alt"></i>
-                ACCÈS PRIVILÉGIÉ
-            </span>
-
-            <span class="header-badge green">
-                <i class="fas fa-bolt"></i>
-                SYSTÈME ACTIF
-            </span>
-
-        </div>
-
-    </header>
-
-    <!-- NAVIGATION -->
-
-    <div class="tabs">
-
-        <button class="tab active"
-                data-tab="dashboard"
-                onclick="switchTab('dashboard')">
-
-            <i class="fas fa-chart-line"></i>
-            TABLEAU DE BORD
-
-        </button>
-
-        <button class="tab"
-                data-tab="nova"
-                onclick="switchTab('nova')">
-
-            <i class="fas fa-microphone"></i>
-            NOVA
-
-        </button>
-
-        <button class="tab"
-                data-tab="redaction"
-                onclick="switchTab('redaction')">
-
-            <i class="fas fa-edit"></i>
-            PROJETS
-
-        </button>
-
-        <button class="tab"
-                data-tab="evaluations"
-                onclick="switchTab('evaluations')">
-
-            <i class="fas fa-star"></i>
-            ÉVALUATIONS
-
-        </button>
-
-        <button class="tab"
-                data-tab="travaux"
-                onclick="switchTab('travaux')">
-
-            <i class="fas fa-folder-open"></i>
-            TRAVAUX
-
-        </button>
-
-        <button class="tab"
-                id="tabRapportsCsiv"
-                data-tab="rapportsCsiv"
-                onclick="switchTab('rapportsCsiv')">
-
-            <i class="fas fa-file-signature"></i>
-            CSIV
-
-        </button>
-
-        <button class="tab"
-                data-tab="monRapport"
-                onclick="switchTab('monRapport')">
-
-            <i class="fas fa-file-alt"></i>
-            MON RAPPORT
-
-        </button>
-
-        <button class="tab"
-                id="tabSurveillance"
-                data-tab="surveillance"
-                onclick="switchTab('surveillance')">
-
-            <i class="fas fa-eye"></i>
-            SURVEILLANCE
-
-        </button>
-
-    </div>
-
-    <!-- ===================================
-         TABLEAU DE BORD
-         =================================== -->
-
-    <section class="cmd-section active"
-             id="sectionDashboard">
-
-        <div class="cmd-hero">
-
-            <div class="cmd-panel">
-
-                <div class="cmd-kicker">
-                    AFRICA.TECH21 / PROJECT COMMAND CENTER
-                </div>
-
-                <h2>
-                    Diriger. Structurer. Faire avancer.
-                </h2>
-
-                <p>
-                    Bienvenue dans le centre de pilotage
-                    des projets, des évaluations et de la
-                    coordination de la communauté.
-                </p>
-
-                <button class="cmd-primary"
-                        onclick="switchTab('travaux')">
-
-                    Voir les travaux en attente
-
-                </button>
-
-            </div>
-
-            <div class="cmd-panel">
-
-                <div class="cmd-kicker">
-                    SESSION DE DIRECTION
-                </div>
-
-                <h2 id="cmdGreeting">
-                    Bienvenue
-                </h2>
-
-                <p>Responsable des projets</p>
-
-                <div class="cmd-time" id="cmdClock">
-                    --:--
-                </div>
-
-                <p id="cmdDate"></p>
-
-                <p id="cmdSync"
-                   class="cmd-status">
-
-                    Chargement des indicateurs…
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="cmd-stats">
-
-            <div class="cmd-stat">
-
-                <small>Projets rédigés</small>
-
-                <strong id="cmdProjects">—</strong>
-
-            </div>
-
-            <div class="cmd-stat">
-
-                <small>Travaux en attente</small>
-
-                <strong id="cmdPending">—</strong>
-
-            </div>
-
-            <div class="cmd-stat">
-
-                <small>Rapports CSIV à traiter</small>
-
-                <strong id="cmdReports">—</strong>
-
-            </div>
-
-            <div class="cmd-stat">
-
-                <small>Évaluations enregistrées</small>
-
-                <strong id="cmdEvaluations">—</strong>
-
-            </div>
-
-        </div>
-
-        <h2 style="margin:24px 0 14px">
-            Accès aux modules
-        </h2>
-
-        <div class="cmd-grid">
-
-            <button class="cmd-link"
-                    onclick="switchTab('redaction')">
-
-                <i class="fas fa-pen-fancy"></i>
-
-                <b>Rédaction des projets</b>
-
-                <small>
-                    Créer, modifier et consulter les projets.
-                </small>
-
-            </button>
-
-            <button class="cmd-link"
-                    onclick="switchTab('evaluations')">
-
-                <i class="fas fa-star"></i>
-
-                <b>Évaluations</b>
-
-                <small>
-                    Noter les membres et consulter l'historique.
-                </small>
-
-            </button>
-
-            <button class="cmd-link"
-                    onclick="switchTab('travaux')">
-
-                <i class="fas fa-folder-open"></i>
-
-                <b>Travaux des membres</b>
-
-                <small>
-                    Consulter et corriger les documents déposés.
-                </small>
-
-            </button>
-
-            <button class="cmd-link"
-                    onclick="switchTab('rapportsCsiv')">
-
-                <i class="fas fa-file-signature"></i>
-
-                <b>Rapports CSIV</b>
-
-                <small>
-                    Lire, valider ou rejeter les rapports.
-                </small>
-
-            </button>
-
-            <button class="cmd-link"
-                    onclick="switchTab('monRapport')">
-
-                <i class="fas fa-file-alt"></i>
-
-                <b>Mon rapport technique</b>
-
-                <small>
-                    Rédiger et exporter un rapport professionnel.
-                </small>
-
-            </button>
-
-            <button class="cmd-link"
-                    onclick="switchTab('surveillance')">
-
-                <i class="fas fa-eye"></i>
-
-                <b>Supervision</b>
-
-                <small>
-                    Consulter l'assiduité et les scores calculés.
-                </small>
-
-            </button>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================
-         NOVA — ASSISTANT
-         =================================== -->
-
-    <section class="cmd-section" id="sectionNova">
-
-        <div class="cmd-chat">
-
-            <div class="cmd-panel">
-
-                <div class="cmd-kicker">
-                    ASSISTANT DE NAVIGATION
-                </div>
-
-                <h2>NOVA</h2>
-
-                <p>
-                    Je peux vous guider dans les six modules
-                    et lire les compteurs du tableau de bord.
-                </p>
-
-                <p class="cmd-status">
-
-                    Exemples :
-
-                    « Combien de travaux en attente ? »
-
-                    « Ouvre les évaluations »
-
-                    « Comment créer un projet ? »
-
-                </p>
-
-            </div>
-
-            <div class="cmd-panel">
-
-                <div class="cmd-log"
-                     id="novaLog"
-                     role="log"
-                     aria-live="polite">
-
-                    <p>
-                        NOVA : Bonjour.
-                        Comment puis-je vous aider ?
-                    </p>
-
-                </div>
-
-                <form class="cmd-input" id="novaForm">
-
-                    <input id="novaInput"
-                           placeholder="Votre question…"
-                           aria-label="Question à NOVA"
-                           required>
-
-                    <button class="cmd-primary"
-                            type="submit">
-
-                        Envoyer
-
-                    </button>
-
-                    <button class="cmd-primary cmd-voice"
-                            type="button"
-                            id="novaMic">
-
-                        <i class="fas fa-microphone"></i>
-
-                    </button>
-
-                </form>
-
-                <div class="cmd-status" id="novaStatus">
-
-                    Microphone disponible selon le
-                    navigateur et ses autorisations.
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ===================================
-         RÉDACTION DES PROJETS
-         =================================== -->
-
-    <div class="section" id="sectionRedaction">
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-pen-fancy"></i>
-                ÉDITEUR DE PROJETS
-            </h2>
-
-            <input type="text"
-                   id="projetTitle"
-                   class="input-full"
-                   placeholder="Titre du projet...">
-
-            <div class="editor-toolbar">
-
-                <button onclick="execCmd('bold')">
-                    <i class="fas fa-bold"></i>
-                </button>
-
-                <button onclick="execCmd('italic')">
-                    <i class="fas fa-italic"></i>
-                </button>
-
-                <button onclick="execCmd('underline')">
-                    <i class="fas fa-underline"></i>
-                </button>
-
-                <button onclick="execCmd('strikeThrough')">
-                    <i class="fas fa-strikethrough"></i>
-                </button>
-
-                <button onclick="execCmd('formatBlock','h1')">
-                    H1
-                </button>
-
-                <button onclick="execCmd('formatBlock','h2')">
-                    H2
-                </button>
-
-                <button onclick="execCmd('formatBlock','h3')">
-                    H3
-                </button>
-
-                <button onclick="execCmd('formatBlock','p')">
-                    P
-                </button>
-
-                <button onclick="execCmd('insertUnorderedList')">
-                    <i class="fas fa-list-ul"></i>
-                </button>
-
-                <button onclick="execCmd('insertOrderedList')">
-                    <i class="fas fa-list-ol"></i>
-                </button>
-
-                <button onclick="execCmd('justifyLeft')">
-                    <i class="fas fa-align-left"></i>
-                </button>
-
-                <button onclick="execCmd('justifyCenter')">
-                    <i class="fas fa-align-center"></i>
-                </button>
-
-                <button onclick="execCmd('justifyRight')">
-                    <i class="fas fa-align-right"></i>
-                </button>
-
-                <button onclick="insertLink()">
-                    <i class="fas fa-link"></i>
-                </button>
-
-                <button onclick="insertImage()">
-                    <i class="fas fa-image"></i>
-                </button>
-
-                <button onclick="insertTable()">
-                    <i class="fas fa-table"></i>
-                </button>
-
-                <button onclick="execCmd('insertHorizontalRule')">
-                    <i class="fas fa-minus"></i>
-                </button>
-
-                <button onclick="execCmd('removeFormat')">
-                    <i class="fas fa-eraser"></i>
-                </button>
-
-            </div>
-
-            <div id="editorContent"
-                 contenteditable="true">
-
-            </div>
-
-            <div class="editor-actions">
-
-                <button class="btn btn-danger"
-                        onclick="saveProjet()">
-
-                    <i class="fas fa-save"></i>
-                    SAUVEGARDER
-
-                </button>
-
-                <button class="btn btn-blue"
-                        onclick="loadProjets()">
-
-                    <i class="fas fa-sync"></i>
-                    SYNC
-
-                </button>
-
-                <button class="btn btn-dark"
-                        onclick="clearEditor()">
-
-                    <i class="fas fa-eraser"></i>
-                    EFFACER
-
-                </button>
-
-            </div>
-
-            <input type="hidden"
-                   id="editProjetId"
-                   value="">
-
-        </div>
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-archive"></i>
-                PROJETS RÉDIGÉS
-            </h2>
-
-            <div id="projetsList">
-
-                <div class="loading-text">
-
-                    <div class="loading-spinner"></div>
-                    Chargement...
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ===================================
-         ÉVALUATIONS
-         =================================== -->
-
-    <div class="section" id="sectionEvaluations">
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-star"></i>
-                ÉVALUER UN TRAVAIL
-            </h2>
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label>Type de travail</label>
-
-                    <select id="evalType">
-
-                        <option value="Rapport quotidien">
-                            Rapport quotidien
-                        </option>
-
-                        <option value="Projet">
-                            Projet
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>ID du membre</label>
-
-                    <input id="evalCibleId"
-                           placeholder="Ex : AT21_000">
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Nom du membre</label>
-
-                    <input id="evalCibleNom"
-                           placeholder="Nom du membre">
-
-                </div>
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Note (/20)</label>
-
-                <input type="number"
-                       id="evalNote"
-                       min="0"
-                       max="20"
-                       placeholder="Ex : 15">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Commentaire</label>
-
-                <textarea id="evalCommentaire"
-                          rows="4"
-                          placeholder="Commentaire sur le travail...">
-
-                </textarea>
-
-            </div>
-
-            <button class="btn btn-danger"
-                    onclick="saveEvaluation()">
-
-                <i class="fas fa-check"></i>
-                ENREGISTRER L'ÉVALUATION
-
-            </button>
-
-        </div>
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-clipboard-list"></i>
-                HISTORIQUE DES ÉVALUATIONS
-            </h2>
-
-            <div id="evaluationsList">
-
-                Chargement...
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ===================================
-         TRAVAUX DES MEMBRES
-         =================================== -->
-
-    <div class="section" id="sectionTravaux">
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-hourglass-half"></i>
-                TRAVAUX EN ATTENTE
-            </h2>
-
-            <div id="travauxAttente">
-
-                Chargement...
-
-            </div>
-
-        </div>
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-check-circle"></i>
-                TRAVAUX CORRIGÉS
-            </h2>
-
-            <div id="travauxCorriges">
-
-                Chargement...
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ===================================
-         RAPPORTS CSIV
-         =================================== -->
-
-    <div class="section" id="sectionRapportsCsiv">
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-inbox"></i>
-                RAPPORTS CSIV À TRAITER
-            </h2>
-
-            <p style="color:var(--cmd-muted);
-                      margin-bottom:20px">
-
-                Rapports transmis par l'équipe CSIV.
-                Vous pouvez les consulter, les valider
-                ou les rejeter avec un retour.
-
-            </p>
-
-            <div id="rapportsCsivAttente">
-
-                Chargement...
-
-            </div>
-
-        </div>
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-archive"></i>
-                RAPPORTS CSIV TRAITÉS
-            </h2>
-
-            <div id="rapportsCsivTraites">
-
-                Chargement...
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ===================================
-         RAPPORT TECHNIQUE PERSONNEL
-         =================================== -->
-
-    <div class="section" id="sectionMonRapport">
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-file-alt"></i>
-                GÉNÉRER MON RAPPORT TECHNIQUE
-            </h2>
-
-            <p style="color:var(--cmd-muted);
-                      margin-bottom:20px">
-
-                Utilisez le modèle officiel AFRICA.TECH21
-                pour rédiger votre rapport d'activité technique.
-
-            </p>
-
-            <button class="btn-modele-rapport"
-                    onclick="ouvrirModeleRapport()">
-
-                <i class="fas fa-file-alt"></i>
-                OUVRIR LE MODÈLE DE RAPPORT TECHNIQUE
-
-            </button>
-
-            <div class="cmd-panel">
-
-                <h3 style="color:var(--cmd-gold)">
-
-                    <i class="fas fa-info-circle"></i>
-                    À PROPOS DU MODÈLE
-
-                </h3>
-
-                <ul style="margin:15px 0 0 20px;
-                           color:var(--cmd-muted);
-                           line-height:1.9">
-
-                    <li>
-                        Le modèle contient six sections.
-                    </li>
-
-                    <li>
-                        Un en-tête AFRICA.TECH21 est ajouté.
-                    </li>
-
-                    <li>
-                        Le rapport peut être imprimé ou
-                        transmis au Bureau Exécutif.
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ===================================
-         SURVEILLANCE
-         =================================== -->
-
-    <div class="section" id="sectionSurveillance">
-
-        <div class="card-box">
-
-            <h2>
-                <i class="fas fa-eye"></i>
-                SURVEILLANCE DES MEMBRES
-            </h2>
-
-            <p style="color:var(--cmd-muted);
-                      margin-bottom:20px">
-
-                Bilan de l'assiduité et de l'engagement
-                des membres, calculé à partir des données
-                de surveillance.
-
-            </p>
-
-            <div class="surv-stats">
-
-                <div class="surv-stat">
-
-                    <div class="num"
-                         id="survTotalMembres">
-
-                        —
-
-                    </div>
-
-                    <div class="label">
-                        Membres suivis
-                    </div>
-
-                </div>
-
-                <div class="surv-stat">
-
-                    <div class="num"
-                         id="survMoyenne">
-
-                        —
-
-                    </div>
-
-                    <div class="label">
-                        Moyenne générale
-                    </div>
-
-                </div>
-
-                <div class="surv-stat">
-
-                    <div class="num"
-                         id="survExcellents">
-
-                        —
-
-                    </div>
-
-                    <div class="label">
-                        Excellents (≥16)
-                    </div>
-
-                </div>
-
-                <div class="surv-stat">
-
-                    <div class="num"
-                         id="survFaibles">
-
-                        —
-
-                    </div>
-
-                    <div class="label">
-                        À surveiller (&lt;10)
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="filtre-surv">
-
-                <button class="filtre-btn active"
-                        onclick="filtrerSurveillance('tous',this)">
-
-                    TOUS
-
-                </button>
-
-                <button class="filtre-btn"
-                        onclick="filtrerSurveillance('excellent',this)">
-
-                    EXCELLENTS
-
-                </button>
-
-                <button class="filtre-btn"
-                        onclick="filtrerSurveillance('bon',this)">
-
-                    BONS
-
-                </button>
-
-                <button class="filtre-btn"
-                        onclick="filtrerSurveillance('moyen',this)">
-
-                    MOYENS
-
-                </button>
-
-                <button class="filtre-btn"
-                        onclick="filtrerSurveillance('faible',this)">
-
-                    À SURVEILLER
-
-                </button>
-
-            </div>
-
-            <div id="surveillanceListe">
-
-                Chargement des données...
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- =========================================
-     FENÊTRE DE CONSULTATION
-     ========================================= -->
-
-<div class="modal-overlay" id="viewModal">
-
-    <div class="modal-content">
-
-        <h2 id="viewModalTitle">
-            Consultation
-        </h2>
-
-        <div id="viewModalContent"></div>
-
-        <div class="editor-actions">
-
-            <button class="btn btn-dark"
-                    onclick="closeViewModal()">
-
-                FERMER
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- =========================================
-     FENÊTRE DE CORRECTION
-     ========================================= -->
-
-<div class="modal-overlay" id="correctionModal">
-
-    <div class="modal-content">
-
-        <h2>
-            Correction du travail
-        </h2>
-
-        <input type="hidden" id="correctionTravailId">
-
-        <div class="form-group">
-
-            <label>Note (/20)</label>
-
-            <input type="number"
-                   id="correctionNote"
-                   min="0"
-                   max="20">
-
-        </div>
-
-        <div class="form-group">
-
-            <label>Commentaire</label>
-
-            <textarea id="correctionCommentaire"
-                      rows="5">
-
-            </textarea>
-
-        </div>
-
-        <div class="editor-actions">
-
-            <button class="btn btn-green"
-                    onclick="validerCorrection()">
-
-                VALIDER LA CORRECTION
-
-            </button>
-
-            <button class="btn btn-dark"
-                    onclick="closeCorrectionModal()">
-
-                ANNULER
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- =========================================
-     DÉCISION SUR UN RAPPORT CSIV
-     ========================================= -->
-
-<div class="modal-overlay" id="decisionRapportModal">
-
-    <div class="modal-content">
-
-        <h2>Décision sur le rapport</h2>
-
-        <input type="hidden" id="decisionRapportId">
-
-        <div class="form-group">
-
-            <label>Retour au membre</label>
-
-            <textarea id="decisionCommentaire"
-                      rows="5">
-
-            </textarea>
-
-        </div>
-
-        <div class="editor-actions">
-
-            <button class="btn btn-valider"
-                    onclick="validerRapportDecision()">
-
-                VALIDER
-
-            </button>
-
-            <button class="btn btn-rejeter"
-                    onclick="rejeterRapportDecision()">
-
-                REJETER
-
-            </button>
-
-            <button class="btn btn-dark"
-                    onclick="closeDecisionModal()">
-
-                ANNULER
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- =========================================
-     MODÈLE DE RAPPORT TECHNIQUE
-     ========================================= -->
-
-<div class="modal-overlay" id="modeleRapportOverlay">
-
-    <div class="modal-content">
-
-        <h2>
-            RAPPORT TECHNIQUE AFRICA.TECH21
-        </h2>
-
-        <input class="input-full"
-               id="mrTitre"
-               placeholder="Titre du rapport">
-
-        <input class="input-full"
-               id="mrDate"
-               type="date">
-
-        <div class="form-group">
-
-            <label>01. Introduction</label>
-
-            <textarea id="mrIntroduction"
-                      rows="3"></textarea>
-
-        </div>
-
-        <div class="form-group">
-
-            <label>02. Activités réalisées</label>
-
-            <textarea id="mrActivites"
-                      rows="4"></textarea>
-
-        </div>
-
-        <div class="form-group">
-
-            <label>03. Difficultés rencontrées</label>
-
-            <textarea id="mrDifficultes"
-                      rows="3"></textarea>
-
-        </div>
-
-        <div class="form-group">
-
-            <label>04. Bilan financier / ressources</label>
-
-            <textarea id="mrBilan"
-                      rows="3"></textarea>
-
-        </div>
-
-        <div class="form-group">
-
-            <label>05. Recommandations</label>
-
-            <textarea id="mrRecommandations"
-                      rows="3"></textarea>
-
-        </div>
-
-        <div class="form-group">
-
-            <label>06. Conclusion</label>
-
-            <textarea id="mrConclusion"
-                      rows="3"></textarea>
-
-        </div>
-
-        <div class="editor-actions">
-
-            <button class="btn btn-gold"
-                    onclick="genererRapportTechniquePDF()">
-
-                <i class="fas fa-file-pdf"></i>
-                GÉNÉRER LE RAPPORT
-
-            </button>
-
-            <button class="btn btn-dark"
-                    onclick="fermerModeleRapport()">
-
-                ANNULER
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 
 <script>
+"use strict";
+
 /* =====================================================
-   AFRICA.TECH21 — PROJECT COMMAND CENTER
-   BLOC 3 : JAVASCRIPT
+   AFRICA.TECH21
+   ESPACE VICE-PRÉSIDENT & RESPONSABLE PROJETS
+   PROJECT COMMAND CENTER
    ===================================================== */
 
 const SUPABASE_URL =
-    'https://olgrpycxudzuxtzjxoma.supabase.co';
+    "https://olgrpycxudzuxtzjxoma.supabase.co";
 
 const SUPABASE_KEY =
-    'COLLE_TA_VERITABLE_CLE_PUBLIQUE_ICI';
-
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE";
 
 const $ = id => document.getElementById(id);
 
 const ALLOWED_IDS = [
-    'AT21_ZAM68',
-    'AT21_006',
-    'Birane186@00'
+    "AT21_ZAM68",
+    "AT21_006",
+    "Birane186@00"
 ];
 
 const memberId =
-    localStorage.getItem('memberId') || '';
+    localStorage.getItem("memberId") || "";
 
 const memberNom =
-    localStorage.getItem('memberNom') || '';
+    localStorage.getItem("memberNom") || "";
 
 const memberPrenom =
-    localStorage.getItem('memberPrenom') || '';
+    localStorage.getItem("memberPrenom") || "";
 
-let surveillanceData = [];
-let surveillanceFiltre = 'tous';
-let rapportsData = [];
-let travauxData = [];
+const auteur =
+    (memberPrenom + " " + memberNom).trim()
+    || memberId;
+
+const autorise =
+    localStorage.getItem("memberLoggedIn") === "true"
+    && ALLOWED_IDS.includes(memberId);
+
+let db = null;
+let apiError = "";
+let toastTimer;
+let filtre = "tous";
+
 let projetsData = [];
 let evaluationsData = [];
+let travauxData = [];
+let rapportsData = [];
+let surveillanceData = [];
 
 const stats = {
     projets: null,
@@ -2313,873 +59,1322 @@ const stats = {
     evaluations: null
 };
 
+const locks = new Set();
+const charges = new Map();
+
 /* =====================================================
    01 — OUTILS GÉNÉRAUX
    ===================================================== */
 
-function esc(value) {
-    return String(value ?? '').replace(/[&<>"']/g, c => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    })[c]);
-}
+const esc = x => String(x ?? "").replace(
+    /[&<>"']/g,
+    c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c])
+);
 
-function normalize(text) {
-    return String(text || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
-}
+const normalize = x => String(x ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
 
-function showToast(message, type = '') {
-    document.querySelector('.toast')?.remove();
+const dateFr = () =>
+    new Date().toLocaleString("fr-FR");
 
-    const toast = document.createElement('div');
+const iso = () =>
+    new Date().toISOString();
 
-    toast.className = 'toast ' + type;
-    toast.textContent = message;
+const empty = s =>
+    '<div class="empty-state">' +
+    esc(s) +
+    '</div>';
 
-    document.body.appendChild(toast);
+function showToast(s, type = "") {
 
-    setTimeout(() => toast.remove(), 4000);
-}
+    document.querySelector(".toast")?.remove();
 
-function dateFr() {
-    return new Date().toLocaleString('fr-FR');
-}
+    clearTimeout(toastTimer);
 
-function empty(message) {
-    return '<div class="empty-state">' +
-           esc(message) +
-           '</div>';
-}
+    const t = document.createElement("div");
 
-function erreur(id, error) {
-    console.error(error);
-    $(id).innerHTML = empty(
-        'Erreur : ' + (error.message || error)
+    t.className = "toast " + type;
+    t.textContent = s;
+
+    document.body.append(t);
+
+    toastTimer = setTimeout(
+        () => t.remove(),
+        5000
     );
 }
 
-function safeURL(url) {
-    try {
-        const u = new URL(url, location.href);
+function errorText(e) {
 
-        if (!['http:', 'https:'].includes(u.protocol)) {
-            return '';
-        }
+    const msg = e?.message || String(e);
 
-        return u.href;
+    if (/invalid api key|invalid jwt|jwt expired/i.test(msg)) {
 
-    } catch {
-        return '';
-    }
-}
+        apiError =
+            "Clé publique Supabase refusée : vérifier les API Keys du projet.";
 
-function afficherDocument(url) {
-    const safe = safeURL(url);
-
-    if (!safe) {
-        showToast('Adresse du document invalide.');
-        return;
+        return apiError;
     }
 
-    window.open(safe, '_blank', 'noopener');
+    return msg;
 }
 
-/* =====================================================
-   02 — CONTRÔLE DE L'ACCÈS EXISTANT
-   ===================================================== */
+function erreur(id, e) {
 
-function verifierAcces() {
+    $(id).innerHTML =
+        empty("Erreur : " + errorText(e));
+}
+
+function requireDB() {
+
+    if (!autorise)
+        throw new Error("Accès refusé.");
+
+    if (apiError)
+        throw new Error(apiError);
+
+    if (!db)
+        throw new Error("Connexion Supabase indisponible.");
+}
+
+function result(r) {
+
+    if (r.error)
+        throw r.error;
+
+    return r.data;
+}
+
+/* Vérification effective des écritures */
+
+async function confirmed(query) {
+
+    const rows = result(
+        await query.select("id")
+    );
 
     if (
-        localStorage.getItem('memberLoggedIn') !== 'true'
+        !Array.isArray(rows) ||
+        rows.length !== 1
     ) {
-        window.location.href = 'espace-membres.html';
-        return false;
+        throw new Error(
+            "Aucune modification confirmée : vérifier les droits RLS et l'état du dossier."
+        );
     }
 
-    if (!ALLOWED_IDS.includes(memberId)) {
+    return rows[0];
+}
 
-        document.body.innerHTML = `
-            <div style="
-                min-height:100vh;
-                display:grid;
-                place-items:center;
-                text-align:center;
-                background:#080b13;
-                color:white">
+/* Chargement paginé des données */
 
-                <div>
-                    <h1 style="color:#ff3556">
-                        ACCÈS REFUSÉ
-                    </h1>
+async function allRows(table, order = "id") {
 
-                    <p>Espace réservé à la direction.</p>
+    requireDB();
 
-                    <a href="dashboard.html"
-                       style="color:#71d9e8">
-                        Retour au dashboard
-                    </a>
-                </div>
-            </div>
-        `;
+    const rows = [];
 
-        return false;
+    for (let offset = 0; ;) {
+
+        let query = db
+            .from(table)
+            .select("*")
+            .order(order, {
+                ascending: false
+            });
+
+        if (order !== "id") {
+
+            query = query.order("id", {
+                ascending: false
+            });
+        }
+
+        const batch = result(
+            await query.range(
+                offset,
+                offset + 199
+            )
+        ) || [];
+
+        rows.push(...batch);
+
+        if (!batch.length)
+            return rows;
+
+        offset += batch.length;
+    }
+}
+
+/* Prévention des chargements simultanés */
+
+async function once(key, fn) {
+
+    if (charges.has(key))
+        return charges.get(key);
+
+    const p = Promise.resolve()
+        .then(fn)
+        .finally(
+            () => charges.delete(key)
+        );
+
+    charges.set(key, p);
+
+    return p;
+}
+
+/* Protection contre les doubles soumissions */
+
+async function write(key, fn) {
+
+    if (locks.has(key))
+        return;
+
+    locks.add(key);
+
+    try {
+
+        requireDB();
+
+        await fn();
+
+    } catch (e) {
+
+        showToast(
+            "Erreur : " + errorText(e),
+            "warning"
+        );
+
+    } finally {
+
+        locks.delete(key);
+    }
+}
+
+function safeURL(s) {
+
+    try {
+
+        const u = new URL(s);
+
+        return ["http:", "https:"]
+            .includes(u.protocol)
+            ? u.href
+            : "";
+
+    } catch {
+
+        return "";
+    }
+}
+
+/* Nettoyage sécurisé des contenus HTML */
+
+function sanitizeHTML(s) {
+
+    if (window.DOMPurify) {
+
+        return window.DOMPurify.sanitize(
+            String(s ?? ""),
+            {
+                USE_PROFILES: {
+                    html: true
+                },
+
+                FORBID_TAGS: [
+                    "style",
+                    "form",
+                    "iframe",
+                    "object",
+                    "embed",
+                    "input",
+                    "button"
+                ],
+
+                FORBID_ATTR: [
+                    "style",
+                    "srcset",
+                    "target"
+                ]
+            }
+        );
     }
 
-    return true;
+    return esc(s ?? "");
+}
+
+function htmlText(s) {
+
+    const t =
+        document.createElement("template");
+
+    t.innerHTML = sanitizeHTML(s);
+
+    return t.content.textContent || "";
+}
+
+/* Consultation des documents */
+
+function consulter(
+    titre,
+    meta,
+    contenu,
+    rich = false
+) {
+
+    $("viewModalTitle").textContent =
+        titre || "Consultation";
+
+    const p = document.createElement("p");
+
+    const body = document.createElement("div");
+
+    p.textContent = meta;
+
+    p.style.marginBottom = "16px";
+
+    p.style.color = "var(--cmd-muted)";
+
+    body.style.cssText =
+        "line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap";
+
+    if (rich) {
+
+        body.innerHTML =
+            sanitizeHTML(contenu);
+
+        body.querySelectorAll("img")
+            .forEach(img => {
+                img.style.maxWidth = "100%";
+            });
+
+    } else {
+
+        body.textContent = contenu || "";
+    }
+
+    $("viewModalContent")
+        .replaceChildren(p, body);
+
+    $("viewModal")
+        .classList.add("active");
+}
+
+function closeViewModal() {
+
+    $("viewModal")
+        .classList.remove("active");
 }
 
 /* =====================================================
-   03 — NAVIGATION
-   ===================================================== */
-
-function switchTab(name) {
-
-    const sectionName =
-        'section' +
-        name.charAt(0).toUpperCase() +
-        name.slice(1);
-
-    const section = $(sectionName);
-
-    if (!section) return;
-
-    document.querySelectorAll('.tab')
-        .forEach(tab => tab.classList.remove('active'));
-
-    document.querySelectorAll('.section, .cmd-section')
-        .forEach(s => s.classList.remove('active'));
-
-    const activeTab = Array.from(
-        document.querySelectorAll('.tab')
-    ).find(t => t.dataset.tab === name);
-
-    activeTab?.classList.add('active');
-
-    section.classList.add('active');
-
-    if (name === 'dashboard') {
-        updateDashboard();
-    }
-
-    if (name === 'surveillance') {
-        chargerSurveillance();
-    }
-
-    if (name === 'travaux') {
-        loadTravaux();
-    }
-
-    if (name === 'rapportsCsiv') {
-        loadRapportsCsiv();
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-}
-
-/* =====================================================
-   04 — HORLOGE ET TABLEAU DE BORD
+   02 — HORLOGE ET NAVIGATION
    ===================================================== */
 
 function updateClock() {
 
     const now = new Date();
-    const hour = now.getHours();
 
-    $('cmdClock').textContent =
-        now.toLocaleTimeString('fr-FR', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
+    const h = now.getHours();
+
+    $("cmdClock").textContent =
+        now.toLocaleTimeString("fr-FR");
+
+    $("cmdDate").textContent =
+        now.toLocaleDateString("fr-FR", {
+            dateStyle: "full"
         });
 
-    $('cmdDate').textContent =
-        now.toLocaleDateString('fr-FR', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
-        });
+    $("cmdGreeting").textContent =
 
-    let salutation = 'Bonsoir';
+        (
+            h < 12
+                ? "Bonjour"
+                : h < 18
+                    ? "Bon après-midi"
+                    : "Bonsoir"
+        )
 
-    if (hour < 12) salutation = 'Bonjour';
-    else if (hour < 18) salutation = 'Bon après-midi';
+        +
 
-    $('cmdGreeting').textContent =
-        salutation +
-        (memberPrenom ? ', ' + memberPrenom : '');
+        (
+            memberPrenom
+                ? ", " + memberPrenom
+                : ""
+        );
 }
 
-function afficherStats() {
+function switchTab(name) {
 
-    const valeurs = {
-        cmdProjects: stats.projets,
-        cmdPending: stats.travaux,
-        cmdReports: stats.rapports,
-        cmdEvaluations: stats.evaluations
+    if (!autorise)
+        return;
+
+    const section = $(
+
+        "section" +
+
+        name.charAt(0).toUpperCase() +
+
+        name.slice(1)
+
+    );
+
+    if (!section)
+        return;
+
+    document
+        .querySelectorAll(".section,.cmd-section")
+        .forEach(s => {
+
+            s.classList.toggle(
+                "active",
+                s === section
+            );
+
+        });
+
+    document
+        .querySelectorAll(".tab")
+        .forEach(b => {
+
+            b.classList.toggle(
+                "active",
+                b.dataset.tab === name
+            );
+
+        });
+
+    const load = {
+
+        dashboard: updateDashboard,
+
+        redaction: loadProjets,
+
+        evaluations: loadEvaluations,
+
+        travaux: loadTravaux,
+
+        rapportsCsiv: loadRapportsCsiv,
+
+        surveillance: chargerSurveillance
+
     };
 
-    Object.entries(valeurs).forEach(([id, value]) => {
-        $(id).textContent = value ?? '—';
+    load[name]?.();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
 }
 
-async function updateDashboard() {
+function updateBadge(name, n, cls) {
+
+    const b = document.querySelector(
+        '.tab[data-tab="' + name + '"]'
+    );
+
+    if (!b)
+        return;
+
+    b.querySelector("." + cls)?.remove();
+
+    if (n > 0) {
+
+        const s = document.createElement("span");
+
+        s.className = cls;
+
+        s.textContent = n;
+
+        b.append(s);
+    }
+}
+
+/* =====================================================
+   03 — ALERTES SONORES
+   ===================================================== */
+
+let sonMuet = false;
+
+let audioCtx = null;
+
+let intervalBuzzer = null;
+
+async function jouerBuzzer() {
 
     if (
-        SUPABASE_KEY ===
-        'REMPLACE_ICI_PAR_TA_CLE_SUPABASE_ANON'
+        sonMuet ||
+        !audioCtx ||
+        document.hidden
     ) {
-        $('cmdSync').textContent =
-            'Configuration Supabase nécessaire.';
         return;
     }
 
     try {
 
-        const results = await Promise.all([
-            db.from('projets_redaction')
-                .select('id', {
-                    count: 'exact',
-                    head: true
-                }),
+        await audioCtx.resume();
 
-            db.from('travaux_membres')
-                .select('id,source_type')
-                .eq('statut', 'en_attente'),
+        const t = audioCtx.currentTime;
 
-            db.from('csiv_rapports')
-                .select('id', {
-                    count: 'exact',
-                    head: true
-                })
-                .in('statut', ['transmis', 'lu']),
+        for (let i = 0; i < 2; i++) {
 
-            db.from('evaluations')
-                .select('id', {
-                    count: 'exact',
-                    head: true
-                })
-        ]);
+            const o =
+                audioCtx.createOscillator();
 
-        const [projets, travaux, rapports, evaluations] =
-            results;
+            const g =
+                audioCtx.createGain();
 
-        stats.projets = projets.error
-            ? null
-            : projets.count;
+            o.frequency.value = 620;
 
-        stats.travaux = travaux.error
-            ? null
-            : (travaux.data || []).filter(
-                t => t.source_type !== 'rapport_csiv'
-            ).length;
-
-        stats.rapports = rapports.error
-            ? null
-            : rapports.count;
-
-        stats.evaluations = evaluations.error
-            ? null
-            : evaluations.count;
-
-        afficherStats();
-
-        const hasError = results.some(r => r.error);
-
-        $('cmdSync').textContent = hasError
-            ? 'Certains indicateurs sont indisponibles.'
-            : 'Dernière synchronisation : ' +
-              new Date().toLocaleTimeString('fr-FR');
-
-        if (stats.travaux !== null) {
-            updateBadge(
-                'travaux',
-                stats.travaux,
-                'badge-alerte'
+            g.gain.setValueAtTime(
+                0.07,
+                t + i * 0.23
             );
+
+            g.gain.exponentialRampToValueAtTime(
+                0.001,
+                t + i * 0.23 + 0.18
+            );
+
+            o.connect(g);
+
+            g.connect(audioCtx.destination);
+
+            o.start(t + i * 0.23);
+
+            o.stop(t + i * 0.23 + 0.2);
         }
 
-        if (stats.rapports !== null) {
-            afficherAlerte(
-                stats.travaux || 0,
-                stats.rapports
-            );
-        }
+    } catch (e) {
 
-    } catch (error) {
-
-        $('cmdSync').textContent =
-            'Connexion aux indicateurs impossible.';
-
-        console.error(error);
+        console.warn(e);
     }
 }
 
-function updateBadge(tabName, number, className) {
+function initAudio() {
 
-    const tab = document.querySelector(
-        '.tab[data-tab="' + tabName + '"]'
-    );
+    try {
 
-    if (!tab) return;
+        const C =
+            window.AudioContext ||
+            window.webkitAudioContext;
 
-    tab.querySelector('.' + className)?.remove();
+        if (C) {
 
-    if (number > 0) {
+            audioCtx ??= new C();
 
-        const badge = document.createElement('span');
+            audioCtx.resume()
+                .catch(() => {});
 
-        badge.className = className;
-        badge.textContent = number;
+        }
 
-        tab.appendChild(badge);
-    }
-}
-
-function afficherAlerte(travaux, rapports) {
-
-    const total = travaux + rapports;
-
-    $('alerteBanner').classList.toggle(
-        'active',
-        total > 0
-    );
-
-    if (total > 0) {
-
-        $('alerteTexte').textContent =
-            'VOUS AVEZ ' +
-            travaux + ' travail(x) et ' +
-            rapports + ' rapport(s) CSIV à traiter.';
-    }
+    } catch {}
 }
 
 function toggleSon(event) {
 
     event?.stopPropagation();
 
-    showToast(
-        'Les alertes automatiques sont désactivées dans cette version.'
+    sonMuet = !sonMuet;
+
+    $("btnStopSon").textContent =
+
+        sonMuet
+
+            ? "RÉACTIVER LE SON"
+
+            : "ARRÊTER LE SON";
+
+    if (!sonMuet) {
+
+        initAudio();
+
+        jouerBuzzer();
+    }
+}
+
+/* =====================================================
+   04 — TABLEAU DE BORD
+   ===================================================== */
+
+function afficherStats() {
+
+    const elements = {
+
+        projets: "cmdProjects",
+
+        travaux: "cmdPending",
+
+        rapports: "cmdReports",
+
+        evaluations: "cmdEvaluations"
+
+    };
+
+    for (
+        const [k, id]
+        of Object.entries(elements)
+    ) {
+
+        $(id).textContent =
+            stats[k] ?? "—";
+    }
+
+    const a = stats.travaux;
+
+    const b = stats.rapports;
+
+    const total =
+        (a ?? 0) + (b ?? 0);
+
+    $("alerteBanner")
+        .classList.toggle(
+            "active",
+            total > 0
+        );
+
+    $("alerteTexte").textContent =
+
+        (a ?? "?") +
+
+        " travail(x) et " +
+
+        (b ?? "?") +
+
+        " rapport(s) CSIV à traiter.";
+
+    updateBadge(
+        "travaux",
+        a,
+        "badge-alerte"
     );
+
+    updateBadge(
+        "rapportsCsiv",
+        b,
+        "badge-rapport"
+    );
+
+    if (total && !intervalBuzzer) {
+
+        jouerBuzzer();
+
+        intervalBuzzer =
+            setInterval(
+                jouerBuzzer,
+                300000
+            );
+    }
+
+    if (!total && intervalBuzzer) {
+
+        clearInterval(intervalBuzzer);
+
+        intervalBuzzer = null;
+    }
+}
+
+async function updateDashboard() {
+
+    return once("dashboard", async () => {
+
+        try {
+
+            requireDB();
+
+            const count = t =>
+                db.from(t).select("id", {
+                    count: "exact",
+                    head: true
+                });
+
+            const rows = await Promise.all([
+
+                count("projets_redaction"),
+
+                count("travaux_membres")
+
+                    .eq(
+                        "statut",
+                        "en_attente"
+                    )
+
+                    .or(
+                        "source_type.is.null,source_type.neq.rapport_csiv"
+                    ),
+
+                count("csiv_rapports")
+
+                    .in(
+                        "statut",
+                        ["transmis", "lu"]
+                    ),
+
+                count("evaluations")
+
+            ]);
+
+            Object.keys(stats)
+                .forEach((k, i) => {
+
+                    stats[k] = rows[i].error
+
+                        ? null
+
+                        : rows[i].count;
+
+                });
+
+            afficherStats();
+
+            const failures =
+                rows.filter(r => r.error);
+
+            $("cmdSync").textContent =
+
+                failures.length
+
+                    ? "Synchronisation partielle : " +
+                      errorText(failures[0].error)
+
+                    : "Dernière synchronisation : " +
+                      dateFr();
+
+        } catch (e) {
+
+            Object.keys(stats)
+                .forEach(k => {
+                    stats[k] = null;
+                });
+
+            afficherStats();
+
+            $("cmdSync").textContent =
+                errorText(e);
+        }
+    });
 }
 
 /* =====================================================
    05 — ÉDITEUR DE PROJETS
    ===================================================== */
 
-function execCmd(command, value = null) {
+function execCmd(cmd, v = null) {
 
-    $('editorContent').focus();
+    $("editorContent").focus();
 
-    document.execCommand(command, false, value);
+    document.execCommand(
+        cmd,
+        false,
+        v
+    );
 }
 
 function insertLink() {
 
-    const url = prompt('Adresse du lien :');
+    const s = prompt("Adresse du lien :");
 
-    if (!url) return;
-
-    const safe = safeURL(url);
-
-    if (!safe) {
-        showToast('Adresse invalide.');
+    if (!s)
         return;
-    }
 
-    execCmd('createLink', safe);
+    const u = safeURL(s);
+
+    if (u)
+        execCmd("createLink", u);
+
+    else
+        showToast("Adresse invalide.");
 }
 
 function insertImage() {
 
-    const url = prompt('Adresse de l’image :');
+    const s = prompt("Adresse de l’image :");
 
-    if (!url) return;
-
-    const safe = safeURL(url);
-
-    if (!safe) {
-        showToast('Adresse invalide.');
+    if (!s)
         return;
-    }
 
-    execCmd('insertImage', safe);
+    const u = safeURL(s);
+
+    if (u)
+        execCmd("insertImage", u);
+
+    else
+        showToast("Adresse invalide.");
 }
 
 function insertTable() {
 
-    const rows = Math.min(
-        15,
-        Math.max(1, Number(prompt('Nombre de lignes', '3')))
+    const a = prompt(
+        "Lignes (1 à 15)",
+        "3"
     );
 
-    const cols = Math.min(
-        10,
-        Math.max(1, Number(prompt('Nombre de colonnes', '3')))
+    const b = prompt(
+        "Colonnes (1 à 10)",
+        "3"
     );
 
-    if (!Number.isFinite(rows) || !Number.isFinite(cols)) {
+    if (a === null || b === null)
         return;
+
+    const r = Number(a);
+
+    const c = Number(b);
+
+    if (
+        !Number.isInteger(r) ||
+        !Number.isInteger(c) ||
+        r < 1 ||
+        r > 15 ||
+        c < 1 ||
+        c > 10
+    ) {
+        return showToast(
+            "Dimensions invalides."
+        );
     }
 
-    let html = '<table><tbody>';
+    execCmd(
 
-    for (let i = 0; i < rows; i++) {
+        "insertHTML",
 
-        html += '<tr>';
+        "<table><tbody>" +
 
-        for (let j = 0; j < cols; j++) {
-            html += '<td>&nbsp;</td>';
-        }
+        (
+            "<tr>" +
 
-        html += '</tr>';
-    }
+            "<td>&nbsp;</td>".repeat(c) +
 
-    html += '</tbody></table>';
+            "</tr>"
+        ).repeat(r) +
 
-    execCmd('insertHTML', html);
+        "</tbody></table>"
+    );
 }
 
 function resetEditor() {
 
-    $('editorContent').innerHTML = '';
-    $('projetTitle').value = '';
-    $('editProjetId').value = '';
+    $("projetTitle").value = "";
+
+    $("editorContent").replaceChildren();
+
+    $("editProjetId").value = "";
 }
 
 function clearEditor() {
 
-    if (confirm('Effacer le contenu de l’éditeur ?')) {
+    if (
+        confirm(
+            "Effacer le contenu de l’éditeur ?"
+        )
+    ) {
+
         resetEditor();
     }
 }
 
+/* Chargement des projets */
+
+async function loadProjets() {
+
+    return once("projets", async () => {
+
+        try {
+
+            projetsData = await allRows(
+                "projets_redaction",
+                "timestamp"
+            );
+
+            $("projetsList").innerHTML =
+
+                projetsData.map((p, i) => `
+
+                    <div class="list-item">
+
+                        <div class="title">
+
+                            ${esc(p.title)}
+
+                        </div>
+
+                        <div class="meta">
+
+                            ${esc(p.date)}
+                            —
+                            ${esc(p.author)}
+
+                        </div>
+
+                        <div class="actions">
+
+                            <button
+                                onclick="viewProjet(${i})">
+
+                                Voir
+
+                            </button>
+
+                            <button
+                                onclick="editProjet(${i})">
+
+                                Modifier
+
+                            </button>
+
+                            <button
+                                class="delete"
+                                onclick="deleteProjet(${i})">
+
+                                Supprimer
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `).join("")
+
+                ||
+
+                empty("Aucun projet rédigé.");
+
+        } catch (e) {
+
+            projetsData = [];
+
+            erreur("projetsList", e);
+        }
+    });
+}
+
+/* Sauvegarde des projets */
+
 async function saveProjet() {
 
-    const title =
-        $('projetTitle').value.trim() || 'Sans titre';
+    return write("projet", async () => {
 
-    const content = $('editorContent').innerHTML.trim();
+        const title =
 
-    const editId = $('editProjetId').value;
+            $("projetTitle").value.trim()
 
-    if (!$('editorContent').textContent.trim() &&
-        !$('editorContent').querySelector('img')) {
+            || "Sans titre";
 
-        showToast('Écrivez du contenu.');
-        return;
-    }
+        const id =
+            $("editProjetId").value;
 
-    const payload = {
+        if (!window.DOMPurify) {
 
-        title,
-        content,
+            throw new Error(
 
-        author: memberPrenom + ' ' + memberNom,
-        author_id: memberId,
+                "Le module de nettoyage HTML est indisponible. Rechargez la page."
 
-        date: dateFr(),
-        timestamp: Date.now()
-    };
+            );
+        }
 
-    try {
+        const content =
+            sanitizeHTML(
+                $("editorContent").innerHTML
+            );
 
-        const result = editId
-            ? await db.from('projets_redaction')
-                .update(payload)
-                .eq('id', editId)
+        if (
 
-            : await db.from('projets_redaction')
-                .insert([payload]);
+            !$("editorContent")
+                .textContent.trim()
 
-        if (result.error) throw result.error;
+            &&
 
-        showToast(
-            'Projet sauvegardé avec succès.',
-            'success'
+            !$("editorContent")
+                .querySelector("img")
+
+        ) {
+
+            throw new Error(
+                "Écrivez du contenu."
+            );
+        }
+
+        const payload = {
+
+            title,
+
+            content,
+
+            author: auteur,
+
+            author_id: memberId,
+
+            date: dateFr(),
+
+            timestamp: Date.now()
+
+        };
+
+        await confirmed(
+
+            id
+
+                ? db.from("projets_redaction")
+
+                    .update(payload)
+
+                    .eq("id", id)
+
+                : db.from("projets_redaction")
+
+                    .insert(payload)
         );
 
         resetEditor();
 
-        await Promise.all([
-            loadProjets(),
-            updateDashboard()
-        ]);
+        showToast(
+            "Projet sauvegardé.",
+            "success"
+        );
 
-    } catch (error) {
+        await loadProjets();
 
-        showToast('Erreur : ' + error.message);
-    }
-}
-
-async function loadProjets() {
-
-    try {
-
-        const { data, error } = await db
-            .from('projets_redaction')
-            .select('*')
-            .order('timestamp', {
-                ascending: false
-            });
-
-        if (error) throw error;
-
-        projetsData = data || [];
-
-        if (!projetsData.length) {
-
-            $('projetsList').innerHTML =
-                empty('Aucun projet rédigé.');
-
-            return;
-        }
-
-        $('projetsList').innerHTML =
-            projetsData.map((p, index) => `
-
-                <div class="list-item">
-
-                    <div class="title">
-                        ${esc(p.title)}
-                    </div>
-
-                    <div class="meta">
-                        ${esc(p.date)} — ${esc(p.author)}
-                    </div>
-
-                    <div class="actions">
-
-                        <button onclick="viewProjet(${index})">
-                            Voir
-                        </button>
-
-                        <button onclick="editProjet(${index})">
-                            Modifier
-                        </button>
-
-                        <button class="delete"
-                                onclick="deleteProjet(${index})">
-
-                            Supprimer
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-            `).join('');
-
-    } catch (error) {
-
-        erreur('projetsList', error);
-    }
-}
-
-function ouvrirConsultation(titre, meta, contenu) {
-
-    $('viewModalTitle').textContent = titre;
-
-    $('viewModalContent').replaceChildren();
-
-    const information = document.createElement('p');
-
-    information.style.color = '#a3afc1';
-    information.style.marginBottom = '20px';
-    information.textContent = meta;
-
-    const body = document.createElement('div');
-
-    body.style.lineHeight = '1.7';
-
-    /*
-       Les contenus sont affichés comme texte.
-       Si tes anciens projets contiennent du HTML,
-       une intégration avec DOMPurify sera nécessaire
-       pour retrouver la mise en forme en sécurité.
-    */
-
-    body.textContent = contenu || '';
-
-    $('viewModalContent').append(
-        information,
-        body
-    );
-
-    $('viewModal').classList.add('active');
-}
-
-function closeViewModal() {
-
-    $('viewModal').classList.remove('active');
-}
-
-function viewProjet(index) {
-
-    const projet = projetsData[index];
-
-    if (!projet) return;
-
-    const texte = document.createElement('div');
-
-    /*
-       Cette version n'injecte pas directement le HTML
-       stocké dans Supabase dans la page.
-    */
-
-    texte.textContent = projet.content || '';
-
-    ouvrirConsultation(
-        projet.title,
-        projet.date + ' — ' + projet.author,
-        texte.textContent
-    );
-}
-
-function editProjet(index) {
-
-    const projet = projetsData[index];
-
-    if (!projet) return;
-
-    $('projetTitle').value = projet.title || '';
-
-    $('editorContent').textContent =
-        projet.content || '';
-
-    $('editProjetId').value = projet.id;
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+        await updateDashboard();
     });
 }
 
-async function deleteProjet(index) {
+function viewProjet(i) {
 
-    const projet = projetsData[index];
+    const p = projetsData[i];
 
-    if (!projet) return;
+    if (p) {
 
-    if (!confirm('Supprimer définitivement ce projet ?')) {
+        consulter(
+
+            p.title,
+
+            (p.date || "") +
+
+            " — " +
+
+            (p.author || ""),
+
+            p.content,
+
+            true
+        );
+    }
+}
+
+function editProjet(i) {
+
+    const p = projetsData[i];
+
+    if (!p)
+        return;
+
+    if (!window.DOMPurify) {
+
+        return showToast(
+
+            "Rechargez la page : nettoyage HTML indisponible."
+
+        );
+    }
+
+    $("projetTitle").value =
+        p.title || "";
+
+    $("editorContent").innerHTML =
+        sanitizeHTML(p.content);
+
+    $("editProjetId").value =
+        p.id;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+async function deleteProjet(i) {
+
+    const p = projetsData[i];
+
+    if (
+        !p ||
+        !confirm("Supprimer ce projet ?")
+    ) {
         return;
     }
 
-    try {
+    return write("projet", async () => {
 
-        const { error } = await db
-            .from('projets_redaction')
-            .delete()
-            .eq('id', projet.id);
+        await confirmed(
 
-        if (error) throw error;
+            db.from("projets_redaction")
 
-        showToast('Projet supprimé.', 'success');
+                .delete()
 
-        await Promise.all([
-            loadProjets(),
-            updateDashboard()
-        ]);
+                .eq("id", p.id)
 
-    } catch (error) {
+        );
 
-        showToast('Erreur : ' + error.message);
-    }
+        if (
+            $("editProjetId").value ===
+            String(p.id)
+        ) {
+            resetEditor();
+        }
+
+        showToast(
+            "Projet supprimé.",
+            "success"
+        );
+
+        await loadProjets();
+
+        await updateDashboard();
+    });
 }
 
 /* =====================================================
    06 — ÉVALUATIONS
    ===================================================== */
 
-async function saveEvaluation() {
+function lireNote(id) {
 
-    const cibleId = $('evalCibleId').value.trim();
-    const cibleNom = $('evalCibleNom').value.trim();
-    const noteText = $('evalNote').value;
-    const note = Number(noteText);
+    const value = $(id).value.trim();
 
-    if (!cibleId || !cibleNom) {
-
-        showToast('Renseignez l’ID et le nom.');
-        return;
-    }
+    const note = Number(value);
 
     if (
-        noteText === '' ||
-        !Number.isFinite(note) ||
+
+        !value ||
+
+        !Number.isInteger(note) ||
+
         note < 0 ||
+
         note > 20
+
     ) {
 
-        showToast('La note doit être comprise entre 0 et 20.');
-        return;
-    }
+        throw new Error(
 
-    const payload = {
+            "Saisissez une note entière comprise entre 0 et 20."
 
-        type_travail: $('evalType').value,
-
-        cible_id: cibleId,
-        cible_nom: cibleNom,
-
-        note,
-
-        commentaire:
-            $('evalCommentaire').value.trim(),
-
-        evaluateur:
-            memberPrenom + ' ' + memberNom,
-
-        evaluateur_id: memberId,
-
-        date: dateFr(),
-        timestamp: Date.now()
-    };
-
-    try {
-
-        const { error } = await db
-            .from('evaluations')
-            .insert([payload]);
-
-        if (error) throw error;
-
-        showToast(
-            'Évaluation enregistrée.',
-            'success'
         );
-
-        $('evalCibleId').value = '';
-        $('evalCibleNom').value = '';
-        $('evalNote').value = '';
-        $('evalCommentaire').value = '';
-
-        await Promise.all([
-            loadEvaluations(),
-            updateDashboard()
-        ]);
-
-    } catch (error) {
-
-        showToast('Erreur : ' + error.message);
     }
+
+    return note;
 }
 
 async function loadEvaluations() {
 
-    try {
+    return once("evaluations", async () => {
 
-        const { data, error } = await db
-            .from('evaluations')
-            .select('*')
-            .order('timestamp', {
-                ascending: false
-            });
+        try {
 
-        if (error) throw error;
+            evaluationsData =
+                await allRows(
+                    "evaluations",
+                    "timestamp"
+                );
 
-        evaluationsData = data || [];
+            $("evaluationsList").innerHTML =
 
-        if (!evaluationsData.length) {
+                evaluationsData.map((e, i) => `
 
-            $('evaluationsList').innerHTML =
-                empty('Aucune évaluation enregistrée.');
+                    <div class="list-item">
 
-            return;
+                        <div class="title">
+
+                            ${esc(e.note)}/20
+                            —
+                            ${esc(e.cible_nom)}
+
+                        </div>
+
+                        <div class="meta">
+
+                            ${esc(e.cible_id)}
+                            ·
+                            ${esc(e.type_travail)}
+                            ·
+                            ${esc(e.date)}
+                            ·
+                            ${esc(e.evaluateur)}
+
+                        </div>
+
+                        <p>
+
+                            ${esc(e.commentaire)}
+
+                        </p>
+
+                        <div class="actions">
+
+                            <button
+                                class="delete"
+                                onclick="deleteEvaluation(${i})">
+
+                                Supprimer
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `).join("")
+
+                ||
+
+                empty("Aucune évaluation.");
+
+        } catch (e) {
+
+            evaluationsData = [];
+
+            erreur(
+                "evaluationsList",
+                e
+            );
         }
-
-        $('evaluationsList').innerHTML =
-            evaluationsData.map((e, index) => `
-
-                <div class="list-item">
-
-                    <div class="title">
-                        ${esc(e.note)}/20 —
-                        ${esc(e.cible_nom)}
-                    </div>
-
-                    <div class="meta">
-                        ID : ${esc(e.cible_id)}
-                    </div>
-
-                    <div class="meta">
-                        ${esc(e.type_travail)}
-                        — ${esc(e.date)}
-                    </div>
-
-                    <p style="margin-top:12px">
-
-                        ${esc(e.commentaire || '')}
-
-                    </p>
-
-                    <div class="actions">
-
-                        <button class="delete"
-                                onclick="deleteEvaluation(${index})">
-
-                            Supprimer
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-            `).join('');
-
-    } catch (error) {
-
-        erreur('evaluationsList', error);
-    }
+    });
 }
 
-async function deleteEvaluation(index) {
+async function saveEvaluation() {
 
-    const evaluation = evaluationsData[index];
+    return write("evaluation", async () => {
 
-    if (!evaluation) return;
+        const note =
+            lireNote("evalNote");
 
-    if (!confirm('Supprimer cette évaluation ?')) {
+        const cible_id =
+            $("evalCibleId").value.trim();
+
+        const cible_nom =
+            $("evalCibleNom").value.trim();
+
+        if (!cible_id || !cible_nom) {
+
+            throw new Error(
+
+                "Renseignez l'identifiant et le nom."
+
+            );
+        }
+
+        await confirmed(
+
+            db.from("evaluations").insert({
+
+                type_travail:
+
+                    $("evalType").value,
+
+                cible_id,
+
+                cible_nom,
+
+                note,
+
+                commentaire:
+
+                    $("evalCommentaire").value.trim(),
+
+                evaluateur:
+
+                    auteur,
+
+                evaluateur_id:
+
+                    memberId,
+
+                date:
+
+                    dateFr(),
+
+                timestamp:
+
+                    Date.now()
+
+            })
+        );
+
+        [
+
+            "evalCibleId",
+
+            "evalCibleNom",
+
+            "evalNote",
+
+            "evalCommentaire"
+
+        ].forEach(id => {
+
+            $(id).value = "";
+
+        });
+
+        showToast(
+            "Évaluation enregistrée.",
+            "success"
+        );
+
+        await loadEvaluations();
+
+        await updateDashboard();
+    });
+}
+
+async function deleteEvaluation(i) {
+
+    const e = evaluationsData[i];
+
+    if (
+
+        !e ||
+
+        !confirm("Supprimer cette évaluation ?")
+
+    ) {
+
         return;
     }
 
-    try {
+    return write("evaluation", async () => {
 
-        const { error } = await db
-            .from('evaluations')
-            .delete()
-            .eq('id', evaluation.id);
+        await confirmed(
 
-        if (error) throw error;
+            db.from("evaluations")
 
-        showToast(
-            'Évaluation supprimée.',
-            'success'
+                .delete()
+
+                .eq("id", e.id)
+
         );
 
-        await Promise.all([
-            loadEvaluations(),
-            updateDashboard()
-        ]);
+        showToast(
 
-    } catch (error) {
+            "Évaluation supprimée.",
 
-        showToast('Erreur : ' + error.message);
-    }
+            "success"
+        );
+
+        await loadEvaluations();
+
+        await updateDashboard();
+    });
 }
 
 /* =====================================================
@@ -3188,1039 +1383,1649 @@ async function deleteEvaluation(index) {
 
 async function loadTravaux() {
 
-    try {
+    return once("travaux", async () => {
 
-        const { data, error } = await db
-            .from('travaux_membres')
-            .select('*')
-            .order('timestamp', {
-                ascending: false
-            });
+        try {
 
-        if (error) throw error;
+            travauxData = (
 
-        travauxData = data || [];
+                await allRows(
+                    "travaux_membres",
+                    "timestamp"
+                )
 
-        const travaux = travauxData.filter(
-            t => t.source_type !== 'rapport_csiv'
+            ).filter(
+
+                t => t.source_type !== "rapport_csiv"
+
+            );
+
+            const render = t => {
+
+                const i =
+                    travauxData.indexOf(t);
+
+                const done =
+                    t.statut === "corrige";
+
+                return `
+
+                    <div class="list-item">
+
+                        <div class="title">
+
+                            ${esc(t.fichier_nom)}
+
+                        </div>
+
+                        <div class="meta">
+
+                            ${esc(t.membre_nom)}
+
+                            (${esc(t.membre_id)})
+
+                            ·
+
+                            ${esc(t.date_depot)}
+
+                        </div>
+
+                        <p>
+
+                            ${esc(t.commentaire)}
+
+                        </p>
+
+                        <div class="statut-badge">
+
+                            ${done
+                                ? "CORRIGÉ — " +
+                                  esc(t.note) +
+                                  "/20"
+                                : "EN ATTENTE"}
+
+                        </div>
+
+                        <p>
+
+                            ${esc(t.correction)}
+
+                        </p>
+
+                        <div class="actions">
+
+                            <button
+                                onclick="voirTravail(${i})">
+
+                                Voir le document
+
+                            </button>
+
+                            ${done
+
+                                ? ""
+
+                                : '<button class="corriger" onclick="ouvrirCorrection(' +
+
+                                  i +
+
+                                  ')">Corriger</button>'
+
+                            }
+
+                            <button
+                                class="delete"
+                                onclick="supprimerTravail(${i})">
+
+                                Supprimer
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+            };
+
+            $("travauxAttente").innerHTML =
+
+                travauxData
+
+                    .filter(
+                        t => t.statut === "en_attente"
+                    )
+
+                    .map(render)
+
+                    .join("")
+
+                ||
+
+                empty("Aucun travail en attente.");
+
+            $("travauxCorriges").innerHTML =
+
+                travauxData
+
+                    .filter(
+                        t => t.statut === "corrige"
+                    )
+
+                    .map(render)
+
+                    .join("")
+
+                ||
+
+                empty("Aucun travail corrigé.");
+
+        } catch (e) {
+
+            travauxData = [];
+
+            erreur("travauxAttente", e);
+
+            erreur("travauxCorriges", e);
+        }
+    });
+}
+
+function voirTravail(i) {
+
+    const u = safeURL(
+
+        travauxData[i]?.fichier_url
+
+    );
+
+    if (u) {
+
+        window.open(
+            u,
+            "_blank",
+            "noopener"
         );
 
-        const attente = travaux.filter(
-            t => t.statut === 'en_attente'
+    } else {
+
+        showToast(
+            "Document indisponible."
         );
-
-        const corriges = travaux.filter(
-            t => t.statut === 'corrige'
-        );
-
-        $('travauxAttente').innerHTML =
-            attente.length
-                ? attente.map(renderTravail).join('')
-                : empty('Aucun travail en attente.');
-
-        $('travauxCorriges').innerHTML =
-            corriges.length
-                ? corriges.map(renderTravail).join('')
-                : empty('Aucun travail corrigé.');
-
-        stats.travaux = attente.length;
-
-        afficherStats();
-
-        updateBadge(
-            'travaux',
-            attente.length,
-            'badge-alerte'
-        );
-
-        afficherAlerte(
-            attente.length,
-            stats.rapports || 0
-        );
-
-    } catch (error) {
-
-        erreur('travauxAttente', error);
-        erreur('travauxCorriges', error);
     }
 }
 
-function renderTravail(t) {
+function ouvrirCorrection(i) {
 
-    const index = travauxData.indexOf(t);
-    const corrige = t.statut === 'corrige';
+    const t = travauxData[i];
 
-    return `
-
-        <div class="list-item">
-
-            <div class="title">
-                ${esc(t.fichier_nom)}
-            </div>
-
-            <div class="meta">
-                ${esc(t.membre_nom)}
-                (${esc(t.membre_id)})
-            </div>
-
-            <div class="meta">
-                Déposé le ${esc(t.date_depot)}
-            </div>
-
-            <p style="margin-top:10px">
-
-                ${esc(t.commentaire || '')}
-
-            </p>
-
-            <div class="statut-badge">
-
-                ${corrige
-                    ? 'CORRIGÉ — ' + esc(t.note) + '/20'
-                    : 'EN ATTENTE'}
-
-            </div>
-
-            ${corrige
-                ? '<p>' + esc(t.correction || '') + '</p>'
-                : ''}
-
-            <div class="actions">
-
-                <button class="voir"
-                        onclick="voirTravail(${index})">
-
-                    Voir le document
-
-                </button>
-
-                ${!corrige
-                    ? '<button class="corriger" ' +
-                      'onclick="ouvrirCorrection(' +
-                      index +
-                      ')">Corriger</button>'
-                    : ''}
-
-                <button class="delete"
-                        onclick="supprimerTravail(${index})">
-
-                    Supprimer
-
-                </button>
-
-            </div>
-
-        </div>
-    `;
-}
-
-function voirTravail(index) {
-
-    const travail = travauxData[index];
-
-    if (travail) {
-        afficherDocument(travail.fichier_url);
+    if (
+        !t ||
+        t.statut !== "en_attente"
+    ) {
+        return;
     }
-}
 
-function ouvrirCorrection(index) {
+    $("correctionTravailId").value = t.id;
 
-    const travail = travauxData[index];
+    $("correctionNote").value = "";
 
-    if (!travail) return;
+    $("correctionCommentaire").value = "";
 
-    $('correctionTravailId').value = travail.id;
-    $('correctionNote').value = '';
-    $('correctionCommentaire').value = '';
-
-    $('correctionModal').classList.add('active');
+    $("correctionModal")
+        .classList.add("active");
 }
 
 function closeCorrectionModal() {
 
-    $('correctionModal').classList.remove('active');
+    $("correctionModal")
+        .classList.remove("active");
 }
 
 async function validerCorrection() {
 
-    const id = $('correctionTravailId').value;
-    const noteText = $('correctionNote').value;
-    const note = Number(noteText);
+    return write("travail", async () => {
 
-    const correction =
-        $('correctionCommentaire').value.trim();
+        const id =
+            $("correctionTravailId").value;
 
-    if (
-        noteText === '' ||
-        !Number.isFinite(note) ||
-        note < 0 ||
-        note > 20
-    ) {
+        const note =
+            lireNote("correctionNote");
 
-        showToast('Note invalide.');
-        return;
-    }
+        const correction =
+            $("correctionCommentaire")
+                .value.trim();
 
-    if (!correction) {
+        if (!id || !correction) {
 
-        showToast('Écrivez un commentaire de correction.');
-        return;
-    }
+            throw new Error(
+                "Renseignez la correction."
+            );
+        }
 
-    try {
+        await confirmed(
 
-        const { error } = await db
-            .from('travaux_membres')
-            .update({
+            db.from("travaux_membres")
 
-                statut: 'corrige',
-                note,
-                correction,
+                .update({
 
-                correcteur:
-                    memberPrenom + ' ' + memberNom,
+                    statut: "corrige",
 
-                date_correction: dateFr()
+                    note,
 
-            })
-            .eq('id', id);
+                    correction,
 
-        if (error) throw error;
+                    correcteur: auteur,
 
-        showToast(
-            'Correction enregistrée.',
-            'success'
+                    date_correction: dateFr()
+
+                })
+
+                .eq("id", id)
+
+                .eq("statut", "en_attente")
         );
 
         closeCorrectionModal();
 
-        await loadTravaux();
-
-    } catch (error) {
-
-        showToast('Erreur : ' + error.message);
-    }
-}
-
-async function supprimerTravail(index) {
-
-    const travail = travauxData[index];
-
-    if (!travail) return;
-
-    if (!confirm(
-        'Supprimer ce travail de la base de données ?'
-    )) return;
-
-    try {
-
-        const { error } = await db
-            .from('travaux_membres')
-            .delete()
-            .eq('id', travail.id);
-
-        if (error) throw error;
-
         showToast(
-            'Travail supprimé de la base.',
-            'success'
+
+            "Correction enregistrée.",
+
+            "success"
         );
 
         await loadTravaux();
 
-    } catch (error) {
-
-        showToast('Erreur : ' + error.message);
-    }
-}
-    /* =====================================================
-   08 — RAPPORTS CSIV
-   ===================================================== */
-
-async function loadRapportsCsiv() {
-
-    try {
-
-        const { data, error } = await db
-            .from('csiv_rapports')
-            .select('*')
-            .order('timestamp', {
-                ascending: false
-            });
-
-        if (error) throw error;
-
-        rapportsData = data || [];
-
-        const attente = rapportsData.filter(
-            r => ['transmis', 'lu'].includes(r.statut)
-        );
-
-        const traites = rapportsData.filter(
-            r => ['valide', 'rejete'].includes(r.statut)
-        );
-
-        $('rapportsCsivAttente').innerHTML =
-            attente.length
-                ? attente.map(renderRapport).join('')
-                : empty('Aucun rapport CSIV en attente.');
-
-        $('rapportsCsivTraites').innerHTML =
-            traites.length
-                ? traites.map(renderRapport).join('')
-                : empty('Aucun rapport traité.');
-
-        stats.rapports = attente.length;
-
-        afficherStats();
-
-        updateBadge(
-            'rapportsCsiv',
-            rapportsData.filter(
-                r => r.statut === 'transmis'
-            ).length,
-            'badge-rapport'
-        );
-
-        afficherAlerte(
-            stats.travaux || 0,
-            attente.length
-        );
-
-    } catch (error) {
-
-        erreur('rapportsCsivAttente', error);
-        erreur('rapportsCsivTraites', error);
-    }
+        await updateDashboard();
+    });
 }
 
-function renderRapport(r) {
+async function supprimerTravail(i) {
 
-    const index = rapportsData.indexOf(r);
+    const t = travauxData[i];
 
-    const actif = ['transmis', 'lu'].includes(r.statut);
+    if (
 
-    const labels = {
+        !t ||
 
-        transmis: 'TRANSMIS',
-        lu: 'LU',
-        valide: 'VALIDÉ',
-        rejete: 'REJETÉ'
-    };
+        !confirm(
+            "Supprimer définitivement ce travail ?"
+        )
 
-    const apercu = document.createElement('div');
-
-    apercu.innerHTML = String(
-        r.contenu_html || ''
-    ).replace(/<[^>]*>/g, ' ');
-
-    return `
-
-        <div class="rapport-card">
-
-            <div class="rapport-titre">
-                ${esc(r.titre)}
-            </div>
-
-            <div class="rapport-meta">
-
-                Référence : ${esc(r.reference || '—')}
-
-            </div>
-
-            <div class="rapport-meta">
-
-                Auteur : ${esc(r.auteur_nom)}
-
-            </div>
-
-            <div class="statut-badge">
-
-                ${esc(labels[r.statut] || r.statut)}
-
-            </div>
-
-            <div class="rapport-apercu">
-
-                ${esc(apercu.textContent.substring(0, 180))}
-
-            </div>
-
-            ${r.retour_responsable
-                ? '<p style="margin-top:12px">' +
-                  esc(r.retour_responsable) +
-                  '</p>'
-                : ''}
-
-            <div class="rapport-actions">
-
-                <button class="btn btn-blue"
-                        onclick="viewRapportCsiv(${index})">
-
-                    Lire
-
-                </button>
-
-                ${actif
-                    ? '<button class="btn btn-green" ' +
-                      'onclick="openDecisionModal(' +
-                      index +
-                      ')">Décider</button>'
-                    : ''}
-
-            </div>
-
-        </div>
-    `;
-}
-
-async function viewRapportCsiv(index) {
-
-    const rapport = rapportsData[index];
-
-    if (!rapport) return;
-
-    if (rapport.statut === 'transmis') {
-
-        try {
-
-            const { error } = await db
-                .from('csiv_rapports')
-                .update({
-
-                    statut: 'lu',
-                    date_lecture:
-                        new Date().toISOString()
-
-                })
-                .eq('id', rapport.id);
-
-            if (error) throw error;
-
-            rapport.statut = 'lu';
-
-        } catch (error) {
-
-            showToast(
-                'Lecture non enregistrée : ' +
-                error.message
-            );
-        }
-    }
-
-    const contenu = document.createElement('div');
-
-    contenu.innerHTML = String(
-        rapport.contenu_html || ''
-    ).replace(/<[^>]*>/g, ' ');
-
-    ouvrirConsultation(
-
-        rapport.titre,
-
-        'Référence : ' +
-        (rapport.reference || '—') +
-        ' — Auteur : ' +
-        (rapport.auteur_nom || '—'),
-
-        contenu.textContent
-    );
-
-    loadRapportsCsiv();
-}
-
-function openDecisionModal(index) {
-
-    const rapport = rapportsData[index];
-
-    if (!rapport) return;
-
-    $('decisionRapportId').value = rapport.id;
-
-    $('decisionCommentaire').value = '';
-
-    $('decisionRapportModal').classList.add('active');
-}
-
-function closeDecisionModal() {
-
-    $('decisionRapportModal').classList.remove('active');
-}
-
-async function validerRapportDecision() {
-
-    await appliquerDecisionRapport('valide');
-}
-
-async function rejeterRapportDecision() {
-
-    await appliquerDecisionRapport('rejete');
-}
-
-async function appliquerDecisionRapport(statut) {
-
-    const id = $('decisionRapportId').value;
-
-    const retour =
-        $('decisionCommentaire').value.trim();
-
-    if (retour.length < 5) {
-
-        showToast(
-            'Le commentaire doit contenir au moins 5 caractères.'
-        );
+    ) {
 
         return;
     }
 
-    try {
+    return write("travail", async () => {
 
-        const { error } = await db
-            .from('csiv_rapports')
+        await confirmed(
+
+            db.from("travaux_membres")
+
+                .delete()
+
+                .eq("id", t.id)
+
+        );
+
+        let msg = "Travail supprimé.";
+
+        let type = "success";
+
+        if (t.storage_path) {
+
+            try {
+
+                result(
+
+                    await db.storage
+
+                        .from("documents")
+
+                        .remove([t.storage_path])
+
+                );
+
+            } catch (e) {
+
+                msg +=
+
+                    " Fichier du stockage non supprimé : " +
+
+                    errorText(e);
+
+                type = "warning";
+            }
+        }
+
+        showToast(msg, type);
+
+        await loadTravaux();
+
+        await updateDashboard();
+    });
+}
+
+/* =====================================================
+   08 — RAPPORTS CSIV
+   ===================================================== */
+
+function actif(r) {
+
+    return [
+
+        "transmis",
+
+        "lu"
+
+    ].includes(r.statut);
+}
+
+function traite(r) {
+
+    return [
+
+        "valide",
+
+        "rejete"
+
+    ].includes(r.statut);
+}
+
+async function loadRapportsCsiv() {
+
+    return once("csiv", async () => {
+
+        try {
+
+            rapportsData = await allRows(
+
+                "csiv_rapports",
+
+                "timestamp"
+
+            );
+
+            const render = r => {
+
+                const i =
+                    rapportsData.indexOf(r);
+
+                const label = {
+
+                    transmis: "TRANSMIS",
+
+                    lu: "LU",
+
+                    valide: "VALIDÉ",
+
+                    rejete: "REJETÉ"
+
+                }[r.statut] || r.statut;
+
+                return `
+
+                    <div class="rapport-card">
+
+                        <div class="rapport-titre">
+
+                            ${esc(r.titre)}
+
+                        </div>
+
+                        <div class="rapport-meta">
+
+                            Réf. ${esc(r.reference || "—")}
+
+                            ·
+
+                            ${esc(r.auteur_nom)}
+
+                            (${esc(r.auteur_id)})
+
+                        </div>
+
+                        <div class="statut-badge">
+
+                            ${esc(label)}
+
+                        </div>
+
+                        <div class="rapport-apercu">
+
+                            ${esc(
+                                htmlText(r.contenu_html)
+                                    .slice(0, 200)
+                            )}
+
+                        </div>
+
+                        <p>
+
+                            ${esc(r.retour_responsable)}
+
+                            ${r.note_responsable == null
+
+                                ? ""
+
+                                : " — " +
+                                  esc(r.note_responsable) +
+                                  "/20"}
+
+                        </p>
+
+                        <div class="rapport-actions">
+
+                            <button
+                                class="btn btn-blue"
+                                onclick="viewRapportCsiv(${i})">
+
+                                Lire
+
+                            </button>
+
+                            ${actif(r)
+
+                                ? '<button class="btn btn-green" onclick="openDecisionModal(' +
+                                  i +
+                                  ')">Décider</button>'
+
+                                : r.note_responsable != null
+
+                                    ? '<button class="btn btn-dark" onclick="resyncRapport(' +
+                                      i +
+                                      ')">Resynchroniser le travail lié</button>'
+
+                                    : ""
+
+                            }
+
+                        </div>
+
+                    </div>
+
+                `;
+            };
+
+            $("rapportsCsivAttente").innerHTML =
+
+                rapportsData.filter(actif)
+
+                    .map(render)
+
+                    .join("")
+
+                ||
+
+                empty("Aucun rapport CSIV à traiter.");
+
+            $("rapportsCsivTraites").innerHTML =
+
+                rapportsData.filter(traite)
+
+                    .map(render)
+
+                    .join("")
+
+                ||
+
+                empty("Aucun rapport traité.");
+
+        } catch (e) {
+
+            rapportsData = [];
+
+            erreur(
+                "rapportsCsivAttente",
+                e
+            );
+
+            erreur(
+                "rapportsCsivTraites",
+                e
+            );
+        }
+    });
+}
+
+async function viewRapportCsiv(i) {
+
+    const r = rapportsData[i];
+
+    if (!r)
+        return;
+
+    consulter(
+
+        r.titre,
+
+        "Référence : " +
+
+        (r.reference || "—") +
+
+        " — Auteur : " +
+
+        (r.auteur_nom || "—"),
+
+        r.contenu_html,
+
+        true
+    );
+
+    if (r.statut === "transmis") {
+
+        await write(
+
+            "lecture" + r.id,
+
+            async () => {
+
+                await confirmed(
+
+                    db.from("csiv_rapports")
+
+                        .update({
+
+                            statut: "lu",
+
+                            date_lecture: iso()
+
+                        })
+
+                        .eq("id", r.id)
+
+                        .eq("statut", "transmis")
+                );
+
+                await loadRapportsCsiv();
+
+                await updateDashboard();
+            }
+        );
+    }
+}
+
+function openDecisionModal(i) {
+
+    const r = rapportsData[i];
+
+    if (!r || !actif(r))
+        return;
+
+    $("decisionRapportId").value =
+        r.id;
+
+    $("decisionCommentaire").value = "";
+
+    $("decisionNote").value = "15";
+
+    $("decisionRapportInfo").textContent =
+
+        (r.titre || "Rapport") +
+
+        " — " +
+
+        (r.auteur_nom || "");
+
+    $("decisionRapportModal")
+        .classList.add("active");
+}
+
+function closeDecisionModal() {
+
+    $("decisionRapportModal")
+        .classList.remove("active");
+}
+
+/* Synchronisation CSIV avec travaux_membres */
+
+async function syncTravailRapport(
+    id,
+    note,
+    retour
+) {
+
+    const data = result(
+
+        await db.from("travaux_membres")
+
+            .select("id")
+
+            .eq("source_rapport_id", id)
+
+    ) || [];
+
+    if (!data.length)
+        return 0;
+
+    const updated = result(
+
+        await db.from("travaux_membres")
+
             .update({
 
-                statut,
+                statut: "corrige",
 
-                retour_responsable: retour,
+                note,
 
-                date_decision:
-                    new Date().toISOString()
+                correction: retour,
+
+                correcteur: auteur,
+
+                date_correction: dateFr()
 
             })
-            .eq('id', id);
 
-        if (error) throw error;
+            .in(
+                "id",
+                data.map(t => t.id)
+            )
 
-        showToast(
+            .eq("source_rapport_id", id)
 
-            statut === 'valide'
-                ? 'Rapport validé.'
-                : 'Rapport rejeté.',
+            .select("id")
 
-            'success'
+    ) || [];
+
+    if (updated.length !== data.length) {
+
+        throw new Error(
+
+            "Synchronisation incomplète du travail lié."
+
+        );
+    }
+
+    return updated.length;
+}
+
+/* Décision CSIV avec note et commentaire */
+
+async function appliquerDecisionRapport(statut) {
+
+    return write("decision", async () => {
+
+        const id =
+            $("decisionRapportId").value;
+
+        const retour =
+            $("decisionCommentaire")
+                .value.trim();
+
+        const note =
+            lireNote("decisionNote");
+
+        if (!id || retour.length < 5) {
+
+            throw new Error(
+
+                "Retour obligatoire : au moins 5 caractères."
+
+            );
+        }
+
+        await confirmed(
+
+            db.from("csiv_rapports")
+
+                .update({
+
+                    statut,
+
+                    retour_responsable: retour,
+
+                    note_responsable: note,
+
+                    date_decision: iso()
+
+                })
+
+                .eq("id", id)
+
+                .in(
+                    "statut",
+                    ["transmis", "lu"]
+                )
         );
 
         closeDecisionModal();
 
+        try {
+
+            await syncTravailRapport(
+
+                id,
+
+                note,
+
+                retour
+
+            );
+
+            showToast(
+
+                statut === "valide"
+
+                    ? "Rapport validé."
+
+                    : "Rapport rejeté.",
+
+                "success"
+            );
+
+        } catch (e) {
+
+            showToast(
+
+                "Décision enregistrée ; synchronisation du travail à relancer : " +
+
+                errorText(e),
+
+                "warning"
+            );
+        }
+
         await loadRapportsCsiv();
 
-    } catch (error) {
+        await loadTravaux();
 
-        showToast('Erreur : ' + error.message);
+        await updateDashboard();
+    });
+}
+
+function validerRapportDecision() {
+
+    return appliquerDecisionRapport("valide");
+}
+
+function rejeterRapportDecision() {
+
+    return appliquerDecisionRapport("rejete");
+}
+
+async function resyncRapport(i) {
+
+    const r = rapportsData[i];
+
+    if (
+
+        !r ||
+
+        !traite(r) ||
+
+        r.note_responsable == null ||
+
+        !confirm(
+
+            "Resynchroniser le travail avec la décision CSIV ?"
+
+        )
+
+    ) {
+
+        return;
     }
+
+    return write("decision", async () => {
+
+        const n = await syncTravailRapport(
+
+            r.id,
+
+            r.note_responsable,
+
+            r.retour_responsable
+        );
+
+        showToast(
+
+            n
+
+                ? "Travail lié synchronisé."
+
+                : "Aucun travail lié visible.",
+
+            "success"
+        );
+
+        await loadTravaux();
+
+        await updateDashboard();
+    });
 }
 
 /* =====================================================
-   09 — SURVEILLANCE
+   09 — SURVEILLANCE ET ASSIDUITÉ
    ===================================================== */
 
-function timestampOf(value) {
+function ts(v) {
 
-    if (!value) return 0;
+    if (v == null || v === "")
+        return 0;
 
-    if (typeof value === 'number') {
+    const n =
 
-        return value < 100000000000
-            ? value * 1000
-            : value;
-    }
+        typeof v === "number"
 
-    const date = new Date(value).getTime();
+            ? v
 
-    return Number.isFinite(date) ? date : 0;
+            : Date.parse(v);
+
+    return Number.isFinite(n)
+
+        ? (
+
+            typeof v === "number" &&
+            n < 1e11
+
+                ? n * 1000
+
+                : n
+
+        )
+
+        : 0;
 }
 
-async function chargerSurveillance() {
+function calculSurveillance(
+    sessions,
+    activites,
+    assiduite,
+    alertes
+) {
 
-    $('surveillanceListe').innerHTML =
-        empty('Calcul des indicateurs…');
+    const map = new Map();
 
-    try {
+    const since =
+        Date.now() - 7 * 86400000;
 
-        const results = await Promise.all([
+    function get(row) {
 
-            db.from('surveillance_sessions')
-                .select('*'),
+        const id = row.member_id;
 
-            db.from('surveillance_activites')
-                .select('*'),
+        if (!id)
+            return null;
 
-            db.from('surveillance_assiduite')
-                .select('*'),
+        if (!map.has(id)) {
 
-            db.from('surveillance_alertes')
-                .select('*')
+            map.set(id, {
 
-        ]);
+                id,
 
-        const erreurRequete = results.find(
-            r => r.error
-        );
+                nom: row.member_nom || id,
 
-        if (erreurRequete) {
-            throw erreurRequete.error;
+                fonction: row.fonction || "Membre",
+
+                sessions: 0,
+
+                minutes: 0,
+
+                jours: new Set(),
+
+                actions: 0,
+
+                projets: 0,
+
+                alertes: 0,
+
+                graves: 0
+
+            });
         }
 
-        const sessions = results[0].data || [];
-        const activites = results[1].data || [];
-        const assiduite = results[2].data || [];
-        const alertes = results[3].data || [];
+        const m = map.get(id);
 
-        const membres = new Map();
+        if (row.member_nom)
+            m.nom = row.member_nom;
 
-        const depuis =
-            Date.now() - 7 * 24 * 60 * 60 * 1000;
+        if (row.fonction)
+            m.fonction = row.fonction;
 
-        function membrePour(ligne) {
+        return m;
+    }
 
-            const id = ligne.member_id;
+    sessions.forEach(s => {
 
-            if (!id) return null;
+        const m = get(s);
 
-            if (!membres.has(id)) {
+        if (m)
+            m.sessions++;
 
-                membres.set(id, {
+    });
 
-                    id,
+    activites.forEach(a => {
 
-                    nom:
-                        ligne.member_nom || id,
+        const m = get(a);
 
-                    fonction:
-                        ligne.fonction || 'Membre',
-
-                    sessions: 0,
-                    minutes: 0,
-                    jours: new Set(),
-                    actions: 0,
-                    projets: 0,
-                    alertes: 0,
-                    alertesGraves: 0
-
-                });
-            }
-
-            return membres.get(id);
-        }
-
-        sessions.forEach(s => {
-
-            const m = membrePour(s);
-
-            if (m) m.sessions++;
-        });
-
-        assiduite.forEach(a => {
-
-            const m = membrePour(a);
-
-            if (!m) return;
-
-            const ts = timestampOf(a.date_jour);
-
-            if (ts < depuis) return;
-
-            m.minutes += Number(
-                a.temps_total_min || 0
-            );
-
-            if (a.date_jour) {
-
-                m.jours.add(
-                    String(a.date_jour).slice(0, 10)
-                );
-            }
-        });
-
-        activites.forEach(a => {
-
-            const m = membrePour(a);
-
-            if (!m) return;
-
-            if (timestampOf(a.timestamp) < depuis) {
-                return;
-            }
+        if (m) {
 
             m.actions++;
 
-            if (a.type_action === 'projet_open') {
+            if (
+                a.type_action === "projet_open"
+            ) {
+
                 m.projets++;
             }
-        });
+        }
 
-        alertes.forEach(a => {
+    });
 
-            const m = membrePour(a);
+    assiduite.forEach(a => {
 
-            if (!m || a.statut === 'resolue') {
-                return;
+        const m = get(a);
+
+        if (
+            m &&
+            ts(a.date_jour) >= since
+        ) {
+
+            const n =
+                Number(a.temps_total_min);
+
+            if (
+                Number.isFinite(n) &&
+                n >= 0
+            ) {
+
+                m.minutes += n;
             }
+
+            m.jours.add(
+
+                String(a.date_jour)
+                    .slice(0, 10)
+
+            );
+        }
+
+    });
+
+    alertes.forEach(a => {
+
+        const m = get(a);
+
+        if (
+            m &&
+            a.statut !== "resolue"
+        ) {
 
             m.alertes++;
 
             if (
-                a.severite === 'haute' ||
-                a.severite === 'critique'
+
+                ["haute", "critique"]
+
+                    .includes(a.severite)
+
             ) {
 
-                m.alertesGraves++;
+                m.graves++;
             }
-        });
+        }
 
-        surveillanceData = Array.from(
-            membres.values()
-        ).map(m => {
+    });
 
-            const assiduite = Math.min(
+    return [...map.values()].map(m => {
+
+        const scores = [
+
+            Math.min(
                 6,
                 m.minutes / 300 * 6
-            );
+            ),
 
-            const consistance = Math.min(
+            Math.min(
                 5,
                 m.jours.size / 7 * 5
-            );
+            ),
 
-            const discipline = Math.min(
+            Math.min(
                 4,
                 m.actions / 50 * 4
-            );
+            ),
 
-            const engagement = Math.min(
+            Math.min(
+
                 3,
+
                 m.projets / 10 * 2 +
+
                 Math.min(m.sessions, 5) / 5
-            );
 
-            const exemplarite = m.alertesGraves
+            ),
+
+            m.graves
+
                 ? 0
+
                 : m.alertes
+
                     ? 1
-                    : 2;
 
-            return {
+                    : 2
 
-                ...m,
+        ];
 
-                note: Number((
+        return {
 
-                    assiduite +
-                    consistance +
-                    discipline +
-                    engagement +
-                    exemplarite
+            ...m,
 
-                ).toFixed(1))
-            };
+            scores,
 
-        }).sort((a, b) => b.note - a.note);
+            note: Math.round(
 
-        $('survTotalMembres').textContent =
-            surveillanceData.length;
+                scores.reduce(
+                    (a, b) => a + b,
+                    0
+                ) * 10
 
-        const moyenne = surveillanceData.length
+            ) / 10
 
-            ? surveillanceData.reduce(
-                (sum, m) => sum + m.note,
-                0
-              ) / surveillanceData.length
+        };
 
-            : 0;
-
-        $('survMoyenne').textContent =
-            moyenne.toFixed(1) + '/20';
-
-        $('survExcellents').textContent =
-            surveillanceData.filter(
-                m => m.note >= 16
-            ).length;
-
-        $('survFaibles').textContent =
-            surveillanceData.filter(
-                m => m.note < 10
-            ).length;
-
-        afficherSurveillance();
-
-    } catch (error) {
-
-        erreur('surveillanceListe', error);
-    }
+    }).sort(
+        (a, b) => b.note - a.note
+    );
 }
 
-function filtrerSurveillance(filtre, button) {
+async function chargerSurveillance() {
 
-    surveillanceFiltre = filtre;
+    return once("surveillance", async () => {
 
-    document.querySelectorAll('.filtre-btn')
-        .forEach(b => b.classList.remove('active'));
+        $("surveillanceListe").innerHTML =
 
-    button.classList.add('active');
+            empty("Calcul des indicateurs…");
+
+        try {
+
+            const rows = await Promise.all([
+
+                "surveillance_sessions",
+
+                "surveillance_activites",
+
+                "surveillance_assiduite",
+
+                "surveillance_alertes"
+
+            ].map(t => allRows(t)));
+
+            surveillanceData =
+                calculSurveillance(...rows);
+
+            $("survTotalMembres").textContent =
+                surveillanceData.length;
+
+            $("survMoyenne").textContent =
+
+                surveillanceData.length
+
+                    ? (
+
+                        surveillanceData.reduce(
+
+                            (s, m) => s + m.note,
+
+                            0
+
+                        )
+
+                        /
+
+                        surveillanceData.length
+
+                    ).toFixed(1) + "/20"
+
+                    : "—";
+
+            $("survExcellents").textContent =
+
+                surveillanceData.filter(
+
+                    m => m.note >= 16
+
+                ).length;
+
+            $("survFaibles").textContent =
+
+                surveillanceData.filter(
+
+                    m => m.note < 10
+
+                ).length;
+
+            afficherSurveillance();
+
+        } catch (e) {
+
+            surveillanceData = [];
+
+            [
+
+                "survTotalMembres",
+
+                "survMoyenne",
+
+                "survExcellents",
+
+                "survFaibles"
+
+            ].forEach(id => {
+
+                $(id).textContent = "—";
+
+            });
+
+            erreur(
+
+                "surveillanceListe",
+
+                e
+            );
+        }
+    });
+}
+
+function filtrerSurveillance(f, b) {
+
+    filtre = f;
+
+    document.querySelectorAll(".filtre-btn")
+
+        .forEach(btn => {
+
+            btn.classList.toggle(
+
+                "active",
+
+                btn === b
+
+            );
+        });
 
     afficherSurveillance();
 }
 
 function afficherSurveillance() {
 
-    const liste = surveillanceData.filter(m => {
+    const cat = n =>
 
-        if (surveillanceFiltre === 'excellent') {
-            return m.note >= 16;
-        }
+        n >= 16
 
-        if (surveillanceFiltre === 'bon') {
-            return m.note >= 12 && m.note < 16;
-        }
+            ? "excellent"
 
-        if (surveillanceFiltre === 'moyen') {
-            return m.note >= 10 && m.note < 12;
-        }
+            : n >= 12
 
-        if (surveillanceFiltre === 'faible') {
-            return m.note < 10;
-        }
+                ? "bon"
 
-        return true;
-    });
+                : n >= 10
 
-    if (!liste.length) {
+                    ? "moyen"
 
-        $('surveillanceListe').innerHTML =
-            empty('Aucune donnée dans cette catégorie.');
+                    : "faible";
+
+    $("surveillanceListe").innerHTML =
+
+        surveillanceData
+
+            .filter(
+
+                m => filtre === "tous" ||
+
+                     filtre === cat(m.note)
+
+            )
+
+            .map(m => {
+
+                const i =
+                    surveillanceData.indexOf(m);
+
+                const bars = [
+
+                    "Assiduité",
+
+                    "Consistance",
+
+                    "Discipline",
+
+                    "Engagement",
+
+                    "Exemplarité"
+
+                ].map((label, j) => {
+
+                    const max =
+                        [6, 5, 4, 3, 2][j];
+
+                    const v =
+                        m.scores[j];
+
+                    return `
+
+                        <div class="critere-item">
+
+                            <div class="critere-label">
+
+                                ${label}
+
+                            </div>
+
+                            <div class="critere-bar">
+
+                                <div
+                                    class="critere-fill"
+                                    style="width:${v / max * 100}%">
+
+                                </div>
+
+                            </div>
+
+                            <div class="critere-val">
+
+                                ${v.toFixed(1)} / ${max}
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }).join("");
+
+                return `
+
+                    <div class="membre-surv-card">
+
+                        <div class="membre-surv-header">
+
+                            <div>
+
+                                <div class="membre-surv-name">
+
+                                    ${esc(m.nom)}
+
+                                </div>
+
+                                <div class="membre-surv-fonction">
+
+                                    ${esc(m.fonction)}
+
+                                    —
+
+                                    ${esc(m.id)}
+
+                                </div>
+
+                            </div>
+
+                            <div class="membre-surv-note note-${cat(m.note)}">
+
+                                <div class="note-val">
+
+                                    ${m.note}
+
+                                </div>
+
+                                /20
+
+                            </div>
+
+                        </div>
+
+                        <div class="membre-surv-criteres">
+
+                            ${bars}
+
+                        </div>
+
+                        <p
+                            class="rapport-meta"
+                            style="margin-top:12px">
+
+                            ${Math.round(m.minutes)}
+                            min et
+                            ${m.jours.size}
+                            jours actifs sur 7 jours
+
+                            ·
+
+                            ${m.actions}
+                            actions cumulées
+
+                            ·
+
+                            ${m.alertes}
+                            alertes ouvertes
+
+                        </p>
+
+                        <div class="membre-surv-actions">
+
+                            <button
+                                class="btn-feliciter"
+                                onclick="notifierMembre(${i},'felicitation')">
+
+                                Féliciter
+
+                            </button>
+
+                            <button
+                                class="btn-recompenser"
+                                onclick="notifierMembre(${i},'recompense')">
+
+                                Récompenser
+
+                            </button>
+
+                            <button
+                                class="btn-avertir"
+                                onclick="notifierMembre(${i},'avertissement')">
+
+                                Avertir
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            })
+
+            .join("")
+
+        ||
+
+        empty("Aucun membre dans cette catégorie.");
+}
+
+/* Notifications individuelles */
+
+async function notifierMembre(i, type) {
+
+    const m = surveillanceData[i];
+
+    const titres = {
+
+        felicitation:
+
+            "FÉLICITATIONS DU RESPONSABLE PROJETS",
+
+        recompense:
+
+            "RÉCOMPENSE OFFICIELLE",
+
+        avertissement:
+
+            "AVERTISSEMENT DU RESPONSABLE PROJETS"
+
+    };
+
+    if (
+        !m ||
+        !Object.hasOwn(titres, type)
+    ) {
 
         return;
     }
 
-    $('surveillanceListe').innerHTML =
-        liste.map(m => `
+    const msg = prompt(
 
-            <div class="membre-surv-card">
+        titres[type] +
 
-                <div class="membre-surv-header">
+        " — " +
 
-                    <div>
+        m.nom
 
-                        <div class="membre-surv-name">
+    );
 
-                            ${esc(m.nom)}
+    if (
 
-                        </div>
+        !msg?.trim() ||
 
-                        <div class="membre-surv-fonction">
+        !confirm(
 
-                            ${esc(m.fonction)}
+            "Envoyer ce message à " +
 
-                        </div>
+            m.nom +
 
-                    </div>
+            " ?"
 
-                    <div class="membre-surv-note">
+        )
 
-                        <div class="note-val">
+    ) {
 
-                            ${m.note}
+        return;
+    }
 
-                        </div>
+    return write(
 
-                        <small>/20</small>
+        "notification" + m.id,
 
-                    </div>
+        async () => {
 
-                </div>
+            await confirmed(
 
-                <div style="
-                    display:grid;
-                    grid-template-columns:
-                        repeat(2,minmax(0,1fr));
-                    gap:10px;
-                    margin-top:15px;
-                    color:#a3afc1;
-                    font-size:.85rem">
+                db.from("travaux_membres")
 
-                    <span>
-                        ${Math.round(m.minutes)}
-                        min sur 7 jours
-                    </span>
+                    .insert({
 
-                    <span>
-                        ${m.jours.size} jours actifs
-                    </span>
+                        membre_id: m.id,
 
-                    <span>
-                        ${m.actions} actions
-                    </span>
+                        membre_nom: m.nom,
 
-                    <span>
-                        ${m.projets} projets consultés
-                    </span>
+                        fichier_nom: titres[type],
 
-                    <span>
-                        ${m.alertes} alertes non résolues
-                    </span>
+                        fichier_url: type,
 
-                </div>
+                        storage_path: null,
 
-            </div>
+                        commentaire: msg.trim(),
 
-        `).join('');
+                        statut: type,
+
+                        source_type: type,
+
+                        date_depot: dateFr(),
+
+                        timestamp: Date.now()
+
+                    })
+            );
+
+            showToast(
+
+                "Message enregistré pour " +
+
+                m.nom +
+
+                ".",
+
+                "success"
+            );
+        }
+    );
 }
 
 /* =====================================================
-   10 — RAPPORT TECHNIQUE PERSONNEL
+   10 — RAPPORT TECHNIQUE ET EXPORT PDF
    ===================================================== */
+
+const sectionsRapport = [
+
+    [
+        "Introduction",
+        "mrIntroduction"
+    ],
+
+    [
+        "Activités réalisées",
+        "mrActivites"
+    ],
+
+    [
+        "Difficultés rencontrées",
+        "mrDifficultes"
+    ],
+
+    [
+        "Bilan financier / ressources",
+        "mrBilan"
+    ],
+
+    [
+        "Recommandations",
+        "mrRecommandations"
+    ],
+
+    [
+        "Conclusion",
+        "mrConclusion"
+    ]
+
+];
 
 function ouvrirModeleRapport() {
 
-    $('modeleRapportOverlay').classList.add('active');
+    if (!$("mrDate").value) {
 
-    if (!$('mrDate').value) {
-
-        $('mrDate').value =
-            new Date().toISOString().slice(0, 10);
+        $("mrDate").value =
+            new Date().toISOString()
+                .slice(0, 10);
     }
+
+    $("modeleRapportOverlay")
+        .classList.add("active");
 }
 
 function fermerModeleRapport() {
 
-    $('modeleRapportOverlay').classList.remove('active');
+    $("modeleRapportOverlay")
+        .classList.remove("active");
 }
 
 function genererRapportTechniquePDF() {
 
     const titre =
-        $('mrTitre').value.trim() ||
-        'Rapport technique et d’activité';
 
-    const date = $('mrDate').value;
+        $("mrTitre").value.trim()
 
-    const sections = [
+        ||
 
-        [
-            '01. Introduction',
-            $('mrIntroduction').value
-        ],
+        "Rapport technique et d’activité";
 
-        [
-            '02. Activités réalisées',
-            $('mrActivites').value
-        ],
+    if (
 
-        [
-            '03. Difficultés rencontrées',
-            $('mrDifficultes').value
-        ],
+        !sectionsRapport.some(
 
-        [
-            '04. Bilan financier et ressources',
-            $('mrBilan').value
-        ],
+            ([, id]) => $(id).value.trim()
 
-        [
-            '05. Recommandations',
-            $('mrRecommandations').value
-        ],
+        )
 
-        [
-            '06. Conclusion',
-            $('mrConclusion').value
-        ]
+    ) {
 
-    ];
+        return showToast(
 
-    if (!sections.some(s => s[1].trim())) {
+            "Renseignez au moins une section."
 
-        showToast('Renseignez au moins une section.');
-        return;
-    }
-
-    const win = window.open('', '_blank');
-
-    if (!win) {
-
-        showToast(
-            'Autorisez les fenêtres contextuelles.'
         );
-
-        return;
     }
 
-    const sectionsHTML = sections.map(
+    const w = window.open("", "_blank");
 
-        ([nom, contenu]) => `
+    if (!w) {
+
+        return showToast(
+
+            "Autorisez les fenêtres contextuelles."
+
+        );
+    }
+
+    w.opener = null;
+
+    const body = sectionsRapport.map(
+
+        ([label, id], i) => `
 
             <section>
 
-                <h2>${esc(nom)}</h2>
+                <h2>
 
-                <p>${esc(contenu || 'Non renseigné')}</p>
+                    ${i + 1}. ${esc(label)}
+
+                </h2>
+
+                <p>
+
+                    ${esc(
+                        $(id).value ||
+                        "Non renseigné"
+                    )}
+
+                </p>
 
             </section>
 
         `
 
-    ).join('');
+    ).join("");
 
-    win.document.open();
+    w.document.write(`
 
-    win.document.write(`
-
-        <!DOCTYPE html>
+        <!doctype html>
 
         <html lang="fr">
 
         <head>
 
-            <meta charset="UTF-8">
+            <meta charset="utf-8">
 
             <title>${esc(titre)}</title>
 
             <style>
 
                 @page {
-                    size:A4;
-                    margin:2cm;
+                    size: A4;
+                    margin: 20mm;
                 }
 
                 body {
-                    font-family:Arial,sans-serif;
-                    color:#222;
-                    line-height:1.6;
+                    font: 15px Arial, sans-serif;
+                    color: #162033;
+                    line-height: 1.6;
                 }
 
                 header {
-                    border-bottom:3px solid #9b1734;
-                    padding-bottom:20px;
-                    margin-bottom:35px;
+                    border-bottom: 3px solid #9b1734;
+                    padding-bottom: 15px;
                 }
 
-                h1 {
-                    color:#9b1734;
-                    font-size:25px;
+                h1, h2 {
+                    color: #9b1734;
                 }
 
                 h2 {
-                    color:#9b1734;
-                    font-size:17px;
-                    border-bottom:1px solid #ddd;
+                    font-size: 18px;
+                    break-after: avoid;
                 }
 
                 p {
-                    white-space:pre-wrap;
-                }
-
-                footer {
-                    margin-top:45px;
-                    border-top:1px solid #ddd;
-                    padding-top:20px;
-                    font-size:12px;
+                    white-space: pre-wrap;
+                    overflow-wrap: anywhere;
                 }
 
                 @media print {
 
                     button {
-                        display:none;
+                        display: none;
                     }
+
                 }
 
             </style>
@@ -4231,23 +3036,31 @@ function genererRapportTechniquePDF() {
 
             <header>
 
-                <strong>AFRICA.TECH21</strong>
+                <b>AFRICA.TECH21</b>
 
-                <h1>${esc(titre)}</h1>
+                <h1>
+
+                    ${esc(titre)}
+
+                </h1>
 
                 <p>
 
-                    Responsable projets :
+                    Responsable :
 
-                    ${esc(memberPrenom + ' ' + memberNom)}
+                    ${esc(auteur)}
+
+                    <br>
+
+                    Date :
+
+                    ${esc($("mrDate").value)}
 
                 </p>
 
-                <p>Date : ${esc(date || '—')}</p>
-
             </header>
 
-            ${sectionsHTML}
+            ${body}
 
             <footer>
 
@@ -4255,7 +3068,9 @@ function genererRapportTechniquePDF() {
 
             </footer>
 
-            <button onclick="window.print()">
+            <button
+                type="button"
+                onclick="window.print()">
 
                 Imprimer / Enregistrer en PDF
 
@@ -4264,431 +3079,716 @@ function genererRapportTechniquePDF() {
         </body>
 
         </html>
+
     `);
 
-    win.document.close();
-
-    showToast(
-        'Rapport prêt à être imprimé ou enregistré en PDF.',
-        'success'
-    );
+    w.document.close();
 }
 
 /* =====================================================
-   11 — NOVA : ASSISTANT LOCAL
+   11 — NOVA : ASSISTANT VOCAL
    ===================================================== */
 
-const novaModules = {
+const modules = {
 
-    dashboard: {
+    rapportsCsiv: [
 
-        mots: [
-            'dashboard',
-            'tableau de bord',
-            'accueil'
-        ],
+        /csiv/,
 
-        description:
-            'Le tableau de bord rassemble les principaux indicateurs.'
-    },
+        "Consultez les rapports transmis, cliquez sur Lire puis Décider, renseignez la note et le retour, et validez ou rejetez."
 
-    redaction: {
+    ],
 
-        mots: [
-            'projet',
-            'projets',
-            'redaction',
-            'editeur'
-        ],
+    monRapport: [
 
-        description:
-            'Dans Projets, vous pouvez rédiger, sauvegarder et modifier les projets.'
-    },
+        /mon rapport|rapport technique|rapport personnel|pdf/,
 
-    evaluations: {
+        "Ouvrez le modèle de rapport, renseignez les six rubriques et générez le PDF via Imprimer."
 
-        mots: [
-            'evaluation',
-            'evaluations',
-            'evaluer',
-            'noter'
-        ],
+    ],
 
-        description:
-            'Dans Évaluations, renseignez le membre, sa note sur 20 et votre commentaire.'
-    },
+    evaluations: [
 
-    travaux: {
+        /evalu|noter|note/,
 
-        mots: [
-            'travail',
-            'travaux',
-            'correction',
-            'corriger'
-        ],
+        "Renseignez le type de travail, l'identifiant, le nom, la note sur 20 et le commentaire, puis enregistrez."
 
-        description:
-            'Dans Travaux, consultez les documents déposés et enregistrez vos corrections.'
-    },
+    ],
 
-    rapportsCsiv: {
+    travaux: [
 
-        mots: [
-            'csiv',
-            'rapport csiv',
-            'rapports csiv'
-        ],
+        /travail|travaux|corrig|depot/,
 
-        description:
-            'Dans CSIV, vous pouvez lire les rapports transmis et enregistrer votre décision.'
-    },
+        "Ouvrez les travaux en attente, consultez le document, puis attribuez une note et un commentaire."
 
-    monRapport: {
+    ],
 
-        mots: [
-            'mon rapport',
-            'rapport technique',
-            'rapport personnel'
-        ],
+    surveillance: [
 
-        description:
-            'Dans Mon rapport, ouvrez le modèle technique et remplissez les six sections.'
-    },
+        /surveillance|supervision|assiduite|engagement|membre.*suivi/,
 
-    surveillance: {
+        "La supervision expose cinq critères et les membres suivis. Vérifiez les données avant d'envoyer une félicitation, récompense ou un avertissement."
 
-        mots: [
-            'surveillance',
-            'assiduite',
-            'supervision',
-            'engagement'
-        ],
+    ],
 
-        description:
-            'Dans Supervision, consultez les indicateurs d’activité et d’assiduité.'
-    }
+    redaction: [
+
+        /projet|redaction|editeur/,
+
+        "Saisissez le titre, rédigez et mettez en forme le contenu, puis cliquez sur Sauvegarder. Les projets peuvent être relus, modifiés ou supprimés."
+
+    ],
+
+    dashboard: [
+
+        /dashboard|tableau de bord|accueil/,
+
+        "Le tableau de bord indique les projets, évaluations, travaux et rapports CSIV."
+
+    ]
+
 };
 
-function novaRepondre(question) {
+const fmt = (n, label) =>
 
-    const q = normalize(question);
+    n === null
 
-    if (!q) return 'Écrivez votre question.';
+        ? label + " : donnée indisponible"
 
-    const navigation = [
+        : n + " " + label;
 
-        'ouvre',
-        'ouvrir',
-        'affiche',
-        'aller',
-        'acces',
-        'emmene'
+async function novaRepondre(message) {
 
-    ].some(mot => q.includes(mot));
+    const q = normalize(message);
 
-    const questionNombre = [
+    const nav =
 
-        'combien',
-        'nombre',
-        'total',
-        'statistique'
+        /\b(ouvre|ouvrir|affiche|aller|montre|acceder|emmene)\b/
 
-    ].some(mot => q.includes(mot));
+            .test(q);
 
-    if (
-        q.includes('mon rapport') ||
-        q.includes('rapport technique')
-    ) {
+    const nombre =
 
-        if (navigation) switchTab('monRapport');
+        /combien|nombre|total|statistique/
 
-        return novaModules.monRapport.description;
+            .test(q);
+
+    if (/actualis|synchronis/.test(q)) {
+
+        await updateDashboard();
+
+        return
+
+            "Synchronisation effectuée. " +
+
+            $("cmdSync").textContent;
     }
 
     if (
-        q.includes('csiv') &&
-        questionNombre
+
+        /bilan|statistique/.test(q)
+
+        &&
+
+        !Object.values(modules)
+
+            .some(([r]) => r.test(q))
+
     ) {
 
-        return stats.rapports === null
+        await updateDashboard();
 
-            ? 'Le nombre de rapports CSIV est indisponible.'
+        return [
 
-            : 'Il y a ' + stats.rapports +
-              ' rapport(s) CSIV à traiter.';
-    }
+            fmt(stats.projets, "projets"),
 
-    if (
-        (q.includes('travail') ||
-         q.includes('travaux')) &&
-        questionNombre
-    ) {
+            fmt(stats.travaux, "travaux en attente"),
 
-        return stats.travaux === null
+            fmt(stats.rapports, "rapports CSIV à traiter"),
 
-            ? 'Le nombre de travaux est indisponible.'
+            fmt(stats.evaluations, "évaluations")
 
-            : 'Il y a ' + stats.travaux +
-              ' travail(x) en attente.';
-    }
-
-    if (
-        q.includes('evaluation') &&
-        questionNombre
-    ) {
-
-        return stats.evaluations === null
-
-            ? 'Le nombre d’évaluations est indisponible.'
-
-            : stats.evaluations +
-              ' évaluation(s) enregistrée(s).';
-    }
-
-    if (
-        q.includes('projet') &&
-        questionNombre
-    ) {
-
-        return stats.projets === null
-
-            ? 'Le nombre de projets est indisponible.'
-
-            : stats.projets +
-              ' projet(s) enregistré(s).';
-    }
-
-    if (
-        q.includes('statistique') ||
-        q.includes('bilan')
-    ) {
-
-        return (
-
-            'Voici le bilan : ' +
-
-            (stats.projets ?? 'donnée indisponible') +
-            ' projets, ' +
-
-            (stats.travaux ?? 'donnée indisponible') +
-            ' travaux en attente, ' +
-
-            (stats.rapports ?? 'donnée indisponible') +
-            ' rapports CSIV et ' +
-
-            (stats.evaluations ?? 'donnée indisponible') +
-            ' évaluations.'
-        );
+        ].join(". ") + ".";
     }
 
     for (
-        const [module, info]
-        of Object.entries(novaModules)
+
+        const [key, [reg, help]]
+
+        of Object.entries(modules)
+
     ) {
 
-        if (info.mots.some(mot => q.includes(mot))) {
+        if (!reg.test(q))
+            continue;
 
-            if (navigation) {
+        if (nav)
+            switchTab(key);
 
-                switchTab(module);
+        if (nombre) {
 
-                return 'J’ouvre le module. ' +
-                       info.description;
+            const k = {
+
+                redaction: "projets",
+
+                travaux: "travaux",
+
+                rapportsCsiv: "rapports",
+
+                evaluations: "evaluations"
+
+            }[key];
+
+            if (k) {
+
+                await updateDashboard();
+
+                return fmt(
+
+                    stats[k],
+
+                    {
+
+                        projets: "projets",
+
+                        travaux: "travaux en attente",
+
+                        rapports: "rapports CSIV à traiter",
+
+                        evaluations: "évaluations"
+
+                    }[k]
+
+                ) + ".";
             }
 
-            return info.description;
+            if (key === "surveillance") {
+
+                await chargerSurveillance();
+
+                return
+
+                    "Membres suivis : " +
+
+                    $("survTotalMembres").textContent +
+
+                    ". Moyenne : " +
+
+                    $("survMoyenne").textContent +
+
+                    ".";
+            }
         }
+
+        return
+
+            (nav ? "Module ouvert. " : "") +
+
+            help;
     }
 
-    if (
-        q.includes('bonjour') ||
-        q.includes('salut')
-    ) {
-
-        return (
-            'Bonjour. Je peux vous guider dans les modules ' +
-            'et vous donner les indicateurs du tableau de bord.'
-        );
-    }
-
-    if (
-        q.includes('aide') ||
-        q.includes('que peux')
-    ) {
-
-        return (
-
-            'Vous pouvez me demander : ' +
-
-            'ouvre les évaluations, ' +
-
-            'combien de travaux en attente, ' +
-
-            'comment créer un projet, ' +
-
-            'ou affiche le bilan.'
-        );
-    }
-
-    return (
-
-        'Je ne connais pas encore cette commande. ' +
-
-        'Essayez par exemple : ouvre les travaux, ' +
-
-        'ou combien de rapports CSIV sont en attente ?'
-    );
+    return "Je suis NOVA. Demandez-moi d'ouvrir un module, d'expliquer une procédure, de donner le bilan ou d'actualiser les indicateurs. Je ne modifie aucune donnée par commande vocale.";
 }
 
-function novaMessage(role, message) {
+function novaMessage(role, msg) {
 
-    const p = document.createElement('p');
+    const p = document.createElement("p");
 
-    p.textContent = role + ' : ' + message;
+    p.textContent = role + " : " + msg;
 
-    $('novaLog').appendChild(p);
+    $("novaLog").append(p);
 
-    $('novaLog').scrollTop =
-        $('novaLog').scrollHeight;
+    $("novaLog").scrollTop =
+        $("novaLog").scrollHeight;
 }
 
-function novaParler(message) {
+function novaParler(msg) {
 
-    if (!('speechSynthesis' in window)) {
+    if (!window.speechSynthesis || !msg)
         return;
-    }
 
     window.speechSynthesis.cancel();
 
-    const utterance =
-        new SpeechSynthesisUtterance(message);
+    const u =
+        new SpeechSynthesisUtterance(msg);
 
-    utterance.lang = 'fr-FR';
-    utterance.rate = 1;
+    u.lang = "fr-FR";
 
-    window.speechSynthesis.speak(utterance);
+    u.rate = 0.96;
+
+    window.speechSynthesis.speak(u);
 }
 
-function novaTraiter(message) {
+let novaBusy = false;
 
-    novaMessage('Vous', message);
+async function novaTraiter(msg) {
 
-    const reponse = novaRepondre(message);
+    if (!msg.trim() || novaBusy)
+        return;
 
-    novaMessage('NOVA', reponse);
+    novaBusy = true;
 
-    novaParler(reponse);
-}
+    novaMessage("Vous", msg);
 
-$('novaForm').addEventListener(
+    try {
 
-    'submit',
+        const r = await novaRepondre(msg);
 
-    event => {
+        novaMessage("NOVA", r);
 
-        event.preventDefault();
+        novaParler(r);
 
-        const message = $('novaInput').value.trim();
+    } catch (e) {
 
-        if (!message) return;
+        novaMessage(
 
-        $('novaInput').value = '';
+            "NOVA",
 
-        novaTraiter(message);
+            "Impossible de répondre : " +
+
+            errorText(e)
+
+        );
+
+    } finally {
+
+        novaBusy = false;
     }
-);
+}
 
-/* RECONNAISSANCE VOCALE */
+function initNova() {
 
-const SpeechRecognition =
+    $("novaForm").addEventListener(
 
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+        "submit",
 
-if (SpeechRecognition) {
+        e => {
 
-    const recognition = new SpeechRecognition();
+            e.preventDefault();
 
-    recognition.lang = 'fr-FR';
-    recognition.continuous = false;
-    recognition.interimResults = false;
+            const v =
+                $("novaInput").value.trim();
 
-    $('novaMic').addEventListener(
+            $("novaInput").value = "";
 
-        'click',
+            novaTraiter(v);
+
+        }
+    );
+
+    const R =
+
+        window.SpeechRecognition
+
+        ||
+
+        window.webkitSpeechRecognition;
+
+    if (!R) {
+
+        $("novaMic").disabled = true;
+
+        $("novaStatus").textContent =
+
+            "Microphone indisponible. Utilisez la saisie.";
+
+        return;
+    }
+
+    const r = new R();
+
+    r.lang = "fr-FR";
+
+    r.continuous = false;
+
+    r.interimResults = false;
+
+    let listening = false;
+
+    let heard = "";
+
+    let failure = "";
+
+    $("novaMic").addEventListener(
+
+        "click",
 
         () => {
+
+            if (listening) {
+
+                r.stop();
+
+                return;
+            }
 
             try {
 
                 window.speechSynthesis?.cancel();
 
-                recognition.start();
+                heard = "";
 
-                $('novaStatus').textContent =
-                    'NOVA vous écoute…';
+                failure = "";
 
-            } catch (error) {
+                r.start();
 
-                $('novaStatus').textContent =
-                    'Microphone déjà actif ou indisponible.';
+                listening = true;
+
+                $("novaStatus").textContent =
+
+                    "NOVA vous écoute…";
+
+            } catch (e) {
+
+                $("novaStatus").textContent =
+                    e.message;
             }
         }
     );
 
-    recognition.onresult = event => {
+    r.onresult = e => {
 
-        const texte =
-            event.results[0][0].transcript;
+        heard =
+            e.results[0][0].transcript;
 
-        $('novaInput').value = texte;
-
-        novaTraiter(texte);
     };
 
-    recognition.onerror = event => {
+    r.onerror = e => {
 
-        $('novaStatus').textContent =
-            'Microphone : ' + event.error;
+        failure =
+            "Microphone : " + e.error;
+
     };
 
-    recognition.onend = () => {
+    r.onend = () => {
 
-        $('novaStatus').textContent =
-            'Microphone arrêté.';
+        listening = false;
+
+        $("novaStatus").textContent =
+
+            failure ||
+
+            "Microphone arrêté.";
+
+        if (heard && !failure)
+            novaTraiter(heard);
+
+        heard = "";
     };
-
-} else {
-
-    $('novaMic').disabled = true;
-
-    $('novaStatus').textContent =
-        'Reconnaissance vocale non disponible. ' +
-        'Utilisez le champ texte.';
 }
 
 /* =====================================================
-   12 — INITIALISATION
+   12 — CORRECTION DES RETOURS NOVA
+   ===================================================== */
+
+async function novaRepondre(message) {
+
+    const q = normalize(message);
+
+    const nav =
+        /\b(ouvre|ouvrir|affiche|aller|montre|acceder|emmene)\b/.test(q);
+
+    const nombre =
+        /combien|nombre|total|statistique/.test(q);
+
+    if (/actualis|synchronis/.test(q)) {
+
+        await updateDashboard();
+
+        return "Synchronisation : " +
+            $("cmdSync").textContent;
+    }
+
+    if (
+        /bilan|statistique/.test(q) &&
+        !Object.values(modules).some(
+            ([r]) => r.test(q)
+        )
+    ) {
+
+        await updateDashboard();
+
+        return [
+
+            fmt(stats.projets, "projets"),
+
+            fmt(stats.travaux, "travaux en attente"),
+
+            fmt(stats.rapports, "rapports CSIV à traiter"),
+
+            fmt(stats.evaluations, "évaluations")
+
+        ].join(". ") + ".";
+    }
+
+    for (
+        const [key, [reg, help]]
+        of Object.entries(modules)
+    ) {
+
+        if (!reg.test(q))
+            continue;
+
+        if (nav)
+            switchTab(key);
+
+        if (nombre) {
+
+            const k = {
+
+                redaction: "projets",
+
+                travaux: "travaux",
+
+                rapportsCsiv: "rapports",
+
+                evaluations: "evaluations"
+
+            }[key];
+
+            if (k) {
+
+                await updateDashboard();
+
+                return fmt(
+                    stats[k],
+                    {
+                        projets: "projets",
+                        travaux: "travaux en attente",
+                        rapports: "rapports CSIV à traiter",
+                        evaluations: "évaluations"
+                    }[k]
+                ) + ".";
+            }
+
+            if (key === "surveillance") {
+
+                await chargerSurveillance();
+
+                return "Membres suivis : " +
+                    $("survTotalMembres").textContent +
+                    ". Moyenne : " +
+                    $("survMoyenne").textContent +
+                    ".";
+            }
+        }
+
+        return (nav ? "Module ouvert. " : "") + help;
+    }
+
+    if (/bonjour|salut|bonsoir/.test(q)) {
+
+        return "Bonjour " +
+            memberPrenom +
+            ". Je suis NOVA, votre assistant de l'espace Responsable Projets. Comment puis-je vous accompagner ?";
+    }
+
+    return "Je suis NOVA. Demandez-moi d'ouvrir un module, d'expliquer une procédure, de donner le bilan ou d'actualiser les indicateurs. Je ne modifie aucune donnée par commande vocale.";
+}
+
+/* =====================================================
+   13 — INITIALISATION GÉNÉRALE
    ===================================================== */
 
 function initialiserApplication() {
 
-    if (!verifierAcces()) return;
+    if (
+
+        localStorage.getItem("memberLoggedIn")
+
+        !== "true"
+
+    ) {
+
+        location.replace(
+            "espace-membres.html"
+        );
+
+        return;
+    }
+
+    if (!autorise) {
+
+        document.body.innerHTML = `
+
+            <div class="card-box">
+
+                <h2>ACCÈS REFUSÉ</h2>
+
+                <a href="dashboard.html">
+
+                    Retour au dashboard
+
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+    try {
+
+        if (!window.supabase) {
+
+            throw new Error(
+
+                "Bibliothèque Supabase non chargée."
+
+            );
+        }
+
+        db = window.supabase.createClient(
+
+            SUPABASE_URL,
+
+            SUPABASE_KEY
+
+        );
+
+    } catch (e) {
+
+        apiError = errorText(e);
+    }
+
+    /* Ajout de la note dans la fenêtre CSIV */
+
+    const note = document.createElement("div");
+
+    note.className = "form-group";
+
+    note.innerHTML = `
+
+        <p id="decisionRapportInfo"></p>
+
+        <label for="decisionNote">
+
+            Note CSIV (/20)
+
+        </label>
+
+        <input
+            id="decisionNote"
+            type="number"
+            min="0"
+            max="20"
+            step="1"
+            value="15">
+
+    `;
+
+    $("decisionCommentaire")
+
+        .closest(".form-group")
+
+        .before(note);
+
+    /* Conservation de la sélection dans l'éditeur */
+
+    document
+
+        .querySelectorAll(".editor-toolbar button")
+
+        .forEach(b => {
+
+            b.addEventListener(
+
+                "mousedown",
+
+                e => e.preventDefault()
+
+            );
+        });
+
+    /* Nettoyage des contenus collés */
+
+    $("editorContent").addEventListener(
+
+        "paste",
+
+        e => {
+
+            e.preventDefault();
+
+            const html =
+
+                e.clipboardData?.getData("text/html");
+
+            const plain =
+
+                e.clipboardData?.getData("text/plain")
+
+                || "";
+
+            if (html) {
+
+                execCmd(
+
+                    "insertHTML",
+
+                    sanitizeHTML(html)
+
+                );
+
+            } else {
+
+                execCmd(
+
+                    "insertText",
+
+                    plain
+
+                );
+            }
+        }
+    );
+
+    /* Activation audio par action du responsable */
+
+    document.addEventListener(
+
+        "pointerdown",
+
+        initAudio,
+
+        {
+            once: true
+        }
+    );
+
+    /* Fermeture des fenêtres avec Échap */
+
+    document.addEventListener(
+
+        "keydown",
+
+        e => {
+
+            if (e.key === "Escape") {
+
+                document
+
+                    .querySelectorAll(
+                        ".modal-overlay.active"
+                    )
+
+                    .forEach(m => {
+
+                        m.classList.remove("active");
+
+                    });
+            }
+        }
+    );
+
+    /* Démarrage */
 
     updateClock();
 
     setInterval(updateClock, 1000);
 
-    if (
-        SUPABASE_KEY ===
-        'REMPLACE_ICI_PAR_TA_CLE_SUPABASE_ANON'
-    ) {
-
-        $('cmdSync').textContent =
-            'Ajoutez votre clé Supabase anon.';
-
-        return;
-    }
+    initNova();
 
     updateDashboard();
 
@@ -4700,14 +3800,23 @@ function initialiserApplication() {
 
     loadRapportsCsiv();
 
-    setInterval(() => {
+    /* Actualisation automatique */
 
-        if (!document.hidden) {
+    setInterval(
 
-            updateDashboard();
-        }
+        () => {
 
-    }, 30000);
+            if (
+                !document.hidden &&
+                !apiError
+            ) {
+
+                updateDashboard();
+            }
+        },
+
+        30000
+    );
 }
 
 initialiserApplication();
