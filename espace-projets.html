@@ -2275,7 +2275,7 @@ const SUPABASE_URL =
     'https://olgrpycxudzuxtzjxoma.supabase.co';
 
 const SUPABASE_KEY =
-    'REMPLACE_ICI_PAR_TA_CLE_SUPABASE_ANON';
+    'COLLE_TA_VERITABLE_CLE_PUBLIQUE_ICI';
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -2290,9 +2290,14 @@ const ALLOWED_IDS = [
     'Birane186@00'
 ];
 
-const memberId = localStorage.getItem('memberId') || '';
-const memberNom = localStorage.getItem('memberNom') || '';
-const memberPrenom = localStorage.getItem('memberPrenom') || '';
+const memberId =
+    localStorage.getItem('memberId') || '';
+
+const memberNom =
+    localStorage.getItem('memberNom') || '';
+
+const memberPrenom =
+    localStorage.getItem('memberPrenom') || '';
 
 let surveillanceData = [];
 let surveillanceFiltre = 'tous';
