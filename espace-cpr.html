@@ -929,9 +929,40 @@ function openCprCandidate(id){
 
         <p><b>Date :</b> ${esc(dt(c.created_at))}</p>
 
-        <button class="act" id="closeCprCandidate">
-            Fermer
+${c.statut === "en_attente" ? `
+    <div style="
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-top:20px;
+    ">
+
+        <button
+            class="act g"
+            id="acceptCprCandidate">
+
+            <i class="fas fa-check"></i>
+            Accepter
         </button>
+
+        <button
+            class="act d"
+            id="rejectCprCandidate">
+
+            <i class="fas fa-xmark"></i>
+            Refuser
+        </button>
+
+    </div>
+` : ""}
+
+<button
+    class="act"
+    id="closeCprCandidate"
+    style="margin-top:15px">
+
+    Fermer
+</button>
     `;
 
     document.getElementById("closeCprCandidate").onclick =
