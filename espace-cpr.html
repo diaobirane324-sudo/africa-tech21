@@ -888,6 +888,9 @@ const ACT={
  async decide(dec,_,b){if(!curAn)return;const note=Math.min(10,Math.max(0,parseInt($('mNote').value)||0));
   await busy(b,async()=>{const{error}=await sb.from('cpr_projets_analyses').update({note,decision:dec,commentaire:val('mCom'),analyse_par:mid}).eq('id',curAn.id);if(error)return toast('Erreur : '+error.message,'error');toast(dec==='accepte'?'Projet accepté':'Projet rejeté','success');say(dec==='accepte'?`Projet accepté avec la note ${note} sur 10.`:'Projet rejeté.');ACT.mClose();loadAnalyse();kpis()})},
  async cand(st,id){const{error}=await sb.from('cpr_candidatures').update({statut:st,traite_par:mid}).eq('id',id);if(error)return toast('Erreur : '+error.message,'error');toast(st==='acceptee'?'Candidature acceptée':'Candidature refusée','success');say(st==='acceptee'?'Candidature acceptée.':'Candidature refusée.');loadCand();kpis()},
+  candDetail(_,id){
+    openCprCandidate(id);
+},
  goto(k){go(k)},
 
  // ---- TRAVAUX MEMBRES ----
