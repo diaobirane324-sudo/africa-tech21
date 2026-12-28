@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Candidature CPR | AFRICA.TECH21</title>
+<title>Rejoindre la CPR | AFRICA.TECH21</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -57,10 +57,7 @@ margin:auto;
 padding:30px 18px 70px;
 }
 
-button,input,select,textarea{
-font:inherit;
-}
-
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 
 .back{
@@ -84,7 +81,7 @@ width:86px;
 height:86px;
 display:grid;
 place-items:center;
-margin:auto auto 20px;
+margin:0 auto 20px;
 border-radius:25px;
 font-size:37px;
 color:var(--gold);
@@ -100,9 +97,7 @@ font-size:12px;
 letter-spacing:2px;
 }
 
-h1,h2,h3{
-margin:10px 0;
-}
+h1,h2,h3{margin:10px 0}
 
 h1{
 font-family:Orbitron,sans-serif;
@@ -204,9 +199,7 @@ transition:width .3s;
 .step{display:none}
 .step.active{display:block}
 
-.field{
-margin:17px 0;
-}
+.field{margin:17px 0}
 
 .field label{
 display:block;
@@ -226,6 +219,11 @@ outline:none;
 
 input:focus,select:focus,textarea:focus{
 border-color:var(--purple);
+}
+
+input[readonly]{
+background:#17102f;
+color:#c4b5fd;
 }
 
 textarea{
@@ -275,6 +273,11 @@ padding:12px 18px;
 font-weight:700;
 color:white;
 background:linear-gradient(110deg,var(--violet),#a855f7);
+text-decoration:none;
+display:inline-flex;
+justify-content:center;
+align-items:center;
+gap:8px;
 }
 
 .btn.secondary{
@@ -284,7 +287,6 @@ color:var(--text);
 
 .btn:hover{filter:brightness(1.15)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-
 .actions .btn{flex:1}
 
 .info-item{
@@ -293,6 +295,8 @@ gap:12px;
 padding:15px 0;
 border-bottom:1px solid var(--border);
 }
+
+.info-item:last-child{border-bottom:0}
 
 .info-item i{
 color:var(--cyan);
@@ -334,6 +338,8 @@ border:1px solid var(--border);
 border-radius:12px;
 }
 
+.status-card p{margin:9px 0}
+
 .badge{
 display:inline-block;
 padding:4px 10px;
@@ -354,9 +360,14 @@ color:#ddd6fe;
 margin:12px 0;
 }
 
-.error{
+.notice.error{
 background:#88133744;
 color:#fecdd3;
+}
+
+.notice a{
+color:var(--cyan);
+font-weight:700;
 }
 
 .hidden{display:none!important}
@@ -372,12 +383,19 @@ padding:15px 20px;
 border-radius:12px;
 z-index:10;
 display:none;
+box-shadow:0 10px 35px #0008;
+}
+
+#toast.error{
+border-color:var(--red);
+color:#fecdd3;
 }
 
 @media(max-width:760px){
 .layout,.row{grid-template-columns:1fr}
 .panel{padding:18px}
 .types{grid-template-columns:1fr}
+.actions{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -415,7 +433,10 @@ scientifique au service de la communauté.
 
 <div id="formArea">
 
-<h2><i class="fas fa-user-plus"></i> VOTRE CANDIDATURE</h2>
+<h2>
+<i class="fas fa-user-plus"></i>
+VOTRE CANDIDATURE
+</h2>
 
 <p class="sub">
 Choisissez votre type de demande et complétez
@@ -423,21 +444,29 @@ les trois étapes.
 </p>
 
 <div id="sessionNotice" class="notice">
-Vérification de la session…
+Vérification de votre espace membre…
 </div>
 
 <div class="types">
 
-<button type="button" class="type active" data-type="nouveau">
+<button type="button"
+class="type active"
+data-type="nouveau">
+
 <i class="fas fa-graduation-cap"></i>
 <b>Nouvelle candidature</b>
 <small>Rejoindre la CPR</small>
+
 </button>
 
-<button type="button" class="type" data-type="transfert">
+<button type="button"
+class="type"
+data-type="transfert">
+
 <i class="fas fa-right-left"></i>
 <b>Transfert</b>
 <small>Changer de cellule</small>
+
 </button>
 
 </div>
@@ -452,6 +481,8 @@ Vérification de la session…
 </div>
 
 <form id="candidatureForm">
+
+<!-- ÉTAPE 1 -->
 
 <section class="step active">
 
@@ -470,26 +501,44 @@ Vérification de la session…
 </div>
 
 <div class="field">
-<label for="memberId">Identifiant du membre</label>
-<input id="memberId" maxlength="80"
-placeholder="Ex : AT21_006" required>
+
+<label for="memberId">
+Identifiant du membre
+</label>
+
+<input id="memberId"
+maxlength="80"
+placeholder="Ex : AT21_006"
+required>
+
 </div>
 
 <div class="field hidden" id="fonctionGroup">
-<label for="fonction">Fonction ou cellule actuelle</label>
-<input id="fonction" maxlength="120"
+
+<label for="fonction">
+Fonction ou cellule actuelle
+</label>
+
+<input id="fonction"
+maxlength="120"
 placeholder="Votre fonction actuelle">
+
 </div>
 
 </section>
+
+<!-- ÉTAPE 2 -->
 
 <section class="step">
 
 <div class="field">
 
-<label for="domaine">Domaine principal</label>
+<label for="domaine">
+Domaine principal
+</label>
 
 <select id="domaine" required>
+
 <option value="">Choisir un domaine</option>
 <option>Robotique</option>
 <option>Électronique</option>
@@ -501,26 +550,38 @@ placeholder="Votre fonction actuelle">
 <option>Documentation technique</option>
 <option>Conception et innovation</option>
 <option>Autre</option>
+
 </select>
 
 </div>
 
 <div class="field">
-<label for="experience">Expérience et compétences</label>
 
-<textarea id="experience" maxlength="2000"
+<label for="experience">
+Expérience et compétences
+</label>
+
+<textarea id="experience"
+maxlength="2000"
 placeholder="Présentez vos connaissances et vos réalisations."></textarea>
 
 </div>
 
 <div class="field">
 
-<label for="motivation">Pourquoi souhaitez-vous rejoindre la CPR ?</label>
+<label for="motivation">
+Pourquoi souhaitez-vous rejoindre la CPR ?
+</label>
 
-<textarea id="motivation" minlength="30" maxlength="2500" required
+<textarea id="motivation"
+minlength="30"
+maxlength="2500"
+required
 placeholder="Expliquez votre motivation et votre vision."></textarea>
 
-<div class="counter" id="motivationCount">0 / 2500</div>
+<div class="counter" id="motivationCount">
+0 / 2500
+</div>
 
 </div>
 
@@ -530,26 +591,33 @@ placeholder="Expliquez votre motivation et votre vision."></textarea>
 Que souhaitez-vous apporter à la CPR ?
 </label>
 
-<textarea id="proposition" maxlength="2000"
+<textarea id="proposition"
+maxlength="2000"
 placeholder="Proposez une idée de cours, de recherche ou de projet."></textarea>
 
 </div>
 
 <div class="field">
 
-<label for="disponibilite">Disponibilité hebdomadaire</label>
+<label for="disponibilite">
+Disponibilité hebdomadaire
+</label>
 
 <select id="disponibilite" required>
+
 <option value="">Sélectionner</option>
 <option value="1-3">1 à 3 heures</option>
 <option value="4-6">4 à 6 heures</option>
 <option value="7-10">7 à 10 heures</option>
 <option value="10+">Plus de 10 heures</option>
+
 </select>
 
 </div>
 
 </section>
+
+<!-- ÉTAPE 3 -->
 
 <section class="step">
 
@@ -561,28 +629,58 @@ de la discipline et un esprit de transmission.
 </p>
 
 <label class="check">
+
 <input type="checkbox" class="engagement">
-<span>Je m'engage à participer sérieusement aux activités de la cellule.</span>
+
+<span>
+Je m'engage à participer sérieusement
+aux activités de la cellule.
+</span>
+
 </label>
 
 <label class="check">
+
 <input type="checkbox" class="engagement">
-<span>Je m'engage à respecter les responsables et les autres membres.</span>
+
+<span>
+Je m'engage à respecter les responsables
+et les autres membres.
+</span>
+
 </label>
 
 <label class="check">
+
 <input type="checkbox" class="engagement">
-<span>Je m'engage à produire des travaux honnêtes et à respecter la propriété intellectuelle.</span>
+
+<span>
+Je m'engage à produire des travaux honnêtes
+et à respecter la propriété intellectuelle.
+</span>
+
 </label>
 
 <label class="check">
+
 <input type="checkbox" class="engagement">
-<span>Je m'engage à prévenir la CPR en cas d'indisponibilité.</span>
+
+<span>
+Je m'engage à prévenir la CPR
+en cas d'indisponibilité.
+</span>
+
 </label>
 
 <label class="check">
+
 <input type="checkbox" class="engagement">
-<span>Je confirme que les informations fournies sont exactes.</span>
+
+<span>
+Je confirme que les informations fournies
+sont exactes.
+</span>
+
 </label>
 
 <h3>Récapitulatif</h3>
@@ -593,22 +691,40 @@ de la discipline et un esprit de transmission.
 
 <div class="actions">
 
-<button type="button" id="prevBtn" class="btn secondary hidden">
-<i class="fas fa-arrow-left"></i> Précédent
+<button type="button"
+id="prevBtn"
+class="btn secondary hidden">
+
+<i class="fas fa-arrow-left"></i>
+Précédent
+
 </button>
 
-<button type="button" id="nextBtn" class="btn">
-Continuer <i class="fas fa-arrow-right"></i>
+<button type="button"
+id="nextBtn"
+class="btn">
+
+Continuer
+<i class="fas fa-arrow-right"></i>
+
 </button>
 
-<button type="submit" id="sendBtn" class="btn hidden">
-<i class="fas fa-paper-plane"></i> Envoyer
+<button type="submit"
+id="sendBtn"
+class="btn hidden">
+
+<i class="fas fa-paper-plane"></i>
+Envoyer
+
 </button>
 
 </div>
 
 </form>
+
 </div>
+
+<!-- CONFIRMATION -->
 
 <div class="success" id="successScreen">
 
@@ -617,18 +733,20 @@ Continuer <i class="fas fa-arrow-right"></i>
 <h2>CANDIDATURE TRANSMISE</h2>
 
 <p>
-Votre dossier a été enregistré et sera étudié
-par les responsables de la CPR.
+Votre dossier a été enregistré avec succès
+et sera étudié par les responsables de la CPR.
 </p>
 
-<div class="badge attente">EN ATTENTE D'EXAMEN</div>
+<div class="badge attente">
+EN ATTENTE D'EXAMEN
+</div>
 
 <p>
-Vous pouvez suivre votre dossier dans
-la rubrique située à droite ou en dessous.
+Vous pouvez suivre l'évolution de votre dossier
+dans la rubrique de suivi.
 </p>
 
-<a class="back" href="dashboard.html">
+<a class="btn" href="dashboard.html">
 Retour au dashboard
 </a>
 
@@ -640,45 +758,83 @@ Retour au dashboard
 
 <div class="panel">
 
-<h2><i class="fas fa-atom"></i> NOTRE MISSION</h2>
+<h2>
+<i class="fas fa-atom"></i>
+NOTRE MISSION
+</h2>
 
 <div class="info-item">
+
 <i class="fas fa-book-open"></i>
+
 <div>
+
 <b>Pédagogie</b>
-<p>Concevoir des cours et transmettre le savoir.</p>
+
+<p>
+Concevoir des cours et transmettre le savoir.
+</p>
+
 </div>
+
 </div>
 
 <div class="info-item">
+
 <i class="fas fa-flask"></i>
+
 <div>
+
 <b>Recherche</b>
-<p>Explorer, expérimenter et produire des connaissances.</p>
+
+<p>
+Explorer, expérimenter et produire
+des connaissances.
+</p>
+
 </div>
+
 </div>
 
 <div class="info-item">
+
 <i class="fas fa-lightbulb"></i>
+
 <div>
+
 <b>Innovation</b>
-<p>Transformer les idées en solutions concrètes.</p>
+
+<p>
+Transformer les idées en solutions concrètes.
+</p>
+
 </div>
+
 </div>
 
 </div>
 
 <div class="panel" style="margin-top:20px">
 
-<h2><i class="fas fa-location-crosshairs"></i> SUIVI DE MON DOSSIER</h2>
+<h2>
+
+<i class="fas fa-location-crosshairs"></i>
+SUIVI DE MON DOSSIER
+
+</h2>
 
 <p class="sub">
-Consultez vos candidatures associées
-à votre compte.
+Consultez vos candidatures et les décisions
+des responsables de la CPR.
 </p>
 
-<button class="btn" id="refreshBtn" type="button">
-<i class="fas fa-rotate"></i> Actualiser
+<button class="btn"
+id="refreshBtn"
+type="button">
+
+<i class="fas fa-rotate"></i>
+Actualiser
+
 </button>
 
 <div id="suiviResult" aria-live="polite">
@@ -700,6 +856,10 @@ Chargement…
 <script>
 "use strict";
 
+/* =====================================
+   CONFIGURATION SUPABASE
+===================================== */
+
 const SUPABASE_URL =
 "https://olgrpycxudzuxtzjxoma.supabase.co";
 
@@ -710,262 +870,577 @@ const $ = id => document.getElementById(id);
 
 const steps = [...document.querySelectorAll(".step")];
 
+const engagements =
+[...document.querySelectorAll(".engagement")];
+
+let db = null;
+
+let membre = {
+id:"",
+prenom:"",
+nom:""
+};
+
+let authUserId = null;
 let currentStep = 0;
 let candidatureType = "nouveau";
-let sessionUser = null;
-let db = null;
 let sending = false;
+let ready = false;
+let hasPending = false;
 
-function toast(message, isError=false){
-const t=$("toast");
-t.textContent=message;
-t.classList.toggle("error",isError);
-t.style.display="block";
-clearTimeout(toast.timer);
-toast.timer=setTimeout(()=>t.style.display="none",5000);
-}
-
-function safeText(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-}
-
-function dateFr(value){
-if(!value)return "—";
-const d=new Date(value);
-return Number.isNaN(d.getTime())
-?"—":d.toLocaleString("fr-FR");
-}
+/* =====================================
+   UTILITAIRES
+===================================== */
 
 function val(id){
 return $(id).value.trim();
 }
 
-function updateStep(){
+function safeText(value){
 
-steps.forEach((s,i)=>{
-s.classList.toggle("active",i===currentStep);
-});
+return String(value ?? "").replace(
+/[&<>"']/g,
+c => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c])
+);
 
-$("stepTitle").textContent=
-["Identité","Profil scientifique","Engagement"][currentStep];
-
-$("stepNumber").textContent=
-"Étape "+(currentStep+1)+" / 3";
-
-$("progressBar").style.width=
-((currentStep+1)/3*100)+"%";
-
-$("prevBtn").classList.toggle("hidden",currentStep===0);
-$("nextBtn").classList.toggle("hidden",currentStep===2);
-$("sendBtn").classList.toggle("hidden",currentStep!==2);
-
-if(currentStep===2){
-$("summary").textContent=
-"Type : "+(candidatureType==="nouveau"
-?"Nouvelle candidature":"Transfert")+
-"\nNom : "+val("prenom")+" "+val("nom")+
-"\nID : "+val("memberId")+
-"\nDomaine : "+val("domaine")+
-"\nDisponibilité : "+val("disponibilite")+
-"\nMotivation : "+val("motivation");
 }
 
-window.scrollTo({top:0,behavior:"smooth"});
+function dateFr(value){
+
+if(!value)return "—";
+
+const date = new Date(value);
+
+return Number.isNaN(date.getTime())
+?"—"
+:date.toLocaleString("fr-FR");
+
+}
+
+function toast(message,isError=false){
+
+const t = $("toast");
+
+t.textContent = message;
+
+t.classList.toggle("error",isError);
+
+t.style.display = "block";
+
+clearTimeout(toast.timer);
+
+toast.timer = setTimeout(
+()=>t.style.display="none",
+5000
+);
+
+}
+
+function storage(key){
+
+try{
+
+return localStorage.getItem(key) || "";
+
+}catch{
+
+return "";
+
+}
+
+}
+
+/* =====================================
+   NAVIGATION DES ÉTAPES
+===================================== */
+
+function updateStep(){
+
+steps.forEach((step,index)=>{
+
+step.classList.toggle(
+"active",
+index===currentStep
+);
+
+});
+
+const titles = [
+"Identité",
+"Profil scientifique",
+"Engagement"
+];
+
+$("stepTitle").textContent =
+titles[currentStep];
+
+$("stepNumber").textContent =
+"Étape "+(currentStep+1)+" / 3";
+
+$("progressBar").style.width =
+((currentStep+1)/3*100)+"%";
+
+$("prevBtn").classList.toggle(
+"hidden",
+currentStep===0
+);
+
+$("nextBtn").classList.toggle(
+"hidden",
+currentStep===2
+);
+
+$("sendBtn").classList.toggle(
+"hidden",
+currentStep!==2
+);
+
+$("nextBtn").disabled = !ready;
+
+$("sendBtn").disabled =
+!ready || sending || hasPending;
+
+if(currentStep===2){
+
+$("summary").textContent =
+
+"Type : "+
+(candidatureType==="nouveau"
+?"Nouvelle candidature"
+:"Transfert")+
+
+"\nNom : "+val("prenom")+" "+val("nom")+
+
+"\nIdentifiant : "+val("memberId")+
+
+(candidatureType==="transfert"
+?"\nFonction actuelle : "+val("fonction")
+:"")+
+
+"\nDomaine : "+val("domaine")+
+
+"\nDisponibilité : "+val("disponibilite")+
+
+"\nMotivation : "+val("motivation");
+
+}
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
 }
 
 function validateStep(index){
 
-const fields=[
-["prenom","nom","memberId"],
-["domaine","motivation","disponibilite"]
-][index]||[];
+const fields = index===0
+
+?["prenom","nom","memberId"]
+
+:index===1
+
+?["domaine","motivation","disponibilite"]
+
+:[];
 
 for(const id of fields){
-const el=$(id);
-if(!el.reportValidity())return false;
+
+const element = $(id);
+
+if(!element.reportValidity()){
+return false;
 }
 
-if(index===0&&candidatureType==="transfert"){
-if(!val("fonction")){
+}
+
+if(index===0){
+
+if(
+val("memberId")!==membre.id ||
+val("prenom")!==membre.prenom ||
+val("nom")!==membre.nom
+){
+
+toast(
+"Votre identité ne correspond pas à votre espace membre.",
+true
+);
+
+return false;
+
+}
+
+if(
+candidatureType==="transfert" &&
+!val("fonction")
+){
+
 $("fonction").focus();
-toast("Indiquez votre fonction actuelle.",true);
+
+toast(
+"Indiquez votre fonction actuelle.",
+true
+);
+
 return false;
-}
+
 }
 
-if(index===1&&val("motivation").length<30){
+}
+
+if(
+index===1 &&
+val("motivation").length<30
+){
+
 $("motivation").focus();
-toast("Votre motivation doit contenir au moins 30 caractères.",true);
+
+toast(
+"Votre motivation doit contenir au moins 30 caractères.",
+true
+);
+
 return false;
+
 }
 
 return true;
+
 }
 
-document.querySelectorAll(".type").forEach(btn=>{
-btn.addEventListener("click",()=>{
+/* =====================================
+   TYPE DE CANDIDATURE
+===================================== */
 
-candidatureType=btn.dataset.type;
+document.querySelectorAll(".type")
+.forEach(button=>{
 
-document.querySelectorAll(".type").forEach(b=>{
-b.classList.toggle("active",b===btn);
-});
+button.addEventListener("click",()=>{
 
-$("fonctionGroup").classList.toggle(
-"hidden",candidatureType!=="transfert"
+candidatureType = button.dataset.type;
+
+document.querySelectorAll(".type")
+.forEach(b=>{
+
+b.classList.toggle(
+"active",
+b===button
 );
 
 });
+
+$("fonctionGroup").classList.toggle(
+"hidden",
+candidatureType!=="transfert"
+);
+
+});
+
 });
 
 $("nextBtn").addEventListener("click",()=>{
+
+if(!ready){
+
+toast(
+"Votre espace membre n'est pas disponible.",
+true
+);
+
+return;
+
+}
+
 if(!validateStep(currentStep))return;
-currentStep=Math.min(2,currentStep+1);
+
+currentStep = Math.min(2,currentStep+1);
+
 updateStep();
+
 });
 
 $("prevBtn").addEventListener("click",()=>{
-currentStep=Math.max(0,currentStep-1);
+
+currentStep = Math.max(0,currentStep-1);
+
 updateStep();
+
 });
 
 $("motivation").addEventListener("input",()=>{
-$("motivationCount").textContent=
-$("motivation").value.length+" / 2500";
+
+$("motivationCount").textContent =
+
+$("motivation").value.length+
+" / 2500";
+
 });
+
+/* =====================================
+   STATUTS
+===================================== */
 
 function statusLabel(status){
 
-const labels={
+const labels = {
+
 en_attente:["En attente","attente"],
+
 acceptee:["Acceptée","acceptee"],
+
 refusee:["Refusée","refusee"]
+
 };
 
-return labels[status]||[status,"attente"];
+return labels[status] ||
+[status || "Inconnu","attente"];
+
 }
+
+/* =====================================
+   SUIVI DES CANDIDATURES
+===================================== */
 
 async function consulterSuivi(){
 
-if(!sessionUser||!db)return;
+if(!ready || !db || !membre.id)return;
 
-$("refreshBtn").disabled=true;
-$("suiviResult").textContent="Chargement…";
+$("refreshBtn").disabled = true;
+
+$("suiviResult").textContent =
+"Chargement…";
 
 try{
 
-const {data,error}=await db
+const {data,error} = await db
+
 .from("cpr_candidatures")
-.select("id,statut,domaine,type_candidature,created_at,retour_cpr,traite_at")
-.eq("auth_user_id",sessionUser.id)
-.order("created_at",{ascending:false})
+
+.select(
+"id,statut,domaine,type_candidature,created_at,retour_cpr,traite_at"
+)
+
+.eq("membre_id",membre.id)
+
+.order("created_at",{
+ascending:false
+})
+
 .limit(10);
 
 if(error)throw error;
 
-if(!data.length){
-$("suiviResult").innerHTML=
-'<div class="status-card">Aucune candidature enregistrée.</div>';
+const candidatures = data || [];
+
+hasPending = candidatures.some(
+c=>c.statut==="en_attente"
+);
+
+updateStep();
+
+if(!candidatures.length){
+
+$("suiviResult").innerHTML =
+
+'<div class="status-card">'+
+"Aucune candidature enregistrée."+
+"</div>";
+
 return;
+
 }
 
-$("suiviResult").innerHTML=data.map(c=>{
+$("suiviResult").innerHTML =
 
-const [label,cls]=statusLabel(c.statut);
+candidatures.map(c=>{
+
+const [label,classe] =
+statusLabel(c.statut);
 
 return `
+
 <div class="status-card">
 
-<span class="badge ${cls}">
+<span class="badge ${classe}">
 ${safeText(label)}
 </span>
 
-<p><b>${safeText(c.domaine||"CPR")}</b></p>
+<p>
+<b>${safeText(c.domaine || "CPR")}</b>
+</p>
 
-<p>Type : ${c.type_candidature==="transfert"
-?"Transfert":"Nouvelle candidature"}</p>
+<p>
+Type :
+${c.type_candidature==="transfert"
+?"Transfert"
+:"Nouvelle candidature"}
+</p>
 
-<p>Déposée le ${safeText(dateFr(c.created_at))}</p>
+<p>
+Déposée le
+${safeText(dateFr(c.created_at))}
+</p>
 
 ${c.retour_cpr
-?'<p>Retour CPR : '+safeText(c.retour_cpr)+'</p>'
+
+?"<p><b>Retour CPR :</b> "+
+safeText(c.retour_cpr)+
+"</p>"
+
 :""}
 
 ${c.traite_at
-?'<small>Décision du '+safeText(dateFr(c.traite_at))+'</small>'
+
+?"<small>Décision du "+
+safeText(dateFr(c.traite_at))+
+"</small>"
+
 :""}
 
-</div>`;
+</div>
+
+`;
+
 }).join("");
 
-}catch(e){
-$("suiviResult").textContent=
-"Impossible de charger le suivi : "+e.message;
+}catch(error){
+
+$("suiviResult").textContent =
+
+"Impossible de charger le suivi : "+
+(error.message || "Erreur inconnue.");
+
 }finally{
-$("refreshBtn").disabled=false;
+
+$("refreshBtn").disabled = false;
+
 }
+
 }
 
-$("refreshBtn").addEventListener("click",consulterSuivi);
+$("refreshBtn").addEventListener(
+"click",
+consulterSuivi
+);
 
-$("candidatureForm").addEventListener("submit",async e=>{
+/* =====================================
+   ENVOI DE LA CANDIDATURE
+===================================== */
 
-e.preventDefault();
+$("candidatureForm").addEventListener(
 
-if(sending||!sessionUser||!db)return;
+"submit",
 
-if(!validateStep(0)||!validateStep(1))return;
+async event=>{
 
-const checks=[...document.querySelectorAll(".engagement")];
+event.preventDefault();
 
-if(!checks.every(c=>c.checked)){
-toast("Acceptez les cinq engagements.",true);
+if(sending)return;
+
+if(!ready || !db || !membre.id){
+
+toast(
+"Vous devez être connecté à votre espace membre.",
+true
+);
+
 return;
+
 }
 
-sending=true;
-$("sendBtn").disabled=true;
-$("sendBtn").textContent="Transmission en cours…";
+if(hasPending){
+
+toast(
+"Vous avez déjà une candidature en attente.",
+true
+);
+
+return;
+
+}
+
+if(
+!validateStep(0) ||
+!validateStep(1)
+)return;
+
+if(!engagements.every(c=>c.checked)){
+
+toast(
+"Acceptez les cinq engagements.",
+true
+);
+
+return;
+
+}
+
+sending = true;
+
+$("sendBtn").disabled = true;
+
+$("sendBtn").textContent =
+"Transmission en cours…";
 
 try{
 
-const {data:sessionData,error:sessionError}=
-await db.auth.getSession();
+/* Vérification de l'identité locale */
 
-if(sessionError)throw sessionError;
+if(
+storage("memberId")!==membre.id ||
+storage("memberPrenom")!==membre.prenom ||
+storage("memberNom")!==membre.nom
+){
 
-const user=sessionData.session?.user;
+throw new Error(
+"Votre espace membre a changé. Reconnectez-vous."
+);
 
-if(!user||user.id!==sessionUser.id){
-throw new Error("Votre session a expiré.");
 }
 
-const {data:existing,error:checkError}=await db
+/* Vérification d'une candidature existante */
+
+const {data:existing,error:checkError} =
+
+await db
+
 .from("cpr_candidatures")
+
 .select("id")
-.eq("auth_user_id",user.id)
+
+.eq("membre_id",membre.id)
+
 .eq("statut","en_attente")
+
 .limit(1);
 
 if(checkError)throw checkError;
 
-if(existing.length){
+if(existing && existing.length){
+
+hasPending = true;
+
 throw new Error(
 "Vous avez déjà une candidature en attente."
 );
+
 }
 
-const payload={
+/* Construction du dossier */
 
-nom_complet:val("prenom")+" "+val("nom"),
+const payload = {
 
-membre_id:val("memberId"),
+nom_complet:
+membre.prenom+" "+membre.nom,
+
+membre_id:membre.id,
 
 domaine:val("domaine"),
 
@@ -977,121 +1452,238 @@ disponibilite:val("disponibilite"),
 
 proposition:val("proposition"),
 
-fonction_actuelle:candidatureType==="transfert"
-?val("fonction"):null,
+fonction_actuelle:
+
+candidatureType==="transfert"
+
+?val("fonction")
+
+:null,
 
 type_candidature:candidatureType,
 
 engagement_accepte:true,
 
-statut:"en_attente",
-
-auth_user_id:user.id
+statut:"en_attente"
 
 };
 
-const {error}=await db
+/* Authentification facultative */
+
+if(authUserId){
+
+payload.auth_user_id = authUserId;
+
+}
+
+/* Enregistrement */
+
+const {error:insertError} =
+
+await db
+
 .from("cpr_candidatures")
+
 .insert(payload);
 
-if(error){
-if(error.code==="23505"){
+if(insertError){
+
+if(insertError.code==="23505"){
+
+hasPending = true;
+
 throw new Error(
 "Une candidature est déjà en attente."
 );
+
 }
-throw error;
+
+throw insertError;
+
 }
+
+/* Confirmation uniquement après insertion */
+
+hasPending = true;
 
 $("formArea").classList.add("hidden");
+
 $("successScreen").classList.add("active");
 
-toast("Candidature transmise à la CPR.");
+toast(
+"Candidature transmise à la CPR."
+);
 
 await consulterSuivi();
 
-}catch(e){
+}catch(error){
 
-toast("Erreur : "+e.message,true);
+console.error(
+"Erreur candidature CPR :",
+error
+);
+
+toast(
+
+"Erreur : "+
+(error.message || "Impossible d'envoyer le dossier."),
+
+true
+
+);
 
 }finally{
 
-sending=false;
-$("sendBtn").disabled=false;
-$("sendBtn").innerHTML=
+sending = false;
+
+$("sendBtn").innerHTML =
+
 '<i class="fas fa-paper-plane"></i> Envoyer';
+
+$("sendBtn").disabled =
+!ready || hasPending;
 
 }
 
-});
+}
+
+);
+
+/* =====================================
+   INITIALISATION DE L'ESPACE MEMBRE
+===================================== */
 
 async function init(){
 
-$("sendBtn").disabled=true;
+$("nextBtn").disabled = true;
+
+$("sendBtn").disabled = true;
 
 if(!window.supabase){
-$("sessionNotice").textContent=
-"Supabase n'a pas pu être chargé.";
+
+$("sessionNotice").textContent =
+
+"Impossible de charger la connexion à la base de données.";
+
 $("sessionNotice").classList.add("error");
+
+$("suiviResult").textContent =
+"Service indisponible.";
+
 return;
+
 }
 
-db=window.supabase.createClient(
+db = window.supabase.createClient(
+
 SUPABASE_URL,
+
 SUPABASE_KEY
+
 );
 
-try{
+/* Récupération de la connexion existante */
 
-const {data,error}=await db.auth.getSession();
+membre.id = storage("memberId");
 
-if(error)throw error;
+membre.prenom = storage("memberPrenom");
 
-sessionUser=data.session?.user||null;
+membre.nom = storage("memberNom");
 
-if(!sessionUser){
+if(
+!membre.id ||
+!membre.prenom ||
+!membre.nom
+){
 
-$("sessionNotice").innerHTML=
-'Vous devez disposer d’une session Supabase Auth. '+
+$("sessionNotice").innerHTML =
+
+'Vous devez être connecté à votre espace membre. '+
 '<a href="espace-membres.html">Se connecter</a>';
 
 $("sessionNotice").classList.add("error");
 
-$("suiviResult").textContent=
+$("suiviResult").textContent =
+
 "Connectez-vous pour consulter vos dossiers.";
 
 return;
+
 }
 
-$("prenom").value=
-localStorage.getItem("memberPrenom")||"";
+/* Remplissage automatique de l'identité */
 
-$("nom").value=
-localStorage.getItem("memberNom")||"";
+$("prenom").value = membre.prenom;
 
-$("memberId").value=
-sessionUser.app_metadata?.member_id||
-localStorage.getItem("memberId")||"";
+$("nom").value = membre.nom;
 
-$("sessionNotice").textContent=
-"Session connectée. Votre dossier sera associé à votre compte.";
+$("memberId").value = membre.id;
 
-$("sendBtn").disabled=false;
+$("prenom").readOnly = true;
+
+$("nom").readOnly = true;
+
+$("memberId").readOnly = true;
+
+/* Recherche facultative d'une session Auth */
+
+try{
+
+const {data} = await db.auth.getSession();
+
+authUserId = data?.session?.user?.id || null;
+
+}catch{
+
+authUserId = null;
+
+}
+
+/* Activation du formulaire */
+
+ready = true;
+
+$("nextBtn").disabled = false;
+
+$("sendBtn").disabled = false;
+
+$("sessionNotice").textContent =
+
+"Espace membre connecté : "+
+
+membre.prenom+" "+membre.nom+
+
+" — "+membre.id;
+
+$("sessionNotice").classList.remove("error");
+
+updateStep();
 
 await consulterSuivi();
 
-}catch(e){
+}
 
-$("sessionNotice").textContent=
-"Erreur de session : "+e.message;
+/* =====================================
+   DÉMARRAGE
+===================================== */
+
+updateStep();
+
+init().catch(error=>{
+
+console.error(
+"Erreur initialisation CPR :",
+error
+);
+
+$("sessionNotice").textContent =
+
+"Erreur de connexion : "+
+(error.message || "Erreur inconnue.");
 
 $("sessionNotice").classList.add("error");
 
-}
-}
-
-updateStep();
-init();
+});
 
 </script>
 
