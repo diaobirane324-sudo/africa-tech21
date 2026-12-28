@@ -266,7 +266,494 @@ async function loadComm(){const d=await get('cpr_communications');if(!d)return;$
 const RCH={transmis:['go','Transmis'],valide:['ok','Validé'],rejete:['ba','Rejeté'],brouillon:['wa','Brouillon']};
 async function loadRap(){const d=await get('cpr_rapports');if(!d)return;$('ls-rapports').innerHTML=d.length?d.map(r=>{const s=RCH[r.statut]||RCH.brouillon;return item('fa-file-lines','gr',esc(r.titre)+`<span class="chip ${s[0]}">${s[1]}</span>`,plain(r.contenu).slice(0,130),`<span><i class="fas fa-tag"></i>${esc(r.type)}</span><span><i class="fas fa-clock"></i>${dt(r.created_at)}</span>`,bt('open','rapports',r.id,'fa-eye','','Ouvrir dans l\'éditeur')+bt('del','rapports',r.id,'fa-trash','d'))}).join(''):empty('fa-file-lines','Aucun rapport','Rédigez votre premier rapport.')}
 async function loadAnalyse(){const d=await get('cpr_projets_analyses');if(!d)return;$('ls-analyse').innerHTML=d.length?d.map(a=>{const s=a.decision==='accepte'?`<span class="chip ok">Accepté ${a.note||0}/10</span>`:a.decision==='rejete'?'<span class="chip ba">Rejeté</span>':'<span class="chip wa">En attente</span>';return item('fa-microscope','',esc(a.projet_titre)+s,plain(a.contenu).slice(0,140),`<span><i class="fas fa-tag"></i>${esc(a.projet_source||'CSIV')}</span><span><i class="fas fa-clock"></i>${dt(a.created_at)}</span>`,bt('analyser','analyse',a.id,'fa-eye','','Analyser'))}).join(''):empty('fa-microscope','Aucune proposition','Les propositions CSIV apparaîtront ici.')}
-async function loadCand(){const d=await get('cpr_candidatures');if(!d)return;$('ls-cand').innerHTML=d.length?d.map(c=>{const s=c.statut==='acceptee'?'<span class="chip ok">Acceptée</span>':c.statut==='refusee'?'<span class="chip ba">Refusée</span>':'<span class="chip wa">En attente</span>';return item('fa-user-plus','',esc(c.nom_complet)+s,esc(String(c.motivation||'').slice(0,140)),`<span><i class="fas fa-id-badge"></i>${esc(c.membre_id)}</span><span><i class="fas fa-tag"></i>${esc(c.domaine||'—')}</span>`,c.statut==='en_attente'?bt('cand','acceptee',c.id,'fa-check','g','Accepter')+bt('cand','refusee',c.id,'fa-xmark','d','Refuser'):'')}).join(''):empty('fa-user-plus','Aucune candidature','Elles apparaîtront ici.')}
+// ============ CANDIDATURES CPR ============
+let cprCandidates=[];
+let selectedCprCandidate=null;
+let cprCandidateFilter="toutes";
+
+async function loadCand(){
+
+const zone=$("ls-cand");
+
+zone.innerHTML=`
+<div style="padding:25px;text-align:center">
+<i class="fas fa-spinner fa-spin"></i>
+Chargement des candidatures...
+</div>`;
+
+try{
+
+const {data,error}=await sb
+.from("cpr_candidatures")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+cprCandidates=data||[];
+
+renderCprCandidates();
+
+}catch(e){
+
+zone.innerHTML=`
+<div class="empty">
+<i class="fas fa-triangle-exclamation"></i>
+<b>Impossible de charger les candidatures</b>
+<p>${esc(e.message)}</p>
+<button id="retryCprCandidates" class="act">
+Réessayer
+</button>
+</div>`;
+
+$("retryCprCandidates").onclick=loadCand;
+
+}
+
+}
+
+function renderCprCandidates(){
+
+const zone=$("ls-cand");
+
+const filtered=cprCandidates.filter(c=>{
+
+if(cprCandidateFilter==="toutes")return true;
+
+return c.statut===cprCandidateFilter;
+
+});
+
+const count=st=>cprCandidates.filter(
+c=>c.statut===st
+).length;
+
+zone.innerHTML=`
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:10px;
+margin-bottom:20px;
+">
+
+<div class="kpi">
+<b>${cprCandidates.length}</b>
+<span>Total</span>
+</div>
+
+<div class="kpi">
+<b>${count("en_attente")}</b>
+<span>En attente</span>
+</div>
+
+<div class="kpi">
+<b>${count("acceptee")}</b>
+<span>Acceptées</span>
+</div>
+
+<div class="kpi">
+<b>${count("refusee")}</b>
+<span>Refusées</span>
+</div>
+
+</div>
+
+<div style="
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:18px;
+">
+
+<button class="act" data-cpr-filter="toutes">
+Toutes
+</button>
+
+<button class="act" data-cpr-filter="en_attente">
+En attente
+</button>
+
+<button class="act" data-cpr-filter="acceptee">
+Acceptées
+</button>
+
+<button class="act" data-cpr-filter="refusee">
+Refusées
+</button>
+
+<button class="act" id="refreshCprCandidates">
+<i class="fas fa-rotate"></i>
+</button>
+
+</div>
+
+<div id="cprCandidateList"></div>
+`;
+
+zone.querySelectorAll("[data-cpr-filter]").forEach(b=>{
+
+b.style.outline=b.dataset.cprFilter===cprCandidateFilter
+?"2px solid var(--cy)":"none";
+
+b.onclick=()=>{
+
+cprCandidateFilter=b.dataset.cprFilter;
+
+renderCprCandidates();
+
+};
+
+});
+
+$("refreshCprCandidates").onclick=loadCand;
+
+const list=$("cprCandidateList");
+
+list.innerHTML=filtered.length
+?filtered.map(c=>{
+
+const status={
+en_attente:["wa","En attente"],
+acceptee:["ok","Acceptée"],
+refusee:["ba","Refusée"]
+}[c.statut]||["wa",c.statut];
+
+const type=c.type_candidature==="transfert"
+?"Transfert":"Nouvelle candidature";
+
+return item(
+
+"fa-user-graduate",
+
+"",
+
+esc(c.nom_complet)+
+`<span class="chip ${status[0]}">${esc(status[1])}</span>`,
+
+esc(String(c.motivation||"").slice(0,160)),
+
+`<span>
+<i class="fas fa-id-badge"></i>
+${esc(c.membre_id||"—")}
+</span>
+
+<span>
+<i class="fas fa-microscope"></i>
+${esc(c.domaine||"—")}
+</span>
+
+<span>
+<i class="fas fa-right-left"></i>
+${type}
+</span>
+
+<span>
+<i class="fas fa-clock"></i>
+${esc(dt(c.created_at))}
+</span>`,
+
+bt(
+"candDetail",
+"cand",
+esc(c.id),
+"fa-eye",
+"",
+"Consulter le dossier"
+)
+
+);
+
+}).join("")
+
+:empty(
+"fa-user-plus",
+"Aucune candidature",
+"Aucun dossier dans cette catégorie."
+);
+
+}
+
+function createCprCandidateModal(){
+
+let dialog=$("cprCandidateModal");
+
+if(dialog)return dialog;
+
+dialog=document.createElement("dialog");
+
+dialog.id="cprCandidateModal";
+
+dialog.style.cssText=`
+width:min(760px,94vw);
+max-height:88vh;
+overflow:auto;
+background:#120b25;
+color:#f5f3ff;
+border:1px solid #8b5cf6;
+border-radius:20px;
+padding:24px;
+box-shadow:0 0 60px #000;
+`;
+
+dialog.innerHTML=`
+
+<div style="display:flex;justify-content:space-between;gap:15px">
+
+<h2 style="color:#c084fc">
+<i class="fas fa-user-graduate"></i>
+DOSSIER DE CANDIDATURE
+</h2>
+
+<button type="button" id="closeCprCandidate"
+class="act">
+<i class="fas fa-xmark"></i>
+</button>
+
+</div>
+
+<div id="cprCandidateDetails"></div>
+
+<div id="cprDecisionArea">
+
+<label for="cprDecisionComment">
+Retour au candidat
+</label>
+
+<textarea
+id="cprDecisionComment"
+maxlength="2000"
+style="
+width:100%;
+min-height:110px;
+margin:10px 0;
+padding:12px;
+background:#080517;
+color:white;
+border:1px solid #5b367e;
+border-radius:10px;
+"
+placeholder="Expliquez votre décision au candidat...">
+</textarea>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+
+<button type="button" id="acceptCprCandidate"
+class="act g">
+<i class="fas fa-check"></i>
+ACCEPTER
+</button>
+
+<button type="button" id="rejectCprCandidate"
+class="act d">
+<i class="fas fa-xmark"></i>
+REFUSER
+</button>
+
+</div>
+
+</div>
+`;
+
+document.body.appendChild(dialog);
+
+$("closeCprCandidate").onclick=()=>{
+dialog.close();
+selectedCprCandidate=null;
+};
+
+$("acceptCprCandidate").onclick=e=>{
+decideCprCandidate("acceptee",e.currentTarget);
+};
+
+$("rejectCprCandidate").onclick=e=>{
+decideCprCandidate("refusee",e.currentTarget);
+};
+
+return dialog;
+
+}
+
+function openCprCandidate(id){
+
+const c=cprCandidates.find(
+x=>String(x.id)===String(id)
+);
+
+if(!c){
+
+toast("Candidature introuvable.","error");
+
+return;
+
+}
+
+selectedCprCandidate=c;
+
+const modal=createCprCandidateModal();
+
+const details=[
+
+["Nom complet",c.nom_complet],
+
+["Identifiant",c.membre_id],
+
+["Type",c.type_candidature==="transfert"
+?"Demande de transfert":"Nouvelle candidature"],
+
+["Domaine",c.domaine],
+
+["Fonction actuelle",c.fonction_actuelle],
+
+["Disponibilité",c.disponibilite],
+
+["Expérience et compétences",c.experience],
+
+["Motivation",c.motivation],
+
+["Contribution proposée",c.proposition],
+
+["Engagement accepté",c.engagement_accepte?"Oui":"Non"],
+
+["Date de candidature",dt(c.created_at)],
+
+["Statut",c.statut],
+
+["Retour CPR",c.retour_cpr]
+
+];
+
+$("cprCandidateDetails").innerHTML=details
+.filter(([,value])=>value!==null&&value!==undefined&&value!=="")
+.map(([label,value])=>`
+
+<div style="
+margin:13px 0;
+padding:12px;
+background:#ffffff07;
+border:1px solid #ffffff12;
+border-radius:10px;
+">
+
+<b style="color:#c084fc">
+${esc(label)}
+</b>
+
+<div style="
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+margin-top:5px;
+">
+
+${esc(value)}
+
+</div>
+
+</div>
+
+`).join("");
+
+$("cprDecisionComment").value=c.retour_cpr||"";
+
+$("cprDecisionArea").hidden=c.statut!=="en_attente";
+
+$("cprDecisionComment").disabled=c.statut!=="en_attente";
+
+if(!modal.open)modal.showModal();
+
+}
+
+async function decideCprCandidate(status,button){
+
+const c=selectedCprCandidate;
+
+if(!c||c.statut!=="en_attente")return;
+
+const comment=$("cprDecisionComment").value.trim();
+
+if(comment.length<10){
+
+toast(
+"Rédigez un retour d'au moins 10 caractères.",
+"warn"
+);
+
+$("cprDecisionComment").focus();
+
+return;
+
+}
+
+const question=status==="acceptee"
+?"Confirmer l'acceptation de cette candidature ?"
+:"Confirmer le refus de cette candidature ?";
+
+if(!confirm(question))return;
+
+button.disabled=true;
+
+try{
+
+const {data,error}=await sb
+.from("cpr_candidatures")
+.update({
+
+statut:status,
+
+retour_cpr:comment,
+
+traite_par:mid,
+
+traite_at:new Date().toISOString(),
+
+updated_at:new Date().toISOString()
+
+})
+.eq("id",c.id)
+.eq("statut","en_attente")
+.select("id")
+.maybeSingle();
+
+if(error)throw error;
+
+if(!data){
+
+throw new Error(
+"Le dossier a déjà été traité ou la modification n'est pas autorisée."
+);
+
+}
+
+$("cprCandidateModal").close();
+
+selectedCprCandidate=null;
+
+toast(
+status==="acceptee"
+?"Candidature acceptée."
+:"Candidature refusée.",
+"success"
+);
+
+await Promise.all([
+
+loadCand(),
+
+kpis()
+
+]);
+
+}catch(e){
+
+toast("Erreur : "+e.message,"error");
+
+}finally{
+
+button.disabled=false;
+
+}
+
+}
 
 // ============ TRAVAUX MEMBRES (AVEC SUPPRESSION) ============
 async function loadTravaux(){
