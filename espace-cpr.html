@@ -861,7 +861,85 @@ async function overview(){
  const feed=res.flatMap((r,i)=>(r.data||[]).map(x=>({...x,ic:src[i][1],ty:src[i][2]}))).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,6);
  $('ovFeed').innerHTML=feed.length?feed.map(x=>item(x.ic,'',esc(x.titre),x.ty,`<span><i class="fas fa-clock"></i>${dt(x.created_at)}</span>`)).join(''):empty('fa-inbox','Aucune activité','Créez un cours ou une recherche.');
 }
+function openCprCandidate(id){
 
+    const c = cprCandidates.find(
+        candidature => String(candidature.id) === String(id)
+    );
+
+    if(!c){
+        return toast("Candidature introuvable","error");
+    }
+
+    let modal = document.getElementById("cprCandidateModal");
+
+    if(!modal){
+
+        modal = document.createElement("dialog");
+
+        modal.id = "cprCandidateModal";
+
+        modal.style.cssText = `
+            background:#10172a;
+            color:white;
+            border:1px solid #334155;
+            border-radius:18px;
+            padding:25px;
+            width:90%;
+            max-width:650px;
+            max-height:85vh;
+            overflow:auto;
+        `;
+
+        document.body.appendChild(modal);
+    }
+
+    const statut = {
+        en_attente:"En attente",
+        acceptee:"Acceptée",
+        refusee:"Refusée"
+    }[c.statut] || c.statut;
+
+    modal.innerHTML = `
+        <h2>Dossier de candidature</h2>
+
+        <p><b>Nom complet :</b> ${esc(c.nom_complet)}</p>
+
+        <p><b>Identifiant :</b> ${esc(c.membre_id || "—")}</p>
+
+        <p><b>Type :</b> ${esc(c.type_candidature || "Nouvelle")}</p>
+
+        <p><b>Domaine :</b> ${esc(c.domaine || "—")}</p>
+
+        <p><b>Expérience :</b> ${esc(c.experience || "—")}</p>
+
+        <p><b>Disponibilité :</b> ${esc(c.disponibilite || "—")}</p>
+
+        <p><b>Fonction actuelle :</b> ${esc(c.fonction_actuelle || "—")}</p>
+
+        <p><b>Motivation :</b></p>
+
+        <p>${esc(c.motivation || "—")}</p>
+
+        <p><b>Proposition :</b></p>
+
+        <p>${esc(c.proposition || "—")}</p>
+
+        <p><b>Statut :</b> ${esc(statut)}</p>
+
+        <p><b>Date :</b> ${esc(dt(c.created_at))}</p>
+
+        <button class="act" id="closeCprCandidate">
+            Fermer
+        </button>
+    `;
+
+    document.getElementById("closeCprCandidate").onclick =
+        () => modal.close();
+
+    modal.showModal();
+
+}
 // ============ ACTIONS ============
 async function busy(b,fn){if(b)b.disabled=true;try{await fn()}finally{if(b)b.disabled=false}}
 const val=id=>$(id).value.trim();
