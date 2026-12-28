@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#167647">
+
+    <title>Accueil | HIKMAH'S CLUB</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #26382e;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e4eee8;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #167647;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .menu a {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: #167647;
+        }
+
+        .button {
+            display: inline-block;
+            background: #167647;
+            color: #ffffff;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #105b36;
+        }
+
+        .hero {
+            background: #f0f8f3;
+            padding: 95px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #105b36;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+            color: #50665a;
+        }
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            color: #105b36;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .about {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .light {
+            background: #f7faf8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(210px, 1fr)
+            );
+            gap: 18px;
+        }
+
+        .club-card {
+            background: white;
+            border: 1px solid #dce9e1;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .club-card h3 {
+            color: #167647;
+            font-size: 18px;
+        }
+
+        .member-section {
+            text-align: center;
+            background: #eaf5ee;
+        }
+
+        .member-section p {
+            margin-bottom: 22px;
+        }
+
+        footer {
+            background: #105b36;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+
+        <a href="hikmah-accueil.html" class="logo">
+            HIKMAH'S CLUB
+        </a>
+
+        <div class="menu">
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#clubs">Nos clubs</a>
+            <a href="#espace-membre">Espace membre</a>
+        </div>
+
+    </nav>
+</header>
+
+<main>
+
+    <div class="hero" id="accueil">
+        <div class="container">
+
+            <h1>Bienvenue au<br>HIKMAH'S CLUB</h1>
+
+            <p>
+                Un espace de partage, de découverte,
+                d'apprentissage et d'engagement pour les élèves.
+            </p>
+
+            <a href="hikmah-dashboard.html" class="button">
+                Accéder au tableau de bord
+            </a>
+
+        </div>
+    </div>
+
+    <section id="apropos">
+        <div class="container">
+
+            <h2 class="section-title">
+                Qui sommes-nous ?
+            </h2>
+
+            <p class="about">
+                HIKMAH'S CLUB rassemble des élèves autour
+                de plusieurs domaines d'apprentissage.
+                Notre objectif est de favoriser le travail
+                d'équipe, la créativité, la discipline,
+                le développement des compétences et la
+                participation aux activités scolaires.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="light" id="clubs">
+        <div class="container">
+
+            <h2 class="section-title">
+                Nos différents clubs
+            </h2>
+
+            <div class="grid">
+
+                <div class="club-card">
+                    <h3>Informatique & Robotique</h3>
+                </div>
+
+                <div class="club-card">
+                    <h3>CLAP</h3>
+                </div>
+
+                <div class="club-card">
+                    <h3>English Club</h3>
+                </div>
+
+                <div class="club-card">
+                    <h3>Biochimie</h3>
+                </div>
+
+                <div class="club-card">
+                    <h3>Arabe</h3>
+                </div>
+
+                <div class="club-card">
+                    <h3>Sport</h3>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="member-section" id="espace-membre">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Espace membre
+            </h2>
+
+            <p>
+                Vous êtes membre de HIKMAH'S CLUB ?
+                Accédez à votre espace personnel.
+            </p>
+
+            <a href="hikmah-dashboard.html" class="button">
+                Se connecter
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>HIKMAH'S CLUB</p>
+
+    <p>
+        © <span id="annee"></span>
+        Tous droits réservés.
+    </p>
+
+</footer>
+
+<script>
+    document.getElementById("annee").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
