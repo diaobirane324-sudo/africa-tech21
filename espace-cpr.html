@@ -270,8 +270,10 @@ async function loadAnalyse(){const d=await get('cpr_projets_analyses');if(!d)ret
 let cprCandidates=[];
 let selectedCprCandidate=null;
 let cprCandidateFilter="toutes";
-
+let cprCandidates = [];
+            
 async function loadCand(){
+  
 
 const zone=$("ls-cand");
 
