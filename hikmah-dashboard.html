@@ -3,2362 +3,552 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08784f">
-
-<title>HIKMAH'S CLUB | Tableau de bord</title>
-
+<title>Hikmah's Club | Tableau des élèves 2026-2027</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-:root{
- --g:#08784f;
- --deep:#093d2d;
- --lime:#c9efac;
- --bg:#f3f8f4;
- --line:#dce9df;
- --muted:#61766a;
- --red:#b42335;
- --amber:#a16108;
- --shadow:0 12px 32px #164a2b0c;
-}
-
-body{
- font:14px Poppins,sans-serif;
- color:var(--deep);
- background:var(--bg);
- min-height:100vh;
-}
-
-h1,h2,h3,b.big{
- font-family:'Space Grotesk',sans-serif;
-}
-
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-[hidden]{display:none!important}
-a{color:var(--g);text-decoration:none}
-
-header{
- position:sticky;
- top:0;
- z-index:10;
- background:#fffffff2;
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--line);
-}
-
-.head{
- max-width:1450px;
- margin:auto;
- padding:16px 32px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:16px;
- flex-wrap:wrap;
-}
-
-.brand,.profile{
- display:flex;
- align-items:center;
- gap:12px;
-}
-
-.logo,.avatar{
- width:48px;
- height:48px;
- border-radius:15px;
- background:var(--g);
- color:white;
- display:grid;
- place-items:center;
- font-weight:700;
- font-size:19px;
- flex-shrink:0;
-}
-
-.brand h1{font-size:22px}
-.brand span{color:var(--g)}
-
-small,.muted{
- color:var(--muted);
- font-size:12px;
-}
-
-.profile small{display:block}
-
-.profile .avatar{
- background:#ddf2e4;
- color:var(--g);
- width:40px;
- height:40px;
- font-size:14px;
-}
-
-main{
- max-width:1450px;
- margin:auto;
- padding:26px 32px 90px;
-}
-
-.hero{
- background:linear-gradient(120deg,#063f2e,#08784f);
- color:white;
- padding:35px;
- border-radius:26px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- margin-bottom:22px;
-}
-
-.hero h2{
- font-size:clamp(23px,4vw,38px);
- margin:10px 0 6px;
-}
-
-.hero p{color:#e0f4e7}
-
-.year{
- color:var(--lime);
- font-size:12px;
- font-weight:600;
-}
-
-.clock{text-align:right}
-.clock b{display:block;font-size:24px}
-
-.btn{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:8px;
- background:var(--g);
- color:white;
- border:1px solid transparent;
- padding:10px 16px;
- border-radius:11px;
- font-weight:600;
- white-space:nowrap;
-}
-
-.btn:hover{filter:brightness(.95)}
-
-.ghost{
- background:white;
- color:var(--g);
- border-color:var(--line);
-}
-
-.danger{
- background:#fff0f1;
- color:var(--red);
- border-color:#f2cdd2;
-}
-
-.mini{padding:8px 11px;font-size:12px}
-
-.row{
- display:flex;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
-}
-
-.between{justify-content:space-between}
-
-.panel{
- background:white;
- border:1px solid var(--line);
- border-radius:20px;
- padding:20px;
- box-shadow:var(--shadow);
- margin-bottom:20px;
-}
-
-.panel h2{font-size:20px}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:14px;
- margin-bottom:20px;
-}
-
-.stat{
- display:flex;
- gap:13px;
- align-items:center;
- background:white;
- border:1px solid var(--line);
- padding:18px;
- border-radius:17px;
-}
-
-.stat i{
- width:43px;
- height:43px;
- display:grid;
- place-items:center;
- background:#e5f5ea;
- color:var(--g);
- border-radius:12px;
- flex-shrink:0;
-}
-
-.stat b{
- display:block;
- font-size:26px;
-}
-
-.stat small{
- display:block;
- margin-top:5px;
-}
-
-.tabs{
- display:flex;
- flex-wrap:wrap;
- gap:7px;
- margin:14px 0;
-}
-
-.tab{
- border:1px solid var(--line);
- border-radius:99px;
- padding:8px 13px;
- background:white;
- color:var(--muted);
- font-size:12px;
-}
-
-.tab.on{
- background:var(--deep);
- color:white;
-}
-
-.filters{
- display:grid;
- grid-template-columns:2fr repeat(3,1fr);
- gap:10px;
-}
-
-.field{margin:12px 0}
-
-label{
- display:block;
- font-size:12px;
- font-weight:600;
- margin-bottom:5px;
- color:var(--muted);
-}
-
-input,select,textarea{
- width:100%;
- min-width:0;
- background:#f9fcfa;
- color:var(--deep);
- border:1px solid var(--line);
- border-radius:10px;
- padding:11px 12px;
- outline:none;
-}
-
-input:focus,select:focus,textarea:focus{
- border-color:var(--g);
- box-shadow:0 0 0 3px #08784f15;
-}
-
-textarea{resize:vertical}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));
- gap:16px;
-}
-
-.card{
- position:relative;
- overflow:hidden;
- background:white;
- border:1px solid var(--line);
- border-radius:19px;
- padding:19px;
- box-shadow:var(--shadow);
-}
-
-.card:before{
- content:'';
- position:absolute;
- left:0;
- top:0;
- bottom:0;
- width:4px;
- background:var(--g);
-}
-
-.card.wait:before{background:#e8a63b}
-.card.bad:before{background:#d44755}
-
-.card h3{
- font-size:19px;
- margin:13px 0 4px;
- overflow-wrap:anywhere;
-}
-
-.card .avatar{
- background:#e3f4e8;
- color:var(--g);
-}
-
-.tag{
- display:inline-block;
- padding:5px 9px;
- border-radius:99px;
- font-size:11px;
- font-weight:700;
- background:#e4f5e8;
- color:var(--g);
-}
-
-.tag.wait{background:#fff4d8;color:var(--amber)}
-.tag.bad{background:#ffe8eb;color:var(--red)}
-
-.meta{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin:15px 0;
-}
-
-.meta small{display:block}
-
-.meta b{
- font-size:12px;
- overflow-wrap:anywhere;
-}
-
-.points{
- padding:13px;
- background:#f4f9f5;
- border-radius:12px;
- margin:12px 0;
-}
-
-.bar{
- height:8px;
- background:#e0eae2;
- border-radius:8px;
- overflow:hidden;
- margin-top:10px;
-}
-
-.bar span{
- display:block;
- height:100%;
- background:var(--g);
- border-radius:8px;
-}
-
-.bar.wait span{background:#e5a133}
-.bar.bad span{background:#d44755}
-
-.actions{
- display:flex;
- gap:8px;
- margin-top:14px;
-}
-
-.actions .btn{flex:1}
-
-.empty{
- grid-column:1/-1;
- text-align:center;
- padding:32px 12px;
- color:var(--muted);
-}
-
-.empty i{
- display:block;
- font-size:28px;
- color:#95bba2;
- margin-bottom:10px;
-}
-
-.note{
- padding:11px 13px;
- border-radius:10px;
- background:#eef7f0;
- color:var(--g);
- font-size:12px;
- overflow-wrap:anywhere;
-}
-
-.error{color:var(--red)!important}
-.note.error{background:#fff0f1}
-
-.float{
- position:fixed;
- left:12px;
- bottom:25px;
- display:flex;
- flex-direction:column;
- gap:8px;
- z-index:12;
-}
-
-.float .btn{
- width:44px;
- height:44px;
- padding:0;
- border-radius:15px;
- box-shadow:0 6px 18px #054b3330;
-}
-
-.sync{
- position:fixed;
- right:15px;
- bottom:17px;
- background:white;
- border:1px solid var(--line);
- border-radius:99px;
- padding:9px 15px;
- font-size:12px;
- color:var(--muted);
- box-shadow:var(--shadow);
- max-width:65vw;
- overflow-wrap:anywhere;
-}
-
-dialog{
- width:min(95vw,550px);
- max-height:90vh;
- overflow:auto;
- margin:auto;
- border:1px solid var(--line);
- border-radius:23px;
- background:white;
- color:var(--deep);
- padding:24px;
- box-shadow:0 20px 80px #001e1660;
-}
-
-dialog::backdrop{
- background:#062e23a0;
- backdrop-filter:blur(4px);
-}
-
-dialog h2{font-size:22px}
-
-.points-control{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:6px;
- flex-wrap:wrap;
- background:#f0f7f1;
- padding:12px;
- border-radius:12px;
-}
-
-.points-control b{
- font-size:28px;
- min-width:52px;
- text-align:center;
-}
-
-.meeting{
- padding:13px;
- border:1px solid var(--line);
- border-radius:13px;
- margin-top:10px;
-}
-
-.meeting p{
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- margin:6px 0;
-}
-
-/* CONNEXION */
-
-.login{
- max-width:460px;
- margin:8vh auto;
- padding:35px;
- background:white;
- border:1px solid var(--line);
- border-radius:25px;
- box-shadow:var(--shadow);
-}
-
-.login h2{
- margin:15px 0 5px;
- font-size:28px;
-}
-
-.login .logo{
- width:62px;
- height:62px;
- font-size:25px;
-}
-
-.login .btn{
- width:100%;
- margin-top:10px;
-}
-
-.login .back{
- margin-top:12px;
-}
-
-.login .field{
- margin-top:25px;
-}
-
-.login input{
- padding:14px;
- font-size:16px;
-}
-
-.toast{
- position:fixed;
- bottom:70px;
- right:17px;
- max-width:min(400px,90vw);
- background:var(--deep);
- color:white;
- padding:14px 18px;
- border-radius:13px;
- z-index:30;
-}
-
-.toast.error{
- background:#9a2633;
- color:white!important;
-}
-
-.print-only{display:none}
-
-@media(max-width:850px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .filters{grid-template-columns:1fr 1fr}
- .hero{padding:23px}
- .head,main{padding-left:16px;padding-right:16px}
-}
-
-@media(max-width:480px){
- .hero{align-items:flex-start;flex-direction:column}
- .clock{text-align:left}
- .filters{grid-template-columns:1fr}
- .stat{padding:11px;gap:8px}
- .stat i{width:32px;height:32px}
- .stat b{font-size:22px}
- .profile .avatar{display:none}
- .brand h1{font-size:18px}
- .login{margin:4vh 0;padding:25px}
-}
-
-@media print{
- body{background:white;color:black;font:11pt Arial}
- body>*:not(#printArea){display:none!important}
- #printArea{display:block!important;padding:8mm}
- table{border-collapse:collapse;width:100%;margin-top:14px}
- th,td{border:1px solid #bbb;padding:6px;text-align:left}
- tr{break-inside:avoid}
- thead{display:table-header-group}
-}
+:root{--g:#08784f;--deep:#093d2d;--lime:#c9efac;--bg:#f3f8f4;--white:#fff;--line:#dce9df;--muted:#61766a;--red:#b42335;--amber:#a16108;--shadow:0 12px 32px #164a2b0c}
+body{font:14px Poppins,sans-serif;color:var(--deep);background:var(--bg);min-height:100vh}
+h1,h2,h3,b.big{font-family:'Space Grotesk',sans-serif}
+button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}[hidden]{display:none!important}a{color:var(--g)}
+button:focus-visible,a:focus-visible{outline:3px solid #8acfa7;outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.head{max-width:1450px;margin:auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand,.profile{display:flex;align-items:center;gap:12px}
+.logo,.avatar{width:48px;height:48px;border-radius:15px;background:var(--g);color:white;display:grid;place-items:center;font-weight:700;font-size:19px;flex-shrink:0}
+.brand h1{font-size:22px;letter-spacing:-.7px}.brand span{color:var(--g)}
+small,.muted{color:var(--muted);font-size:12px}.profile small{display:block}
+.profile .avatar{background:#ddf2e4;color:var(--g);width:40px;height:40px;font-size:14px}
+main{max-width:1450px;margin:auto;padding:26px 32px 90px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#063f2e,#08784f);color:white;padding:35px;border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.hero:after{content:'';position:absolute;right:-45px;top:-130px;width:300px;height:300px;border:45px solid #ffffff12;border-radius:50%;pointer-events:none}
+.hero h2{font-size:clamp(23px,4vw,38px);letter-spacing:-1px;margin:10px 0 6px}.hero p{color:#e0f4e7}
+.hero .year{color:var(--lime);font-size:12px;font-weight:600;letter-spacing:1px}
+.hero .clock{position:relative;z-index:1;text-align:right;white-space:nowrap}.clock b{display:block;font-size:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--g);color:white;border:1px solid transparent;padding:10px 16px;border-radius:11px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}.ghost{background:#fff;color:var(--g);border-color:var(--line)}.danger{background:#fff0f1;color:var(--red);border-color:#f2cdd2}.mini{padding:8px 11px;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row.between{justify-content:space-between}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:20px}.panel h2{font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat{display:flex;gap:13px;align-items:center;background:white;border:1px solid var(--line);padding:18px;border-radius:17px}
+.stat i{width:43px;height:43px;display:grid;place-items:center;background:#e5f5ea;color:var(--g);border-radius:12px;font-size:17px;flex-shrink:0}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat small{display:block;margin-top:5px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.tab{border:1px solid var(--line);border-radius:99px;padding:8px 13px;background:white;color:var(--muted);font-weight:600;font-size:12px}
+.tab.on{background:var(--deep);border-color:var(--deep);color:white}
+.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px}
+.field{margin:12px 0}label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--muted)}
+input,select,textarea{width:100%;min-width:0;background:#f9fcfa;color:var(--deep);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+textarea{resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px #08784f15}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{position:relative;overflow:hidden;background:white;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow)}
+.card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g)}
+.card.wait:before{background:#e8a63b}.card.bad:before{background:#d44755}
+.card h3{font-size:19px;margin:13px 0 4px;overflow-wrap:anywhere}.card .avatar{background:#e3f4e8;color:var(--g)}
+.tag{display:inline-block;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#e4f5e8;color:var(--g)}
+.tag.wait{background:#fff4d8;color:var(--amber)}.tag.bad{background:#ffe8eb;color:var(--red)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.meta small{display:block}.meta b{font-size:12px;overflow-wrap:anywhere}
+.points{padding:13px;background:#f4f9f5;border-radius:12px;margin:12px 0}
+.bar{height:8px;background:#e0eae2;border-radius:8px;overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;background:var(--g);border-radius:8px}.bar.wait span{background:#e5a133}.bar.bad span{background:#d44755}
+.card .actions{display:flex;gap:8px;margin-top:14px}.card .actions .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;padding:32px 12px;color:var(--muted)}.empty i{display:block;font-size:28px;color:#95bba2;margin-bottom:10px}
+.error{color:var(--red)!important}.note{padding:11px 13px;border-radius:10px;background:#eef7f0;color:var(--g);font-size:12px;overflow-wrap:anywhere}.note.error{background:#fff0f1}
+.float{position:fixed;left:12px;bottom:25px;display:flex;flex-direction:column;gap:8px;z-index:12}
+.float .btn{width:44px;height:44px;padding:0;border-radius:15px;box-shadow:0 6px 18px #054b3330}
+.sync{position:fixed;right:15px;bottom:17px;z-index:9;background:white;border:1px solid var(--line);border-radius:99px;padding:9px 15px;font-size:12px;color:var(--muted);box-shadow:var(--shadow);max-width:65vw;overflow-wrap:anywhere}
+dialog{width:min(95vw,550px);max-height:90vh;overflow:auto;margin:auto;border:1px solid var(--line);border-radius:23px;background:white;color:var(--deep);padding:24px;box-shadow:0 20px 80px #001e1660}
+dialog::backdrop{background:#062e23a0;backdrop-filter:blur(4px)}dialog h2{font-size:22px}
+.points-control{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#f0f7f1;padding:12px;border-radius:12px}
+.points-control b{font-size:28px;min-width:52px;text-align:center}
+.meeting{padding:13px;border:1px solid var(--line);border-radius:13px;margin-top:10px}.meeting p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.login{max-width:460px;margin:8vh auto;padding:30px;background:white;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow)}
+.login h2{margin:12px 0;font-size:26px}.login .btn{width:100%;margin-top:10px}.login .logo{width:58px;height:58px;font-size:24px}
+.toast{position:fixed;bottom:70px;right:17px;max-width:min(400px,90vw);background:var(--deep);color:white;padding:14px 18px;border-radius:13px;z-index:30;box-shadow:var(--shadow)}
+.toast.error{background:#9a2633;color:white!important}.print-only{display:none}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.hero{padding:23px}.head,main{padding-left:16px;padding-right:16px}}
+@media(max-width:480px){.hero{align-items:flex-start;flex-direction:column}.hero .clock{text-align:left}.filters{grid-template-columns:1fr}.stat{padding:11px;gap:8px}.stat i{width:32px;height:32px}.stat b{font-size:22px}.profile .avatar{display:none}.head{gap:8px}.brand h1{font-size:18px}.login{margin:4vh 0}}
+@media print{body{background:white;color:black;font:11pt Arial}body>*:not(#printArea){display:none!important}#printArea{display:block!important;padding:8mm}table{border-collapse:collapse;width:100%;margin-top:14px}th,td{border:1px solid #bbb;padding:6px;text-align:left}tr{break-inside:avoid}thead{display:table-header-group}}
 </style>
 </head>
-
 <body>
 
-<!-- CONNEXION PAR IDENTIFIANT -->
-
-<section id="loginPage">
-<main>
-<div class="login">
-
-<div class="logo">
-<i class="fas fa-graduation-cap"></i>
-</div>
-
+<section id="loginPage"><main><div class="login">
+<div class="logo"><i class="fas fa-graduation-cap"></i></div>
 <h2>HIKMAH'S CLUB</h2>
-
-<p class="muted">
-Connexion à votre espace de travail
-</p>
-
+<p class="muted">Connexion à votre espace de travail</p>
 <form id="loginForm">
-
-<div class="field">
-<label for="memberId">Identifiant membre</label>
-
-<input
- id="memberId"
- required
- autocomplete="off"
- placeholder="Exemple : AT21_0071"
->
-
-</div>
-
-<button class="btn" id="loginBtn" type="submit">
-<i class="fas fa-right-to-bracket"></i>
-Se connecter
-</button>
-
+<div class="field"><label for="memberId">Identifiant membre</label><input id="memberId" required autocomplete="off" placeholder="AT21_…"></div>
+<div class="field"><label for="email">Adresse e-mail du compte</label><input id="email" type="email" required autocomplete="username"></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" type="password" required autocomplete="current-password"></div>
+<button class="btn" id="loginBtn"><i class="fas fa-lock"></i> Se connecter</button>
 </form>
-
-<p id="loginMessage" class="note error" role="status" hidden style="margin-top:15px"></p>
-
-<a href="hikmah-accueil.html" class="btn ghost back">
-<i class="fas fa-arrow-left"></i>
-Retour à l'accueil
-</a>
-
-</div>
-</main>
-</section>
-
-
-<!-- TABLEAU DE BORD -->
+<p id="loginMessage" class="note" role="status" hidden></p>
+<a href="index.html" class="btn ghost">Retour à l'accueil</a>
+</div></main></section>
 
 <div id="app" hidden>
-
-<header>
-<div class="head">
-
+<header><div class="head">
 <div class="brand">
-
-<div class="logo">
-<i class="fas fa-graduation-cap"></i>
+<div class="logo"><i class="fas fa-graduation-cap"></i></div>
+<div><h1>HIKMAH'S <span>CLUB</span></h1><small>Année scolaire 2026-2027</small></div>
 </div>
-
-<div>
-<h1>HIKMAH'S <span>CLUB</span></h1>
-<small>Année scolaire 2026-2027</small>
-</div>
-
-</div>
-
 <div class="row">
-
-<div class="profile">
-
-<div class="avatar" id="initials"></div>
-
-<div>
-<b id="profileName"></b>
-<small id="profileRole"></small>
+<div class="profile"><div class="avatar" id="initials"></div><div><b id="profileName"></b><small id="profileRole"></small></div></div>
+<button id="logoutBtn" class="btn ghost mini"><i class="fas fa-right-from-bracket"></i> Déconnexion</button>
 </div>
-
-</div>
-
-<button id="logoutBtn" class="btn ghost mini">
-<i class="fas fa-right-from-bracket"></i>
-Déconnexion
-</button>
-
-</div>
-</div>
-</header>
-
+</div></header>
 
 <main>
-
 <section class="hero">
-
-<div>
-<div class="year">GESTION DES CLUBS · 2026-2027</div>
-<h2 id="welcome">Tableau des élèves</h2>
-<p id="scope"></p>
-</div>
-
+<div><div class="year">GESTION DES CLUBS · 2026-2027</div><h2 id="welcome">Tableau des élèves</h2><p id="scope"></p></div>
 <div class="clock" id="clock"></div>
-
 </section>
-
-
 <div class="stats" id="stats"></div>
-
-
 <section class="panel">
-
-<div class="row between">
-
-<h2>Établissements</h2>
-
-<button class="btn ghost mini" id="refreshBtn">
-<i class="fas fa-rotate"></i>
-Actualiser
-</button>
-
-</div>
-
+<div class="row between"><h2>Établissements</h2><button class="btn ghost mini" id="refreshBtn"><i class="fas fa-rotate"></i> Actualiser</button></div>
 <div class="tabs" id="schools"></div>
-
 <div class="filters">
-
-<input
- id="search"
- placeholder="Rechercher un nom, prénom, classe…"
- aria-label="Rechercher"
->
-
+<input id="search" placeholder="Rechercher un nom, prénom, classe…" aria-label="Rechercher">
 <select id="clubFilter" aria-label="Club"></select>
-
 <select id="classFilter" aria-label="Classe"></select>
-
 <select id="statusFilter" aria-label="Statut">
-
 <option value="all">Tous les statuts</option>
 <option value="selected">Sélectionnés</option>
 <option value="waiting">En attente</option>
 <option value="excluded">Exclus</option>
-
 </select>
-
 </div>
-
 </section>
-
-
 <div class="row between" style="margin-bottom:15px">
-
 <h2 id="listTitle">Élèves</h2>
-
 <div class="row">
-
-<button class="btn ghost" id="meetBtn">
-<i class="fas fa-video"></i>
-Réunions
-<span id="meetingCount"></span>
-</button>
-
-<button class="btn ghost" id="pdfBtn">
-<i class="fas fa-file-pdf"></i>
-PDF
-</button>
-
+<button class="btn ghost" id="meetBtn"><i class="fas fa-video"></i> Réunions <span id="meetingCount"></span></button>
+<button class="btn ghost" id="pdfBtn"><i class="fas fa-file-pdf"></i> PDF</button>
 </div>
-
 </div>
-
 <div class="grid" id="studentGrid"></div>
-
 </main>
 
-
 <nav class="float" aria-label="Accès rapides">
-
-<a class="btn ghost"
- href="hikmah-accueil.html"
- title="Accueil"
- aria-label="Accueil">
-
-<i class="fas fa-house"></i>
-
-</a>
-
-<a class="btn"
- id="adminBtn"
- href="hikmah-administration.html"
- title="Administration"
- aria-label="Administration"
- hidden>
-
-<i class="fas fa-shield-halved"></i>
-
-</a>
-
+<a class="btn ghost" href="index.html" title="Accueil" aria-label="Accueil"><i class="fas fa-house"></i></a>
+<a class="btn" id="adminBtn" href="hikmah-administration.html" title="Administration" aria-label="Administration" hidden><i class="fas fa-shield-halved"></i></a>
 </nav>
-
-<div class="sync" id="syncStatus" role="status">
-Connexion…
+<div class="sync" id="syncStatus" role="status">Connexion…</div>
 </div>
-
-</div>
-
-
-<!-- MODIFICATION DES ÉLÈVES -->
 
 <dialog id="editDialog">
-
-<div class="row between">
-
-<h2>Modifier l'élève</h2>
-
-<button type="button"
- class="btn ghost mini"
- data-close="editDialog">✕</button>
-
-</div>
-
+<div class="row between"><h2>Modifier l'élève</h2><button type="button" class="btn ghost mini" data-close="editDialog">✕</button></div>
 <p id="editName" class="muted" style="margin:8px 0"></p>
-
 <form id="editForm">
-
 <div class="field">
-
 <label>Points / 100</label>
-
 <div class="points-control">
-
 <button type="button" class="btn mini ghost" data-delta="-10">−10</button>
 <button type="button" class="btn mini ghost" data-delta="-5">−5</button>
 <button type="button" class="btn mini ghost" data-delta="-1">−1</button>
-
 <b id="editPoints">100</b>
-
 <button type="button" class="btn mini ghost" data-delta="1">+1</button>
 <button type="button" class="btn mini ghost" data-delta="5">+5</button>
 <button type="button" class="btn mini ghost" data-delta="10">+10</button>
-
 </div>
 </div>
-
+<div class="field"><label for="editAbsences">Nombre d'absences</label><input type="number" id="editAbsences" min="0" step="1" required></div>
 <div class="field">
-
-<label for="editAbsences">Nombre d'absences</label>
-
-<input type="number"
- id="editAbsences"
- min="0"
- step="1"
- required>
-
-</div>
-
-<div class="field">
-
 <label for="editStatus">Statut</label>
-
-<select id="editStatus">
-
-<option value="Sélectionné">Sélectionné</option>
-<option value="En attente">En attente</option>
-<option value="Exclu">Exclu</option>
-
-</select>
-
+<select id="editStatus"><option value="Sélectionné">Sélectionné</option><option value="En attente">En attente</option><option value="Exclu">Exclu</option></select>
 </div>
-
-<p class="note">
-Exclusion automatique à 25 points ou moins.
-</p>
-
+<p class="note">Exclusion automatique à 25 points ou moins.</p>
 <div class="row" style="margin-top:15px">
-
-<button type="button"
- class="btn ghost"
- data-close="editDialog">
-
-Annuler
-
-</button>
-
-<button id="saveBtn" class="btn" type="submit">
-Enregistrer
-</button>
-
+<button type="button" class="btn ghost" data-close="editDialog">Annuler</button>
+<button id="saveBtn" class="btn">Enregistrer</button>
 </div>
-
 </form>
 </dialog>
-
-
-<!-- RÉUNIONS -->
 
 <dialog id="meetingDialog">
-
-<div class="row between">
-
-<h2>Réunions du club</h2>
-
-<button class="btn ghost mini"
- data-close="meetingDialog">✕</button>
-
-</div>
-
+<div class="row between"><h2>Réunions du club</h2><button class="btn ghost mini" data-close="meetingDialog">✕</button></div>
 <div id="meetingList"></div>
-
 <form id="meetingForm" hidden>
-
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-
 <h3>Programmer une réunion</h3>
-
-<div class="field">
-
-<label for="meetingTitle">Titre</label>
-
-<input id="meetingTitle" required maxlength="150">
-
-</div>
-
-<div class="field">
-
-<label for="meetingDate">Date</label>
-
-<input type="date" id="meetingDate" required>
-
-</div>
-
-<div class="field">
-
-<label for="meetingStart">Début</label>
-
-<input type="time" id="meetingStart" required>
-
-</div>
-
-<div class="field">
-
-<label for="meetingEnd">Fin</label>
-
-<input type="time" id="meetingEnd" required>
-
-</div>
-
-<div class="field">
-
-<label for="meetingDesc">Ordre du jour</label>
-
-<textarea id="meetingDesc" rows="3" maxlength="2000"></textarea>
-
-</div>
-
-<button class="btn" id="meetingSave" type="submit">
-Programmer
-</button>
-
+<div class="field"><label for="meetingTitle">Titre</label><input id="meetingTitle" required maxlength="150"></div>
+<div class="field"><label for="meetingDate">Date</label><input type="date" id="meetingDate" required></div>
+<div class="field"><label for="meetingStart">Début (heure du Sénégal)</label><input type="time" id="meetingStart" required></div>
+<div class="field"><label for="meetingEnd">Fin</label><input type="time" id="meetingEnd" required></div>
+<div class="field"><label for="meetingDesc">Ordre du jour</label><textarea id="meetingDesc" rows="3" maxlength="2000"></textarea></div>
+<button class="btn" id="meetingSave">Programmer</button>
 </form>
-
 </dialog>
 
-
 <div class="toast" id="toast" role="alert" hidden></div>
-
 <div id="printArea" class="print-only"></div>
 
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-(function(){
-'use strict';
-
-// CONFIGURATION SUPABASE
-
+(function(){'use strict';
 const SB='https://olgrpycxudzuxtzjxoma.supabase.co';
-
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+const YEAR='2026-2027',LIMIT=25;
+const CLUBS=['INFORMATIQUE-ROBOTIQUE','CLAP','ANGLAIS','BIOCHIMIE','ARABE','KARATE','BASKETBALL','FOOTBALL','HANDBALL','ATHLETISME'];
+const SCHOOLS=['HIKMAH BOURGUIBA','HIKMAH GRAND MBAO','HIKMAH SICAP MBAO','HIKMAH PIKINE','HIKMAH CASTOR'];
+const CLASSES=[...[6,5,4,3].flatMap(n=>['A','B','C'].map(l=>n+'ème '+l)),'2nde S','2nde L','2nde STEG','1ère S2','1ère S1','1ère L2'];
 
-const YEAR='2026-2027';
-const LIMIT=25;
-
-const ADMIN_IDS=['AT21_0071','AT21_0072'];
-
-const CLUBS=[
- 'INFORMATIQUE-ROBOTIQUE',
- 'CLAP',
- 'ANGLAIS',
- 'BIOCHIMIE',
- 'ARABE',
- 'KARATE',
- 'BASKETBALL',
- 'FOOTBALL',
- 'HANDBALL',
- 'ATHLETISME'
-];
-
-const SCHOOLS=[
- 'HIKMAH BOURGUIBA',
- 'HIKMAH GRAND MBAO',
- 'HIKMAH SICAP MBAO',
- 'HIKMAH PIKINE',
- 'HIKMAH CASTOR'
-];
-
-const CLASSES=[
- ...[6,5,4,3].flatMap(n=>
-  ['A','B','C'].map(l=>n+'ème '+l)
- ),
- '2nde S',
- '2nde L',
- '2nde STEG',
- '1ère S2',
- '1ère S1',
- '1ère L2'
-];
-
-// OUTILS
-
-const $=id=>document.getElementById(id);
-
-const val=id=>$(id).value.trim();
-
-const esc=v=>String(v??'').replace(
- /[&<>"']/g,
- c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c])
-);
-
-const norm=v=>String(v??'')
- .normalize('NFD')
- .replace(/[\u0300-\u036f]/g,'')
- .toLowerCase()
- .replace(/[-_]/g,' ')
- .replace(/\s+/g,' ')
- .trim();
-
-const compare=(a,b)=>
- String(a??'').localeCompare(
-  String(b??''),
-  'fr',
-  {sensitivity:'base'}
- );
-
-const canonicalClub=v=>
- CLUBS.find(c=>norm(c)===norm(v))
- ||String(v||'Non renseigné');
-
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-_]/g,' ').replace(/\s+/g,' ').trim();
+const compare=(a,b)=>String(a??'').localeCompare(String(b??''),'fr',{sensitivity:'base'});
+const canonicalClub=v=>CLUBS.find(c=>norm(c)===norm(v))||String(v||'Non renseigné');
 function schoolName(v){
-
- const n=norm(v)
-  .replace(/^maison de la sagesse (de )?/,'')
-  .replace(/^hikmah /,'');
-
- return SCHOOLS.find(
-  s=>norm(s).replace(/^hikmah /,'')===n
- )||(n==='mbao'
-  ?'HIKMAH MBAO (ancien libellé)'
-  :String(v||'Non renseigné'));
+ const n=norm(v).replace(/^maison de la sagesse (de )?/,'').replace(/^hikmah /,'');
+ return SCHOOLS.find(s=>norm(s).replace(/^hikmah /,'')===n)||(n==='mbao'?'HIKMAH MBAO (ancien libellé)':String(v||'Non renseigné'));
 }
-
-const className=v=>
- CLASSES.find(c=>norm(c)===norm(v))
- ||String(v||'Non renseignée');
-
-const point=v=>
- Math.max(0,Math.min(100,Number(v)||0));
-
+const className=v=>CLASSES.find(c=>norm(c)===norm(v))||String(v||'Non renseignée');
+const point=v=>Math.max(0,Math.min(100,Number(v)||0));
 function status(s){
-
- if(
-  point(s.points)<=LIMIT||
-  norm(s.statut)==='exclu'
- )return 'excluded';
-
- return ['selectionne','actif','admis']
-  .includes(norm(s.statut))
-  ?'selected'
-  :'waiting';
+ if(point(s.points)<=LIMIT||norm(s.statut)==='exclu')return 'excluded';
+ return ['selectionne','actif','admis'].includes(norm(s.statut))?'selected':'waiting';
 }
-
-const labels={
- selected:'Sélectionné',
- waiting:'En attente',
- excluded:'Exclu'
-};
-
-let sb=null;
-let me=null;
-let admin=false;
-let students=[];
-let meetings=[];
-let school='all';
-let editing=null;
-let editPoints=100;
-let working=false;
-let refreshing=null;
-let epoch=0;
-let loaded=false;
-let meetingError='';
+const labels={selected:'Sélectionné',waiting:'En attente',excluded:'Exclu'};
+let sb=null,me=null,admin=false,students=[],meetings=[],school='all',editing=null,editPoints=100,working=false,refreshing=null,epoch=0,loaded=false,meetingError='';
 
 function toast(m,error=false){
-
- const t=$('toast');
-
- t.textContent=m;
- t.classList.toggle('error',error);
- t.hidden=false;
-
- clearTimeout(toast.timer);
-
- toast.timer=setTimeout(
-  ()=>t.hidden=true,
-  5000
- );
+ const t=$('toast');t.textContent=m;t.classList.toggle('error',error);t.hidden=false;
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,5000);
 }
-
-function loginMsg(m){
-
- const el=$('loginMessage');
-
- el.textContent=m;
- el.hidden=false;
-}
-
-function sync(m,error=false){
-
- $('syncStatus').textContent=m;
- $('syncStatus').classList.toggle('error',error);
-}
-
-function result(r){
-
- if(r.error)throw r.error;
-
- return r.data;
-}
-
+function loginMsg(m){const el=$('loginMessage');el.textContent=m;el.classList.add('error');el.hidden=false}
+function sync(m,error=false){$('syncStatus').textContent=m;$('syncStatus').classList.toggle('error',error)}
+function result(r){if(r.error)throw r.error;return r.data}
 async function one(q){
-
  const rows=result(await q.select('id'));
-
- if(!rows||rows.length!==1){
-
-  throw new Error(
-   'Modification non confirmée. Vérifiez les droits et actualisez.'
-  );
- }
-
+ if(!rows||rows.length!==1)throw new Error('Modification non confirmée : droits ou données modifiées. Actualisez.');
  return rows[0];
 }
-
 async function allRows(table){
-
  let rows=[];
-
  for(let i=0;;){
-
-  const r=await sb
-   .from(table)
-   .select('*',{count:'exact'})
-   .order('id',{ascending:true})
-   .range(i,i+199);
-
-  const p=result(r)||[];
-
+  const r=await sb.from(table).select('*',{count:'exact'}).order('id',{ascending:true}).range(i,i+199),p=result(r)||[];
   rows.push(...p);
-
-  if(
-   !p.length||
-   (r.count!=null
-    ?rows.length>=r.count
-    :p.length<200)
-  )return rows;
-
+  if(!p.length||(r.count!=null?rows.length>=r.count:p.length<200))return rows;
   i+=p.length;
  }
 }
-
 async function run(button,fn){
-
- if(working)return;
-
- working=true;
-
- if(button)button.disabled=true;
-
- try{
-
-  await fn();
-
- }catch(e){
-
-  toast(e.message||String(e),true);
-
- }finally{
-
-  working=false;
-
-  if(button)button.disabled=false;
- }
+ if(working)return;working=true;if(button)button.disabled=true;
+ try{await fn()}catch(e){toast(e.message||String(e),true)}
+ finally{working=false;if(button)button.disabled=false}
 }
-
-
-// CONNEXION UNIQUEMENT PAR ID
 
 function resetUI(){
-
- epoch++;
-
- $('search').value='';
- $('statusFilter').value='all';
-
- $('clubFilter').replaceChildren();
- $('classFilter').replaceChildren();
-
- me=null;
- admin=false;
- students=[];
- meetings=[];
- school='all';
- editing=null;
- loaded=false;
- meetingError='';
-
- $('studentGrid').replaceChildren();
- $('stats').replaceChildren();
- $('meetingList').replaceChildren();
- $('printArea').replaceChildren();
-
- $('adminBtn').hidden=true;
- $('meetingForm').hidden=true;
-
- $('app').hidden=true;
- $('loginPage').hidden=false;
-
- $('memberId').value='';
-
- for(const id of ['editDialog','meetingDialog']){
-
-  if($(id).open)$(id).close();
- }
+ epoch++;$('search').value='';$('statusFilter').value='all';$('clubFilter').replaceChildren();$('classFilter').replaceChildren();
+ me=null;admin=false;students=[];meetings=[];school='all';editing=null;loaded=false;meetingError='';
+ $('studentGrid').replaceChildren();$('stats').replaceChildren();$('meetingList').replaceChildren();$('printArea').replaceChildren();
+ $('adminBtn').hidden=true;$('app').hidden=true;$('loginPage').hidden=false;$('password').value='';
+ for(const id of ['editDialog','meetingDialog'])if($(id).open)$(id).close();
 }
 
-async function profile(p){
+async function profile(user,expectedId=''){
+ const p=result(await sb.from('hikmah_responsables')
+ .select('id,identifiant,nom,prenom,fonction,club,administration,actif')
+ .eq('auth_user_id',user.id).maybeSingle());
 
- if(!p||p.actif!==true){
-
-  throw new Error(
-   'Identifiant introuvable ou compte inactif.'
-  );
- }
+ if(!p||p.actif!==true)throw new Error('Ce compte ne possède pas de profil HIKMAH actif. Contactez la direction.');
+ if(expectedId&&p.identifiant!==expectedId)throw new Error('Cet identifiant ne correspond pas au compte connecté.');
 
  me=p;
+ admin=p.administration===true&&['AT21_0071','AT21_0072'].includes(p.identifiant);
 
- admin=
-  p.administration===true&&
-  ADMIN_IDS.includes(p.identifiant);
-
- $('profileName').textContent=
-  (p.prenom||'')+' '+(p.nom||'');
-
- $('profileRole').textContent=
-  (p.fonction||'Membre')+
-  (p.club?' · '+p.club:'');
-
- $('initials').textContent=
-  ((p.prenom||'')[0]||'')+
-  ((p.nom||'')[0]||'');
-
- $('welcome').textContent=
-  'Bonjour, '+(p.prenom||'membre');
-
- $('scope').textContent=
-  admin
-  ?'Tous les clubs et établissements'
-  :p.club
-  ?'Responsable · '+canonicalClub(p.club)
-  :'Espace membre · réunions';
-
- $('adminBtn').hidden=!admin;
-
- $('meetingForm').hidden=!admin;
-
- $('loginPage').hidden=true;
- $('app').hidden=false;
- $('loginMessage').hidden=true;
-
- clock();
-
- await refresh(true);
+ $('profileName').textContent=p.prenom+' '+p.nom;
+ $('profileRole').textContent=p.fonction+(p.club?' · '+p.club:'');
+ $('initials').textContent=((p.prenom||'')[0]||'')+((p.nom||'')[0]||'');
+ $('welcome').textContent='Bonjour, '+p.prenom;
+ $('scope').textContent=admin?'Tous les clubs et établissements':p.club?'Responsable · '+canonicalClub(p.club):'Espace membre · réunions';
+ $('adminBtn').hidden=!admin;$('meetingForm').hidden=!admin;
+ $('loginPage').hidden=true;$('app').hidden=false;$('loginMessage').hidden=true;$('password').value='';
+ clock();await refresh(true);
 }
 
 $('loginForm').onsubmit=async e=>{
-
  e.preventDefault();
-
- if(!sb){
-
-  return loginMsg(
-   'Supabase non chargé. Vérifiez votre connexion.'
-  );
- }
-
- const id=val('memberId');
-
- if(!id){
-
-  return loginMsg(
-   'Veuillez saisir votre identifiant.'
-  );
- }
-
- const b=$('loginBtn');
-
- b.disabled=true;
-
- $('loginMessage').hidden=true;
-
+ if(!sb)return loginMsg('Supabase non chargé.');
+ const b=$('loginBtn');b.disabled=true;$('loginMessage').hidden=true;
  try{
-
-  const p=result(
-   await sb
-    .from('hikmah_responsables')
-    .select(
-     'id,identifiant,nom,prenom,fonction,club,administration,actif'
-    )
-    .eq('identifiant',id)
-    .eq('actif',true)
-    .maybeSingle()
-  );
-
-  if(!p){
-
-   throw new Error(
-    'Identifiant introuvable ou compte inactif.'
-   );
-  }
-
-  await profile(p);
-
+  const {user}=result(await sb.auth.signInWithPassword({email:val('email'),password:$('password').value}));
+  if(!user)throw new Error('Connexion impossible.');
+  await profile(user,val('memberId'));
  }catch(x){
-
-  resetUI();
-
-  loginMsg(x.message||String(x));
-
- }finally{
-
-  b.disabled=false;
- }
+  await sb.auth.signOut({scope:'local'}).catch(()=>{});
+  resetUI();loginMsg(x.message||String(x));
+ }finally{b.disabled=false}
 };
 
-$('logoutBtn').onclick=()=>{
-
- if(working)return;
-
- if(!confirm('Se déconnecter ?'))return;
-
- resetUI();
-
- $('loginMessage').hidden=true;
+$('logoutBtn').onclick=async()=>{
+ if(working||!confirm('Se déconnecter ?'))return;
+ try{result(await sb.auth.signOut({scope:'local'}));resetUI()}
+ catch(e){toast(e.message,true)}
 };
-
-
-// FILTRES
 
 function setOptions(id,values,first){
-
- const el=$(id);
-
- const old=el.value;
-
- el.innerHTML=
-  '<option value="all">'+esc(first)+'</option>'+
-  values.map(x=>
-   '<option value="'+esc(x)+'">'+esc(x)+'</option>'
-  ).join('');
-
- if([...el.options].some(o=>o.value===old)){
-
-  el.value=old;
- }
+ const el=$(id),old=el.value;
+ el.innerHTML='<option value="all">'+esc(first)+'</option>'+values.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ if([...el.options].some(o=>o.value===old))el.value=old;
 }
 
 function fillFilters(){
-
- const c=admin
-  ?[...new Set([
-    ...CLUBS,
-    ...students.map(s=>canonicalClub(s.club))
-   ])]
-  :me.club
-  ?[canonicalClub(me.club)]
-  :[];
-
- setOptions('clubFilter',c,'Tous mes clubs');
-
- $('clubFilter').disabled=!admin;
-
- setOptions(
-  'classFilter',
-  [...new Set([
-   ...CLASSES,
-   ...students.map(s=>className(s.classe))
-  ])],
-  'Toutes les classes'
- );
-
- const schools=[...new Set([
-  ...SCHOOLS,
-  ...students.map(s=>schoolName(s.ecole))
- ])];
-
- if(
-  school!=='all'&&
-  !schools.includes(school)
- )school='all';
-
- $('schools').innerHTML=[
-  ['all','Tous les établissements'],
-  ...schools.map(x=>[x,x])
- ].map(([k,l])=>
-  '<button class="tab '+
-  (k===school?'on':'')+
-  '" data-school="'+esc(k)+'">'+
-  esc(l)+'</button>'
- ).join('');
+ const c=admin?[...new Set([...CLUBS,...students.map(s=>canonicalClub(s.club))])]:me.club?[canonicalClub(me.club)]:[];
+ setOptions('clubFilter',c,'Tous mes clubs');$('clubFilter').disabled=!admin;
+ setOptions('classFilter',[...new Set([...CLASSES,...students.map(s=>className(s.classe))])],'Toutes les classes');
+ const schools=[...new Set([...SCHOOLS,...students.map(s=>schoolName(s.ecole))])];
+ if(school!=='all'&&!schools.includes(school))school='all';
+ $('schools').innerHTML=[['all','Tous les établissements'],...schools.map(x=>[x,x])].map(([k,l])=>'<button class="tab '+(k===school?'on':'')+'" data-school="'+esc(k)+'">'+esc(l)+'</button>').join('');
 }
 
 function filtered(){
-
- const q=norm(val('search'));
- const c=val('clubFilter');
- const cl=val('classFilter');
- const st=val('statusFilter');
-
+ const q=norm(val('search')),c=val('clubFilter'),cl=val('classFilter'),st=val('statusFilter');
  return students.filter(s=>
-
   (school==='all'||schoolName(s.ecole)===school)&&
-
   (c==='all'||canonicalClub(s.club)===c)&&
-
   (cl==='all'||className(s.classe)===cl)&&
-
   (st==='all'||status(s)===st)&&
-
-  (!q||norm([
-   s.nom,
-   s.prenom,
-   s.classe,
-   s.club,
-   s.ecole,
-   schoolName(s.ecole)
-  ].join(' ')).includes(q))
-
- ).sort((a,b)=>
-  compare(a.nom,b.nom)||
-  compare(a.prenom,b.prenom)
- );
+  (!q||norm([s.nom,s.prenom,s.classe,s.club,s.ecole,schoolName(s.ecole)].join(' ')).includes(q))
+ ).sort((a,b)=>compare(a.nom,b.nom)||compare(a.prenom,b.prenom));
 }
 
-const empty=(icon,m)=>
- '<div class="empty"><i class="fas '+
- icon+'"></i>'+esc(m)+'</div>';
-
-
-// STATISTIQUES
+const empty=(icon,m)=>'<div class="empty"><i class="fas '+icon+'"></i>'+esc(m)+'</div>';
 
 function render(){
-
  if(!me)return;
-
  const rows=filtered();
-
- $('listTitle').textContent=
-  rows.length+' élève'+
-  (rows.length>1?'s':'')+
-  (school==='all'?'':' · '+school);
-
- const n=s=>
-  rows.filter(x=>status(x)===s).length;
+ $('listTitle').textContent=rows.length+' élève'+(rows.length>1?'s':'')+(school==='all'?'':' · '+school);
+ const n=s=>rows.filter(x=>status(x)===s).length;
 
  $('stats').innerHTML=[
-
   ['fa-users',rows.length,'Élèves'],
   ['fa-circle-check',n('selected'),'Sélectionnés'],
   ['fa-hourglass-half',n('waiting'),'En attente'],
   ['fa-user-slash',n('excluded'),'Exclus']
+ ].map(([i,n,l])=>'<div class="stat"><i class="fas '+i+'"></i><div><b class="big">'+(loaded?n:'—')+'</b><small>'+l+'</small></div></div>').join('');
 
- ].map(([i,n,l])=>
-
-  '<div class="stat">'+
-  '<i class="fas '+i+'"></i>'+
-  '<div><b class="big">'+
-  (loaded?n:'—')+
-  '</b><small>'+l+'</small></div></div>'
-
- ).join('');
-
- $('studentGrid').innerHTML=
-
-  !loaded
-
-  ?empty(
-   'fa-triangle-exclamation',
-   'Données indisponibles. Actualisez le tableau.'
-  )
-
-  :rows.length
-
-  ?rows.map(card).join('')
-
-  :empty(
-   'fa-user-graduate',
-   'Aucun élève dans cette sélection.'
-  );
+ $('studentGrid').innerHTML=!loaded?empty('fa-triangle-exclamation','Données indisponibles. Actualisez le tableau.'):rows.length?rows.map(card).join(''):empty('fa-user-graduate','Aucun élève dans cette sélection.');
 }
-
-
-// CARTE ÉLÈVE
 
 function card(s){
+ const st=status(s),cls=st==='excluded'?'bad':st==='waiting'?'wait':'',p=point(s.points),pc=p<=LIMIT?'bad':p<=50?'wait':'';
+ const initial=((s.prenom||'')[0]||'')+((s.nom||'')[0]||'');
 
- const st=status(s);
-
- const cls=
-  st==='excluded'
-  ?'bad'
-  :st==='waiting'
-  ?'wait'
-  :'';
-
- const p=point(s.points);
-
- const pc=
-  p<=LIMIT
-  ?'bad'
-  :p<=50
-  ?'wait'
-  :'';
-
- const initial=
-  ((s.prenom||'')[0]||'')+
-  ((s.nom||'')[0]||'');
-
- return `
- <article class="card ${cls}">
-
- <div class="row between">
-
- <div class="avatar">
- ${esc(initial.toUpperCase())}
- </div>
-
- <span class="tag ${cls}">
- ${labels[st]}
- </span>
-
- </div>
-
+ return `<article class="card ${cls}">
+ <div class="row between"><div class="avatar">${esc(initial.toUpperCase())}</div><span class="tag ${cls}">${labels[st]}</span></div>
  <h3>${esc(s.prenom)} ${esc(s.nom)}</h3>
-
  <small>${esc(canonicalClub(s.club))}</small>
-
  <div class="meta">
-
- <div>
- <small>Établissement</small>
- <b>${esc(schoolName(s.ecole))}</b>
+ <div><small>Établissement</small><b>${esc(schoolName(s.ecole))}</b></div>
+ <div><small>Classe</small><b>${esc(className(s.classe))}</b></div>
+ <div><small>Absences</small><b>${esc(s.absences??0)}</b></div>
+ <div><small>Mandat</small><b>${esc(s.mandat||'Non renseigné')}</b></div>
  </div>
-
- <div>
- <small>Classe</small>
- <b>${esc(className(s.classe))}</b>
- </div>
-
- <div>
- <small>Absences</small>
- <b>${esc(s.absences??0)}</b>
- </div>
-
- <div>
- <small>Mandat</small>
- <b>${esc(s.mandat||'Non renseigné')}</b>
- </div>
-
- </div>
-
- <div class="points">
-
- <div class="row between">
-
- <small>Points</small>
- <b>${p}/100</b>
-
- </div>
-
- <div class="bar ${pc}">
- <span style="width:${p}%"></span>
- </div>
-
- </div>
-
+ <div class="points"><div class="row between"><small>Points</small><b>${p}/100</b></div><div class="bar ${pc}"><span style="width:${p}%"></span></div></div>
  <div class="actions">
-
- <button class="btn mini"
- data-edit="${esc(s.id)}">
-
- <i class="fas fa-pen"></i>
- Modifier
-
- </button>
-
- <button class="btn danger mini"
- data-delete="${esc(s.id)}">
-
- <i class="fas fa-trash"></i>
- Supprimer
-
- </button>
-
- </div>
-
- </article>`;
+ <button class="btn mini" data-edit="${esc(s.id)}"><i class="fas fa-pen"></i> Modifier</button>
+ <button class="btn danger mini" data-delete="${esc(s.id)}"><i class="fas fa-trash"></i> Supprimer</button>
+ </div></article>`;
 }
 
-
-// SYNCHRONISATION SUPABASE
-
 async function refresh(force=false){
-
  if(!me)return;
+ if(refreshing){if(!force)return refreshing;await refreshing;return refresh()}
+ const ticket=epoch;sync('Actualisation…');
+ refreshing=(async()=>{try{
+  const [a,b]=await Promise.allSettled([
+   allRows('hikmah_eleves'),
+   sb.from('hikmah_reunions').select('*').order('date_reunion',{ascending:true}).order('heure_debut',{ascending:true})
+  ]);
+  if(ticket!==epoch||!me)return;
 
- if(refreshing){
+  if(a.status==='fulfilled'){
+   students=a.value.filter(s=>admin||(me.club&&norm(s.club)===norm(me.club)));loaded=true;
+  }else{students=[];loaded=false}
 
-  if(!force)return refreshing;
-
-  await refreshing;
-
-  if(!me)return;
-
-  return refresh();
- }
-
- const ticket=epoch;
-
- sync('Actualisation…');
-
- refreshing=(async()=>{
-
-  try{
-
-   const [a,b]=await Promise.allSettled([
-
-    allRows('hikmah_eleves'),
-
-    sb.from('hikmah_reunions')
-     .select('*')
-     .order('date_reunion',{ascending:true})
-     .order('heure_debut',{ascending:true})
-
-   ]);
-
-   if(ticket!==epoch||!me)return;
-
-   if(a.status==='fulfilled'){
-
-    students=a.value.filter(s=>
-
-     admin||
-     (
-      me.club&&
-      norm(s.club)===norm(me.club)
-     )
-    );
-
-    loaded=true;
-
-   }else{
-
-    students=[];
-    loaded=false;
-   }
-
-   if(
-    b.status==='fulfilled'&&
-    !b.value.error
-   ){
-
-    meetings=b.value.data||[];
-    meetingError='';
-
-   }else{
-
-    meetings=[];
-
-    meetingError=
-     b.status==='rejected'
-     ?b.reason.message||String(b.reason)
-     :b.value.error.message;
-   }
-
-   fillFilters();
-
-   render();
-
-   renderMeetings();
-
-   const errors=[
-
-    a.status==='rejected'
-    ?'Élèves : '+
-     (a.reason.message||String(a.reason))
-    :'',
-
-    meetingError
-    ?'Réunions : '+meetingError
-    :''
-
-   ].filter(Boolean);
-
-   sync(
-
-    errors.length
-
-    ?errors.join(' · ')
-
-    :'Synchronisé · '+
-     new Date().toLocaleTimeString(
-      'fr-FR',
-      {
-       timeZone:'Africa/Dakar',
-       hour:'2-digit',
-       minute:'2-digit'
-      }
-     ),
-
-    !!errors.length
-   );
-
-  }catch(e){
-
-   if(ticket===epoch){
-
-    sync(e.message||String(e),true);
-   }
+  if(b.status==='fulfilled'&&!b.value.error){
+   meetings=b.value.data||[];meetingError='';
+  }else{
+   meetings=[];meetingError=b.status==='rejected'?(b.reason.message||String(b.reason)):b.value.error.message;
   }
 
- })();
+  fillFilters();render();renderMeetings();
 
- try{
+  const errors=[
+   a.status==='rejected'?'Élèves : '+(a.reason.message||String(a.reason)):'',
+   meetingError?'Réunions : '+meetingError:''
+  ].filter(Boolean);
 
-  await refreshing;
-
- }finally{
-
-  refreshing=null;
- }
+  sync(errors.length?errors.join(' · '):'Synchronisé · '+new Date().toLocaleTimeString('fr-FR',{timeZone:'Africa/Dakar',hour:'2-digit',minute:'2-digit'}),!!errors.length);
+ }catch(e){if(ticket===epoch)sync(e.message||String(e),true)}})();
+ try{await refreshing}finally{refreshing=null}
 }
 
 $('schools').onclick=e=>{
-
- const b=e.target.closest('[data-school]');
-
- if(!b)return;
-
- school=b.dataset.school;
-
- fillFilters();
-
- render();
+ const b=e.target.closest('[data-school]');if(!b)return;
+ school=b.dataset.school;fillFilters();render();
 };
-
-[
- 'clubFilter',
- 'classFilter',
- 'statusFilter'
-].forEach(id=>{
-
- $(id).onchange=render;
-});
-
+['clubFilter','classFilter','statusFilter'].forEach(id=>$(id).onchange=render);
 $('search').oninput=render;
-
 $('refreshBtn').onclick=()=>refresh();
 
-
-// MODIFICATION DES ÉLÈVES
-
 function openEdit(id){
-
- const s=students.find(
-  x=>String(x.id)===String(id)
- );
-
- if(!s)return;
-
- editing={...s};
-
- editPoints=point(s.points);
-
- $('editName').textContent=
-  s.prenom+' '+s.nom;
-
+ const s=students.find(x=>String(x.id)===String(id));if(!s)return;
+ editing={...s};editPoints=point(s.points);
+ $('editName').textContent=s.prenom+' '+s.nom;
  $('editPoints').textContent=editPoints;
-
  $('editAbsences').value=s.absences??0;
-
  $('editStatus').value=labels[status(s)];
-
  $('editDialog').showModal();
 }
 
 document.addEventListener('click',e=>{
-
- const x=e.target.closest(
-  '[data-delta],[data-close],[data-edit],[data-delete],[data-meeting-status]'
- );
-
- if(!x)return;
-
+ const x=e.target.closest('[data-delta],[data-close],[data-edit],[data-delete],[data-meeting-status]');if(!x)return;
  if(x.dataset.delta){
-
-  editPoints=point(
-   editPoints+Number(x.dataset.delta)
-  );
-
+  editPoints=point(editPoints+Number(x.dataset.delta));
   $('editPoints').textContent=editPoints;
-
-  if(editPoints<=LIMIT){
-
-   $('editStatus').value='Exclu';
-  }
-
+  if(editPoints<=LIMIT)$('editStatus').value='Exclu';
  }else if(x.dataset.close){
-
-  if(!working){
-
-   $(x.dataset.close).close();
-  }
-
- }else if(x.dataset.edit){
-
-  openEdit(x.dataset.edit);
-
- }else if(x.dataset.delete){
-
-  removeStudent(x.dataset.delete,x);
-
- }else if(x.dataset.meetingStatus){
-
-  changeMeeting(
-   x.dataset.id,
-   x.dataset.meetingStatus,
-   x
-  );
- }
+  if(!working)$(x.dataset.close).close();
+ }else if(x.dataset.edit)openEdit(x.dataset.edit);
+ else if(x.dataset.delete)removeStudent(x.dataset.delete,x);
+ else if(x.dataset.meetingStatus)changeMeeting(x.dataset.id,x.dataset.meetingStatus,x);
 });
 
 $('editForm').onsubmit=e=>{
-
- e.preventDefault();
-
- if(!editing)return;
-
- const s=editing;
-
- const a=Number(val('editAbsences'));
-
- const st=editPoints<=LIMIT
-  ?'Exclu'
-  :val('editStatus');
-
- if(
-  !val('editAbsences')||
-  !Number.isInteger(a)||
-  a<0
- ){
-
-  return toast(
-   'Nombre d’absences invalide.',
-   true
-  );
- }
+ e.preventDefault();if(!editing)return;
+ const s=editing,a=Number(val('editAbsences')),st=editPoints<=LIMIT?'Exclu':val('editStatus');
+ if(!val('editAbsences')||!Number.isInteger(a)||a<0)return toast('Nombre d’absences invalide.',true);
 
  run($('saveBtn'),async()=>{
-
-  let q=sb.from('hikmah_eleves')
-
-   .update({
-
-    points:editPoints,
-    absences:a,
-    statut:st
-
-   })
-
-   .eq('id',s.id);
-
-  for(const k of [
-   'points',
-   'absences',
-   'statut'
-  ]){
-
-   q=s[k]==null
-
-    ?q.is(k,null)
-
-    :q.eq(k,s[k]);
-  }
-
+  let q=sb.from('hikmah_eleves').update({points:editPoints,absences:a,statut:st}).eq('id',s.id);
+  for(const k of ['points','absences','statut'])q=s[k]==null?q.is(k,null):q.eq(k,s[k]);
   await one(q);
-
-  $('editDialog').close();
-
-  editing=null;
-
-  toast('Élève mis à jour.');
-
-  await refresh(true);
+  $('editDialog').close();editing=null;
+  toast('Élève mis à jour.');await refresh(true);
  });
 };
 
-
-// SUPPRESSION
-
 async function removeStudent(id,b){
-
- const s=students.find(
-  x=>String(x.id)===String(id)
- );
-
- if(!s)return;
-
- if(!confirm(
-  'Supprimer définitivement '+
-  s.prenom+' '+s.nom+' ?'
- ))return;
-
+ const s=students.find(x=>String(x.id)===String(id));
+ if(!s||!confirm('Supprimer définitivement '+s.prenom+' '+s.nom+' ?'))return;
  await run(b,async()=>{
-
-  await one(
-
-   sb.from('hikmah_eleves')
-    .delete()
-    .eq('id',s.id)
-
-  );
-
-  toast('Élève supprimé.');
-
-  await refresh(true);
+  await one(sb.from('hikmah_eleves').delete().eq('id',s.id));
+  toast('Élève supprimé.');await refresh(true);
  });
 }
 
-
-// EXPORT PDF
-
 function printList(){
+ if(!loaded)return toast('Actualisez les données avant l’export.',true);
+ const rows=filtered();if(!rows.length)return toast('Aucun élève à exporter.',true);
 
- if(!loaded){
-
-  return toast(
-   'Actualisez les données avant l’export.',
-   true
-  );
- }
-
- const rows=filtered();
-
- if(!rows.length){
-
-  return toast(
-   'Aucun élève à exporter.',
-   true
-  );
- }
-
- $('printArea').innerHTML=
-
-  '<h1>HIKMAH’S CLUB</h1>'+
-
-  '<p>Liste des élèves · '+YEAR+
-
-  ' · '+esc(
-   school==='all'
-   ?'Tous les établissements'
-   :school
-  )+
-
-  ' · '+esc(
-   val('clubFilter')==='all'
-   ?'Tous les clubs autorisés'
-   :val('clubFilter')
-  )+'</p>'+
-
-  '<p>'+rows.length+' élèves · '+
-
-  esc(new Date().toLocaleDateString(
-   'fr-FR',
-   {timeZone:'Africa/Dakar'}
-  ))+'</p>'+
-
-  '<table><thead><tr>'+
-
-  '<th>Nom</th>'+
-  '<th>Prénom</th>'+
-  '<th>Classe</th>'+
-  '<th>École</th>'+
-  '<th>Club</th>'+
-  '<th>Points</th>'+
-  '<th>Abs.</th>'+
-  '<th>Statut</th>'+
-
-  '</tr></thead><tbody>'+
-
-  rows.map(s=>
-
-   '<tr>'+[
-
-    s.nom,
-    s.prenom,
-    className(s.classe),
-    schoolName(s.ecole),
-    canonicalClub(s.club),
-    point(s.points),
-    s.absences??0,
-    labels[status(s)]
-
-   ].map(v=>
-    '<td>'+esc(v)+'</td>'
-   ).join('')+'</tr>'
-
-  ).join('')+
-
-  '</tbody></table>';
+ $('printArea').innerHTML='<h1>HIKMAH’S CLUB</h1>'+
+ '<p>Liste des élèves · '+YEAR+' · '+esc(school==='all'?'Tous les établissements':school)+' · '+esc(val('clubFilter')==='all'?'Tous les clubs autorisés':val('clubFilter'))+'</p>'+
+ '<p>'+rows.length+' élèves · '+esc(new Date().toLocaleDateString('fr-FR',{timeZone:'Africa/Dakar'}))+'</p>'+
+ '<table><thead><tr><th>Nom</th><th>Prénom</th><th>Classe</th><th>École</th><th>Club</th><th>Points</th><th>Abs.</th><th>Statut</th></tr></thead><tbody>'+
+ rows.map(s=>'<tr>'+[
+  s.nom,s.prenom,className(s.classe),schoolName(s.ecole),canonicalClub(s.club),
+  point(s.points),s.absences??0,labels[status(s)]
+ ].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+
+ '</tbody></table>';
 
  window.print();
 }
-
 $('pdfBtn').onclick=printList;
-
-window.addEventListener('afterprint',()=>{
-
- $('printArea').replaceChildren();
-});
-
-
-// RÉUNIONS
+window.addEventListener('afterprint',()=>$('printArea').replaceChildren());
 
 function meetingState(r){
+ if(r.statut==='annulee')return ['Annulée','bad'];
+ if(r.statut==='terminee')return ['Terminée',''];
 
- if(r.statut==='annulee'){
-
-  return ['Annulée','bad'];
- }
-
- if(r.statut==='terminee'){
-
-  return ['Terminée',''];
- }
-
- const start=Date.parse(
-  r.date_reunion+'T'+r.heure_debut+'Z'
- );
-
- const end=r.heure_fin
-
-  ?Date.parse(
-   r.date_reunion+'T'+r.heure_fin+'Z'
-  )
-
-  :Infinity;
-
+ const start=Date.parse(r.date_reunion+'T'+r.heure_debut+'Z');
+ const end=r.heure_fin?Date.parse(r.date_reunion+'T'+r.heure_fin+'Z'):Infinity;
  const now=Date.now();
 
- if(now>=end){
-
-  return ['Terminée',''];
- }
-
- if(now>=start){
-
-  return ['En cours',''];
- }
-
+ if(now>=end)return ['Terminée',''];
+ if(now>=start)return ['En cours',''];
  return ['Programmée','wait'];
 }
 
 function renderMeetings(){
-
  if(!me)return;
+ const live=meetings.filter(r=>meetingState(r)[0]==='En cours').length;
+ $('meetingCount').textContent=live?'· '+live+' en cours':'';
 
- const live=meetings.filter(
+ $('meetingList').innerHTML=meetingError?empty('fa-triangle-exclamation',meetingError):meetings.length?meetings.map(r=>{
+  const [l,c]=meetingState(r);
+  const date=r.date_reunion?new Date(r.date_reunion+'T00:00:00Z').toLocaleDateString('fr-FR',{timeZone:'Africa/Dakar'}):'—';
 
-  r=>meetingState(r)[0]==='En cours'
-
- ).length;
-
- $('meetingCount').textContent=
-
-  live?'· '+live+' en cours':'';
-
- $('meetingList').innerHTML=
-
-  meetingError
-
-  ?empty('fa-triangle-exclamation',meetingError)
-
-  :meetings.length
-
-  ?meetings.map(r=>{
-
-   const [l,c]=meetingState(r);
-
-   const date=r.date_reunion
-
-    ?new Date(
-     r.date_reunion+'T00:00:00Z'
-    ).toLocaleDateString(
-     'fr-FR',
-     {timeZone:'Africa/Dakar'}
-    )
-
-    :'—';
-
-   return `
-
-   <div class="meeting">
-
-   <div class="row between">
-
-   <b>${esc(r.titre)}</b>
-
-   <span class="tag ${c}">
-   ${l}
-   </span>
-
-   </div>
-
-   <small>
-
-   ${esc(date)} ·
-
-   ${esc(String(r.heure_debut||'').slice(0,5))}
-
-   –
-
-   ${esc(String(r.heure_fin||'').slice(0,5))}
-
-   </small>
-
-   <p>${esc(r.description||'')}</p>
-
-   ${
-    admin&&
-    !['Terminée','Annulée'].includes(l)
-
-    ?'<div class="row">'+
-
-    '<button class="btn ghost mini" '+
-    'data-id="'+esc(r.id)+'" '+
-    'data-meeting-status="terminee">'+
-    'Terminer</button>'+
-
-    '<button class="btn danger mini" '+
-    'data-id="'+esc(r.id)+'" '+
-    'data-meeting-status="annulee">'+
-    'Annuler</button></div>'
-
-    :''
-   }
-
-   </div>`;
-  }).join('')
-
-  :empty(
-   'fa-calendar',
-   'Aucune réunion programmée.'
-  );
+  return `<div class="meeting">
+  <div class="row between"><b>${esc(r.titre)}</b><span class="tag ${c}">${l}</span></div>
+  <small>${esc(date)} · ${esc(String(r.heure_debut||'').slice(0,5))} – ${esc(String(r.heure_fin||'').slice(0,5))}</small>
+  <p>${esc(r.description||'')}</p>
+  ${admin&&!['Terminée','Annulée'].includes(l)?
+  '<div class="row"><button class="btn ghost mini" data-id="'+esc(r.id)+'" data-meeting-status="terminee">Terminer</button><button class="btn danger mini" data-id="'+esc(r.id)+'" data-meeting-status="annulee">Annuler</button></div>':''}
+  </div>`;
+ }).join(''):empty('fa-calendar','Aucune réunion programmée.');
 }
 
 $('meetBtn').onclick=()=>{
-
- $('meetingDialog').showModal();
-
- renderMeetings();
-
- refresh();
+ $('meetingDialog').showModal();renderMeetings();refresh();
 };
 
 $('meetingForm').onsubmit=e=>{
-
- e.preventDefault();
-
- if(!admin)return;
-
- const d=val('meetingDate');
-
- const start=val('meetingStart');
-
- const end=val('meetingEnd');
-
- if(
-  !d||
-  !start||
-  !end||
-  end<=start||
-  !val('meetingTitle')
- ){
-
-  return toast(
-   'Vérifiez le titre et les horaires.',
-   true
-  );
- }
+ e.preventDefault();if(!admin)return;
+ const d=val('meetingDate'),start=val('meetingStart'),end=val('meetingEnd');
+ if(!d||!start||!end||end<=start||!val('meetingTitle'))return toast('Vérifiez le titre et les horaires.',true);
 
  run($('meetingSave'),async()=>{
-
-  await one(
-
-   sb.from('hikmah_reunions').insert({
-
-    titre:val('meetingTitle'),
-
-    description:val('meetingDesc'),
-
-    date_reunion:d,
-
-    heure_debut:start,
-
-    heure_fin:end,
-
-    statut:'programmee'
-
-   })
-
-  );
-
-  $('meetingForm').reset();
-
-  toast('Réunion programmée.');
-
-  await refresh(true);
+  await one(sb.from('hikmah_reunions').insert({
+   titre:val('meetingTitle'),
+   description:val('meetingDesc'),
+   date_reunion:d,
+   heure_debut:start,
+   heure_fin:end,
+   statut:'programmee'
+  }));
+  $('meetingForm').reset();toast('Réunion programmée.');await refresh(true);
  });
 };
 
 async function changeMeeting(id,st,b){
-
- if(
-  !admin||
-  !['terminee','annulee'].includes(st)||
-  !confirm('Confirmer cette décision ?')
- )return;
-
+ if(!admin||!['terminee','annulee'].includes(st)||!confirm('Confirmer cette décision ?'))return;
  await run(b,async()=>{
-
-  await one(
-
-   sb.from('hikmah_reunions')
-    .update({statut:st})
-    .eq('id',id)
-
-  );
-
-  toast('Réunion mise à jour.');
-
-  await refresh(true);
+  await one(sb.from('hikmah_reunions').update({statut:st}).eq('id',id));
+  toast('Réunion mise à jour.');await refresh(true);
  });
 }
 
-
-// HORLOGE DU SÉNÉGAL
-
 function clock(){
-
  const d=new Date();
-
- $('clock').innerHTML=
-
-  '<b>'+
-
-  d.toLocaleTimeString(
-
-   'fr-FR',
-
-   {
-    timeZone:'Africa/Dakar',
-    hour:'2-digit',
-    minute:'2-digit'
-   }
-
-  )+
-
-  '</b>'+
-
-  d.toLocaleDateString(
-
-   'fr-FR',
-
-   {
-    timeZone:'Africa/Dakar',
-    weekday:'long',
-    day:'numeric',
-    month:'long'
-   }
-  );
+ $('clock').innerHTML='<b>'+d.toLocaleTimeString('fr-FR',{timeZone:'Africa/Dakar',hour:'2-digit',minute:'2-digit'})+'</b>'+
+ d.toLocaleDateString('fr-FR',{timeZone:'Africa/Dakar',weekday:'long',day:'numeric',month:'long'});
 }
 
-
-// INITIALISATION
-
-function init(){
-
+async function init(){
  if(!window.supabase){
-
   $('loginBtn').disabled=true;
-
-  return loginMsg(
-   'Impossible de charger Supabase.'
-  );
+  return loginMsg('Impossible de charger Supabase. Vérifiez votre connexion.');
  }
-
  try{
-
-  sb=window.supabase.createClient(
-
-   SB,
-
-   KEY,
-
-   {
-    auth:{
-     persistSession:false,
-     autoRefreshToken:false,
-     detectSessionInUrl:false,
-     storageKey:'hikmah-dashboard-id-only'
-    }
-   }
-
-  );
-
+  sb=window.supabase.createClient(SB,KEY,{auth:{storageKey:'hikmah-auth-v1'}});
+  const d=result(await sb.auth.getSession());
+  if(d.session)await profile(d.session.user);
  }catch(e){
-
-  $('loginBtn').disabled=true;
-
-  loginMsg(e.message||String(e));
+  if(sb)await sb.auth.signOut({scope:'local'}).catch(()=>{});
+  resetUI();loginMsg(e.message||String(e));
  }
 }
 
 setInterval(()=>{
-
- if(me){
-
-  clock();
-
-  if(
-   !document.hidden&&
-   !working
-  ){
-
-   refresh();
-  }
- }
-
+ if(me){clock();if(!document.hidden&&!working)refresh()}
 },30000);
 
 init();
-
 })();
 </script>
-
 </body>
 </html>
