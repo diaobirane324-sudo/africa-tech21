@@ -94,9 +94,11 @@ dialog::backdrop{background:#052a1e90;backdrop-filter:blur(3px)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:14px 20px;background:var(--forest);color:white;border-radius:12px;z-index:3000;max-width:90vw;box-shadow:0 10px 35px #0003}
 #toast.error{background:#991b1b}
 #login{min-height:100vh;display:grid;place-items:center;padding:20px}
-#login .panel{max-width:480px;text-align:center}
+#login .panel{max-width:480px;width:100%;text-align:center}
 #login i{font-size:45px;color:var(--green);margin-bottom:18px}
 #login p{line-height:1.8;margin:15px 0}
+#loginForm{display:grid;gap:12px;margin-top:20px}
+#loginForm input{text-align:center;font-weight:800;letter-spacing:1px}
 .voice{position:fixed;right:20px;bottom:20px;z-index:1000;width:60px;height:60px;border:0;border-radius:50%;color:white;background:var(--green);font-size:23px;box-shadow:0 8px 30px #15734750}
 .voicepanel{position:fixed;right:20px;bottom:95px;width:min(370px,92vw);max-height:75vh;overflow:auto;z-index:1000}
 #voiceText{line-height:1.7;margin:14px 0;white-space:pre-wrap}
@@ -136,8 +138,16 @@ th,td{font-size:10px;padding:6px}
 <div class="panel">
 <i class="fas fa-shield-halved"></i>
 <h2>Administration privée</h2>
-<p id="loginMessage">Vérification de votre autorisation…</p>
-<a class="btn" href="hikmah-dashboard.html">Retour au tableau de bord</a>
+<p id="loginMessage">Entrez votre identifiant de présidence pour accéder à cet espace.</p>
+
+<form id="loginForm">
+<input id="loginId" type="text" placeholder="Votre identifiant" autocomplete="off" autocapitalize="characters" required>
+<button class="btn" id="loginButton" type="submit">
+<i class="fas fa-lock"></i> Accéder à l'espace
+</button>
+</form>
+
+<a class="btn light" style="margin-top:15px" href="hikmah-dashboard.html">Retour au tableau de bord</a>
 </div>
 </section>
 
@@ -214,12 +224,15 @@ th,td{font-size:10px;padding:6px}
 </div>
 
 <div id="toast" role="alert" hidden></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
 
 const SB='https://olgrpycxudzuxtzjxoma.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
+
+const ALLOWED_IDS=['AT21_0071','AT21_0072'];
 
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
@@ -1029,10 +1042,10 @@ $('content').innerHTML=views[page]();
 const find=(list,id)=>list.find(x=>same(x.id,id));
 
 const ACTIONS={
-logout:()=>run(async()=>{
-result(await db.auth.signOut());
+logout:()=>{
+me=null;
 location.href='hikmah-dashboard.html';
-},false),
+},
 
 goActivities:()=>go('activities'),
 
@@ -1268,59 +1281,93 @@ toast(e.message,true);
 }
 };
 
-/* INITIALISATION ET CONTRÔLE D'ACCÈS */
+/* CONNEXION PAR IDENTIFIANT */
 
-async function init(){
+async function enterWithIdentifier(identifier){
+const id=String(identifier||'').trim().toUpperCase();
+
+if(!ALLOWED_IDS.includes(id)){
+throw new Error('Identifiant refusé. Cet espace est réservé à la présidente et à la vice-présidente.');
+}
+
+const profile=result(await db.from('hikmah_responsables')
+.select('id,identifiant,nom,prenom,club,fonction,administration,actif')
+.eq('identifiant',id)
+.eq('actif',true)
+.eq('administration',true)
+.maybeSingle());
+
+if(!profile){
+throw new Error('Aucun profil de présidence actif ne correspond à cet identifiant.');
+}
+
+if(!ALLOWED_IDS.includes(String(profile.identifiant).toUpperCase())){
+throw new Error('Accès refusé.');
+}
+
+me=profile;
+
+$('loginButton').disabled=true;
+$('loginMessage').textContent='Identifiant vérifié. Chargement de votre espace…';
+
 try{
-if(!window.supabase)throw new Error('Supabase n’a pas pu être chargé.');
-
-db=window.supabase.createClient(SB,KEY,{
-auth:{storageKey:'hikmah-auth-v1'}
-});
-
-const session=result(await db.auth.getSession()).session;
-
-if(!session){
-$('loginMessage').textContent='Connectez-vous avec votre compte Hikmah depuis le tableau de bord.';
-return;
-}
-
-const user=result(await db.auth.getUser()).user;
-
-if(!user)throw new Error('Session non valide');
-
-me=result(await db.from('hikmah_responsables')
-.select('*').eq('auth_user_id',user.id).eq('actif',true).maybeSingle());
-
-const allowed=result(await db.rpc('hikmah_admin_v2'));
-
-if(!me||!allowed||!me.administration||
-!['AT21_0071','AT21_0072'].includes(me.identifiant)){
-$('loginMessage').textContent='Cet espace est exclusivement réservé à la présidente et à la vice-présidente.';
-return;
-}
+await load();
 
 $('nameDisplay').textContent=full(me);
-$('roleDisplay').textContent=me.fonction;
+$('roleDisplay').textContent=me.fonction||'Administration';
 $('initials').textContent=full(me).split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
 
 $('dateDisplay').textContent=new Date().toLocaleDateString('fr-FR',{
 weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Dakar'
 });
 
-await load();
-
 $('login').hidden=true;
 $('app').hidden=false;
 $('voiceButton').hidden=false;
+$('pageTitle').textContent=TITLES.home;
 render();
 
-db.auth.onAuthStateChange(event=>{
-if(event==='SIGNED_OUT')location.href='hikmah-dashboard.html';
+}catch(error){
+me=null;
+throw error;
+}finally{
+$('loginButton').disabled=false;
+}
+}
+
+$('loginForm').onsubmit=async e=>{
+e.preventDefault();
+$('loginButton').disabled=true;
+$('loginMessage').textContent='Vérification de votre identifiant…';
+
+try{
+await enterWithIdentifier($('loginId').value);
+}catch(error){
+$('loginMessage').textContent=error.message;
+console.error(error);
+$('loginButton').disabled=false;
+}
+};
+
+/* INITIALISATION */
+
+function init(){
+try{
+if(!window.supabase)throw new Error('Supabase n’a pas pu être chargé.');
+
+db=window.supabase.createClient(SB,KEY,{
+auth:{
+persistSession:false,
+autoRefreshToken:false,
+detectSessionInUrl:false
+}
 });
 
+$('loginMessage').textContent='Entrez votre identifiant de présidence pour accéder à cet espace.';
+$('loginId').focus();
+
 }catch(e){
-$('loginMessage').textContent='Impossible d’ouvrir cet espace : '+e.message;
+$('loginMessage').textContent='Impossible de préparer la connexion : '+e.message;
 console.error(e);
 }
 }
