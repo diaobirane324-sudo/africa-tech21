@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#087443">
 <title>HIKMAH'S CLUB | Accueil</title>
 <style>
@@ -44,6 +43,8 @@ section{padding:75px 8%}
 .access h2{font-size:30px;margin-bottom:12px}
 .access p{color:var(--muted);margin-bottom:24px}
 footer{padding:25px 8%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #e9eee9;color:var(--muted);font-size:12px}
+.admin-fab{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:50;width:52px;height:52px;border:0;border-radius:50%;background:var(--green);color:#fff;font-size:18px;box-shadow:0 8px 25px #08744355;text-decoration:none;display:grid;place-items:center;transition:.2s}
+.admin-fab:hover{background:var(--dark);transform:translateY(-50%) scale(1.05)}
 @media(max-width:750px){
 header{padding:0 5%;height:68px}
 nav{gap:12px}nav a{font-size:12px}
@@ -56,6 +57,7 @@ section{padding:60px 6%}
 .logo{font-size:17px}nav a{font-size:11px}
 .hero{padding-top:48px}
 .actions .btn{width:100%}
+.admin-fab{width:46px;height:46px;font-size:16px;left:12px}
 }
 </style>
 </head>
@@ -118,6 +120,10 @@ section{padding:60px 6%}
   <a class="btn primary" href="hikmah-dashboard.html">Ouvrir l'espace membre</a>
 </section>
 </main>
+
+<a class="admin-fab" href="hikmah-administration.html" title="Administration" aria-label="Administration">
+  <i class="fas fa-shield-halved">⚿</i>
+</a>
 
 <footer>
   <span>© 2026 HIKMAH'S CLUB — Tous droits réservés.</span>
