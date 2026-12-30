@@ -3,16 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Présidence | Hikmah's Club</title>
+<title>Administration | Hikmah's Club</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
-:root{
---green:#157347;--forest:#103f2c;--mint:#e8f5ec;
---bg:#f3f7f4;--white:#fff;--text:#17362a;
---muted:#677b70;--line:#dce8df;--red:#b91c1c;
---yellow:#a16207;--shadow:0 10px 35px #103f2c0b
-}
+:root{--green:#157347;--forest:#103f2c;--mint:#e8f5ec;--bg:#f3f7f4;--white:#fff;--text:#17362a;--muted:#677b70;--line:#dce8df;--red:#b91c1c;--yellow:#a16207;--shadow:0 10px 35px #103f2c0b}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:14px Manrope,Arial,sans-serif}
@@ -104,7 +99,6 @@ dialog::backdrop{background:#052a1e90;backdrop-filter:blur(3px)}
 #voiceText{line-height:1.7;margin:14px 0;white-space:pre-wrap}
 #mobileMenu{display:none}
 #status{font-size:12px;color:var(--muted);margin-bottom:14px}
-.dangerText{color:var(--red)}
 .printonly{display:none}
 @media(max-width:900px){
 .layout{grid-template-columns:1fr}
@@ -117,7 +111,6 @@ header{flex-wrap:wrap}
 @media(max-width:550px){
 .fields{grid-template-columns:1fr}
 .panel{padding:15px}
-.profile{font-size:12px}
 header h1{font-size:20px}
 }
 @media print{
@@ -139,14 +132,10 @@ th,td{font-size:10px;padding:6px}
 <i class="fas fa-shield-halved"></i>
 <h2>Administration privée</h2>
 <p id="loginMessage">Entrez votre identifiant de présidence pour accéder à cet espace.</p>
-
 <form id="loginForm">
 <input id="loginId" type="text" placeholder="Votre identifiant" autocomplete="off" autocapitalize="characters" required>
-<button class="btn" id="loginButton" type="submit">
-<i class="fas fa-lock"></i> Accéder à l'espace
-</button>
+<button class="btn" id="loginButton" type="submit"><i class="fas fa-lock"></i> Accéder à l'espace</button>
 </form>
-
 <a class="btn light" style="margin-top:15px" href="hikmah-dashboard.html">Retour au tableau de bord</a>
 </div>
 </section>
@@ -205,9 +194,7 @@ th,td{font-size:10px;padding:6px}
 </form>
 </dialog>
 
-<button class="voice" id="voiceButton" aria-label="Assistant vocal" hidden>
-<i class="fas fa-microphone"></i>
-</button>
+<button class="voice" id="voiceButton" aria-label="Assistant vocal" hidden><i class="fas fa-microphone"></i></button>
 
 <div class="panel voicepanel" id="voicePanel" hidden>
 <div class="bar">
@@ -231,13 +218,10 @@ th,td{font-size:10px;padding:6px}
 
 const SB='https://olgrpycxudzuxtzjxoma.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sZ3JweWN4dWR6dXh0emp4b21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMzA4MDUsImV4cCI6MjEwNTkwNjgwNX0.Day-sMRM-l6bBWuqCsho6vBPCKNxZaqUB1TgHbF6-TE';
-
 const ALLOWED_IDS=['AT21_0071','AT21_0072'];
 
 const $=id=>document.getElementById(id);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const today=()=>new Date().toISOString().slice(0,10);
 const dateFr=v=>v?new Date(v.slice(0,10)+'T12:00:00Z').toLocaleDateString('fr-FR',{timeZone:'Africa/Dakar'}):'Non définie';
@@ -246,39 +230,12 @@ const same=(a,b)=>String(a)===String(b);
 const full=m=>[m.prenom,m.nom].filter(Boolean).join(' ');
 const alphabetical=(a,b)=>String(a.nom||'').localeCompare(String(b.nom||''),'fr')||String(a.prenom||'').localeCompare(String(b.prenom||''),'fr');
 
-const SCHOOLS=[
-'HIKMAH BOURGUIBA','HIKMAH GRAND MBAO','HIKMAH SICAP MBAO',
-'HIKMAH PIKINE','HIKMAH CASTOR'
-];
-
+const SCHOOLS=['HIKMAH BOURGUIBA','HIKMAH GRAND MBAO','HIKMAH SICAP MBAO','HIKMAH PIKINE','HIKMAH CASTOR'];
 const ZONES=['BOURGUIBA','GRAND MBAO','SICAP MBAO','PIKINE','CASTOR'];
-
-const CLASSES=[
-...['6ème','5ème','4ème','3ème'].flatMap(c=>['A','B','C'].map(l=>c+' '+l)),
-'2nde S','2nde L','2nde STEG','1ère S2','1ère S1','1ère L2'
-];
-
-const TYPES=[
-'Cours de club','Réunion','Génie en herbe',
-"Cérémonie d'ouverture",'Conférence','Compétition',
-'Atelier','Visite scolaire','Autre'
-];
-
-const CRITERIA=[
-['competences','Compétences'],
-['discipline','Discipline'],
-['comportement','Comportement'],
-['ouverture_esprit',"Ouverture d’esprit"],
-['communication','Communication']
-];
-
-const TITLES={
-home:"Vue d'ensemble",
-activities:"Chronogramme",
-schools:"Répertoire des établissements",
-members:"Dossiers des membres",
-tests:"Tests et admissions"
-};
+const CLASSES=[...['6ème','5ème','4ème','3ème'].flatMap(c=>['A','B','C'].map(l=>c+' '+l)),'2nde S','2nde L','2nde STEG','1ère S2','1ère S1','1ère L2'];
+const TYPES=['Cours de club','Réunion','Génie en herbe',"Cérémonie d'ouverture",'Conférence','Compétition','Atelier','Visite scolaire','Autre'];
+const CRITERIA=[['competences','Compétences'],['discipline','Discipline'],['comportement','Comportement'],['ouverture_esprit',"Ouverture d’esprit"],['communication','Communication']];
+const TITLES={home:"Vue d'ensemble",activities:"Chronogramme",schools:"Répertoire des établissements",members:"Dossiers des membres",tests:"Tests et admissions"};
 
 let db,me,page='home',activityId=null,busy=false,recognition=null;
 let activities=[],tasks=[],schools=[],members=[],teams=[],candidates=[],clubs=[];
@@ -286,1092 +243,798 @@ let testFilter={club:'',school:'',search:'',status:''};
 let schoolFilter='';
 let memberId=null;
 
-/* UTILITAIRES */
-
 function toast(message,error=false){
-const t=$('toast');
-t.textContent=message;
-t.classList.toggle('error',error);
-t.hidden=false;
-clearTimeout(toast.timer);
-toast.timer=setTimeout(()=>t.hidden=true,5000);
+  const t=$('toast');
+  t.textContent=message;
+  t.classList.toggle('error',error);
+  t.hidden=false;
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>t.hidden=true,5000);
 }
-
-function result(r){
-if(r.error)throw new Error(r.error.message);
-return r.data;
-}
-
+function result(r){if(r.error)throw new Error(r.error.message);return r.data}
 async function all(table,columns='*'){
-let data=[],offset=0;
-while(true){
-const rows=result(await db.from(table).select(columns)
-.order('id').range(offset,offset+999))||[];
-data.push(...rows);
-if(rows.length<1000)break;
-offset+=1000;
+  let data=[],offset=0;
+  while(true){
+    const rows=result(await db.from(table).select(columns).order('id').range(offset,offset+999))||[];
+    data.push(...rows);
+    if(rows.length<1000)break;
+    offset+=1000;
+  }
+  return data;
 }
-return data;
-}
-
 async function load(){
-$('status').textContent='Actualisation des données…';
-
-const teamData=async()=>{
-let rows=[],offset=0;
-while(true){
-const r=result(await db.from('hikmah_equipe_activite')
-.select('*').order('activite_id').order('membre_id')
-.range(offset,offset+999))||[];
-rows.push(...r);
-if(r.length<1000)return rows;
-offset+=1000;
+  $('status').textContent='Actualisation des données…';
+  const teamData=async()=>{
+    let rows=[],offset=0;
+    while(true){
+      const r=result(await db.from('hikmah_equipe_activite').select('*').order('activite_id').order('membre_id').range(offset,offset+999))||[];
+      rows.push(...r);
+      if(r.length<1000)return rows;
+      offset+=1000;
+    }
+  };
+  [activities,tasks,schools,members,teams,candidates,clubs]=await Promise.all([
+    all('hikmah_activites'),
+    all('hikmah_taches'),
+    all('hikmah_etablissements'),
+    all('hikmah_responsables','id,nom,prenom,club,fonction,actif,identifiant'),
+    teamData(),
+    all('hikmah_candidatures'),
+    all('hikmah_clubs')
+  ]);
+  members.sort(alphabetical);
+  candidates.sort(alphabetical);
+  schools.sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  clubs=clubs.filter(c=>c.actif!==false);
+  $('status').textContent='Données actualisées à '+new Date().toLocaleTimeString('fr-FR',{timeZone:'Africa/Dakar'});
 }
-};
-
-[activities,tasks,schools,members,teams,candidates,clubs]=await Promise.all([
-all('hikmah_activites'),
-all('hikmah_taches'),
-all('hikmah_etablissements'),
-all('hikmah_responsables','id,nom,prenom,club,fonction,actif,identifiant'),
-teamData(),
-all('hikmah_candidatures'),
-all('hikmah_clubs')
-]);
-
-members.sort(alphabetical);
-candidates.sort(alphabetical);
-schools.sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
-clubs=clubs.filter(c=>c.actif!==false);
-$('status').textContent='Données actualisées à '+new Date().toLocaleTimeString('fr-FR',{timeZone:'Africa/Dakar'});
-}
-
 async function run(fn,refresh=true){
-if(busy)return;
-busy=true;
-try{
-await fn();
-if(refresh){
-await load();
-render();
+  if(busy)return;
+  busy=true;
+  try{
+    await fn();
+    if(refresh){await load();render();}
+  }catch(e){
+    $('status').textContent='Opération interrompue';
+    toast(e.message,true);
+    console.error(e);
+  }finally{busy=false}
 }
-}catch(e){
-$('status').textContent='Opération interrompue';
-toast(e.message,true);
-console.error(e);
-}finally{busy=false}
-}
-
 function button(action,label,id='',style='light'){
-return `<button type="button" class="btn ${style} small" data-action="${esc(action)}" data-id="${esc(id)}">${label}</button>`;
+  return `<button type="button" class="btn ${style} small" data-action="${esc(action)}" data-id="${esc(id)}">${label}</button>`;
 }
-
-function empty(text){
-return `<div class="empty">${esc(text)}</div>`;
-}
-
-function badge(text,style=''){
-return `<span class="badge ${style}">${esc(text)}</span>`;
-}
-
+function empty(text){return `<div class="empty">${esc(text)}</div>`}
+function badge(text,style=''){return `<span class="badge ${style}">${esc(text)}</span>`}
 function options(values,selected='',placeholder=''){
-return (placeholder?`<option value="">${esc(placeholder)}</option>`:'')+
-values.map(v=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(v)}</option>`).join('');
+  return (placeholder?`<option value="">${esc(placeholder)}</option>`:'')+
+    values.map(v=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(v)}</option>`).join('');
 }
-
 function field(label,name,value='',type='text',attrs=''){
-return `<div class="field"><label for="f-${name}">${esc(label)}</label>
-<input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}" ${attrs}></div>`;
+  return `<div class="field"><label for="f-${name}">${esc(label)}</label>
+    <input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}" ${attrs}></div>`;
 }
-
 function selectField(label,name,values,value='',placeholder='Sélectionner',required=true){
-return `<div class="field"><label for="f-${name}">${esc(label)}</label>
-<select id="f-${name}" name="${name}" ${required?'required':''}>
-${options(values,value,placeholder)}</select></div>`;
+  return `<div class="field"><label for="f-${name}">${esc(label)}</label>
+    <select id="f-${name}" name="${name}" ${required?'required':''}>${options(values,value,placeholder)}</select></div>`;
 }
-
 function textarea(label,name,value=''){
-return `<div class="field wide"><label for="f-${name}">${esc(label)}</label>
-<textarea id="f-${name}" name="${name}">${esc(value)}</textarea></div>`;
+  return `<div class="field wide"><label for="f-${name}">${esc(label)}</label>
+    <textarea id="f-${name}" name="${name}">${esc(value)}</textarea></div>`;
 }
-
 function modal(title,html,save){
-$('modalTitle').textContent=title;
-$('modalBody').innerHTML=html;
-$('modalForm').onsubmit=e=>{
-e.preventDefault();
-run(async()=>{
-await save(new FormData($('modalForm')));
-$('modal').close();
-toast('Enregistrement effectué');
-});
-};
-$('modal').showModal();
+  $('modalTitle').textContent=title;
+  $('modalBody').innerHTML=html;
+  $('modalForm').onsubmit=e=>{
+    e.preventDefault();
+    run(async()=>{
+      await save(new FormData($('modalForm')));
+      $('modal').close();
+      toast('Enregistrement effectué');
+    });
+  };
+  $('modal').showModal();
 }
-
 $('closeModal').onclick=()=>$('modal').close();
-
-function dataObject(fd){
-return Object.fromEntries([...fd.entries()].map(([k,v])=>[k,typeof v==='string'?v.trim():v]));
-}
-
+function dataObject(fd){return Object.fromEntries([...fd.entries()].map(([k,v])=>[k,typeof v==='string'?v.trim():v]))}
 async function write(table,data,id){
-let q=db.from(table);
-result(await (id?q.update(data).eq('id',id).select('id').single():q.insert(data)));
+  let q=db.from(table);
+  result(await (id?q.update(data).eq('id',id).select('id').single():q.insert(data)));
 }
-
 async function remove(table,id,message){
-if(!confirm(message))return;
-await run(async()=>{
-result(await db.from(table).delete().eq('id',id).select('id').single());
-toast('Suppression effectuée');
-});
+  if(!confirm(message))return;
+  await run(async()=>{
+    result(await db.from(table).delete().eq('id',id).select('id').single());
+    toast('Suppression effectuée');
+  });
 }
-
 function go(p){
-if(!TITLES[p])return;
-page=p;
-activityId=null;
-document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
-$('sidebar').classList.remove('open');
-$('pageTitle').textContent=TITLES[p];
-render();
-window.scrollTo(0,0);
+  if(!TITLES[p])return;
+  page=p;
+  activityId=null;
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  $('sidebar').classList.remove('open');
+  $('pageTitle').textContent=TITLES[p];
+  render();
+  window.scrollTo(0,0);
 }
-
-$('nav').onclick=e=>{
-const b=e.target.closest('[data-page]');
-if(b)go(b.dataset.page);
-};
+$('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 $('mobileMenu').onclick=()=>$('sidebar').classList.toggle('open');
 
-/* CHRONOGRAMME */
-
-function activityTasks(id){
-return tasks.filter(t=>same(t.activite_id,id))
-.sort((a,b)=>Number(b.urgent)-Number(a.urgent)||(a.ordre||0)-(b.ordre||0));
-}
-
-function activityTeam(id){
-return teams.filter(t=>same(t.activite_id,id));
-}
-
+function activityTasks(id){return tasks.filter(t=>same(t.activite_id,id)).sort((a,b)=>Number(b.urgent)-Number(a.urgent)||(a.ordre||0)-(b.ordre||0))}
+function activityTeam(id){return teams.filter(t=>same(t.activite_id,id))}
 function progression(id){
-const list=activityTasks(id);
-const done=list.filter(t=>t.termine).length;
-return {
-total:list.length,done,remaining:list.length-done,
-percent:list.length?Math.round(done/list.length*100):0
-};
+  const list=activityTasks(id);
+  const done=list.filter(t=>t.termine).length;
+  return {total:list.length,done,remaining:list.length-done,percent:list.length?Math.round(done/list.length*100):0};
 }
-
-function ended(a){
-return Boolean(a.date_activite&&a.heure_fin&&
-new Date(a.date_activite+'T'+time(a.heure_fin)+':00Z').getTime()<=Date.now());
-}
-
+function ended(a){return Boolean(a.date_activite&&a.heure_fin&&new Date(a.date_activite+'T'+time(a.heure_fin)+':00Z').getTime()<=Date.now())}
 function sortedActivities(){
-return [...activities].sort((a,b)=>
-Number(a.termine)-Number(b.termine)||
-Number(b.urgent)-Number(a.urgent)||
-String(a.date_activite||'9999').localeCompare(String(b.date_activite||'9999'))||
-String(a.heure_debut||'').localeCompare(String(b.heure_debut||''))
-);
+  return [...activities].sort((a,b)=>
+    Number(a.termine)-Number(b.termine)||
+    Number(b.urgent)-Number(a.urgent)||
+    String(a.date_activite||'9999').localeCompare(String(b.date_activite||'9999'))||
+    String(a.heure_debut||'').localeCompare(String(b.heure_debut||''))
+  );
 }
-
 function activityCard(a){
-const p=progression(a.id);
-return `<article class="card activity ${a.urgent?'urgent':''}">
-${a.termine?badge('Terminée'):a.brouillon?badge('Brouillon','gray'):badge('Planifiée')}
-${a.urgent?badge('URGENT','red'):''}
-<h3>${esc(a.titre)}</h3>
-<p>${esc(a.type_activite)}</p>
-<p><i class="fas fa-school"></i> ${esc(a.etablissement_1||'Non défini')}
-${a.etablissement_2?' ↔ '+esc(a.etablissement_2):''}</p>
-<p class="muted">${dateFr(a.date_activite)} · ${time(a.heure_debut)} – ${time(a.heure_fin)}</p>
-<div class="progress"><span style="width:${p.percent}%"></span></div>
-<small>${p.done}/${p.total} tâches · ${p.remaining} restante(s)</small>
-<div class="actions">${button('openActivity','Ouvrir le dossier',a.id)}</div>
-</article>`;
+  const p=progression(a.id);
+  return `<article class="card activity ${a.urgent?'urgent':''}">
+    ${a.termine?badge('Terminée'):a.brouillon?badge('Brouillon','gray'):badge('Planifiée')}
+    ${a.urgent?badge('URGENT','red'):''}
+    <h3>${esc(a.titre)}</h3>
+    <p>${esc(a.type_activite)}</p>
+    <p><i class="fas fa-school"></i> ${esc(a.etablissement_1||'Non défini')}${a.etablissement_2?' ↔ '+esc(a.etablissement_2):''}</p>
+    <p class="muted">${dateFr(a.date_activite)} · ${time(a.heure_debut)} – ${time(a.heure_fin)}</p>
+    <div class="progress"><span style="width:${p.percent}%"></span></div>
+    <small>${p.done}/${p.total} tâches · ${p.remaining} restante(s)</small>
+    <div class="actions">${button('openActivity','Ouvrir le dossier',a.id)}</div>
+  </article>`;
 }
-
 function renderActivities(){
-if(activityId){
-const a=activities.find(x=>same(x.id,activityId));
-if(a)return renderActivity(a);
-activityId=null;
+  if(activityId){
+    const a=activities.find(x=>same(x.id,activityId));
+    if(a)return renderActivity(a);
+    activityId=null;
+  }
+  return `<div class="bar"><h2>Activités et événements</h2>${button('newActivity','<i class="fas fa-plus"></i> Nouvelle activité','','')}</div>
+    <div class="grid">${sortedActivities().map(activityCard).join('')||empty('Aucune activité enregistrée.')}</div>`;
 }
-return `<div class="bar">
-<h2>Activités et événements</h2>
-${button('newActivity','<i class="fas fa-plus"></i> Nouvelle activité','','')}
-</div>
-<div class="grid">${sortedActivities().map(activityCard).join('')||empty('Aucune activité enregistrée.')}</div>`;
-}
-
 function activityForm(a=null){
-const schoolNames=[...new Set([...SCHOOLS,...schools.map(s=>s.nom)])];
-const currentType=a?.type_activite||TYPES[0];
-const custom=!TYPES.includes(currentType);
-modal(a?'Modifier une activité':'Configurer une activité',`
-<div class="fields">
-${selectField('Priorité','urgent',['Normale','Urgente'],a?.urgent?'Urgente':'Normale')}
-${selectField('Type d’activité','type_activite',TYPES,custom?'Autre':currentType)}
-${field('Autre activité','custom',custom?currentType:'')}
-${field('Titre','titre',a?.titre||'','text','required maxlength="180"')}
-${selectField('Établissement principal','etablissement_1',schoolNames,a?.etablissement_1||'')}
-${selectField('Deuxième établissement','etablissement_2',schoolNames,a?.etablissement_2||'','Aucun',false)}
-${field('Date','date_activite',a?.date_activite||today(),'date','required')}
-${field('Heure de début','heure_debut',time(a?.heure_debut)||'09:00','time','required')}
-${field('Heure de fin','heure_fin',time(a?.heure_fin)||'11:00','time','required')}
-${textarea('Description','description',a?.description)}
-</div>
-<p class="muted">Une nouvelle activité reste en brouillon jusqu’à la validation de son organisation.</p>
-`,async fd=>{
-const d=dataObject(fd);
-if(!d.titre)throw new Error('Titre obligatoire');
-if(d.type_activite==='Autre'){
-if(!d.custom)throw new Error('Précisez le type d’activité');
-d.type_activite=d.custom;
+  const schoolNames=[...new Set([...SCHOOLS,...schools.map(s=>s.nom)])];
+  const currentType=a?.type_activite||TYPES[0];
+  const custom=!TYPES.includes(currentType);
+  modal(a?'Modifier une activité':'Configurer une activité',`
+    <div class="fields">
+      ${selectField('Priorité','urgent',['Normale','Urgente'],a?.urgent?'Urgente':'Normale')}
+      ${selectField('Type d’activité','type_activite',TYPES,custom?'Autre':currentType)}
+      ${field('Autre activité','custom',custom?currentType:'')}
+      ${field('Titre','titre',a?.titre||'','text','required maxlength="180"')}
+      ${selectField('Établissement principal','etablissement_1',schoolNames,a?.etablissement_1||'')}
+      ${selectField('Deuxième établissement','etablissement_2',schoolNames,a?.etablissement_2||'','Aucun',false)}
+      ${field('Date','date_activite',a?.date_activite||today(),'date','required')}
+      ${field('Heure de début','heure_debut',time(a?.heure_debut)||'09:00','time','required')}
+      ${field('Heure de fin','heure_fin',time(a?.heure_fin)||'11:00','time','required')}
+      ${textarea('Description','description',a?.description)}
+    </div>
+    <p class="muted">Une nouvelle activité reste en brouillon jusqu’à la validation de son organisation.</p>
+  `,async fd=>{
+    const d=dataObject(fd);
+    if(!d.titre)throw new Error('Titre obligatoire');
+    if(d.type_activite==='Autre'){
+      if(!d.custom)throw new Error('Précisez le type d’activité');
+      d.type_activite=d.custom;
+    }
+    delete d.custom;
+    d.urgent=d.urgent==='Urgente';
+    if(d.heure_fin<=d.heure_debut)throw new Error('Heure de fin incorrecte');
+    if(d.etablissement_1===d.etablissement_2)throw new Error('Choisissez deux établissements différents');
+    d.etablissement_2=d.etablissement_2||null;
+    if(a){
+      await write('hikmah_activites',d,a.id);
+    }else{
+      d.brouillon=true;
+      d.termine=false;
+      const row=result(await db.from('hikmah_activites').insert(d).select('id').single());
+      activityId=row.id;
+    }
+  });
 }
-delete d.custom;
-d.urgent=d.urgent==='Urgente';
-if(d.heure_fin<=d.heure_debut)throw new Error('Heure de fin incorrecte');
-if(d.etablissement_1===d.etablissement_2)throw new Error('Choisissez deux établissements différents');
-d.etablissement_2=d.etablissement_2||null;
-if(a){
-await write('hikmah_activites',d,a.id);
-}else{
-d.brouillon=true;
-d.termine=false;
-const row=result(await db.from('hikmah_activites').insert(d).select('id').single());
-activityId=row.id;
-}
-});
-}
-
 function renderActivity(a){
-const p=progression(a.id);
-const team=activityTeam(a.id);
-const locked=a.termine===true;
-const canAttend=!a.brouillon&&ended(a)&&!locked;
-
-return `
-<div class="actions noprint">${button('backActivities','← Chronogramme')}</div>
-<section class="panel" style="margin-top:15px">
-<div class="bar">
-<h2>${esc(a.titre)}</h2>
-${a.urgent?badge('URGENT','red'):badge('Priorité normale')}
-</div>
-<p>${esc(a.type_activite)} · ${dateFr(a.date_activite)} · ${time(a.heure_debut)}–${time(a.heure_fin)}</p>
-<p class="muted">${esc(a.etablissement_1)} ${a.etablissement_2?' ↔ '+esc(a.etablissement_2):''}</p>
-<p style="margin-top:12px;white-space:pre-wrap">${esc(a.description||'')}</p>
-<div class="actions">
-${locked?badge('Activité terminée'):a.brouillon?badge('Brouillon','yellow'):badge('Activité validée')}
-${!locked?button('editActivity','Modifier',a.id):''}
-${a.brouillon&&!locked?button('publishActivity','Valider l’organisation',a.id,''):''}
-${canAttend?button('finishActivity','Clôturer l’activité',a.id,''):''}
-${!locked?button('deleteActivity','Supprimer',a.id,'danger'):''}
-</div>
-</section>
-
-<section class="panel">
-<div class="bar">
-<h2>Tâches de préparation</h2>
-${!locked?button('addTask','+ Tâche',a.id):''}
-</div>
-<div class="progress"><span style="width:${p.percent}%"></span></div>
-<p><b>${p.percent}%</b> · ${p.remaining} tâche(s) restante(s)</p>
-<div class="list" style="margin-top:15px">
-${activityTasks(a.id).map(t=>`
-<div class="check">
-<input type="checkbox" data-task="${t.id}" ${t.termine?'checked':''} ${locked?'disabled':''}>
-<span style="flex:1;${t.termine?'text-decoration:line-through':''}">${esc(t.titre)}</span>
-${t.urgent?badge('Urgent','red'):''}
-${!locked?button('deleteTask','Retirer',t.id,'danger'):''}
-</div>`).join('')||empty('Aucune tâche.')}
-</div>
-</section>
-
-<section class="panel">
-<div class="bar">
-<h2>Équipe prévue (${team.length})</h2>
-${!locked?button('addMember','+ Ajouter un membre',a.id):''}
-</div>
-${!ended(a)?'<p class="muted">Les présences seront validées après la fin de l’activité.</p>':''}
-${a.brouillon?'<p class="muted">Validez d’abord l’organisation.</p>':''}
-<div class="list" style="margin-top:15px">
-${team.map(t=>{
-const m=members.find(x=>same(x.id,t.membre_id));
-return `<div class="item">
-<b>${esc(m?full(m):'Membre indisponible')}</b>
-<p class="muted">${esc(m?.fonction||'')}</p>
-${t.valide?badge(t.presence?'Présent':'Absent',t.presence?'':'red'):badge('Présence à confirmer','yellow')}
-${t.justification?`<p>Justification : ${esc(t.justification)}</p>`:''}
-<div class="actions">
-${canAttend?button('attendance','Valider la présence',t.membre_id):''}
-${!locked&&!t.valide?button('removeMember','Retirer',t.membre_id,'danger'):''}
-</div>
-</div>`;
-}).join('')||empty('Aucun membre prévu.')}
-</div>
-</section>`;
+  const p=progression(a.id);
+  const team=activityTeam(a.id);
+  const locked=a.termine===true;
+  const canAttend=!a.brouillon&&ended(a)&&!locked;
+  return `
+  <div class="actions noprint">${button('backActivities','← Chronogramme')}</div>
+  <section class="panel" style="margin-top:15px">
+    <div class="bar">
+      <h2>${esc(a.titre)}</h2>
+      ${a.urgent?badge('URGENT','red'):badge('Priorité normale')}
+    </div>
+    <p>${esc(a.type_activite)} · ${dateFr(a.date_activite)} · ${time(a.heure_debut)}–${time(a.heure_fin)}</p>
+    <p class="muted">${esc(a.etablissement_1)} ${a.etablissement_2?' ↔ '+esc(a.etablissement_2):''}</p>
+    <p style="margin-top:12px;white-space:pre-wrap">${esc(a.description||'')}</p>
+    <div class="actions">
+      ${locked?badge('Activité terminée'):a.brouillon?badge('Brouillon','yellow'):badge('Activité validée')}
+      ${!locked?button('editActivity','Modifier',a.id):''}
+      ${a.brouillon&&!locked?button('publishActivity','Valider l’organisation',a.id,''):''}
+      ${canAttend?button('finishActivity','Clôturer l’activité',a.id,''):''}
+      ${!locked?button('deleteActivity','Supprimer',a.id,'danger'):''}
+    </div>
+  </section>
+  <section class="panel">
+    <div class="bar">
+      <h2>Tâches de préparation</h2>
+      ${!locked?button('addTask','+ Tâche',a.id):''}
+    </div>
+    <div class="progress"><span style="width:${p.percent}%"></span></div>
+    <p><b>${p.percent}%</b> · ${p.remaining} tâche(s) restante(s)</p>
+    <div class="list" style="margin-top:15px">
+      ${activityTasks(a.id).map(t=>`
+        <div class="check">
+          <input type="checkbox" data-task="${t.id}" ${t.termine?'checked':''} ${locked?'disabled':''}>
+          <span style="flex:1;${t.termine?'text-decoration:line-through':''}">${esc(t.titre)}</span>
+          ${t.urgent?badge('Urgent','red'):''}
+          ${!locked?button('deleteTask','Retirer',t.id,'danger'):''}
+        </div>`).join('')||empty('Aucune tâche.')}
+    </div>
+  </section>
+  <section class="panel">
+    <div class="bar">
+      <h2>Équipe prévue (${team.length})</h2>
+      ${!locked?button('addMember','+ Ajouter un membre',a.id):''}
+    </div>
+    ${!ended(a)?'<p class="muted">Les présences seront validées après la fin de l’activité.</p>':''}
+    ${a.brouillon?'<p class="muted">Validez d’abord l’organisation.</p>':''}
+    <div class="list" style="margin-top:15px">
+      ${team.map(t=>{
+        const m=members.find(x=>same(x.id,t.membre_id));
+        return `<div class="item">
+          <b>${esc(m?full(m):'Membre indisponible')}</b>
+          <p class="muted">${esc(m?.fonction||'')}</p>
+          ${t.valide?badge(t.presence?'Présent':'Absent',t.presence?'':'red'):badge('Présence à confirmer','yellow')}
+          ${t.justification?`<p>Justification : ${esc(t.justification)}</p>`:''}
+          <div class="actions">
+            ${canAttend?button('attendance','Valider la présence',t.membre_id):''}
+            ${!locked&&!t.valide?button('removeMember','Retirer',t.membre_id,'danger'):''}
+          </div>
+        </div>`;
+      }).join('')||empty('Aucun membre prévu.')}
+    </div>
+  </section>`;
 }
-
 function taskForm(id){
-modal('Nouvelle tâche',`
-${field('Intitulé','titre','','text','required maxlength="200"')}
-<label class="check"><input type="checkbox" name="urgent"> Tâche urgente</label>`,
-async fd=>{
-const title=String(fd.get('titre')).trim();
-if(!title)throw new Error('Titre obligatoire');
-result(await db.from('hikmah_taches').insert({
-activite_id:id,titre:title,urgent:fd.has('urgent'),
-termine:false,ordre:activityTasks(id).length+1
-}));
-});
+  modal('Nouvelle tâche',`
+    ${field('Intitulé','titre','','text','required maxlength="200"')}
+    <label class="check"><input type="checkbox" name="urgent"> Tâche urgente</label>`,
+    async fd=>{
+      const title=String(fd.get('titre')).trim();
+      if(!title)throw new Error('Titre obligatoire');
+      result(await db.from('hikmah_taches').insert({
+        activite_id:id,titre:title,urgent:fd.has('urgent'),termine:false,ordre:activityTasks(id).length+1
+      }));
+    });
 }
-
 function memberForm(id){
-const existing=activityTeam(id);
-const available=members.filter(m=>m.actif&&!existing.some(t=>same(t.membre_id,m.id)));
-
-if(!available.length)return toast('Tous les membres actifs sont déjà ajoutés.');
-
-modal('Constituer l’équipe',available.map(m=>`
-<label class="check">
-<input type="checkbox" name="member" value="${m.id}">
-<span>${esc(full(m))}<br><small>${esc(m.fonction)}</small></span>
-</label>`).join(''),async fd=>{
-const ids=fd.getAll('member');
-if(!ids.length)throw new Error('Sélectionnez un membre');
-result(await db.from('hikmah_equipe_activite').insert(ids.map(m=>({
-activite_id:id,membre_id:m,valide:false
-}))));
-});
+  const existing=activityTeam(id);
+  const available=members.filter(m=>m.actif&&!existing.some(t=>same(t.membre_id,m.id)));
+  if(!available.length)return toast('Tous les membres actifs sont déjà ajoutés.');
+  modal('Constituer l’équipe',available.map(m=>`
+    <label class="check">
+      <input type="checkbox" name="member" value="${m.id}">
+      <span>${esc(full(m))}<br><small>${esc(m.fonction)}</small></span>
+    </label>`).join(''),async fd=>{
+      const ids=fd.getAll('member');
+      if(!ids.length)throw new Error('Sélectionnez un membre');
+      result(await db.from('hikmah_equipe_activite').insert(ids.map(m=>({activite_id:id,membre_id:m,valide:false}))));
+    });
 }
-
 function attendanceForm(id){
-const a=activities.find(x=>same(x.id,activityId));
-if(!a||a.brouillon||a.termine||!ended(a))return toast('Validation indisponible.',true);
-const t=activityTeam(a.id).find(x=>same(x.membre_id,id));
-const m=members.find(x=>same(x.id,id));
-if(!t||!m)return;
-modal('Présence — '+full(m),`
-${selectField('Présence','presence',['Présent','Absent'],t.presence===false?'Absent':'Présent')}
-${textarea('Justification obligatoire en cas d’absence','justification',t.justification)}
-`,async fd=>{
-const present=fd.get('presence')==='Présent';
-const justification=String(fd.get('justification')||'').trim();
-if(!present&&!justification)throw new Error('Justification obligatoire');
-result(await db.from('hikmah_equipe_activite').update({
-presence:present,justification:present?null:justification,valide:true
-}).eq('activite_id',a.id).eq('membre_id',id));
-});
+  const a=activities.find(x=>same(x.id,activityId));
+  if(!a||a.brouillon||a.termine||!ended(a))return toast('Validation indisponible.',true);
+  const t=activityTeam(a.id).find(x=>same(x.membre_id,id));
+  const m=members.find(x=>same(x.id,id));
+  if(!t||!m)return;
+  modal('Présence — '+full(m),`
+    ${selectField('Présence','presence',['Présent','Absent'],t.presence===false?'Absent':'Présent')}
+    ${textarea('Justification obligatoire en cas d’absence','justification',t.justification)}
+  `,async fd=>{
+    const present=fd.get('presence')==='Présent';
+    const justification=String(fd.get('justification')||'').trim();
+    if(!present&&!justification)throw new Error('Justification obligatoire');
+    result(await db.from('hikmah_equipe_activite').update({
+      presence:present,justification:present?null:justification,valide:true
+    }).eq('activite_id',a.id).eq('membre_id',id));
+  });
 }
-
-/* RÉPERTOIRE */
 
 function renderSchools(){
-const list=schools.filter(s=>!schoolFilter||s.zone===schoolFilter);
-return `
-<div class="bar">
-<h2>${list.length} établissement(s)</h2>
-${button('addSchool','+ Établissement','','')}
-</div>
-<div class="filters">
-<select id="schoolZone">${options(ZONES,schoolFilter,'Toutes les zones')}</select>
-</div>
-<div class="grid">
-${list.map(s=>`<article class="card">
-${badge(s.zone||'Zone non renseignée')}
-<h3 style="margin:12px 0">${esc(s.nom)}</h3>
-<p><i class="fas fa-phone"></i> ${esc(s.telephone||'À renseigner')}</p>
-<p><i class="fas fa-envelope"></i> ${esc(s.email||'À renseigner')}</p>
-<p><i class="fas fa-location-dot"></i> ${esc(s.adresse||'À renseigner')}</p>
-<p style="margin:10px 0">Interlocuteur : ${esc(s.responsable||'Non renseigné')}</p>
-<small>${esc(s.notes||'')}</small>
-<div class="actions">
-${button('editSchool','Modifier',s.id)}
-${button('deleteSchool','Retirer',s.id,'danger')}
-</div>
-</article>`).join('')||empty('Aucun établissement.')}
-</div>`;
+  const list=schools.filter(s=>!schoolFilter||s.zone===schoolFilter);
+  return `
+  <div class="bar"><h2>${list.length} établissement(s)</h2>${button('addSchool','+ Établissement','','')}</div>
+  <div class="filters"><select id="schoolZone">${options(ZONES,schoolFilter,'Toutes les zones')}</select></div>
+  <div class="grid">
+    ${list.map(s=>`<article class="card">
+      ${badge(s.zone||'Zone non renseignée')}
+      <h3 style="margin:12px 0">${esc(s.nom)}</h3>
+      <p><i class="fas fa-phone"></i> ${esc(s.telephone||'À renseigner')}</p>
+      <p><i class="fas fa-envelope"></i> ${esc(s.email||'À renseigner')}</p>
+      <p><i class="fas fa-location-dot"></i> ${esc(s.adresse||'À renseigner')}</p>
+      <p style="margin:10px 0">Interlocuteur : ${esc(s.responsable||'Non renseigné')}</p>
+      <small>${esc(s.notes||'')}</small>
+      <div class="actions">${button('editSchool','Modifier',s.id)}${button('deleteSchool','Retirer',s.id,'danger')}</div>
+    </article>`).join('')||empty('Aucun établissement.')}
+  </div>`;
 }
-
 function schoolForm(s=null){
-modal(s?'Modifier le contact':'Nouvel établissement',`
-<div class="fields">
-${field('Nom','nom',s?.nom||'','text','required')}
-${selectField('Zone','zone',ZONES,s?.zone||'')}
-${field('Téléphone','telephone',s?.telephone||'','tel')}
-${field('Email','email',s?.email||'','email')}
-${field('Adresse','adresse',s?.adresse)}
-${field('Interlocuteur','responsable',s?.responsable)}
-${textarea('Notes et informations','notes',s?.notes)}
-</div>`,async fd=>{
-await write('hikmah_etablissements',dataObject(fd),s?.id);
-});
+  modal(s?'Modifier le contact':'Nouvel établissement',`
+    <div class="fields">
+      ${field('Nom','nom',s?.nom||'','text','required')}
+      ${selectField('Zone','zone',ZONES,s?.zone||'')}
+      ${field('Téléphone','telephone',s?.telephone||'','tel')}
+      ${field('Email','email',s?.email||'','email')}
+      ${field('Adresse','adresse',s?.adresse)}
+      ${field('Interlocuteur','responsable',s?.responsable)}
+      ${textarea('Notes et informations','notes',s?.notes)}
+    </div>`,async fd=>{await write('hikmah_etablissements',dataObject(fd),s?.id)});
 }
-
-/* DOSSIERS DES MEMBRES */
 
 function renderMembers(){
-if(memberId){
-const m=members.find(x=>same(x.id,memberId));
-if(m){
-const list=teams.filter(t=>same(t.membre_id,m.id));
-return `<div class="actions">${button('backMembers','← Tous les membres')}</div>
-<section class="panel" style="margin-top:15px">
-<h2>${esc(full(m))}</h2>
-<p>${esc(m.fonction)} · ${esc(m.club)}</p>
-<div class="grid" style="margin-top:20px">
-${kpi('fa-calendar',list.length,'Activités prévues')}
-${kpi('fa-check',list.filter(t=>t.valide&&t.presence).length,'Présences')}
-${kpi('fa-user-clock',list.filter(t=>t.valide&&!t.presence).length,'Absences')}
-</div>
-</section>
-<section class="panel">
-<h2>Historique individuel</h2>
-<div class="list">
-${list.map(t=>{
-const a=activities.find(x=>same(x.id,t.activite_id));
-return `<div class="item">
-<b>${esc(a?.titre||'Activité')}</b>
-<p>${dateFr(a?.date_activite)}</p>
-${t.valide?badge(t.presence?'Présent':'Absent',t.presence?'':'red'):badge('À confirmer','yellow')}
-${t.justification?`<p>Justification : ${esc(t.justification)}</p>`:''}
-</div>`;
-}).join('')||empty('Aucun historique.')}
-</div>
-</section>`;
-}
-}
-return `<div class="grid">
-${members.filter(m=>m.actif).map(m=>{
-const list=teams.filter(t=>same(t.membre_id,m.id));
-return `<article class="card">
-<div class="avatar">${esc(full(m).split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>
-<h3 style="margin:12px 0">${esc(full(m))}</h3>
-<p>${esc(m.fonction)}</p>
-<p class="muted">${esc(m.club)}</p>
-<p style="margin-top:10px">${list.filter(t=>t.valide&&t.presence).length} présence(s) · ${list.filter(t=>t.valide&&!t.presence).length} absence(s)</p>
-<div class="actions">${button('memberFile','Ouvrir le dossier',m.id)}</div>
-</article>`;
-}).join('')||empty('Aucun membre actif.')}
-</div>`;
-}
-
-/* TESTS ET ADMISSIONS */
-
-function clubNames(){
-return clubs.map(c=>c.nom);
+  if(memberId){
+    const m=members.find(x=>same(x.id,memberId));
+    if(m){
+      const list=teams.filter(t=>same(t.membre_id,m.id));
+      return `<div class="actions">${button('backMembers','← Tous les membres')}</div>
+      <section class="panel" style="margin-top:15px">
+        <h2>${esc(full(m))}</h2>
+        <p>${esc(m.fonction)} · ${esc(m.club)}</p>
+        <div class="grid" style="margin-top:20px">
+          ${kpi('fa-calendar',list.length,'Activités prévues')}
+          ${kpi('fa-check',list.filter(t=>t.valide&&t.presence).length,'Présences')}
+          ${kpi('fa-user-clock',list.filter(t=>t.valide&&!t.presence).length,'Absences')}
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Historique individuel</h2>
+        <div class="list">
+          ${list.map(t=>{
+            const a=activities.find(x=>same(x.id,t.activite_id));
+            return `<div class="item">
+              <b>${esc(a?.titre||'Activité')}</b>
+              <p>${dateFr(a?.date_activite)}</p>
+              ${t.valide?badge(t.presence?'Présent':'Absent',t.presence?'':'red'):badge('À confirmer','yellow')}
+              ${t.justification?`<p>Justification : ${esc(t.justification)}</p>`:''}
+            </div>`;
+          }).join('')||empty('Aucun historique.')}
+        </div>
+      </section>`;
+    }
+  }
+  return `<div class="grid">
+    ${members.filter(m=>m.actif).map(m=>{
+      const list=teams.filter(t=>same(t.membre_id,m.id));
+      return `<article class="card">
+        <div class="avatar">${esc(full(m).split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>
+        <h3 style="margin:12px 0">${esc(full(m))}</h3>
+        <p>${esc(m.fonction)}</p>
+        <p class="muted">${esc(m.club)}</p>
+        <p style="margin-top:10px">${list.filter(t=>t.valide&&t.presence).length} présence(s) · ${list.filter(t=>t.valide&&!t.presence).length} absence(s)</p>
+        <div class="actions">${button('memberFile','Ouvrir le dossier',m.id)}</div>
+      </article>`;
+    }).join('')||empty('Aucun membre actif.')}
+  </div>`;
 }
 
-function threshold(club){
-return Number(clubs.find(c=>norm(c.nom)===norm(club))?.seuil??5);
-}
-
+function clubNames(){return clubs.map(c=>c.nom)}
+function threshold(club){return Number(clubs.find(c=>norm(c.nom)===norm(club))?.seuil??5)}
 function candidateStatus(c){
-if(c.transfere)return 'transfere';
-if(c.moyenne===null||c.moyenne===undefined)return 'non_note';
-const n=Number(c.moyenne);
-return n>=threshold(c.club)?'admis':n>=5?'en_attente':'echec';
+  if(c.transfere)return 'transfere';
+  if(c.moyenne===null||c.moyenne===undefined)return 'non_note';
+  const n=Number(c.moyenne);
+  return n>=threshold(c.club)?'admis':n>=5?'en_attente':'echec';
 }
-
 function statusBadge(c){
-switch(candidateStatus(c)){
-case 'transfere':return badge('Transféré');
-case 'admis':return badge('Admissible','red');
-case 'echec':return badge('Échec','gray');
-case 'non_note':return badge('À noter','yellow');
-default:return badge('En attente','yellow');
+  switch(candidateStatus(c)){
+    case 'transfere':return badge('Transféré');
+    case 'admis':return badge('Admissible','red');
+    case 'echec':return badge('Échec','gray');
+    case 'non_note':return badge('À noter','yellow');
+    default:return badge('En attente','yellow');
+  }
 }
-}
-
 function testRows(){
-return candidates.filter(c=>
-(!testFilter.club||norm(c.club)===norm(testFilter.club))&&
-(!testFilter.school||c.ecole===testFilter.school)&&
-(!testFilter.status||candidateStatus(c)===testFilter.status)&&
-(!testFilter.search||norm(full(c)+' '+c.classe).includes(norm(testFilter.search)))
-);
+  return candidates.filter(c=>
+    (!testFilter.club||norm(c.club)===norm(testFilter.club))&&
+    (!testFilter.school||c.ecole===testFilter.school)&&
+    (!testFilter.status||candidateStatus(c)===testFilter.status)&&
+    (!testFilter.search||norm(full(c)+' '+c.classe).includes(norm(testFilter.search)))
+  );
 }
-
 function renderTests(){
-const list=testRows();
-const passed=list.filter(c=>c.moyenne!==null&&c.moyenne!==undefined&&Number(c.moyenne)>=5);
-const admitted=list.filter(c=>candidateStatus(c)==='admis');
-
-return `
-<div class="printonly">
-<h2>HIKMAH'S CLUB — Résultats des tests</h2>
-<p>Année 2026-2027 · ${dateFr(today())}</p>
-<p>Club : ${esc(testFilter.club||'Tous')} — École : ${esc(testFilter.school||'Toutes')}</p>
-</div>
-<div class="bar">
-<h2>Tests de sélection</h2>
-<div class="actions">
-${button('newCandidate','+ Inscrire un élève','','')}
-${button('pdf','<i class="fas fa-file-pdf"></i> PDF')}
-</div>
-</div>
-<div class="grid noprint" style="margin-bottom:20px">
-${kpi('fa-users',list.length,'Élèves affichés')}
-${kpi('fa-chart-line',passed.length,'Moyenne ≥ 5/10')}
-${kpi('fa-check-circle',admitted.length,'Admissibles à transférer')}
-${kpi('fa-right-left',list.filter(c=>c.transfere).length,'Transférés')}
-</div>
-
-<section class="panel">
-<div class="filters">
-<input id="testSearch" value="${esc(testFilter.search)}" placeholder="Rechercher un élève">
-<select id="testClub">${options(clubNames(),testFilter.club,'Tous les clubs')}</select>
-<select id="testSchool">${options(SCHOOLS,testFilter.school,'Toutes les écoles')}</select>
-<select id="testStatus">
-<option value="">Tous les résultats</option>
-${[
-['admis','Admissibles'],
-['en_attente','En attente'],
-['echec','Échecs'],
-['non_note','À noter'],
-['transfere','Transférés']
-].map(([v,label])=>`<option value="${v}" ${testFilter.status===v?'selected':''}>${label}</option>`).join('')}
-</select>
-</div>
-
-${testFilter.club?`
-<div class="item noprint" style="margin-bottom:15px">
-<b>Seuil de ${esc(testFilter.club)} : ${threshold(testFilter.club)}/10</b>
-<div class="actions">${button('threshold','Modifier le seuil')}</div>
-</div>`:''}
-
-<div class="tablewrap">
-<table>
-<thead><tr>
-<th>Nom et prénom</th><th>Classe</th><th>Établissement</th><th>Club</th>
-${CRITERIA.map(c=>`<th>${esc(c[1])}</th>`).join('')}
-<th>Moyenne</th><th>Résultat</th><th class="noprint">Actions</th>
-</tr></thead>
-<tbody>
-${list.map(c=>`
-<tr>
-<td><b>${esc(c.nom)} ${esc(c.prenom)}</b></td>
-<td>${esc(c.classe)}</td>
-<td>${esc(c.ecole)}</td>
-<td>${esc(c.club)}</td>
-${CRITERIA.map(([key])=>`<td>${esc(c[key]??'—')}</td>`).join('')}
-<td class="note">${c.moyenne==null?'—':Number(c.moyenne).toFixed(2)}</td>
-<td>${statusBadge(c)}</td>
-<td class="noprint">
-<div class="actions">
-${!c.transfere?button('editCandidate','Noter / Modifier',c.id):''}
-${candidateStatus(c)==='admis'?button('transfer','Transférer',c.id,''):''}
-${!c.transfere?button('deleteCandidate','Retirer',c.id,'danger'):''}
-</div>
-</td>
-</tr>`).join('')}
-</tbody>
-</table>
-${list.length?'':empty('Aucun élève correspondant.')}
-</div>
-</section>
-
-<section class="panel noprint">
-<h2>Statistiques par club</h2>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Club</th><th>Inscrits</th><th>Moyenne ≥ 5</th><th>Seuil</th><th>Admissibles</th><th>Transférés</th></tr></thead>
-<tbody>
-${clubs.map(club=>{
-const rows=candidates.filter(c=>norm(c.club)===norm(club.nom)&&(!testFilter.school||c.ecole===testFilter.school));
-return `<tr><td><b>${esc(club.nom)}</b></td>
-<td>${rows.length}</td>
-<td>${rows.filter(c=>c.moyenne!=null&&Number(c.moyenne)>=5).length}</td>
-<td>${threshold(club.nom)}/10</td>
-<td>${rows.filter(c=>candidateStatus(c)==='admis').length}</td>
-<td>${rows.filter(c=>c.transfere).length}</td></tr>`;
-}).join('')}
-</tbody>
-</table>
-</div>
-</section>
-
-<section class="panel noprint">
-<h2>Statistiques par établissement</h2>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Établissement</th><th>Inscrits</th><th>Moyenne ≥ 5</th><th>Admissibles</th><th>Transférés</th></tr></thead>
-<tbody>
-${SCHOOLS.map(s=>{
-const rows=candidates.filter(c=>c.ecole===s&&(!testFilter.club||norm(c.club)===norm(testFilter.club)));
-return `<tr><td><b>${esc(s)}</b></td>
-<td>${rows.length}</td>
-<td>${rows.filter(c=>c.moyenne!=null&&Number(c.moyenne)>=5).length}</td>
-<td>${rows.filter(c=>candidateStatus(c)==='admis').length}</td>
-<td>${rows.filter(c=>c.transfere).length}</td></tr>`;
-}).join('')}
-</tbody>
-</table>
-</div>
-</section>`;
+  const list=testRows();
+  const passed=list.filter(c=>c.moyenne!==null&&c.moyenne!==undefined&&Number(c.moyenne)>=5);
+  const admitted=list.filter(c=>candidateStatus(c)==='admis');
+  return `
+  <div class="printonly">
+    <h2>HIKMAH'S CLUB — Résultats des tests</h2>
+    <p>Année 2026-2027 · ${dateFr(today())}</p>
+    <p>Club : ${esc(testFilter.club||'Tous')} — École : ${esc(testFilter.school||'Toutes')}</p>
+  </div>
+  <div class="bar">
+    <h2>Tests de sélection</h2>
+    <div class="actions">${button('newCandidate','+ Inscrire un élève','','')}${button('pdf','<i class="fas fa-file-pdf"></i> PDF')}</div>
+  </div>
+  <div class="grid noprint" style="margin-bottom:20px">
+    ${kpi('fa-users',list.length,'Élèves affichés')}
+    ${kpi('fa-chart-line',passed.length,'Moyenne ≥ 5/10')}
+    ${kpi('fa-check-circle',admitted.length,'Admissibles à transférer')}
+    ${kpi('fa-right-left',list.filter(c=>c.transfere).length,'Transférés')}
+  </div>
+  <section class="panel">
+    <div class="filters">
+      <input id="testSearch" value="${esc(testFilter.search)}" placeholder="Rechercher un élève">
+      <select id="testClub">${options(clubNames(),testFilter.club,'Tous les clubs')}</select>
+      <select id="testSchool">${options(SCHOOLS,testFilter.school,'Toutes les écoles')}</select>
+      <select id="testStatus">
+        <option value="">Tous les résultats</option>
+        ${[['admis','Admissibles'],['en_attente','En attente'],['echec','Échecs'],['non_note','À noter'],['transfere','Transférés']]
+          .map(([v,label])=>`<option value="${v}" ${testFilter.status===v?'selected':''}>${label}</option>`).join('')}
+      </select>
+    </div>
+    ${testFilter.club?`<div class="item noprint" style="margin-bottom:15px">
+      <b>Seuil de ${esc(testFilter.club)} : ${threshold(testFilter.club)}/10</b>
+      <div class="actions">${button('threshold','Modifier le seuil')}</div>
+    </div>`:''}
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Nom et prénom</th><th>Classe</th><th>Établissement</th><th>Club</th>
+          ${CRITERIA.map(c=>`<th>${esc(c[1])}</th>`).join('')}
+          <th>Moyenne</th><th>Résultat</th><th class="noprint">Actions</th>
+        </tr></thead>
+        <tbody>
+          ${list.map(c=>`<tr>
+            <td><b>${esc(c.nom)} ${esc(c.prenom)}</b></td>
+            <td>${esc(c.classe)}</td>
+            <td>${esc(c.ecole)}</td>
+            <td>${esc(c.club)}</td>
+            ${CRITERIA.map(([key])=>`<td>${esc(c[key]??'—')}</td>`).join('')}
+            <td class="note">${c.moyenne==null?'—':Number(c.moyenne).toFixed(2)}</td>
+            <td>${statusBadge(c)}</td>
+            <td class="noprint"><div class="actions">
+              ${!c.transfere?button('editCandidate','Noter / Modifier',c.id):''}
+              ${candidateStatus(c)==='admis'?button('transfer','Transférer',c.id,''):''}
+              ${!c.transfere?button('deleteCandidate','Retirer',c.id,'danger'):''}
+            </div></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      ${list.length?'':empty('Aucun élève correspondant.')}
+    </div>
+  </section>
+  <section class="panel noprint">
+    <h2>Statistiques par club</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Club</th><th>Inscrits</th><th>Moyenne ≥ 5</th><th>Seuil</th><th>Admissibles</th><th>Transférés</th></tr></thead>
+      <tbody>${clubs.map(club=>{
+        const rows=candidates.filter(c=>norm(c.club)===norm(club.nom)&&(!testFilter.school||c.ecole===testFilter.school));
+        return `<tr><td><b>${esc(club.nom)}</b></td>
+          <td>${rows.length}</td>
+          <td>${rows.filter(c=>c.moyenne!=null&&Number(c.moyenne)>=5).length}</td>
+          <td>${threshold(club.nom)}/10</td>
+          <td>${rows.filter(c=>candidateStatus(c)==='admis').length}</td>
+          <td>${rows.filter(c=>c.transfere).length}</td></tr>`;
+      }).join('')}</tbody>
+    </table></div>
+  </section>
+  <section class="panel noprint">
+    <h2>Statistiques par établissement</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Établissement</th><th>Inscrits</th><th>Moyenne ≥ 5</th><th>Admissibles</th><th>Transférés</th></tr></thead>
+      <tbody>${SCHOOLS.map(s=>{
+        const rows=candidates.filter(c=>c.ecole===s&&(!testFilter.club||norm(c.club)===norm(testFilter.club)));
+        return `<tr><td><b>${esc(s)}</b></td>
+          <td>${rows.length}</td>
+          <td>${rows.filter(c=>c.moyenne!=null&&Number(c.moyenne)>=5).length}</td>
+          <td>${rows.filter(c=>candidateStatus(c)==='admis').length}</td>
+          <td>${rows.filter(c=>c.transfere).length}</td></tr>`;
+      }).join('')}</tbody>
+    </table></div>
+  </section>`;
 }
-
 function candidateForm(c=null){
-modal(c?'Évaluation de l’élève':'Inscription aux tests',`
-<div class="fields">
-${field('Nom','nom',c?.nom||'','text','required maxlength="80"')}
-${field('Prénom','prenom',c?.prenom||'','text','required maxlength="100"')}
-${selectField('Classe','classe',CLASSES,c?.classe||'')}
-${selectField('Établissement','ecole',SCHOOLS,c?.ecole||testFilter.school)}
-${selectField('Club','club',clubNames(),c?.club||testFilter.club)}
-</div>
-<h3 style="margin:15px 0">Critères d’évaluation — sur 10</h3>
-<div class="fields">
-${CRITERIA.map(([key,label])=>field(label,key,c?.[key]??'','number','min="0" max="10" step="0.1"')).join('')}
-</div>
-<div class="item">
-<p>Moyenne automatique : <b id="liveAverage">—</b></p>
-<p>Seuil du club : <b id="liveThreshold">—</b></p>
-<small>Les notes peuvent être saisies après l’inscription.</small>
-</div>
-`,async fd=>{
-const d=dataObject(fd);
-d.nom=d.nom.toUpperCase();
-if(!d.nom||!d.prenom)throw new Error('Nom et prénom obligatoires');
-
-for(const [key] of CRITERIA){
-d[key]=d[key]===''?null:Number(d[key]);
-if(d[key]!==null&&(!Number.isFinite(d[key])||d[key]<0||d[key]>10)){
-throw new Error('Les notes doivent être comprises entre 0 et 10');
+  modal(c?'Évaluation de l’élève':'Inscription aux tests',`
+    <div class="fields">
+      ${field('Nom','nom',c?.nom||'','text','required maxlength="80"')}
+      ${field('Prénom','prenom',c?.prenom||'','text','required maxlength="100"')}
+      ${selectField('Classe','classe',CLASSES,c?.classe||'')}
+      ${selectField('Établissement','ecole',SCHOOLS,c?.ecole||testFilter.school)}
+      ${selectField('Club','club',clubNames(),c?.club||testFilter.club)}
+    </div>
+    <h3 style="margin:15px 0">Critères d’évaluation — sur 10</h3>
+    <div class="fields">
+      ${CRITERIA.map(([key,label])=>field(label,key,c?.[key]??'','number','min="0" max="10" step="0.1"')).join('')}
+    </div>
+    <div class="item">
+      <p>Moyenne automatique : <b id="liveAverage">—</b></p>
+      <p>Seuil du club : <b id="liveThreshold">—</b></p>
+      <small>Les notes peuvent être saisies après l’inscription.</small>
+    </div>
+  `,async fd=>{
+    const d=dataObject(fd);
+    d.nom=d.nom.toUpperCase();
+    if(!d.nom||!d.prenom)throw new Error('Nom et prénom obligatoires');
+    for(const [key] of CRITERIA){
+      d[key]=d[key]===''?null:Number(d[key]);
+      if(d[key]!==null&&(!Number.isFinite(d[key])||d[key]<0||d[key]>10))throw new Error('Les notes doivent être comprises entre 0 et 10');
+    }
+    d.seuil=threshold(d.club);
+    const duplicate=candidates.some(x=>
+      !same(x.id,c?.id)&&norm(x.nom)===norm(d.nom)&&norm(x.prenom)===norm(d.prenom)&&
+      norm(x.club)===norm(d.club)&&norm(x.ecole)===norm(d.ecole)&&norm(x.classe)===norm(d.classe)
+    );
+    if(duplicate)throw new Error('Cet élève est déjà inscrit.');
+    await write('hikmah_candidatures',d,c?.id);
+  });
+  function updateAverage(){
+    const nums=CRITERIA.map(([k])=>$('f-'+k).value);
+    const complete=nums.every(x=>x!=='');
+    $('liveAverage').textContent=complete?(nums.reduce((sum,x)=>sum+Number(x),0)/5).toFixed(2)+' / 10':'Évaluation incomplète';
+    $('liveThreshold').textContent=threshold($('f-club').value)+' / 10';
+  }
+  $('modalBody').oninput=updateAverage;
+  $('modalBody').onchange=updateAverage;
+  updateAverage();
 }
-}
-
-d.seuil=threshold(d.club);
-
-const duplicate=candidates.some(x=>
-!same(x.id,c?.id)&&
-norm(x.nom)===norm(d.nom)&&
-norm(x.prenom)===norm(d.prenom)&&
-norm(x.club)===norm(d.club)&&
-norm(x.ecole)===norm(d.ecole)&&
-norm(x.classe)===norm(d.classe)
-);
-
-if(duplicate)throw new Error('Cet élève est déjà inscrit.');
-
-await write('hikmah_candidatures',d,c?.id);
-});
-
-function updateAverage(){
-const nums=CRITERIA.map(([k])=>$('f-'+k).value);
-const complete=nums.every(x=>x!=='');
-$('liveAverage').textContent=complete?
-(nums.reduce((sum,x)=>sum+Number(x),0)/5).toFixed(2)+' / 10':'Évaluation incomplète';
-$('liveThreshold').textContent=threshold($('f-club').value)+' / 10';
-}
-
-$('modalBody').oninput=updateAverage;
-$('modalBody').onchange=updateAverage;
-updateAverage();
-}
-
 function thresholdForm(){
-if(!testFilter.club)return;
-const club=testFilter.club;
-modal('Seuil d’admission — '+club,
-field('Moyenne requise sur 10','seuil',threshold(club),'number','required min="5" max="10" step="0.5"'),
-async fd=>{
-result(await db.rpc('hikmah_admin_seuil_v2',{
-p_club:club,p_seuil:Number(fd.get('seuil'))
-}));
-});
+  if(!testFilter.club)return;
+  const club=testFilter.club;
+  modal('Seuil d’admission — '+club,
+    field('Moyenne requise sur 10','seuil',threshold(club),'number','required min="5" max="10" step="0.5"'),
+    async fd=>{
+      result(await db.rpc('hikmah_admin_seuil_v2',{p_club:club,p_seuil:Number(fd.get('seuil'))}));
+    });
 }
-
-/* VUE D'ENSEMBLE */
 
 function kpi(icon,value,label){
-return `<div class="kpi">
-<i class="fas ${icon}"></i>
-<strong>${esc(value)}</strong>
-<small>${esc(label)}</small>
-</div>`;
+  return `<div class="kpi"><i class="fas ${icon}"></i><strong>${esc(value)}</strong><small>${esc(label)}</small></div>`;
 }
-
 function renderHome(){
-const active=activities.filter(a=>!a.termine);
-const pending=tasks.filter(t=>!t.termine&&active.some(a=>same(a.id,t.activite_id)));
-
-return `
-<div class="hero">
-<small style="color:#c9e7d3">HIKMAH'S CLUB · PRÉSIDENCE</small>
-<h2>Bienvenue, ${esc(me.prenom)}</h2>
-<p>Votre espace de coordination, de préparation des activités et de suivi des clubs.</p>
-</div>
-<div class="grid" style="margin-bottom:22px">
-${kpi('fa-calendar-days',active.length,'Activités en cours')}
-${kpi('fa-list-check',pending.length,'Tâches restantes')}
-${kpi('fa-bolt',active.filter(a=>a.urgent).length,'Activités urgentes')}
-${kpi('fa-pen-to-square',active.filter(a=>a.brouillon).length,'Brouillons')}
-${kpi('fa-graduation-cap',candidates.filter(c=>!c.transfere).length,'Élèves en test')}
-${kpi('fa-school',schools.length,'Établissements')}
-</div>
-<section class="panel">
-<div class="bar"><h2>Priorités et prochaines activités</h2>
-${button('goActivities','Voir le chronogramme')}</div>
-<div class="grid">
-${sortedActivities().filter(a=>!a.termine).slice(0,6).map(activityCard).join('')||empty('Aucune activité à traiter.')}
-</div>
-</section>`;
+  const active=activities.filter(a=>!a.termine);
+  const pending=tasks.filter(t=>!t.termine&&active.some(a=>same(a.id,t.activite_id)));
+  return `
+  <div class="hero">
+    <small style="color:#c9e7d3">HIKMAH'S CLUB · PRÉSIDENCE</small>
+    <h2>Bienvenue, ${esc(me.prenom)}</h2>
+    <p>Votre espace de coordination, de préparation des activités et de suivi des clubs.</p>
+  </div>
+  <div class="grid" style="margin-bottom:22px">
+    ${kpi('fa-calendar-days',active.length,'Activités en cours')}
+    ${kpi('fa-list-check',pending.length,'Tâches restantes')}
+    ${kpi('fa-bolt',active.filter(a=>a.urgent).length,'Activités urgentes')}
+    ${kpi('fa-pen-to-square',active.filter(a=>a.brouillon).length,'Brouillons')}
+    ${kpi('fa-graduation-cap',candidates.filter(c=>!c.transfere).length,'Élèves en test')}
+    ${kpi('fa-school',schools.length,'Établissements')}
+  </div>
+  <section class="panel">
+    <div class="bar"><h2>Priorités et prochaines activités</h2>${button('goActivities','Voir le chronogramme')}</div>
+    <div class="grid">${sortedActivities().filter(a=>!a.termine).slice(0,6).map(activityCard).join('')||empty('Aucune activité à traiter.')}</div>
+  </section>`;
 }
-
 function render(){
-$('modalBody').oninput=null;
-$('modalBody').onchange=null;
-const views={
-home:renderHome,
-activities:renderActivities,
-schools:renderSchools,
-members:renderMembers,
-tests:renderTests
-};
-$('content').innerHTML=views[page]();
+  $('modalBody').oninput=null;
+  $('modalBody').onchange=null;
+  const views={home:renderHome,activities:renderActivities,schools:renderSchools,members:renderMembers,tests:renderTests};
+  $('content').innerHTML=views[page]();
 }
-
-/* ACTIONS */
 
 const find=(list,id)=>list.find(x=>same(x.id,id));
-
 const ACTIONS={
-logout:()=>{
-me=null;
-location.href='hikmah-dashboard.html';
-},
-
-goActivities:()=>go('activities'),
-
-newActivity:()=>{page='activities';activityForm()},
-
-openActivity:id=>{
-go('activities');activityId=id;render();
-},
-
-backActivities:()=>{activityId=null;render()},
-
-editActivity:id=>activityForm(find(activities,id)),
-
-deleteActivity:id=>remove('hikmah_activites',id,'Supprimer cette activité et ses tâches ?'),
-
-publishActivity:id=>run(async()=>{
-const a=find(activities,id);
-if(!a||a.termine)throw new Error('Activité indisponible');
-if(!a.titre||!a.etablissement_1||!a.date_activite||!a.heure_debut||!a.heure_fin||
-time(a.heure_fin)<=time(a.heure_debut)){
-throw new Error('Configuration incomplète');
-}
-if(!activityTeam(id).length)throw new Error('Constituez d’abord l’équipe');
-result(await db.from('hikmah_activites').update({brouillon:false}).eq('id',id));
-toast('Organisation validée');
-}),
-
-finishActivity:id=>run(async()=>{
-const a=find(activities,id);
-if(!a||a.brouillon||!ended(a))throw new Error('L’activité doit être terminée');
-if(progression(id).remaining)throw new Error('Des tâches restent à terminer');
-if(activityTeam(id).some(t=>!t.valide))throw new Error('Validez toutes les présences');
-if(!confirm('Clôturer définitivement cette activité ?'))return;
-result(await db.from('hikmah_activites').update({termine:true}).eq('id',id));
-toast('Activité clôturée');
-}),
-
-addTask:taskForm,
-
-deleteTask:id=>remove('hikmah_taches',id,'Retirer cette tâche ?'),
-
-addMember:memberForm,
-
-attendance:attendanceForm,
-
-removeMember:id=>run(async()=>{
-if(!confirm('Retirer ce membre de l’équipe ?'))return;
-result(await db.from('hikmah_equipe_activite').delete()
-.eq('activite_id',activityId).eq('membre_id',id).eq('valide',false));
-toast('Membre retiré');
-}),
-
-addSchool:()=>schoolForm(),
-editSchool:id=>schoolForm(find(schools,id)),
-
-deleteSchool:id=>{
-const s=find(schools,id);
-if(SCHOOLS.includes(s?.nom))return toast('Un établissement Hikmah ne peut pas être retiré.',true);
-if(activities.some(a=>a.etablissement_1===s?.nom||a.etablissement_2===s?.nom)){
-return toast('Cet établissement est utilisé dans une activité.',true);
-}
-remove('hikmah_etablissements',id,'Retirer cet établissement ?');
-},
-
-memberFile:id=>{memberId=id;render()},
-backMembers:()=>{memberId=null;render()},
-
-newCandidate:()=>candidateForm(),
-editCandidate:id=>candidateForm(find(candidates,id)),
-
-deleteCandidate:id=>remove('hikmah_candidatures',id,'Retirer définitivement cet élève des tests ?'),
-
-threshold:thresholdForm,
-
-transfer:id=>run(async()=>{
-const c=find(candidates,id);
-if(!c||candidateStatus(c)!=='admis')throw new Error('Élève non admissible');
-if(!confirm('Transférer '+full(c)+' avec 100 points dans le tableau principal ?'))return;
-result(await db.rpc('hikmah_admin_transfert_v2',{p_candidat_id:id}));
-toast('Élève transféré avec 100 points');
-}),
-
-pdf:()=>window.print()
+  logout:()=>{me=null;location.href='hikmah-dashboard.html'},
+  goActivities:()=>go('activities'),
+  newActivity:()=>{page='activities';activityForm()},
+  openActivity:id=>{go('activities');activityId=id;render()},
+  backActivities:()=>{activityId=null;render()},
+  editActivity:id=>activityForm(find(activities,id)),
+  deleteActivity:id=>remove('hikmah_activites',id,'Supprimer cette activité et ses tâches ?'),
+  publishActivity:id=>run(async()=>{
+    const a=find(activities,id);
+    if(!a||a.termine)throw new Error('Activité indisponible');
+    if(!a.titre||!a.etablissement_1||!a.date_activite||!a.heure_debut||!a.heure_fin||time(a.heure_fin)<=time(a.heure_debut))
+      throw new Error('Configuration incomplète');
+    if(!activityTeam(id).length)throw new Error('Constituez d’abord l’équipe');
+    result(await db.from('hikmah_activites').update({brouillon:false}).eq('id',id));
+    toast('Organisation validée');
+  }),
+  finishActivity:id=>run(async()=>{
+    const a=find(activities,id);
+    if(!a||a.brouillon||!ended(a))throw new Error('L’activité doit être terminée');
+    if(progression(id).remaining)throw new Error('Des tâches restent à terminer');
+    if(activityTeam(id).some(t=>!t.valide))throw new Error('Validez toutes les présences');
+    if(!confirm('Clôturer définitivement cette activité ?'))return;
+    result(await db.from('hikmah_activites').update({termine:true}).eq('id',id));
+    toast('Activité clôturée');
+  }),
+  addTask:taskForm,
+  deleteTask:id=>remove('hikmah_taches',id,'Retirer cette tâche ?'),
+  addMember:memberForm,
+  attendance:attendanceForm,
+  removeMember:id=>run(async()=>{
+    if(!confirm('Retirer ce membre de l’équipe ?'))return;
+    result(await db.from('hikmah_equipe_activite').delete().eq('activite_id',activityId).eq('membre_id',id).eq('valide',false));
+    toast('Membre retiré');
+  }),
+  addSchool:()=>schoolForm(),
+  editSchool:id=>schoolForm(find(schools,id)),
+  deleteSchool:id=>{
+    const s=find(schools,id);
+    if(SCHOOLS.includes(s?.nom))return toast('Un établissement Hikmah ne peut pas être retiré.',true);
+    if(activities.some(a=>a.etablissement_1===s?.nom||a.etablissement_2===s?.nom))
+      return toast('Cet établissement est utilisé dans une activité.',true);
+    remove('hikmah_etablissements',id,'Retirer cet établissement ?');
+  },
+  memberFile:id=>{memberId=id;render()},
+  backMembers:()=>{memberId=null;render()},
+  newCandidate:()=>candidateForm(),
+  editCandidate:id=>candidateForm(find(candidates,id)),
+  deleteCandidate:id=>remove('hikmah_candidatures',id,'Retirer définitivement cet élève des tests ?'),
+  threshold:thresholdForm,
+  transfer:id=>run(async()=>{
+    const c=find(candidates,id);
+    if(!c||candidateStatus(c)!=='admis')throw new Error('Élève non admissible');
+    if(!confirm('Transférer '+full(c)+' avec 100 points dans le tableau principal ?'))return;
+    result(await db.rpc('hikmah_admin_transfert_v2',{p_candidat_id:id}));
+    toast('Élève transféré avec 100 points');
+  }),
+  pdf:()=>window.print()
 };
 
 document.addEventListener('click',e=>{
-const b=e.target.closest('[data-action]');
-if(!b||busy)return;
-const action=ACTIONS[b.dataset.action];
-if(action)action(b.dataset.id);
+  const b=e.target.closest('[data-action]');
+  if(!b||busy)return;
+  const action=ACTIONS[b.dataset.action];
+  if(action)action(b.dataset.id);
 });
-
 $('content').addEventListener('change',e=>{
-const el=e.target;
-
-if(el.dataset.task){
-const checked=el.checked;
-el.disabled=true;
-run(async()=>{
-try{
-result(await db.from('hikmah_taches').update({termine:checked}).eq('id',el.dataset.task));
-}catch(err){
-el.checked=!checked;
-el.disabled=false;
-throw err;
-}
+  const el=e.target;
+  if(el.dataset.task){
+    const checked=el.checked;
+    el.disabled=true;
+    run(async()=>{
+      try{
+        result(await db.from('hikmah_taches').update({termine:checked}).eq('id',el.dataset.task));
+      }catch(err){
+        el.checked=!checked;
+        el.disabled=false;
+        throw err;
+      }
+    });
+    return;
+  }
+  const filters={testClub:'club',testSchool:'school',testStatus:'status'};
+  if(filters[el.id]){testFilter[filters[el.id]]=el.value;render()}
+  if(el.id==='schoolZone'){schoolFilter=el.value;render()}
 });
-return;
-}
-
-const filters={
-testClub:'club',testSchool:'school',testStatus:'status'
-};
-
-if(filters[el.id]){
-testFilter[filters[el.id]]=el.value;
-render();
-}
-
-if(el.id==='schoolZone'){
-schoolFilter=el.value;
-render();
-}
-});
-
 $('content').addEventListener('input',e=>{
-if(e.target.id!=='testSearch')return;
-testFilter.search=e.target.value;
-const pos=e.target.selectionStart;
-render();
-$('testSearch').focus();
-$('testSearch').setSelectionRange(pos,pos);
+  if(e.target.id!=='testSearch')return;
+  testFilter.search=e.target.value;
+  const pos=e.target.selectionStart;
+  render();
+  $('testSearch').focus();
+  $('testSearch').setSelectionRange(pos,pos);
 });
-
-/* ASSISTANT VOCAL */
 
 function say(text){
-$('voiceText').textContent=text;
-if('speechSynthesis' in window){
-speechSynthesis.cancel();
-const u=new SpeechSynthesisUtterance(text);
-u.lang='fr-FR';
-u.rate=0.95;
-speechSynthesis.speak(u);
+  $('voiceText').textContent=text;
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='fr-FR';
+    u.rate=0.95;
+    speechSynthesis.speak(u);
+  }
 }
-}
-
 function voiceCommand(raw){
-const q=norm(raw);
-const active=activities.filter(a=>!a.termine);
-const current=active.filter(a=>!a.brouillon&&a.date_activite===today());
-const drafts=active.filter(a=>a.brouillon);
-const urgent=active.filter(a=>a.urgent);
-const pending=tasks.filter(t=>!t.termine&&active.some(a=>same(a.id,t.activite_id)));
-const upcoming=sortedActivities().filter(a=>!a.brouillon&&!a.termine&&a.date_activite>=today());
-
-if(q.includes('resume')||q.includes('aujourd')){
-say(`Aujourd’hui, ${current.length} activité sur votre programme. ${
-current.map(a=>a.titre+' à '+time(a.heure_debut)).join('. ')
-}. Vous avez ${urgent.length} activité urgente, ${pending.length} tâche restante et ${drafts.length} brouillon à compléter.`);
-}else if(q.includes('urgent')){
-say(urgent.length?urgent.length+' activités urgentes : '+urgent.map(a=>a.titre).join('. '):'Aucune activité urgente.');
-}else if(q.includes('brouillon')||q.includes('configuration')||q.includes('incomplet')){
-say(drafts.length?drafts.length+' configurations à compléter : '+drafts.map(a=>a.titre).join('. '):'Toutes les configurations sont validées.');
-}else if(q.includes('tache')||q.includes('travail')){
-say(pending.length?pending.length+' tâches restantes : '+pending.sort((a,b)=>Number(b.urgent)-Number(a.urgent)).slice(0,8).map(t=>t.titre).join('. '):'Toutes les tâches sont terminées.');
-}else if(q.includes('admission')||q.includes('test')||q.includes('eleve')){
-const n=candidates.filter(c=>candidateStatus(c)==='admis').length;
-if(q.includes('ouvre'))go('tests');
-say(`${candidates.length} élèves enregistrés aux tests. ${n} élèves admissibles attendent leur transfert.`);
-}else if(q.includes('prochaine')||q.includes('avenir')){
-say(upcoming.length?'Prochaines activités : '+upcoming.slice(0,4).map(a=>a.titre+' le '+dateFr(a.date_activite)+' à '+time(a.heure_debut)).join('. '):'Aucune activité à venir.');
-}else if(q.includes('chronogramme')||q.includes('ouvre les activites')){
-go('activities');say('Ouverture du chronogramme.');
-}else if(q.includes('ecole')||q.includes('etablissement')){
-go('schools');say('Ouverture du répertoire des établissements.');
-}else if(q.includes('membre')||q.includes('dossier')){
-go('members');say('Ouverture des dossiers des membres.');
-}else{
-say('Vous pouvez demander le résumé du jour, les activités urgentes, les prochaines activités, les tâches restantes, les brouillons ou les admissions.');
+  const q=norm(raw);
+  const active=activities.filter(a=>!a.termine);
+  const current=active.filter(a=>!a.brouillon&&a.date_activite===today());
+  const drafts=active.filter(a=>a.brouillon);
+  const urgent=active.filter(a=>a.urgent);
+  const pending=tasks.filter(t=>!t.termine&&active.some(a=>same(a.id,t.activite_id)));
+  const upcoming=sortedActivities().filter(a=>!a.brouillon&&!a.termine&&a.date_activite>=today());
+  if(q.includes('resume')||q.includes('aujourd')){
+    say(`Aujourd’hui, ${current.length} activité sur votre programme. ${current.map(a=>a.titre+' à '+time(a.heure_debut)).join('. ')}. Vous avez ${urgent.length} activité urgente, ${pending.length} tâche restante et ${drafts.length} brouillon à compléter.`);
+  }else if(q.includes('urgent')){
+    say(urgent.length?urgent.length+' activités urgentes : '+urgent.map(a=>a.titre).join('. '):'Aucune activité urgente.');
+  }else if(q.includes('brouillon')||q.includes('configuration')||q.includes('incomplet')){
+    say(drafts.length?drafts.length+' configurations à compléter : '+drafts.map(a=>a.titre).join('. '):'Toutes les configurations sont validées.');
+  }else if(q.includes('tache')||q.includes('travail')){
+    say(pending.length?pending.length+' tâches restantes : '+pending.sort((a,b)=>Number(b.urgent)-Number(a.urgent)).slice(0,8).map(t=>t.titre).join('. '):'Toutes les tâches sont terminées.');
+  }else if(q.includes('admission')||q.includes('test')||q.includes('eleve')){
+    const n=candidates.filter(c=>candidateStatus(c)==='admis').length;
+    if(q.includes('ouvre'))go('tests');
+    say(`${candidates.length} élèves enregistrés aux tests. ${n} élèves admissibles attendent leur transfert.`);
+  }else if(q.includes('prochaine')||q.includes('avenir')){
+    say(upcoming.length?'Prochaines activités : '+upcoming.slice(0,4).map(a=>a.titre+' le '+dateFr(a.date_activite)+' à '+time(a.heure_debut)).join('. '):'Aucune activité à venir.');
+  }else if(q.includes('chronogramme')||q.includes('ouvre les activites')){
+    go('activities');say('Ouverture du chronogramme.');
+  }else if(q.includes('ecole')||q.includes('etablissement')){
+    go('schools');say('Ouverture du répertoire des établissements.');
+  }else if(q.includes('membre')||q.includes('dossier')){
+    go('members');say('Ouverture des dossiers des membres.');
+  }else{
+    say('Vous pouvez demander le résumé du jour, les activités urgentes, les prochaines activités, les tâches restantes, les brouillons ou les admissions.');
+  }
 }
-}
-
-const voiceCommands=[
-'Résumé du jour','Activités urgentes','Prochaines activités',
-'Tâches restantes','Brouillons','Admissions','Ouvre le chronogramme'
-];
-
-$('voiceCommands').innerHTML=voiceCommands.map(c=>
-`<button class="btn light small" data-command="${esc(c)}">${esc(c)}</button>`
-).join('');
-
-$('voiceCommands').onclick=e=>{
-const b=e.target.closest('[data-command]');
-if(b)voiceCommand(b.dataset.command);
-};
-
-$('voiceButton').onclick=()=>{
-$('voicePanel').hidden=!$('voicePanel').hidden;
-};
-
+const voiceCommands=['Résumé du jour','Activités urgentes','Prochaines activités','Tâches restantes','Brouillons','Admissions','Ouvre le chronogramme'];
+$('voiceCommands').innerHTML=voiceCommands.map(c=>`<button class="btn light small" data-command="${esc(c)}">${esc(c)}</button>`).join('');
+$('voiceCommands').onclick=e=>{const b=e.target.closest('[data-command]');if(b)voiceCommand(b.dataset.command)};
+$('voiceButton').onclick=()=>{$('voicePanel').hidden=!$('voicePanel').hidden};
 $('closeVoice').onclick=()=>{
-$('voicePanel').hidden=true;
-if(recognition)recognition.stop();
-if('speechSynthesis' in window)speechSynthesis.cancel();
+  $('voicePanel').hidden=true;
+  if(recognition)recognition.stop();
+  if('speechSynthesis' in window)speechSynthesis.cancel();
 };
-
-$('voiceForm').onsubmit=e=>{
-e.preventDefault();
-voiceCommand($('voiceInput').value);
-$('voiceInput').value='';
-};
-
+$('voiceForm').onsubmit=e=>{e.preventDefault();voiceCommand($('voiceInput').value);$('voiceInput').value=''};
 $('listen').onclick=()=>{
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)return toast('Reconnaissance vocale indisponible. Utilisez la commande écrite.',true);
-if(recognition)return;
-recognition=new SR();
-recognition.lang='fr-FR';
-recognition.continuous=false;
-recognition.interimResults=false;
-recognition.onstart=()=>$('voiceText').textContent='Je vous écoute…';
-recognition.onresult=e=>voiceCommand(e.results[0][0].transcript);
-recognition.onerror=e=>{
-$('voiceText').textContent='Microphone indisponible : '+e.error;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return toast('Reconnaissance vocale indisponible. Utilisez la commande écrite.',true);
+  if(recognition)return;
+  recognition=new SR();
+  recognition.lang='fr-FR';
+  recognition.continuous=false;
+  recognition.interimResults=false;
+  recognition.onstart=()=>$('voiceText').textContent='Je vous écoute…';
+  recognition.onresult=e=>voiceCommand(e.results[0][0].transcript);
+  recognition.onerror=e=>{$('voiceText').textContent='Microphone indisponible : '+e.error};
+  recognition.onend=()=>recognition=null;
+  try{recognition.start()}catch(e){recognition=null;toast(e.message,true)}
 };
-recognition.onend=()=>recognition=null;
-try{
-recognition.start();
-}catch(e){
-recognition=null;
-toast(e.message,true);
-}
-};
-
-/* CONNEXION PAR IDENTIFIANT */
 
 async function enterWithIdentifier(identifier){
-const id=String(identifier||'').trim().toUpperCase();
-
-if(!ALLOWED_IDS.includes(id)){
-throw new Error('Identifiant refusé. Cet espace est réservé à la présidente et à la vice-présidente.');
+  const id=String(identifier||'').trim().toUpperCase();
+  if(!ALLOWED_IDS.includes(id))throw new Error('Identifiant refusé. Cet espace est réservé à la présidente et à la vice-présidente.');
+  const profile=result(await db.from('hikmah_responsables')
+    .select('id,identifiant,nom,prenom,club,fonction,administration,actif')
+    .eq('identifiant',id).eq('actif',true).eq('administration',true).maybeSingle());
+  if(!profile)throw new Error('Aucun profil de présidence actif ne correspond à cet identifiant.');
+  if(!ALLOWED_IDS.includes(String(profile.identifiant).toUpperCase()))throw new Error('Accès refusé.');
+  me=profile;
+  $('loginButton').disabled=true;
+  $('loginMessage').textContent='Identifiant vérifié. Chargement de votre espace…';
+  try{
+    await load();
+    $('nameDisplay').textContent=full(me);
+    $('roleDisplay').textContent=me.fonction||'Administration';
+    $('initials').textContent=full(me).split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+    $('dateDisplay').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Dakar'});
+    $('login').hidden=true;
+    $('app').hidden=false;
+    $('voiceButton').hidden=false;
+    $('pageTitle').textContent=TITLES.home;
+    render();
+  }catch(error){me=null;throw error}
+  finally{$('loginButton').disabled=false}
 }
-
-const profile=result(await db.from('hikmah_responsables')
-.select('id,identifiant,nom,prenom,club,fonction,administration,actif')
-.eq('identifiant',id)
-.eq('actif',true)
-.eq('administration',true)
-.maybeSingle());
-
-if(!profile){
-throw new Error('Aucun profil de présidence actif ne correspond à cet identifiant.');
-}
-
-if(!ALLOWED_IDS.includes(String(profile.identifiant).toUpperCase())){
-throw new Error('Accès refusé.');
-}
-
-me=profile;
-
-$('loginButton').disabled=true;
-$('loginMessage').textContent='Identifiant vérifié. Chargement de votre espace…';
-
-try{
-await load();
-
-$('nameDisplay').textContent=full(me);
-$('roleDisplay').textContent=me.fonction||'Administration';
-$('initials').textContent=full(me).split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
-
-$('dateDisplay').textContent=new Date().toLocaleDateString('fr-FR',{
-weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Dakar'
-});
-
-$('login').hidden=true;
-$('app').hidden=false;
-$('voiceButton').hidden=false;
-$('pageTitle').textContent=TITLES.home;
-render();
-
-}catch(error){
-me=null;
-throw error;
-}finally{
-$('loginButton').disabled=false;
-}
-}
-
 $('loginForm').onsubmit=async e=>{
-e.preventDefault();
-$('loginButton').disabled=true;
-$('loginMessage').textContent='Vérification de votre identifiant…';
-
-try{
-await enterWithIdentifier($('loginId').value);
-}catch(error){
-$('loginMessage').textContent=error.message;
-console.error(error);
-$('loginButton').disabled=false;
-}
+  e.preventDefault();
+  $('loginButton').disabled=true;
+  $('loginMessage').textContent='Vérification de votre identifiant…';
+  try{await enterWithIdentifier($('loginId').value)}
+  catch(error){$('loginMessage').textContent=error.message;console.error(error);$('loginButton').disabled=false}
 };
 
-/* INITIALISATION */
-
 function init(){
-try{
-if(!window.supabase)throw new Error('Supabase n’a pas pu être chargé.');
-
-db=window.supabase.createClient(SB,KEY,{
-auth:{
-persistSession:false,
-autoRefreshToken:false,
-detectSessionInUrl:false
+  try{
+    if(!window.supabase)throw new Error('Supabase n’a pas pu être chargé.');
+    db=window.supabase.createClient(SB,KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+    $('loginMessage').textContent='Entrez votre identifiant de présidence pour accéder à cet espace.';
+    $('loginId').focus();
+  }catch(e){
+    $('loginMessage').textContent='Impossible de préparer la connexion : '+e.message;
+    console.error(e);
+  }
 }
-});
-
-$('loginMessage').textContent='Entrez votre identifiant de présidence pour accéder à cet espace.';
-$('loginId').focus();
-
-}catch(e){
-$('loginMessage').textContent='Impossible de préparer la connexion : '+e.message;
-console.error(e);
-}
-}
-
 init();
 </script>
 </body>
