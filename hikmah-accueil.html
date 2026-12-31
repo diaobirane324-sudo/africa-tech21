@@ -11,6 +11,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.6}
 header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9eee9;background:#fff}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;width:auto;display:block}
 .logo{font-size:21px;font-weight:800;color:var(--green);letter-spacing:-.7px}
 .logo span{color:#26372d}
 nav{display:flex;align-items:center;gap:25px}
@@ -49,6 +51,7 @@ footer{padding:25px 8%;display:flex;justify-content:space-between;gap:15px;flex-
 @media(max-width:750px){
 header{padding:0 5%;height:68px}
 nav{gap:12px}nav a{font-size:12px}
+.logo-wrap img{height:34px}
 .hero{grid-template-columns:1fr;padding:65px 6%;gap:30px}
 .hero-panel{padding:27px}
 section{padding:60px 6%}
@@ -56,6 +59,7 @@ section{padding:60px 6%}
 }
 @media(max-width:420px){
 .logo{font-size:17px}nav a{font-size:11px}
+.logo-wrap img{height:30px}
 .hero{padding-top:48px}
 .actions .btn{width:100%}
 .admin-fab{width:46px;height:46px;font-size:16px;left:12px}
@@ -65,7 +69,10 @@ section{padding:60px 6%}
 <body>
 
 <header>
-  <div class="logo">HIKMAH'S <span>CLUB</span></div>
+  <div class="logo-wrap">
+    <img src="logo.png" alt="Logo HIKMAH'S CLUB">
+    <div class="logo">HIKMAH'S <span>CLUB</span></div>
+  </div>
   <nav>
     <a href="#presentation">Présentation</a>
     <a href="#activites">Activités</a>
