@@ -66,6 +66,10 @@ footer{text-align:center;color:#9aa59d;font-size:11px;padding:20px}
 .btn-sm{border:0;background:var(--g);color:#fff;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:800}
 .btn-sm.danger{background:#fdecec;color:var(--red)}
 .badge{display:inline-block;font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px;background:#e5f3e9;color:var(--g)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-size:11px;background:#f7faf8}
 @media(max-width:750px){main{padding:25px 14px 45px}.content-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.stat-head{font-size:10px}.welcome h1{font-size:23px}.meeting-form{grid-template-columns:1fr}}
 @media(max-width:420px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{margin:0}.login-wrap{padding:25px 20px;margin:35px auto}.topbar{padding:0 14px}.brand{font-size:16px}}
 </style>
@@ -75,7 +79,7 @@ footer{text-align:center;color:#9aa59d;font-size:11px;padding:20px}
 <header class="topbar">
   <div class="brand">HIKMAH'S <span>CLUB</span></div>
   <div class="top-actions">
-    <a href="index.html"><i class="fa-solid fa-house"></i> Accueil</a>
+    <a href="hikmah-accueil.html"><i class="fa-solid fa-house"></i> Accueil</a>
   </div>
 </header>
 
@@ -136,6 +140,25 @@ footer{text-align:center;color:#9aa59d;font-size:11px;padding:20px}
 
     <div class="content-grid">
       <div>
+        <section class="panel hidden" id="clubStudentsPanel">
+          <div class="panel-title">
+            <h2><i class="fa-solid fa-users"></i> Élèves de mon club</h2>
+            <span class="badge" id="clubStudentsCount">0</span>
+          </div>
+          <div class="field" style="margin-bottom:12px">
+            <label for="schoolFilter">Filtrer par établissement</label>
+            <select id="schoolFilter">
+              <option value="">Tous les établissements</option>
+              <option>HIKMAH BOURGUIBA</option>
+              <option>HIKMAH GRAND MBAO</option>
+              <option>HIKMAH SICAP MBAO</option>
+              <option>HIKMAH PIKINE</option>
+              <option>HIKMAH CASTOR</option>
+            </select>
+          </div>
+          <div class="table-wrap" id="clubStudentsTable"><div class="empty">Chargement...</div></div>
+        </section>
+
         <section class="panel">
           <div class="panel-title"><h2><i class="fa-solid fa-calendar-days"></i> Activités du club</h2></div>
           <div id="activitiesList"><div class="empty">Chargement des activités...</div></div>
@@ -194,19 +217,21 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
 let currentMember=null;
+let clubStudents=[];
 
 /* IDENTIFIANTS ADMINISTRATION (SALAMA & SADIYA) */
 const ADMIN_IDS=['AT21_0071','AT21_0072'];
 
-/* RESPONSABLES DE CLUB : ID -> club */
+/* RESPONSABLES DE CLUB : ID -> club. ADMIN_IDS voient tous les clubs */
 const CLUB_RESPONSABLES={
-  'Birane186@00':'INFORMATIQUE-ROBOTIQUE',
+  'BIRANE186@00':'INFORMATIQUE-ROBOTIQUE',
   'AT21_0071':'CLAP',
   'AT21_0072':'CLAP'
 };
 
 function message(t){$('loginMessage').textContent=t}
 function clean(v){return String(v??'').trim()}
+function norm(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function formatDate(v){
   if(!v)return 'Date non précisée';
   const d=new Date(v+'T00:00:00');
@@ -242,6 +267,16 @@ async function connectMember(identifier){
   return data;
 }
 
+function isAdmin(profile){
+  return ADMIN_IDS.includes(String(profile.identifiant).toUpperCase());
+}
+
+function myClub(profile){
+  const id=String(profile.identifiant).toUpperCase();
+  if(isAdmin(profile))return null; // voit tout
+  return CLUB_RESPONSABLES[id]||profile.club||null;
+}
+
 function showMember(profile){
   $('loginSection').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
@@ -256,9 +291,10 @@ function showMember(profile){
   $('profileRole').textContent=profile.fonction||(profile.administration?'Administration':'Membre');
   $('statusValue').textContent='Actif';
 
-  const isAdmin=ADMIN_IDS.includes(String(profile.identifiant).toUpperCase());
-  $('adminFab').hidden=!isAdmin;
-  $('addMeetingBtn').classList.toggle('hidden',!isAdmin);
+  const admin=isAdmin(profile);
+  $('adminFab').hidden=!admin;
+  $('addMeetingBtn').classList.toggle('hidden',!admin);
+  $('clubStudentsPanel').classList.toggle('hidden',!myClub(profile)&&!admin);
 }
 
 async function loadPersonalRecord(profile){
@@ -273,6 +309,56 @@ async function loadPersonalRecord(profile){
   $('absenceValue').textContent=Number(data.absences||0).toLocaleString('fr-FR');
   $('statusValue').textContent=data.statut||'Actif';
   if(data.club)$('profileClub').textContent=data.club;
+}
+
+async function loadClubStudents(profile){
+  const club=myClub(profile);
+  const admin=isAdmin(profile);
+  if(!club&&!admin)return;
+
+  let query=db.from('hikmah_eleves')
+    .select('nom,prenom,classe,ecole,club,points,absences,statut')
+    .order('nom',{ascending:true});
+
+  if(!admin) query=query.ilike('club',club);
+
+  const {data,error}=await query;
+  if(error){
+    $('clubStudentsTable').innerHTML='<div class="empty">Accès refusé aux élèves.</div>';
+    return;
+  }
+  clubStudents=data||[];
+  renderClubStudents();
+}
+
+function renderClubStudents(){
+  const target=$('clubStudentsTable');
+  const school=$('schoolFilter').value;
+  const list=clubStudents.filter(s=>!school||s.ecole===school);
+  $('clubStudentsCount').textContent=list.length;
+
+  if(!list.length){
+    target.innerHTML='<div class="empty">Aucun élève dans ce club pour le moment.</div>';
+    return;
+  }
+  target.innerHTML=`
+  <table>
+    <thead><tr>
+      <th>Nom</th><th>Prénom</th><th>Classe</th><th>Établissement</th><th>Club</th><th>Points</th><th>Absences</th><th>Statut</th>
+    </tr></thead>
+    <tbody>
+      ${list.map(s=>`<tr>
+        <td><b>${s.nom||''}</b></td>
+        <td>${s.prenom||''}</td>
+        <td>${s.classe||'—'}</td>
+        <td>${s.ecole||'—'}</td>
+        <td>${s.club||'—'}</td>
+        <td>${Number(s.points||0)}</td>
+        <td>${Number(s.absences||0)}</td>
+        <td>${s.statut||'Actif'}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
 }
 
 async function loadActivities(){
@@ -300,7 +386,7 @@ async function loadMeetings(){
   if(error){target.innerHTML='<div class="empty">Les réunions ne sont pas accessibles.</div>';return}
   target.innerHTML='';
   if(!data||!data.length){target.innerHTML='<div class="empty">Aucune réunion programmée.</div>';return}
-  const isAdmin=currentMember&&ADMIN_IDS.includes(String(currentMember.identifiant).toUpperCase());
+  const admin=currentMember&&isAdmin(currentMember);
   data.forEach(r=>{
     const hours=[r.heure_debut,r.heure_fin].filter(Boolean).map(v=>String(v).slice(0,5)).join(' - ');
     const details=[formatDate(r.date_reunion),hours,r.statut].filter(Boolean).join(' · ');
@@ -309,7 +395,7 @@ async function loadMeetings(){
     const info=document.createElement('div');
     info.innerHTML=`<h3>${r.titre||'Réunion'}</h3><p>${details}</p>`;
     item.append(info);
-    if(isAdmin){
+    if(admin){
       const btn=document.createElement('button');
       btn.className='btn-sm danger';
       btn.innerHTML='<i class="fa-solid fa-trash"></i>';
@@ -327,6 +413,7 @@ async function loadMeetings(){
 async function loadDashboard(){
   await Promise.allSettled([
     loadPersonalRecord(currentMember),
+    loadClubStudents(currentMember),
     loadActivities(),
     loadMeetings()
   ]);
@@ -354,21 +441,24 @@ $('loginForm').addEventListener('submit',async e=>{
   }
 });
 
+$('schoolFilter').addEventListener('change',renderClubStudents);
+
 $('logoutButton').addEventListener('click',()=>{
   currentMember=null;
+  clubStudents=[];
   $('memberId').value='';
   $('dashboard').classList.add('hidden');
   $('loginSection').classList.remove('hidden');
   $('adminFab').hidden=true;
   $('addMeetingBtn').classList.add('hidden');
   $('meetingForm').classList.add('hidden');
+  $('clubStudentsPanel').classList.add('hidden');
   message('');
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
 $('adminFab').addEventListener('click',()=>{
-  if(!currentMember)return;
-  if(!ADMIN_IDS.includes(String(currentMember.identifiant).toUpperCase()))return;
+  if(!currentMember||!isAdmin(currentMember))return;
   window.location.href='hikmah-administration.html';
 });
 
