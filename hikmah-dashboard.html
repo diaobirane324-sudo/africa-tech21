@@ -219,10 +219,10 @@ const $=id=>document.getElementById(id);
 let currentMember=null;
 let clubStudents=[];
 
-/* IDENTIFIANTS ADMINISTRATION (SALAMA & SADIYA) */
 const ADMIN_IDS=['AT21_0071','AT21_0072'];
 
-/* RESPONSABLES DE CLUB : ID -> club. ADMIN_IDS voient tous les clubs */
+/* TABLEAU DES RESPONSABLES DE CLUB
+   Pour ajouter un responsable : 'ID_EN_MAJUSCULES':'NOM_DU_CLUB' */
 const CLUB_RESPONSABLES={
   'BIRANE186@00':'INFORMATIQUE-ROBOTIQUE',
   'AT21_0071':'CLAP',
@@ -272,8 +272,8 @@ function isAdmin(profile){
 }
 
 function myClub(profile){
+  if(isAdmin(profile))return null;
   const id=String(profile.identifiant).toUpperCase();
-  if(isAdmin(profile))return null; // voit tout
   return CLUB_RESPONSABLES[id]||profile.club||null;
 }
 
@@ -316,18 +316,17 @@ async function loadClubStudents(profile){
   const admin=isAdmin(profile);
   if(!club&&!admin)return;
 
-  let query=db.from('hikmah_eleves')
-    .select('nom,prenom,classe,ecole,club,points,absences,statut')
+  const {data,error}=await db.from('hikmah_eleves')
+    .select('id,nom,prenom,classe,ecole,club,points,absences,statut')
     .order('nom',{ascending:true});
 
-  if(!admin) query=query.ilike('club',club);
-
-  const {data,error}=await query;
   if(error){
     $('clubStudentsTable').innerHTML='<div class="empty">Accès refusé aux élèves.</div>';
     return;
   }
-  clubStudents=data||[];
+
+  const rows=data||[];
+  clubStudents=admin?rows:rows.filter(s=>norm(s.club)===norm(club));
   renderClubStudents();
 }
 
@@ -344,7 +343,7 @@ function renderClubStudents(){
   target.innerHTML=`
   <table>
     <thead><tr>
-      <th>Nom</th><th>Prénom</th><th>Classe</th><th>Établissement</th><th>Club</th><th>Points</th><th>Absences</th><th>Statut</th>
+      <th>Nom</th><th>Prénom</th><th>Classe</th><th>Établissement</th><th>Club</th><th>Points</th><th>Absences</th><th>Statut</th><th>Action</th>
     </tr></thead>
     <tbody>
       ${list.map(s=>`<tr>
@@ -356,10 +355,22 @@ function renderClubStudents(){
         <td>${Number(s.points||0)}</td>
         <td>${Number(s.absences||0)}</td>
         <td>${s.statut||'Actif'}</td>
+        <td><button class="btn-sm danger" data-delete="${s.id}"><i class="fa-solid fa-trash"></i></button></td>
       </tr>`).join('')}
     </tbody>
   </table>`;
 }
+
+$('clubStudentsTable').addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-delete]');
+  if(!btn)return;
+  const id=btn.dataset.delete;
+  if(!confirm('Supprimer définitivement cet élève ?'))return;
+  const {error}=await db.from('hikmah_eleves').delete().eq('id',id);
+  if(error){alert('Erreur : '+error.message);return}
+  clubStudents=clubStudents.filter(s=>String(s.id)!==String(id));
+  renderClubStudents();
+});
 
 async function loadActivities(){
   const target=$('activitiesList');
