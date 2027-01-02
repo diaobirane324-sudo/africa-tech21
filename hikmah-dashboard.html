@@ -19,7 +19,7 @@ button{cursor:pointer}
 .brand span{color:var(--text)}
 .top-actions{display:flex;gap:10px;align-items:center}
 .top-actions a,.top-actions button{border:0;background:#eef6f0;color:var(--g);padding:10px 14px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:800}
-main{max-width:1150px;margin:auto;padding:35px 22px 60px}
+main{max-width:1250px;margin:auto;padding:35px 22px 60px}
 .login-wrap{max-width:430px;margin:65px auto;background:white;border:1px solid var(--border);border-radius:16px;padding:35px;box-shadow:0 12px 35px #163d2410}
 .login-icon{height:58px;width:58px;border-radius:15px;background:#eaf5ee;color:var(--g);display:grid;place-items:center;font-size:24px;margin-bottom:20px}
 h1{font-size:25px;letter-spacing:-.8px}
@@ -37,14 +37,14 @@ h1{font-size:25px;letter-spacing:-.8px}
 .club-tag{display:inline-block;margin-top:10px;background:#e5f3e9;color:var(--g);padding:6px 11px;border-radius:30px;font-size:11px;font-weight:800}
 .logout{border:1px solid var(--border);background:white;color:#536158;padding:10px 14px;border-radius:8px;font-weight:700;font-size:12px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
-.stat,.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:20px}
+.stat,.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;min-width:0}
 .stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700}
 .stat-icon{height:36px;width:36px;border-radius:10px;background:#eaf5ee;color:var(--g);display:grid;place-items:center}
 .stat strong{display:block;font-size:27px;margin-top:12px}
 .stat small{font-size:11px;color:var(--muted)}
-.content-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
 .panel{margin-bottom:18px}
-.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;flex-wrap:wrap}
 .panel-title h2{font-size:15px}
 .panel-title i{color:var(--g)}
 .item{padding:13px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;align-items:center}
@@ -53,17 +53,18 @@ h1{font-size:25px;letter-spacing:-.8px}
 .item p{font-size:11px;color:var(--muted)}
 .empty{padding:18px 0;color:var(--muted);font-size:12px;text-align:center}
 .notice{font-size:11px;color:#85651b;background:#fff8e6;border:1px solid #f1e3b9;border-radius:8px;padding:12px;margin-top:12px;line-height:1.6}
-.profile-line{font-size:12px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
-.profile-line strong{color:var(--text);float:right;text-align:right;max-width:60%;overflow-wrap:anywhere}
+.profile-line{font-size:12px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.profile-line strong{color:var(--text);text-align:right;max-width:65%;overflow-wrap:anywhere;word-break:break-word}
 footer{text-align:center;color:#8a978f;font-size:12px;padding:20px}
 .admin-fab{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:50;width:52px;height:52px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:19px;box-shadow:0 8px 25px #08744355;display:none}
 .admin-fab:hover{background:var(--gd)}
 .meeting-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .meeting-form .full{grid-column:1/-1}
 .meeting-form input,.meeting-form textarea{padding:10px;border:1px solid #dce6de;border-radius:8px;font-size:13px;background:#fbfdfb;width:100%}
-.btn-sm{border:0;background:var(--g);color:#fff;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:800}
+.btn-sm{border:0;background:var(--g);color:#fff;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
 .btn-sm.danger{background:#fdecec;color:var(--red)}
 .btn-sm.ghost{background:#eef6f0;color:var(--g)}
+.btn-sm.warn{background:#fef3c7;color:#92400e}
 .badge{display:inline-block;font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px;background:#e5f3e9;color:var(--g)}
 .badge.red{background:#fee2e2;color:#991b1b}
 .badge.yellow{background:#fef3c7;color:#92400e}
@@ -72,10 +73,12 @@ footer{text-align:center;color:#8a978f;font-size:12px;padding:20px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
 th{color:var(--muted);font-size:11px;background:#f7faf8}
+.note{font-size:20px;font-weight:800}
 .modal-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .modal-form .full{grid-column:1/-1}
-.modal-form input,.modal-form select{padding:11px;border:1px solid #dce6de;border-radius:8px;font-size:13px;background:#fbfdfb}
-@media(max-width:750px){main{padding:25px 14px 45px}.content-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.stat-head{font-size:10px}.welcome h1{font-size:23px}.meeting-form,.modal-form{grid-template-columns:1fr}}
+.modal-form input,.modal-form select{padding:11px;border:1px solid #dce6de;border-radius:8px;font-size:13px;background:#fbfdfb;width:100%}
+@media(max-width:950px){.content-grid{grid-template-columns:1fr}}
+@media(max-width:750px){main{padding:25px 14px 45px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.stat-head{font-size:10px}.welcome h1{font-size:23px}.meeting-form,.modal-form{grid-template-columns:1fr}}
 @media(max-width:420px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{margin:0}.login-wrap{padding:25px 20px;margin:35px auto}.topbar{padding:0 14px}.brand{font-size:16px}}
 </style>
 </head>
@@ -167,7 +170,7 @@ th{color:var(--muted);font-size:11px;background:#f7faf8}
         <section class="panel hidden" id="testsPanel">
           <div class="panel-title">
             <h2><i class="fa-solid fa-clipboard-check"></i> Tests et admissions — mon club</h2>
-            <div>
+            <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn-sm ghost" id="newCandidateBtn"><i class="fa-solid fa-plus"></i> Inscrire</button>
               <button class="btn-sm" id="rankTransferBtn"><i class="fa-solid fa-ranking-star"></i> Classer et transférer</button>
             </div>
@@ -192,7 +195,7 @@ th{color:var(--muted);font-size:11px;background:#f7faf8}
             <input id="mDebut" type="time">
             <input id="mFin" type="time">
             <textarea id="mDesc" class="full" placeholder="Description"></textarea>
-            <button class="btn-sm full" type="submit"><i class="fa-solid fa-check"></i> Enregistrer</button>
+            <button class="btn-sm full" type="submit" style="justify-content:center"><i class="fa-solid fa-check"></i> Enregistrer</button>
           </form>
           <div id="meetingsList"><div class="empty">Chargement des réunions...</div></div>
         </section>
@@ -201,11 +204,11 @@ th{color:var(--muted);font-size:11px;background:#f7faf8}
       <aside>
         <section class="panel">
           <div class="panel-title"><h2><i class="fa-solid fa-id-card"></i> Mon profil</h2></div>
-          <div class="profile-line">Identifiant <strong id="profileId">—</strong></div>
-          <div class="profile-line">Nom <strong id="profileLast">—</strong></div>
-          <div class="profile-line">Prénom <strong id="profileFirst">—</strong></div>
-          <div class="profile-line">Club <strong id="profileClub">—</strong></div>
-          <div class="profile-line">Fonction <strong id="profileRole">Membre</strong></div>
+          <div class="profile-line"><span>Identifiant</span><strong id="profileId">—</strong></div>
+          <div class="profile-line"><span>Nom</span><strong id="profileLast">—</strong></div>
+          <div class="profile-line"><span>Prénom</span><strong id="profileFirst">—</strong></div>
+          <div class="profile-line"><span>Club</span><strong id="profileClub">—</strong></div>
+          <div class="profile-line"><span>Fonction</span><strong id="profileRole">Membre</strong></div>
           <div id="profileNotice" class="notice hidden"></div>
         </section>
 
@@ -218,32 +221,30 @@ th{color:var(--muted);font-size:11px;background:#f7faf8}
       </aside>
     </div>
   </section>
-
-  <dialog id="modal" style="border:1px solid var(--border);border-radius:16px;padding:22px;width:min(620px,94vw);max-height:90vh;overflow:auto">
-    <div class="panel-title">
-      <h2 id="modalTitle"></h2>
-      <button class="btn-sm ghost" id="modalClose" type="button">Fermer</button>
-    </div>
-    <form id="modalForm">
-      <div id="modalBody"></div>
-      <button class="primary" type="submit"><i class="fa-solid fa-check"></i> Enregistrer</button>
-    </form>
-  </dialog>
-
-  <dialog id="quotaModal" style="border:1px solid var(--border);border-radius:16px;padding:22px;width:min(420px,94vw)">
-    <div class="panel-title">
-      <h2>Classement et transfert</h2>
-      <button class="btn-sm ghost" id="quotaClose" type="button">Fermer</button>
-    </div>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Nombre de places à attribuer (meilleurs élèves uniquement) :</p>
-    <div class="field"><input id="quotaInput" type="number" min="1" value="35"></div>
-    <button class="primary" id="quotaConfirm"><i class="fa-solid fa-ranking-star"></i> Lancer le classement</button>
-  </dialog>
-
-  <div id="loading" class="hidden">Chargement de votre espace...</div>
 </main>
 
 <footer>© 2026 HIKMAH'S CLUB · Espace membre</footer>
+
+<dialog id="modal" style="border:1px solid var(--border);border-radius:16px;padding:22px;width:min(620px,94vw);max-height:90vh;overflow:auto">
+  <div class="panel-title">
+    <h2 id="modalTitle"></h2>
+    <button class="btn-sm ghost" id="modalClose" type="button">Fermer</button>
+  </div>
+  <form id="modalForm">
+    <div id="modalBody"></div>
+    <button class="primary" type="submit"><i class="fa-solid fa-check"></i> Enregistrer</button>
+  </form>
+</dialog>
+
+<dialog id="quotaModal" style="border:1px solid var(--border);border-radius:16px;padding:22px;width:min(420px,94vw)">
+  <div class="panel-title">
+    <h2>Classement et transfert</h2>
+    <button class="btn-sm ghost" id="quotaClose" type="button">Fermer</button>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Nombre de places à attribuer (meilleurs élèves uniquement) :</p>
+  <div class="field"><input id="quotaInput" type="number" min="1" value="35"></div>
+  <button class="primary" id="quotaConfirm" type="button"><i class="fa-solid fa-ranking-star"></i> Lancer le classement</button>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -254,45 +255,34 @@ const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
-let currentMember=null;
-let clubStudents=[];
-let clubCandidates=[];
+let currentMember=null,clubStudents=[],clubCandidates=[];
 
 const ADMIN_IDS=['AT21_0071','AT21_0072'];
-
-/* RESPONSABLES DE CLUB : ID -> club (clés en MAJUSCULES) */
 const CLUB_RESPONSABLES={
   'BIRANE186@00':'INFORMATIQUE-ROBOTIQUE',
   'AT21_0071':'CLAP',
   'AT21_0072':'CLAP'
 };
-
 const SCHOOLS=['HIKMAH BOURGUIBA','HIKMAH GRAND MBAO','HIKMAH SICAP MBAO','HIKMAH PIKINE','HIKMAH CASTOR'];
 const CLASSES=[...['6ème','5ème','4ème','3ème'].flatMap(c=>['A','B','C'].map(l=>c+' '+l)),'2nde S','2nde L','2nde STEG','1ère S2','1ère S1','1ère L2'];
 const CRITERIA=[['competences','Compétences'],['discipline','Discipline'],['comportement','Comportement'],['ouverture_esprit',"Ouverture d’esprit"],['communication','Communication']];
 
 function clean(v){return String(v??'').trim()}
 function norm(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
-function full(m){return [m.prenom,m.nom].filter(Boolean).join(' ')}
 function formatDate(v){
   if(!v)return 'Date non précisée';
   const d=new Date(v+'T00:00:00');
   return Number.isNaN(d.getTime())?v:d.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
 }
 function addItem(container,title,details,badge){
-  const item=document.createElement('div');
-  item.className='item';
+  const item=document.createElement('div');item.className='item';
   const info=document.createElement('div');
-  const h=document.createElement('h3');
-  const p=document.createElement('p');
-  h.textContent=title||'Sans titre';
-  p.textContent=details||'';
-  info.append(h,p);
-  item.append(info);
+  const h=document.createElement('h3'),p=document.createElement('p');
+  h.textContent=title||'Sans titre';p.textContent=details||'';
+  info.append(h,p);item.append(info);
   if(badge){const b=document.createElement('span');b.className='badge';b.textContent=badge;item.append(b)}
   container.append(item);
 }
-
 async function connectMember(identifier){
   const {data,error}=await db.from('hikmah_responsables')
     .select('identifiant,nom,prenom,club,fonction,administration,actif')
@@ -301,37 +291,35 @@ async function connectMember(identifier){
   if(!data)throw new Error('Identifiant introuvable ou compte désactivé.');
   return data;
 }
-function isAdmin(profile){return ADMIN_IDS.includes(String(profile.identifiant).toUpperCase())}
-function myClub(profile){
-  if(isAdmin(profile))return null;
-  const id=String(profile.identifiant).toUpperCase();
-  return CLUB_RESPONSABLES[id]||profile.club||null;
+function isAdmin(p){return ADMIN_IDS.includes(String(p.identifiant).toUpperCase())}
+function myClub(p){
+  if(isAdmin(p))return null;
+  return CLUB_RESPONSABLES[String(p.identifiant).toUpperCase()]||p.club||null;
 }
-function canManage(profile){return isAdmin(profile)||Boolean(myClub(profile))}
+function canManage(p){return isAdmin(p)||Boolean(myClub(p))}
 
-function showMember(profile){
+function showMember(p){
   $('loginSection').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
-  const fullName=[profile.prenom,profile.nom].filter(Boolean).join(' ');
-  $('memberName').textContent=fullName||'Membre';
-  $('memberClub').textContent=profile.club||'Club non renseigné';
-  $('profileId').textContent=profile.identifiant;
-  $('profileLast').textContent=profile.nom||'—';
-  $('profileFirst').textContent=profile.prenom||'—';
-  $('profileClub').textContent=profile.club||'—';
-  $('profileRole').textContent=profile.fonction||(profile.administration?'Administration':'Membre');
+  $('memberName').textContent=[p.prenom,p.nom].filter(Boolean).join(' ')||'Membre';
+  $('memberClub').textContent=p.club||'Club non renseigné';
+  $('profileId').textContent=p.identifiant;
+  $('profileLast').textContent=p.nom||'—';
+  $('profileFirst').textContent=p.prenom||'—';
+  $('profileClub').textContent=p.club||'—';
+  $('profileRole').textContent=p.fonction||(p.administration?'Administration':'Membre');
   $('statusValue').textContent='Actif';
-  const admin=isAdmin(profile), manage=canManage(profile);
+  const admin=isAdmin(p),manage=canManage(p);
   $('adminFab').hidden=!admin;
   $('addMeetingBtn').classList.toggle('hidden',!admin);
   $('clubStudentsPanel').classList.toggle('hidden',!manage);
   $('testsPanel').classList.toggle('hidden',!manage);
 }
 
-async function loadPersonalRecord(profile){
+async function loadPersonalRecord(p){
   const {data,error}=await db.from('hikmah_eleves')
     .select('points,absences,statut,club,ecole')
-    .eq('nom',profile.nom).eq('prenom',profile.prenom).maybeSingle();
+    .eq('nom',p.nom).eq('prenom',p.prenom).maybeSingle();
   if(error)return;
   if(!data){$('pointsValue').textContent='0';$('absenceValue').textContent='0';return}
   $('pointsValue').textContent=Number(data.points||0).toLocaleString('fr-FR');
@@ -340,8 +328,8 @@ async function loadPersonalRecord(profile){
   if(data.club)$('profileClub').textContent=data.club;
 }
 
-async function loadClubStudents(profile){
-  const club=myClub(profile), admin=isAdmin(profile);
+async function loadClubStudents(p){
+  const club=myClub(p),admin=isAdmin(p);
   if(!club&&!admin)return;
   const {data,error}=await db.from('hikmah_eleves')
     .select('id,nom,prenom,classe,ecole,club,points,absences,statut')
@@ -353,8 +341,7 @@ async function loadClubStudents(profile){
 }
 
 function renderClubStudents(){
-  const target=$('clubStudentsTable');
-  const school=$('schoolFilter').value;
+  const target=$('clubStudentsTable'),school=$('schoolFilter').value;
   const list=clubStudents.filter(s=>!school||s.ecole===school);
   $('clubStudentsCount').textContent=list.length;
   if(!list.length){target.innerHTML='<div class="empty">Aucun élève dans ce club pour le moment.</div>';return}
@@ -364,27 +351,24 @@ function renderClubStudents(){
       <td><b>${s.nom||''}</b></td><td>${s.prenom||''}</td><td>${s.classe||'—'}</td>
       <td>${s.ecole||'—'}</td><td>${s.club||'—'}</td><td>${Number(s.points||0)}</td>
       <td>${Number(s.absences||0)}</td><td>${s.statut||'Actif'}</td>
-      <td><button class="btn-sm danger" data-delete="${s.id}"><i class="fa-solid fa-trash"></i></button></td>
+      <td><button class="btn-sm danger" data-delete-student="${s.id}"><i class="fa-solid fa-trash"></i></button></td>
     </tr>`).join('')}</tbody></table>`;
 }
 
 $('clubStudentsTable').addEventListener('click',async e=>{
-  const btn=e.target.closest('[data-delete]');
+  const btn=e.target.closest('[data-delete-student]');
   if(!btn)return;
   if(!confirm('Supprimer définitivement cet élève ?'))return;
-  const {error}=await db.from('hikmah_eleves').delete().eq('id',btn.dataset.delete);
+  const {error}=await db.from('hikmah_eleves').delete().eq('id',btn.dataset.deleteStudent);
   if(error){alert('Erreur : '+error.message);return}
-  clubStudents=clubStudents.filter(s=>String(s.id)!==String(btn.dataset.delete));
+  clubStudents=clubStudents.filter(s=>String(s.id)!==String(btn.dataset.deleteStudent));
   renderClubStudents();
 });
-
-/* ===== TESTS ET ADMISSIONS (RESPONSABLE DE CLUB) ===== */
 
 function candidateStatus(c){
   if(c.transfere)return 'transfere';
   if(c.moyenne===null||c.moyenne===undefined)return 'non_note';
-  const n=Number(c.moyenne);
-  const seuil=Number(c.seuil??5);
+  const n=Number(c.moyenne),seuil=Number(c.seuil??5);
   return n>=seuil?'admis':n>=5?'en_attente':'echec';
 }
 function statusBadge(c){
@@ -397,11 +381,10 @@ function statusBadge(c){
   }
 }
 
-async function loadClubCandidates(profile){
-  const club=myClub(profile), admin=isAdmin(profile);
+async function loadClubCandidates(p){
+  const club=myClub(p),admin=isAdmin(p);
   if(!club&&!admin)return;
-  const {data,error}=await db.from('hikmah_candidatures')
-    .select('*').order('nom',{ascending:true});
+  const {data,error}=await db.from('hikmah_candidatures').select('*').order('nom',{ascending:true});
   if(error){$('testsTable').innerHTML='<div class="empty">Accès refusé aux candidatures.</div>';return}
   const rows=data||[];
   clubCandidates=admin?rows:rows.filter(c=>norm(c.club)===norm(club));
@@ -410,8 +393,7 @@ async function loadClubCandidates(profile){
 
 function renderCandidates(){
   const list=[...clubCandidates].sort((a,b)=>{
-    const ma=a.moyenne==null?-1:Number(a.moyenne);
-    const mb=b.moyenne==null?-1:Number(b.moyenne);
+    const ma=a.moyenne==null?-1:Number(a.moyenne),mb=b.moyenne==null?-1:Number(b.moyenne);
     return mb-ma||String(a.nom).localeCompare(String(b.nom),'fr');
   });
   const admis=list.filter(c=>candidateStatus(c)==='admis').length;
@@ -420,29 +402,23 @@ function renderCandidates(){
   $('testsSummary').textContent=`${list.length} élève(s) · ${admis} admissible(s) · ${attente} en attente · ${echec} échec(s)`;
   if(!list.length){$('testsTable').innerHTML='<div class="empty">Aucun élève inscrit aux tests pour ce club.</div>';return}
   $('testsTable').innerHTML=`<table>
-    <thead><tr>
-      <th>#</th><th>Nom</th><th>Prénom</th><th>Classe</th><th>École</th><th>Club</th>
-      ${CRITERIA.map(c=>`<th>${c[1]}</th>`).join('')}
-      <th>Moyenne</th><th>Seuil</th><th>Résultat</th><th>Action</th>
-    </tr></thead>
+    <thead><tr><th>#</th><th>Nom</th><th>Prénom</th><th>Classe</th><th>École</th><th>Club</th>
+    ${CRITERIA.map(c=>`<th>${c[1]}</th>`).join('')}<th>Moyenne</th><th>Résultat</th><th>Action</th></tr></thead>
     <tbody>${list.map((c,i)=>`<tr>
-      <td>${i+1}</td>
-      <td><b>${c.nom||''}</b></td><td>${c.prenom||''}</td><td>${c.classe||'—'}</td>
-      <td>${c.ecole||'—'}</td><td>${c.club||'—'}</td>
+      <td>${i+1}</td><td><b>${c.nom||''}</b></td><td>${c.prenom||''}</td>
+      <td>${c.classe||'—'}</td><td>${c.ecole||'—'}</td><td>${c.club||'—'}</td>
       ${CRITERIA.map(([k])=>`<td>${c[k]??'—'}</td>`).join('')}
       <td class="note">${c.moyenne==null?'—':Number(c.moyenne).toFixed(2)}</td>
-      <td>${c.seuil??'—'}</td>
       <td>${statusBadge(c)}</td>
       <td>
         ${!c.transfere?`<button class="btn-sm ghost" data-edit="${c.id}"><i class="fa-solid fa-pen"></i></button>`:''}
-        ${!c.transfere?`<button class="btn-sm danger" data-del="${c.id}"><i class="fa-solid fa-trash"></i></button>`:''}
+        <button class="btn-sm danger" data-del="${c.id}"><i class="fa-solid fa-trash"></i></button>
       </td>
     </tr>`).join('')}</tbody></table>`;
 }
 
 $('testsTable').addEventListener('click',async e=>{
-  const edit=e.target.closest('[data-edit]');
-  const del=e.target.closest('[data-del]');
+  const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');
   if(edit){
     const c=clubCandidates.find(x=>String(x.id)===String(edit.dataset.edit));
     if(c)openCandidateModal(c);
@@ -458,8 +434,7 @@ $('testsTable').addEventListener('click',async e=>{
 });
 
 function openCandidateModal(c=null){
-  const club=myClub(currentMember)||(c?.club||'');
-  const admin=isAdmin(currentMember);
+  const club=myClub(currentMember)||(c?.club||''),admin=isAdmin(currentMember);
   $('modalTitle').textContent=c?'Modifier l’élève':'Inscrire un élève';
   $('modalBody').innerHTML=`
     <div class="modal-form">
@@ -475,16 +450,14 @@ function openCandidateModal(c=null){
     const fd=new FormData($('modalForm'));
     const d=Object.fromEntries(fd.entries());
     d.nom=d.nom.toUpperCase();
-    for(const [k] of CRITERIA) d[k]=d[k]===''?null:Number(d[k]);
+    for(const [k] of CRITERIA)d[k]=d[k]===''?null:Number(d[k]);
     const vals=CRITERIA.map(([k])=>d[k]);
-    if(vals.every(v=>v!==null)){
-      d.moyenne=Number((vals.reduce((s,v)=>s+v,0)/vals.length).toFixed(2));
-    }else d.moyenne=null;
+    d.moyenne=vals.every(v=>v!==null)?Number((vals.reduce((s,v)=>s+v,0)/vals.length).toFixed(2)):null;
     if(!admin)d.club=club;
     d.seuil=null;
     let error;
-    if(c){({error}=await db.from('hikmah_candidatures').update(d).eq('id',c.id))}
-    else{({error}=await db.from('hikmah_candidatures').insert(d))}
+    if(c)({error}=await db.from('hikmah_candidatures').update(d).eq('id',c.id));
+    else({error}=await db.from('hikmah_candidatures').insert(d));
     if(error){alert('Erreur : '+error.message);return}
     $('modal').close();
     await loadClubCandidates(currentMember);
@@ -494,7 +467,6 @@ function openCandidateModal(c=null){
 $('modalClose').addEventListener('click',()=>$('modal').close());
 $('newCandidateBtn').addEventListener('click',()=>openCandidateModal());
 
-/* Classement + quota */
 $('rankTransferBtn').addEventListener('click',()=>$('quotaModal').showModal());
 $('quotaClose').addEventListener('click',()=>$('quotaModal').close());
 $('quotaConfirm').addEventListener('click',async()=>{
@@ -506,23 +478,20 @@ $('quotaConfirm').addEventListener('click',async()=>{
   const eligible=list.filter(c=>Number(c.moyenne)>=seuil);
   const toTransfer=eligible.slice(0,quota);
   if(!toTransfer.length){alert('Aucun élève éligible à transférer.');return}
-  if(!confirm(`Transférer les ${toTransfer.length} meilleurs élèves (≥ ${seuil}/10) ?`))return;
+  if(!confirm(`Transférer les ${toTransfer.length} meilleurs élèves (≥ ${seuil}/10) et créer leur dossier ?`))return;
   let ok=0;
   for(const c of toTransfer){
     const {error}=await db.rpc('hikmah_admin_transfert_v2',{p_candidat_id:c.id});
     if(!error)ok++;
   }
-  alert(`${ok} élève(s) transféré(s).`);
+  alert(`${ok} élève(s) transféré(s) avec dossier complet (100 points).`);
   $('quotaModal').close();
   await loadClubCandidates(currentMember);
   await loadClubStudents(currentMember);
 });
 
-/* ===== ACTIVITÉS / RÉUNIONS ===== */
-
 async function loadActivities(){
-  const target=$('activitiesList');
-  target.innerHTML='<div class="empty">Chargement...</div>';
+  const target=$('activitiesList');target.innerHTML='<div class="empty">Chargement...</div>';
   const {data,error}=await db.from('hikmah_activites')
     .select('titre,type_activite,etablissement_1,date_activite,heure_debut,urgent,termine')
     .order('date_activite',{ascending:true}).limit(15);
@@ -535,9 +504,9 @@ async function loadActivities(){
     addItem(target,a.titre,details,a.urgent?'URGENT':a.termine?'Terminée':'');
   });
 }
+
 async function loadMeetings(){
-  const target=$('meetingsList');
-  target.innerHTML='<div class="empty">Chargement...</div>';
+  const target=$('meetingsList');target.innerHTML='<div class="empty">Chargement...</div>';
   const {data,error}=await db.from('hikmah_reunions')
     .select('id,titre,description,date_reunion,heure_debut,heure_fin,statut')
     .order('date_reunion',{ascending:true}).limit(10);
@@ -548,14 +517,12 @@ async function loadMeetings(){
   data.forEach(r=>{
     const hours=[r.heure_debut,r.heure_fin].filter(Boolean).map(v=>String(v).slice(0,5)).join(' - ');
     const details=[formatDate(r.date_reunion),hours,r.statut].filter(Boolean).join(' · ');
-    const item=document.createElement('div');
-    item.className='item';
+    const item=document.createElement('div');item.className='item';
     const info=document.createElement('div');
     info.innerHTML=`<h3>${r.titre||'Réunion'}</h3><p>${details}</p>`;
     item.append(info);
     if(admin){
-      const btn=document.createElement('button');
-      btn.className='btn-sm danger';
+      const btn=document.createElement('button');btn.className='btn-sm danger';
       btn.innerHTML='<i class="fa-solid fa-trash"></i>';
       btn.onclick=async()=>{
         if(!confirm('Supprimer cette réunion ?'))return;
@@ -582,15 +549,12 @@ $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const id=clean($('memberId').value);
   if(!id){$('loginMessage').textContent='Saisis ton identifiant membre.';return}
-  const btn=$('loginButton');
-  btn.disabled=true;
+  const btn=$('loginButton');btn.disabled=true;
   btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Connexion...';
   $('loginMessage').textContent='';
   try{
     const profile=await connectMember(id);
-    currentMember=profile;
-    showMember(profile);
-    await loadDashboard();
+    currentMember=profile;showMember(profile);await loadDashboard();
   }catch(err){
     console.error(err);
     $('loginMessage').textContent=err.message||'Impossible de se connecter.';
@@ -604,16 +568,11 @@ $('schoolFilter').addEventListener('change',renderClubStudents);
 
 $('logoutButton').addEventListener('click',()=>{
   currentMember=null;clubStudents=[];clubCandidates=[];
-  $('memberId').value='';
-  $('dashboard').classList.add('hidden');
-  $('loginSection').classList.remove('hidden');
-  $('adminFab').hidden=true;
-  $('addMeetingBtn').classList.add('hidden');
-  $('meetingForm').classList.add('hidden');
-  $('clubStudentsPanel').classList.add('hidden');
-  $('testsPanel').classList.add('hidden');
-  $('loginMessage').textContent='';
-  window.scrollTo({top:0,behavior:'smooth'});
+  $('memberId').value='';$('dashboard').classList.add('hidden');
+  $('loginSection').classList.remove('hidden');$('adminFab').hidden=true;
+  $('addMeetingBtn').classList.add('hidden');$('meetingForm').classList.add('hidden');
+  $('clubStudentsPanel').classList.add('hidden');$('testsPanel').classList.add('hidden');
+  $('loginMessage').textContent='';window.scrollTo({top:0,behavior:'smooth'});
 });
 
 $('adminFab').addEventListener('click',()=>{
@@ -623,16 +582,14 @@ $('adminFab').addEventListener('click',()=>{
 $('addMeetingBtn').addEventListener('click',()=>$('meetingForm').classList.toggle('hidden'));
 $('meetingForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const titre=clean($('mTitre').value), date=$('mDate').value;
+  const titre=clean($('mTitre').value),date=$('mDate').value;
   if(!titre||!date){alert('Titre et date obligatoires.');return}
   const {error}=await db.from('hikmah_reunions').insert({
     titre,description:clean($('mDesc').value)||null,date_reunion:date,
     heure_debut:$('mDebut').value||null,heure_fin:$('mFin').value||null,statut:'Planifiée'
   });
   if(error){alert('Erreur : '+error.message);return}
-  $('meetingForm').reset();
-  $('meetingForm').classList.add('hidden');
-  loadMeetings();
+  $('meetingForm').reset();$('meetingForm').classList.add('hidden');loadMeetings();
 });
 </script>
 </body>
